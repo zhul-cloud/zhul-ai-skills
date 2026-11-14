@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Governance: nine engineering principles, Docs as Code standard, README/ADR templates, ADR-0001, lightweight offline documentation validation and seven tests integrated into CI; no skill behavior change.
 - Documentation: extend README navigation to research, evaluation, runtime, registry, enterprise profiles, templates, scripts and CI; preserve existing instructions and distinguish implemented capabilities from planned interfaces.
 - Documentation: layered Skills README navigation, 23 per-skill reading guides, Mermaid architecture and conceptual collaboration maps; no runtime or skill behavior change.
 - Sales pilot: adapt pinned legacy 烛龙客户背调 into customer-research and customer-qualification Domain drafts, proposed enterprise profile, manual handoff and 12 planned behavioral cases; real customer research, PDF adapter and independent validation pending.
