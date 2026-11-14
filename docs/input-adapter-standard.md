@@ -8,3 +8,6 @@ Source kind and mode are caller-selected; ambiguous text must be reviewed before
 Customer due diligence Text Adapter: bounded deterministic rules for standalone company clues, explicit labels, obvious inquiry language and narrow product patterns (candidates only). It is not an LLM semantic extractor. JSON Adapter: strict mapped JSON with duplicate-key/nonfinite rejection, existing normalizer and schema; it is not a general CRM mapper. Text source hash is for traceability, not proof of authorship; retain exact text externally. Future adapters (image, document, XLSX, CRM) need separate privacy/access and extraction evaluation.
 
 [Customer input](../inputs/customer-due-diligence/README.md) · [Input Contract](input-contract-standard.md).
+
+## Semantic extension
+See [Semantic Input Adapter](semantic-input-adapter.md): external model/human candidate handoff, source digest, literal field evidence, product-row containment and mandatory review. No model API integrated; semantic correctness remains unverified.
