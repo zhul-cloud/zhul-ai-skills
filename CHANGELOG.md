@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Input Adapter P0: bounded text extraction, strict mapped JSON, persisted review bundle, 19 offline test methods and docs; semantic extraction, other modalities and actual execution remain pending.
 - Input Contract v1.0: scene-specific customer due diligence Schema, provenance/status rules, deterministic mapped-JSON normalization, advisory routing, 14 offline tests, ADR-0003 and CI integration; semantic extraction, OCR, batch import, host authorization/execution and real business validation pending.
 - Customer report renderer draft: complete JSON Schema validation, deterministic Markdown/PDF assembly from structured data, delivery manifest, seven offline tests and pinned direct dependencies; visual review, raw-output assembly and real customer comparison pending.
 - Output Contract v1.0 and customer due diligence draft: legacy field catalog, JSON Schema, Markdown template, synthetic fixture, semantic validator and eight offline tests; automatic assembly, full schema validation, PDF rendering and business validation pending.
