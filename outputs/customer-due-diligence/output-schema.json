@@ -1,0 +1,774 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZHUL Customer Due Diligence 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "version",
+    "route",
+    "synthetic",
+    "policy_status",
+    "policy_approval",
+    "material_risk",
+    "fields",
+    "scores",
+    "evidence",
+    "pdf"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "customer-due-diligence"
+    },
+    "version": {
+      "const": "1.0.0"
+    },
+    "route": {
+      "enum": [
+        "company_only",
+        "inquiry_only",
+        "full"
+      ]
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "policy_status": {
+      "enum": [
+        "proposed-not-approved",
+        "approved"
+      ]
+    },
+    "policy_approval": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "material_risk": {
+      "enum": [
+        "unresolved",
+        "identified",
+        "reviewed-no-material-findings"
+      ]
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "basic",
+        "existence",
+        "website",
+        "risk",
+        "imports",
+        "fit",
+        "purchase",
+        "suppliers",
+        "inquiry",
+        "scenario",
+        "supply",
+        "payment",
+        "intent",
+        "contact",
+        "decision",
+        "pdf"
+      ],
+      "properties": {
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "priority",
+            "total_score",
+            "main_constraint",
+            "first_action",
+            "identity",
+            "supply",
+            "finding",
+            "obstacle"
+          ],
+          "properties": {
+            "priority": {
+              "$ref": "#/$defs/field"
+            },
+            "total_score": {
+              "$ref": "#/$defs/field"
+            },
+            "main_constraint": {
+              "$ref": "#/$defs/field"
+            },
+            "first_action": {
+              "$ref": "#/$defs/field"
+            },
+            "identity": {
+              "$ref": "#/$defs/field"
+            },
+            "supply": {
+              "$ref": "#/$defs/field"
+            },
+            "finding": {
+              "$ref": "#/$defs/field"
+            },
+            "obstacle": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "basic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "company",
+            "country_city",
+            "address",
+            "postal_code",
+            "website",
+            "registration",
+            "founded",
+            "business",
+            "principal",
+            "employees",
+            "revenue",
+            "customer_type",
+            "contact_name",
+            "contact_role",
+            "email",
+            "phone",
+            "whatsapp",
+            "trade_history"
+          ],
+          "properties": {
+            "company": {
+              "$ref": "#/$defs/field"
+            },
+            "country_city": {
+              "$ref": "#/$defs/field"
+            },
+            "address": {
+              "$ref": "#/$defs/field"
+            },
+            "postal_code": {
+              "$ref": "#/$defs/field"
+            },
+            "website": {
+              "$ref": "#/$defs/field"
+            },
+            "registration": {
+              "$ref": "#/$defs/field"
+            },
+            "founded": {
+              "$ref": "#/$defs/field"
+            },
+            "business": {
+              "$ref": "#/$defs/field"
+            },
+            "principal": {
+              "$ref": "#/$defs/field"
+            },
+            "employees": {
+              "$ref": "#/$defs/field"
+            },
+            "revenue": {
+              "$ref": "#/$defs/field"
+            },
+            "customer_type": {
+              "$ref": "#/$defs/field"
+            },
+            "contact_name": {
+              "$ref": "#/$defs/field"
+            },
+            "contact_role": {
+              "$ref": "#/$defs/field"
+            },
+            "email": {
+              "$ref": "#/$defs/field"
+            },
+            "phone": {
+              "$ref": "#/$defs/field"
+            },
+            "whatsapp": {
+              "$ref": "#/$defs/field"
+            },
+            "trade_history": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "existence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "registration_record",
+            "office",
+            "directory",
+            "principal_verified"
+          ],
+          "properties": {
+            "registration_record": {
+              "$ref": "#/$defs/field"
+            },
+            "office": {
+              "$ref": "#/$defs/field"
+            },
+            "directory": {
+              "$ref": "#/$defs/field"
+            },
+            "principal_verified": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "website": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "domain_age",
+            "content_quality",
+            "contact_verified",
+            "corporate_email"
+          ],
+          "properties": {
+            "domain_age": {
+              "$ref": "#/$defs/field"
+            },
+            "content_quality": {
+              "$ref": "#/$defs/field"
+            },
+            "contact_verified": {
+              "$ref": "#/$defs/field"
+            },
+            "corporate_email": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "risk": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fraud",
+            "sanctions",
+            "litigation"
+          ],
+          "properties": {
+            "fraud": {
+              "$ref": "#/$defs/field"
+            },
+            "sanctions": {
+              "$ref": "#/$defs/field"
+            },
+            "litigation": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "imports": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "has_imports",
+            "latest_import",
+            "categories",
+            "amount",
+            "origins",
+            "industrial_control",
+            "conclusion"
+          ],
+          "properties": {
+            "has_imports": {
+              "$ref": "#/$defs/field"
+            },
+            "latest_import": {
+              "$ref": "#/$defs/field"
+            },
+            "categories": {
+              "$ref": "#/$defs/field"
+            },
+            "amount": {
+              "$ref": "#/$defs/field"
+            },
+            "origins": {
+              "$ref": "#/$defs/field"
+            },
+            "industrial_control": {
+              "$ref": "#/$defs/field"
+            },
+            "conclusion": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "fit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rating",
+            "conclusion"
+          ],
+          "properties": {
+            "rating": {
+              "$ref": "#/$defs/field"
+            },
+            "conclusion": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "purchase": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "order_value",
+            "frequency",
+            "potential",
+            "basis"
+          ],
+          "properties": {
+            "order_value": {
+              "$ref": "#/$defs/field"
+            },
+            "frequency": {
+              "$ref": "#/$defs/field"
+            },
+            "potential": {
+              "$ref": "#/$defs/field"
+            },
+            "basis": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "suppliers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "existing",
+            "origin",
+            "switching",
+            "entry",
+            "value"
+          ],
+          "properties": {
+            "existing": {
+              "$ref": "#/$defs/field"
+            },
+            "origin": {
+              "$ref": "#/$defs/field"
+            },
+            "switching": {
+              "$ref": "#/$defs/field"
+            },
+            "entry": {
+              "$ref": "#/$defs/field"
+            },
+            "value": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "inquiry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "types",
+            "features",
+            "distance"
+          ],
+          "properties": {
+            "types": {
+              "$ref": "#/$defs/field"
+            },
+            "features": {
+              "$ref": "#/$defs/field"
+            },
+            "distance": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "scenario": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scenario",
+            "signals",
+            "concern",
+            "meaning"
+          ],
+          "properties": {
+            "scenario": {
+              "$ref": "#/$defs/field"
+            },
+            "signals": {
+              "$ref": "#/$defs/field"
+            },
+            "concern": {
+              "$ref": "#/$defs/field"
+            },
+            "meaning": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "supply": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "availability",
+            "lead_time",
+            "sensitivity",
+            "market_price"
+          ],
+          "properties": {
+            "availability": {
+              "$ref": "#/$defs/field"
+            },
+            "lead_time": {
+              "$ref": "#/$defs/field"
+            },
+            "sensitivity": {
+              "$ref": "#/$defs/field"
+            },
+            "market_price": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "payment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "basis",
+            "terms"
+          ],
+          "properties": {
+            "score": {
+              "$ref": "#/$defs/field"
+            },
+            "basis": {
+              "$ref": "#/$defs/field"
+            },
+            "terms": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "intent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "basis",
+            "window"
+          ],
+          "properties": {
+            "score": {
+              "$ref": "#/$defs/field"
+            },
+            "basis": {
+              "$ref": "#/$defs/field"
+            },
+            "window": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "contact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment",
+            "basis",
+            "concern",
+            "authority"
+          ],
+          "properties": {
+            "assessment": {
+              "$ref": "#/$defs/field"
+            },
+            "basis": {
+              "$ref": "#/$defs/field"
+            },
+            "concern": {
+              "$ref": "#/$defs/field"
+            },
+            "authority": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "main_constraint",
+            "priority",
+            "verify",
+            "action"
+          ],
+          "properties": {
+            "main_constraint": {
+              "$ref": "#/$defs/field"
+            },
+            "priority": {
+              "$ref": "#/$defs/field"
+            },
+            "verify": {
+              "$ref": "#/$defs/field"
+            },
+            "action": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "pdf": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "filename",
+            "review"
+          ],
+          "properties": {
+            "status": {
+              "$ref": "#/$defs/field"
+            },
+            "filename": {
+              "$ref": "#/$defs/field"
+            },
+            "review": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authenticity",
+        "followup"
+      ],
+      "properties": {
+        "authenticity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dimensions",
+            "total"
+          ],
+          "properties": {
+            "dimensions": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "company_credibility",
+                "website_professionalism",
+                "risk_status"
+              ],
+              "properties": {
+                "company_credibility": {
+                  "$ref": "#/$defs/dimension"
+                },
+                "website_professionalism": {
+                  "$ref": "#/$defs/dimension"
+                },
+                "risk_status": {
+                  "$ref": "#/$defs/dimension"
+                }
+              }
+            },
+            "total": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 5
+            }
+          }
+        },
+        "followup": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dimensions",
+            "total"
+          ],
+          "properties": {
+            "dimensions": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "authenticity",
+                "payment_evidence",
+                "near_term_intent",
+                "supply_availability"
+              ],
+              "properties": {
+                "authenticity": {
+                  "$ref": "#/$defs/dimension"
+                },
+                "payment_evidence": {
+                  "$ref": "#/$defs/dimension"
+                },
+                "near_term_intent": {
+                  "$ref": "#/$defs/dimension"
+                },
+                "supply_availability": {
+                  "$ref": "#/$defs/dimension"
+                }
+              }
+            },
+            "total": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 5
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source",
+          "date",
+          "entity_match"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entity_match": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "pdf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "path",
+        "review"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "blocked",
+            "rendered-reviewed"
+          ]
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "review": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "status",
+        "evidence",
+        "note"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "用户提供",
+            "已确认",
+            "搜索后未找到",
+            "搜索受限",
+            "未搜索",
+            "未提供",
+            "推断",
+            "不适用"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "basis",
+        "evidence"
+      ],
+      "properties": {
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}
