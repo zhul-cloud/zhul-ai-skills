@@ -8,3 +8,6 @@ Single local operator, trusted filesystem, no simultaneous operations or running
 Universal Project bundle export and integrity check only; human manually sets instructions/attaches files. No account mutation, upgrade, rollback or plugin publication claim. Keep old trusted package to manually restore.
 ## Acceptance
 Offline temporary-directory install/update/rollback, integrity and negative tests; actual Claude/Codex discovery and ChatGPT Project behavior separate. Draft can be used in authorized trial, not released. [Manager](../distribution/README.md).
+
+## WorkBuddy
+Manual client upload of reviewed candidate ZIP only; shared universal export plus [pack/verify](../hosts/workbuddy/README.md). No managed client install/update/rollback. Keep trusted prior ZIP for operator-directed recovery; actual import format and recovery behavior require host validation.
