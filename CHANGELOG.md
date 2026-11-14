@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Customer report renderer draft: complete JSON Schema validation, deterministic Markdown/PDF assembly from structured data, delivery manifest, seven offline tests and pinned direct dependencies; visual review, raw-output assembly and real customer comparison pending.
 - Output Contract v1.0 and customer due diligence draft: legacy field catalog, JSON Schema, Markdown template, synthetic fixture, semantic validator and eight offline tests; automatic assembly, full schema validation, PDF rendering and business validation pending.
 - Governance: nine engineering principles, Docs as Code standard, README/ADR templates, ADR-0001, lightweight offline documentation validation and seven tests integrated into CI; no skill behavior change.
 - Documentation: extend README navigation to research, evaluation, runtime, registry, enterprise profiles, templates, scripts and CI; preserve existing instructions and distinguish implemented capabilities from planned interfaces.
