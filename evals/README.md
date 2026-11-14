@@ -36,3 +36,20 @@ python3 evals/lab.py archive --report /tmp/fp-native-report.json --directory /tm
 Run each prompt from tasks.md in a fresh controlled chat; copy the first complete answer into responses-template.json. Change --phase full for 36 tasks. Native provenance is operator-reported, not authenticated. Pilot and full never issue formal pass; report shows descriptive threshold comparison. Native and API regression are not interchangeable. Do not send sensitive source material. For phone-only execution use the fixed pilot packet linked in the README.
 
 For the fixed phone packet use `python3 evals/native.py phone --out /tmp/fp-phone --model YOUR_UI_MODEL --effort YOUR_UI_EFFORT` to generate its matching manifest before importing recorded answers. Record exact UI settings, not assumed backend model. Six native offline tests cover the generator, fixed packet, importer and report.
+
+## 评估体系全景
+```mermaid
+flowchart TD
+ D[冻结数据集与技能版本] --> A[API Eval]
+ D --> N[Native Eval]
+ D --> M[Mock 离线夹具]
+ A --> B[匿名回答]
+ N --> B
+ B --> H[人工评分]
+ B -.-> J[候选模型评分]
+ J -.-> H
+ H --> R[按来源区分的报告]
+ R --> K[可归档摘要]
+ M --> T[工程测试，不是能力证据]
+```
+[数据集目录](datasets/README.md) · [手机实验包](native-pilot/README.md) · [基准库](benchmarks/README.md)。API 与订阅版结果不可直接混合；真实模型能力、宿主触发与发布门禁分离。此前两项订阅版用户提交结果尚未生成完整报告；没有实际 API 实验记录。
