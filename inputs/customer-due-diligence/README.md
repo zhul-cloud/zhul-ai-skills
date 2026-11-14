@@ -30,3 +30,11 @@ python3 inputs/customer-due-diligence/adapter.py --kind text --input inputs/cust
 python3 inputs/customer-due-diligence/adapter.py --kind json --input inputs/customer-due-diligence/examples/full.json --out /tmp/zhul-json-bundle
 ```
 省略 --input 可从 stdin 粘贴，EOF 结束。无明显线索可显式指定 --text-mode company/inquiry。--out 为新目录，生成 input.json 和 adapter-review.json（输入文件 SHA256 与复核/路由状态）；退出码 0=计划就绪、3=需要输入或复核（候选已保存）、2=无效/写入失败。候选产品匹配必须复核；不允许绕过复核直接执行 standalone route；当前没有自动复核批准流程，调用方人工纠正后再授权。原始文本由宿主保管，hash 不等于来源核实。见 [适配器规范](../../docs/input-adapter-standard.md)。
+
+## Semantic Input Adapter v0.1 (draft)
+[semantic.py](semantic.py) prepares a host-neutral extraction packet and imports candidate JSON after literal evidence checks. [Instructions](semantic-instructions.md) · [Candidate schema](semantic-schema.json) · [Protocol](../../docs/semantic-input-adapter.md).
+```sh
+python3 inputs/customer-due-diligence/semantic.py prepare --source inputs/customer-due-diligence/examples/semantic-source.txt --out /tmp/zhul-semantic-packet.json
+python3 inputs/customer-due-diligence/semantic.py import --source inputs/customer-due-diligence/examples/semantic-source.txt --candidate /tmp/zhul-candidate.json --out /tmp/zhul-semantic-bundle
+```
+Prepare does not call a model. An authorized host/model or human reads the packet and produces candidate JSON with matching source_sha256. Import writes input.json, adapter-review.json and extraction-evidence.json, returns code 3 (needs-review); no automatic approval/execution. Use new paths; keep raw packet, candidate and evidence outside Git. Literal quotations are necessary but do not establish correct semantic roles or completeness.
