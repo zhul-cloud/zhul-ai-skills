@@ -31,3 +31,6 @@ python3 hosts/universal.py verify --bundle /tmp/zhul-codex
 ```
 每个输出目录必须是新路径。手工审查并复制；不修改宿主配置、不覆盖已安装目录。摘要检查为本地完整性，不验证作者身份。无自动安装/升级、插件发布、宿主运行或真实业务验收。
 [Host protocol](../docs/host-adapter-protocol.md) · [Cross-platform evaluation](../docs/cross-platform-evaluation.md) · [Tests](tests/README.md)。
+
+## Managed native deployment
+[Distribution Manager](../distribution/README.md) 支持 Claude Code/Codex 本地显式安装、更新、回滚及文件校验；不是自动更新或宿主验证。ChatGPT 仍手工部署。
