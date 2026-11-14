@@ -25,7 +25,7 @@ LINE=re.compile(r"^\s*([^:：\r\n]{1,40})\s*[:：]\s*(.*?)\s*$")
 DEMAND=re.compile(r"\b(?:rfq|quote|quotation|need|require|purchase|price|lead time|availability|pcs|units)\b|询价|报价|采购|需要|交期|现货",re.I)
 COMPANY_SUFFIX=re.compile(r"(?:\b(?:Ltd\.?|Limited|LLC|Inc\.?|GmbH|Pte\.?\s+Ltd\.?|Co\.?,?\s+Ltd\.?|Corporation)|有限公司|有限责任公司)$",re.I)
 # Deliberately narrow, only explicit quantity + one-token brand + model.
-PRODUCT=re.compile(r"\b([1-9]\d{0,8})\s*(?:pcs?\.?|units?)\s+([A-Za-z][A-Za-z0-9&.-]{0,30})\s+([A-Za-z0-9][A-Za-z0-9./_-]{2,79})(?=$|[\s,;])",re.I)
+PRODUCT=re.compile(r"(?<![\w.+-])([1-9]\d{0,8})\s*(?:pcs?\.?|units?)\s+([A-Za-z][A-Za-z0-9&.-]{0,30})\s+([A-Za-z0-9][A-Za-z0-9./_-]{2,79})(?=$|[\s,;])",re.I)
 EMAIL=re.compile(r"[^@\s]+@[^@\s]+")
 def source_field(value,status="extracted"):
     return {"value":value,"source_ids":["S1"],"status":status}
@@ -75,19 +75,19 @@ def adapt_text(text, mode="auto", research_requested=False):
             candidate[target][key]=source_field(values[0])
         identity=any(k in candidate["customer"] for k in ("company_name","website","email"))
         standalone="\n" not in stripped and not labeled
-        demand=bool(DEMAND.search(stripped))
+        demand=bool(DEMAND.search("\n".join(unmatched))) or "raw_message" in labeled
         if mode=="company" and not labeled:
             if standalone and stripped.lower().startswith(("https://","http://")):
                 candidate["customer"]["website"]=source_field(stripped,"provided")
             elif standalone and EMAIL.fullmatch(stripped):
                 candidate["customer"]["email"]=source_field(stripped,"provided")
-            elif standalone and not demand and len(stripped)<=250:
+            elif standalone and (not demand or COMPANY_SUFFIX.search(stripped)) and len(stripped)<=250:
                 candidate["customer"]["company_name"]=source_field(stripped,"provided")
             else:warnings.append("company-mode-needs-explicit-identity")
         elif mode=="company":
             if demand or "raw_message" in labeled or unmatched:
                 warnings.append("company-mode-mixed-text")
-        elif mode=="auto" and standalone and not demand:
+        elif mode=="auto" and standalone and (not demand or stripped.lower().startswith(("http://","https://")) or EMAIL.fullmatch(stripped) or COMPANY_SUFFIX.search(stripped)):
             if stripped.lower().startswith(("http://","https://")):
                 candidate["customer"]["website"]=source_field(stripped,"provided")
             elif EMAIL.fullmatch(stripped):
@@ -117,11 +117,20 @@ def adapt_text(text, mode="auto", research_requested=False):
         plan={**plan,"status":"needs-review","skills":[],"execution":"not-run"}
     return data,{"adapter":"text","warnings":sorted(set(warnings)),"review":"required" if warnings else "source-not-verified","plan":plan}
 
+def save_bundle(path,data,result):
+    """Persist the review gate alongside candidate; no overwrite."""
+    path=Path(path)
+    path.mkdir(parents=False,exist_ok=False,mode=0o700)
+    write_new(path/"input.json",data)
+    result={**result,"input_sha256":hashlib.sha256((path/"input.json").read_bytes()).hexdigest()}
+    write_new(path/"adapter-review.json",result)
+    return result
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--kind",choices=["text","json"],required=True)
     p.add_argument("--input",type=Path,help="Read UTF-8 input file; omit to read stdin")
-    p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--out",type=Path,required=True,help="New bundle directory")
     p.add_argument("--text-mode",choices=["auto","company","inquiry"],default="auto")
     p.add_argument("--request-public-research",action="store_true")
     a=p.parse_args()
@@ -135,7 +144,7 @@ def main():
             require(a.text_mode=="auto" and not a.request_public_research,"JSON options must be in contract")
             data,result=adapt_json(text)
         else:data,result=adapt_text(text,a.text_mode,a.request_public_research)
-        write_new(a.out,data)
+        result=save_bundle(a.out,data,result)
         print(json.dumps(result,ensure_ascii=False))
         return 0 if result["plan"]["status"]=="planned" else 3
     except Exception as exc:
