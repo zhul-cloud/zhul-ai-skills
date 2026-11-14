@@ -170,3 +170,5 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 ## Business Applications (draft)
 - [应用命名与设计标准](docs/application-standard.md)
 - [烛龙客户背调](applications/customer-due-diligence/README.md)
+
+- [应用调用协议](docs/application-invocation-protocol.md)
