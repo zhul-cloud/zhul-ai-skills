@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "scenario": "customer-due-diligence",
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "text",
+      "reference": "synthetic inquiry, not a real customer"
+    }
+  ],
+  "customer": {
+    "company_name": {
+      "value": "Example Automation Ltd.",
+      "source_ids": [
+        "S1"
+      ],
+      "status": "provided"
+    }
+  },
+  "inquiry": {
+    "raw_message": {
+      "value": "Hello, we need 10 pcs Siemens 6ES7214-1AG40-0XB0. Please quote.",
+      "source_ids": [
+        "S1"
+      ],
+      "status": "provided"
+    },
+    "products": [
+      {
+        "brand": {
+          "value": "Siemens",
+          "source_ids": [
+            "S1"
+          ],
+          "status": "extracted"
+        },
+        "model": {
+          "value": "6ES7214-1AG40-0XB0",
+          "source_ids": [
+            "S1"
+          ],
+          "status": "extracted"
+        },
+        "quantity": {
+          "value": 10,
+          "source_ids": [
+            "S1"
+          ],
+          "status": "extracted"
+        }
+      }
+    ]
+  },
+  "execution_options": {
+    "research_mode": "public-research-requested"
+  }
+}

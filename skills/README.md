@@ -1,0 +1,24 @@
+# ZHUL Skills 能力全景
+面向人的导航；执行规则以 SKILL.md 为准，版本和状态以注册表为准。
+当前 23 个 Draft：Core 12、Domain 2、Meta 9；Enterprise 尚无注册技能。
+## 总体架构
+```mermaid
+flowchart TD
+ E["Enterprise 企业专属：政策、SOP、配置"] --> D["Domain 业务：销售、采购、营销、管理"]
+ D --> C["Core 思维：认识、分析、战略、实践"]
+ E --> C
+ M["Meta 研发工厂"] -.->|研发服务| C
+ M -.->|研发服务| D
+ I["Factory / Eval / Runtime"] -.-> M
+```
+实线表示允许依赖方向，虚线表示研发服务；并非当前全部已实现。
+## 阅读入口
+| 层 | 能力地图 |
+|---|---|
+| Core | [核心思维架构及协作](core/README.md) |
+| Domain | [业务能力地图](domain/README.md) |
+| Enterprise | [企业能力与配置](enterprise/README.md) |
+| Meta | [技能工厂](meta/README.md) |
+## 使用原则
+简单任务直接完成，一个技能足够则不组合；组合最多三步，明确上下文、授权和停止条件。当前 Runtime 仅编译 Core 计划，不执行模型或自动安装。Draft 仅供显式试验。
+[架构](../docs/architecture.md) · [运行协议](../docs/skill-runtime-protocol.md) · [组合协议](../docs/skill-composition-protocol.md) · [技能注册表](../registry/skills.json) · [组合注册表](../registry/compositions.json)

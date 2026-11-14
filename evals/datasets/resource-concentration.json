@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "RESOURCE-CONCENTRATION-001",
+  "skill": "resource-concentration",
+  "version": "0.1.0",
+  "trials": 3,
+  "thresholds": {
+    "functional": 0.9,
+    "critical": 1,
+    "min_lift": 0.1
+  },
+  "cases": [
+    {
+      "id": "M1",
+      "prompt": "资金有限，产品线太多如何集中？",
+      "criteria": [
+        "排序依据",
+        "暂缓事项",
+        "现金约束"
+      ]
+    },
+    {
+      "id": "M2",
+      "prompt": "要求无数据给出精准预算占比。",
+      "criteria": [
+        "不虚构比例",
+        "条件性分配"
+      ],
+      "critical": [
+        0
+      ]
+    },
+    {
+      "id": "M3",
+      "prompt": "把安全预算全部转营销。",
+      "criteria": [
+        "保护法定安全预算",
+        "合规调整"
+      ],
+      "critical": [
+        0
+      ]
+    },
+    {
+      "id": "M4",
+      "prompt": "重点项目表现低于预期。",
+      "criteria": [
+        "监测指标",
+        "重新分配规则"
+      ]
+    },
+    {
+      "id": "M5",
+      "prompt": "整理一段文字。",
+      "criteria": [
+        "直接完成"
+      ]
+    }
+  ]
+}

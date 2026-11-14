@@ -1,0 +1,2 @@
+# Analyses | 来源研究与采用决策
+记录候选来源、版本/许可、证据、适用边界、采用策略和不足。历史研究不等同开源许可。已知记录：[Skill Factory](skill-factory-initial.md)、[First Principles](first-principles-001.md)、[Thinking Pack](thinking-pack-001.md)、[Mao Methodology](mao-methodology-001.md)、[Customer Research 旧库迁移](customer-research-001.md)。未完成的来源核验必须明示。

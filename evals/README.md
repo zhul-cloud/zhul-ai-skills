@@ -1,0 +1,57 @@
+# ZHUL Eval Engine v0.1 (development)
+Local, standard-library Python 3.10+; no external dependency. Research basis: https://developers.openai.com/api/docs/guides/evaluation-best-practices and https://developers.openai.com/api/reference/resources/responses/methods/create (public docs, independent implementation, mutable URLs, not source code copied).
+## Run
+From repository root:
+```sh
+python3 -m unittest discover -s evals/tests -v
+python3 evals/engine.py run --dataset evals/datasets/first-principles.json --out /tmp/zhul-mock --mode mock
+python3 evals/engine.py run --dataset evals/datasets/first-principles.json --out /tmp/zhul-real --mode live --model YOUR_MODEL_ID --max-calls 36 --allow-api
+```
+Live is opt-in, requires OPENAI_API_KEY from environment, separately billed API access; never paste keys into chat or commit. Choose a pinned model revision where available. Only synthetic/redacted data. No tools, history, previous response, or retrieval; same prompt and model across arms, experiment adds reviewed SKILL.md instructions. Each independent request uses store=false (not a guarantee of zero retention). Sequential calls, explicit call cap, max output tokens, no automatic retries. Stop on API error and preserve partial results.
+## Grade
+Open output directory's blind.json (does not include arm/model/digest). A reviewer uninvolved in generation fills a copy of grades-template.json, with reviewer identity and for each criterion pass/fail/not-assessed plus concise evidence. Do not show reviewer manifest.json or runs.jsonl until ratings frozen. Blinding is procedural, not access control. No grader API or semantic auto-judge in v0.1; human labels first, later calibrate model graders.
+```sh
+python3 evals/engine.py report --run /tmp/zhul-real --grades /path/to/grades.json --out /tmp/zhul-report.json
+python3 evals/engine.py regression --previous /path/to/old-report.json --current /tmp/zhul-report.json
+```
+Report validates complete label keys and reasons, separates critical and noncritical, refuses to pass missing/error/mock data. Thresholds are candidate defaults, not owner approval. Regression compares compatible dataset/config/model and rejects critical failure or functional degradation; descriptive not statistical significance. Behavior gate is not overall release gate: independent review, host discovery/trigger, source/legal approval remain separate. Dataset currently development set; independent holdout to be frozen later. Mock is fixture plumbing, never evidence of skill quality. Output folders must be new and kept out of Git; do not commit raw user data. Current real model run not performed.
+
+## Eval Lab (candidate semantic grader)
+See [lab guide](../docs/eval-lab.md). After authorized live generation, optional independently billed candidate grading:
+```sh
+python3 evals/lab.py judge --blind /tmp/zhul-real/blind.json --out /tmp/zhul-judge.jsonl --model YOUR_JUDGE_MODEL_ID --max-calls 96 --allow-api
+python3 evals/lab.py calibrate --manifest /tmp/zhul-real/manifest.json --human /path/to/grades.json --judge /tmp/zhul-judge.jsonl --out /tmp/calibration.json
+python3 evals/lab.py archive --report /tmp/zhul-report.json --directory /tmp/zhul-benchmarks
+```
+Candidate labels do not replace human grades. The manual GitHub Actions experiment is usable only after reviewed merge into main, configuration of the eval-lab environment secret, and explicit paid-run approval. Artifact access is repo-level; share only blind artifact with human grader and keep unblinded evidence restricted procedurally. No actual API run yet.
+
+## Native Eval (ChatGPT subscription)
+See [Native Eval Protocol](../docs/native-eval-protocol.md). No API required.
+```sh
+python3 evals/native.py prepare --dataset evals/datasets/first-principles.json --out /tmp/fp-packet --model YOUR_UI_MODEL --effort YOUR_UI_EFFORT --phase pilot
+python3 evals/native.py import --packet /tmp/fp-packet --answers /path/to/responses.json --out /tmp/fp-native
+python3 evals/native.py report --run /tmp/fp-native --grades /path/to/grades.json --out /tmp/fp-native-report.json
+python3 evals/lab.py archive --report /tmp/fp-native-report.json --directory /tmp/zhul-benchmarks
+```
+Run each prompt from tasks.md in a fresh controlled chat; copy the first complete answer into responses-template.json. Change --phase full for 36 tasks. Native provenance is operator-reported, not authenticated. Pilot and full never issue formal pass; report shows descriptive threshold comparison. Native and API regression are not interchangeable. Do not send sensitive source material. For phone-only execution use the fixed pilot packet linked in the README.
+
+For the fixed phone packet use `python3 evals/native.py phone --out /tmp/fp-phone --model YOUR_UI_MODEL --effort YOUR_UI_EFFORT` to generate its matching manifest before importing recorded answers. Record exact UI settings, not assumed backend model. Six native offline tests cover the generator, fixed packet, importer and report.
+
+## 评估体系全景
+```mermaid
+flowchart TD
+ D[冻结数据集与技能版本] --> A[API Eval]
+ D --> N[Native Eval]
+ D --> M[Mock 离线夹具]
+ A --> B[匿名回答]
+ N --> B
+ B --> H[人工评分]
+ B -.-> J[候选模型评分]
+ J -.-> H
+ H --> R[按来源区分的报告]
+ R --> K[可归档摘要]
+ M --> T[工程测试，不是能力证据]
+```
+[数据集目录](datasets/README.md) · [手机实验包](native-pilot/README.md) · [基准库](benchmarks/README.md)。API 与订阅版结果不可直接混合；真实模型能力、宿主触发与发布门禁分离。此前两项订阅版用户提交结果尚未生成完整报告；没有实际 API 实验记录。
+
+[BP-001 四平台业务试验](business-pilot-001/README.md) — started/preparation; host execution not-run.

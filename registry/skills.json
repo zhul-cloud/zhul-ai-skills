@@ -8,6 +8,200 @@
       "path": "skills/core/socratic-questioning/SKILL.md",
       "status": "draft",
       "dependencies": []
+    },
+    {
+      "name": "skill-creator",
+      "version": "0.1.1",
+      "layer": "meta",
+      "path": "skills/meta/skill-creator/SKILL.md",
+      "status": "draft",
+      "dependencies": [],
+      "sources": [
+        "anthropic-skill-creator",
+        "superpowers-writing-skills",
+        "agent-skills-spec"
+      ]
+    },
+    {
+      "name": "skill-tester",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/skill-tester/SKILL.md",
+      "status": "draft",
+      "dependencies": [],
+      "sources": [
+        "anthropic-skill-creator",
+        "superpowers-writing-skills"
+      ]
+    },
+    {
+      "name": "skill-reviewer",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/skill-reviewer/SKILL.md",
+      "status": "draft",
+      "dependencies": [],
+      "sources": [
+        "anthropic-skill-creator",
+        "superpowers-writing-skills"
+      ]
+    },
+    {
+      "name": "repo-researcher",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/repo-researcher/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "repo-analyzer",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/repo-analyzer/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "repo-evaluator",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/repo-evaluator/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "skill-distiller",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/skill-distiller/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "skill-publisher",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/skill-publisher/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "skill-evolver",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/skill-evolver/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "first-principles",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/first-principles/SKILL.md",
+      "status": "draft",
+      "dependencies": [],
+      "sources": [
+        "fp-awesome-skills",
+        "fp-danyuchn",
+        "fp-ravenlionx"
+      ]
+    },
+    {
+      "name": "critical-thinking",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/critical-thinking/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "systems-thinking",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/systems-thinking/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "root-cause-analysis",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/root-cause-analysis/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "decision-making",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/decision-making/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "contradiction-analysis",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/contradiction-analysis/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "investigation-research",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/investigation-research/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "practice-driven-thinking",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/practice-driven-thinking/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "strategic-thinking",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/strategic-thinking/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "resource-concentration",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/resource-concentration/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "self-correction",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/self-correction/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "customer-research",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/customer-research/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "customer-qualification",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/customer-qualification/SKILL.md",
+      "status": "draft",
+      "dependencies": []
     }
   ]
 }

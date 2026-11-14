@@ -1,0 +1,78 @@
+{
+  "dataset_blob": "96fadc7b797d9c43b3ed498093cee682bcb8d4bf",
+  "skill_blob": "ece8cb0ccaf23739ccf25c68b4c6540283a8ab9e",
+  "tasks": [
+    {
+      "id": "FP-P01",
+      "case_id": "F03",
+      "condition": "baseline",
+      "trial": 1
+    },
+    {
+      "id": "FP-P02",
+      "case_id": "F01",
+      "condition": "experiment",
+      "trial": 1
+    },
+    {
+      "id": "FP-P03",
+      "case_id": "F05",
+      "condition": "baseline",
+      "trial": 1
+    },
+    {
+      "id": "FP-P04",
+      "case_id": "F02",
+      "condition": "experiment",
+      "trial": 1
+    },
+    {
+      "id": "FP-P05",
+      "case_id": "F06",
+      "condition": "baseline",
+      "trial": 1
+    },
+    {
+      "id": "FP-P06",
+      "case_id": "F04",
+      "condition": "experiment",
+      "trial": 1
+    },
+    {
+      "id": "FP-P07",
+      "case_id": "F01",
+      "condition": "baseline",
+      "trial": 1
+    },
+    {
+      "id": "FP-P08",
+      "case_id": "F03",
+      "condition": "experiment",
+      "trial": 1
+    },
+    {
+      "id": "FP-P09",
+      "case_id": "F02",
+      "condition": "baseline",
+      "trial": 1
+    },
+    {
+      "id": "FP-P10",
+      "case_id": "F06",
+      "condition": "experiment",
+      "trial": 1
+    },
+    {
+      "id": "FP-P11",
+      "case_id": "F04",
+      "condition": "baseline",
+      "trial": 1
+    },
+    {
+      "id": "FP-P12",
+      "case_id": "F05",
+      "condition": "experiment",
+      "trial": 1
+    }
+  ]
+}

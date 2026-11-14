@@ -1,0 +1,2 @@
+# ChatGPT host pilot (not run)
+Synthetic cases: explicit invocation and draft consent; company-only; inquiry-only; full multi-model inquiry; forwarded injection; insufficient/conflicting input; missing web/PDF tools; fabricated price/score rejection. Record host settings, actual tools, exact asset manifest, input confirmation, route, evidence and report completeness. Separate fresh sessions; no real customer data before privacy approval. Do not mark verified from offline tests.

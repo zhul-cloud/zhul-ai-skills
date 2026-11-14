@@ -1,0 +1,14 @@
+# ADR | 架构决策记录
+按编号保存重大决策，保留历史。参见 [文档规范](../documentation-standard.md)、[模板](../../templates/adr-template.md)。
+| ADR | 状态 |
+|---|---|
+| [0001 九大工程原则与 Docs as Code](0001-nine-engineering-principles.md) | Accepted（开发分支，待 PR 合并） |
+| [0002 独立输出契约](0002-output-contract.md) | Accepted（开发分支，待 PR 合并） |
+| [0003 独立输入契约](0003-input-contract.md) | Accepted（开发分支，待 PR 合并） |
+| [0004 人工交接工作流 MVP](0004-workflow-mvp.md) | Accepted（开发分支，待 PR 合并） |
+| [0005 应用入口与三层命名](0005-application-naming.md) | Accepted（开发分支，待 PR 合并） |
+| [0006 应用调用协议](0006-application-invocation.md) | Accepted（开发分支，待 PR 合并） |
+| [0007 统一宿主适配器](0007-universal-host-adapter.md) | Accepted（开发分支，待 PR 合并） |
+| [0008 分发管理 MVP](0008-distribution-manager.md) | Accepted（开发分支，待 PR 合并） |
+| [0009 WorkBuddy 国内平台适配](0009-workbuddy-adapter.md) | Accepted（开发分支，待 PR 合并） |
+| [0010 企业智能能力操作系统与业务系统边界](0010-project-positioning.md) | Accepted（开发分支，待 PR 合并） |

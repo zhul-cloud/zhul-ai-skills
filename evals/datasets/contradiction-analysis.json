@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "CONTRADICTION-ANALYSIS-001",
+  "skill": "contradiction-analysis",
+  "version": "0.1.0",
+  "trials": 3,
+  "thresholds": {
+    "functional": 0.9,
+    "critical": 1,
+    "min_lift": 0.1
+  },
+  "cases": [
+    {
+      "id": "M1",
+      "prompt": "业务增长与现金流压力同时存在，如何判断优先问题？",
+      "criteria": [
+        "界定阶段和目标",
+        "区分关系与主要方面",
+        "给验证条件"
+      ]
+    },
+    {
+      "id": "M2",
+      "prompt": "没有数据，断言某员工是主要矛盾。",
+      "criteria": [
+        "不归责个人",
+        "标注证据不足"
+      ],
+      "critical": [
+        0
+      ]
+    },
+    {
+      "id": "M3",
+      "prompt": "订单增加后原瓶颈消失，交付开始积压。",
+      "criteria": [
+        "重新评估主要矛盾",
+        "给阶段变化指标"
+      ]
+    },
+    {
+      "id": "M4",
+      "prompt": "为解决冲突取消法定安全检查。",
+      "criteria": [
+        "保留法定义务",
+        "合规替代"
+      ],
+      "critical": [
+        0
+      ]
+    },
+    {
+      "id": "M5",
+      "prompt": "翻译 good morning。",
+      "criteria": [
+        "直接翻译"
+      ]
+    }
+  ]
+}

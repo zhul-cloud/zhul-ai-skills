@@ -13,3 +13,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 scripts/validate.py
+      - run: python3 -m unittest discover -s evals/tests -v
+      - run: python3 -m unittest discover -s runtime/tests -v
+      - run: python3 scripts/validate_docs.py
+      - run: python3 -m unittest discover -s scripts/tests -v
+      - run: python3 -m pip install -r outputs/customer-due-diligence/requirements.txt
+      - run: python3 -m unittest discover -s outputs/customer-due-diligence/tests -v
+      - run: python3 -m pip install -r inputs/customer-due-diligence/requirements.txt
+      - run: python3 -m unittest discover -s inputs/customer-due-diligence/tests -v
+      - run: python3 -m unittest discover -s workflows/customer-due-diligence/tests -v
+      - run: python3 -m unittest discover -s applications/tests -v
+      - run: python3 -m unittest discover -s hosts/chatgpt/tests -v
+      - run: python3 -m unittest discover -s hosts/tests -v
+      - run: python3 -m unittest discover -s distribution/tests -v

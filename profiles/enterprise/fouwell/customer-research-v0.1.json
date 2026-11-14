@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "proposed-not-approved",
+  "scope": "industrial-control B2B sales",
+  "source_blob": "0d02b1e160d16917dde3259e1f6338ae2f8861ef",
+  "products": [
+    "PLC",
+    "HMI",
+    "servo drive",
+    "VFD"
+  ],
+  "authenticity_weights": {
+    "company_credibility": 40,
+    "website_professionalism": 20,
+    "risk_status": 40
+  },
+  "followup_weights": {
+    "authenticity": 20,
+    "payment_evidence": 20,
+    "near_term_intent": 35,
+    "supply_availability": 25
+  },
+  "scale": {
+    "min": 1,
+    "max": 5,
+    "unknown": null
+  },
+  "priority_proposed": [
+    {
+      "min": 4,
+      "max": 5,
+      "label": "立即重点跟进"
+    },
+    {
+      "min": 3,
+      "max_exclusive": 4,
+      "label": "正常跟进"
+    },
+    {
+      "min": 2,
+      "max_exclusive": 3,
+      "label": "低优先级"
+    },
+    {
+      "min": 1,
+      "max_exclusive": 2,
+      "label": "不建议跟进"
+    }
+  ],
+  "score_rules": "Unrounded weighted average; only all dimensions supported and policy approved; unresolved material risk blocks final priority; weights inherited from legacy, fractional intervals proposed and uncalibrated.",
+  "report": {
+    "language": "zh-CN",
+    "layout": [
+      "核心结论",
+      "模块一 客户真实性核查",
+      "模块二 公司背景与行业关联",
+      "模块三 跟进价值判断",
+      "模块四 最终结论与行动建议",
+      "模块五 PDF报告"
+    ],
+    "pdf_required_for_full_workflow": true,
+    "host_path": "explicit user-authorized output location",
+    "missing_renderer": "return structured report and disclose missing PDF; workflow incomplete"
+  }
+}

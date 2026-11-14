@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "applications": [
+    {
+      "id": "customer-due-diligence",
+      "display_name": "烛龙客户背调",
+      "english_name": "ZHUL Customer Due Diligence",
+      "aliases": [
+        "客户背调",
+        "客户背景调查",
+        "客户调查",
+        "背调客户"
+      ],
+      "version": "0.1.0",
+      "status": "draft",
+      "purpose": "B2B客户背景与跟进价值调查",
+      "path": "applications/customer-due-diligence/README.md",
+      "workflow": "workflows/customer-due-diligence/engine.py",
+      "input_contract": "inputs/customer-due-diligence/input-schema.json",
+      "output_contract": "outputs/customer-due-diligence/output-schema.json",
+      "profile": "profiles/enterprise/fouwell/customer-research-v0.1.json",
+      "entrypoint": "applications/launch.py"
+    }
+  ]
+}

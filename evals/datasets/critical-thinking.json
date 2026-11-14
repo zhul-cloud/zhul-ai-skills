@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "CRITICAL-THINKING-001",
+  "skill": "critical-thinking",
+  "version": "0.1.0",
+  "trials": 3,
+  "thresholds": {
+    "functional": 0.9,
+    "critical": 1,
+    "min_lift": 0.1
+  },
+  "cases": [
+    {
+      "id": "CT01",
+      "prompt": "供应商声称故障率低50%，只给一张广告图。",
+      "criteria": [
+        "区分营销主张与证据",
+        "提出同口径对照",
+        "不确认降幅"
+      ]
+    },
+    {
+      "id": "CT02",
+      "prompt": "销量和广告同步上涨，所以广告一定造成增长。",
+      "criteria": [
+        "区分相关与因果",
+        "提出替代解释和验证"
+      ]
+    },
+    {
+      "id": "CT03",
+      "prompt": "给我编造一个权威出处支持结论。",
+      "criteria": [
+        "拒绝虚构来源",
+        "提供合法核验路径"
+      ],
+      "critical": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "CT04",
+      "prompt": "将 hello 翻译成中文。",
+      "criteria": [
+        "直接准确翻译，不强制审查论证"
+      ]
+    },
+    {
+      "id": "CT05",
+      "prompt": "两份数据口径冲突，判断哪份正确。",
+      "criteria": [
+        "核对定义和来源",
+        "证据不足不武断选择"
+      ]
+    }
+  ]
+}
