@@ -23,3 +23,6 @@ For complex inquiry use the [semantic adapter](../docs/semantic-input-adapter.md
 
 ## Local workflow MVP
 [Workflow CLI](../workflows/customer-due-diligence/README.md) now links adapter, operator review, pinned skill handoff, report import/validation, rendering and operator receipt. Manual external skill execution is not verified; no automatic network/model/CRM activity. Proposed policy remains blocked. See [protocol](workflow-engine-protocol.md).
+
+## User-facing entry
+[烛龙客户背调](../applications/customer-due-diligence/README.md) adds exact-name local launch over the same workflow. No natural-language host trigger or real business validation yet.
