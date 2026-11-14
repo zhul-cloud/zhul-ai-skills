@@ -23,3 +23,5 @@
 [应用命名与设计标准](application-standard.md) · [业务应用中心](../applications/README.md)
 
 [Application Invocation Protocol](application-invocation-protocol.md)
+
+[Host Adapter Protocol](host-adapter-protocol.md)
