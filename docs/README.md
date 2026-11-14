@@ -19,3 +19,5 @@
 [Semantic Input Adapter](semantic-input-adapter.md)
 
 [Workflow Engine Protocol](workflow-engine-protocol.md) · [业务工作流](../workflows/README.md)
+
+[应用命名与设计标准](application-standard.md) · [业务应用中心](../applications/README.md)
