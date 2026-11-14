@@ -79,3 +79,8 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 ## Thinking Skills Pack (draft)
 - [Capability map and selection guide](docs/thinking-skills-pack.md)
 - [Preliminary internal design record](research/analyses/thinking-pack-001.md)
+
+## Mao Methodology Skills Pack (draft)
+- [Pack guide](docs/mao-methodology-pack.md)
+- [Historical source review and adaptation](research/analyses/mao-methodology-001.md)
+- [Composition registry](registry/compositions.json)
