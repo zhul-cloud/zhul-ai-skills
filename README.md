@@ -75,3 +75,7 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 - [Reference planner](runtime/README.md)
 - [Composition registry](registry/compositions.json)
 - [CP-001 walkthrough](research/evaluations/composition-pilot-001.md)
+
+## Thinking Skills Pack (draft)
+- [Capability map and selection guide](docs/thinking-skills-pack.md)
+- [Preliminary internal design record](research/analyses/thinking-pack-001.md)
