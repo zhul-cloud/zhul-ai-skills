@@ -1,0 +1,10 @@
+# ZHUL Docs | 工程知识导航
+本目录是正式规范入口；能力地图见 [Skills](../skills/README.md)，版本状态以注册表为准。
+| 模块 | 文档 |
+|---|---|
+| 架构与开发 | [总体架构](architecture.md) · [技能规范](skill-specification.md) · [开发指南](development-guide.md) |
+| 研发治理 | [生命周期](skill-lifecycle.md) · [开源治理](open-source-policy.md) · [研究协议](research-protocol.md) |
+| 质量与发布 | [评估协议](evaluation-protocol.md) · [Eval Lab](eval-lab.md) · [Native Eval](native-eval-protocol.md) · [发布协议](release-protocol.md) |
+| 运行与组合 | [Runtime](skill-runtime-protocol.md) · [Composition](skill-composition-protocol.md) |
+| 能力包 | [Thinking](thinking-skills-pack.md) · [Mao Methodology](mao-methodology-pack.md) · [客户背调](customer-research-workflow.md) |
+初学者按架构→技能规范→开发指南阅读；执行者按职责查协议。草稿规范不表示自动执行或正式发布。
