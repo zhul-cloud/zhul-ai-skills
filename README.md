@@ -46,3 +46,10 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 - [skill-publisher](skills/meta/skill-publisher/SKILL.md)
 - [skill-evolver](skills/meta/skill-evolver/SKILL.md)
 - [Factory 端到端验收计划（未执行）](research/evaluations/factory-end-to-end-plan.md)
+
+## First production pilot (FP-001)
+- [First Principles (draft)](skills/core/first-principles/SKILL.md)
+- [Research](research/analyses/first-principles-001.md)
+- [Distillation](research/distillations/first-principles-001.md)
+- [Test plan](skills/core/first-principles/tests/cases.md)
+- [Gate record](research/evaluations/first-principles-001.md)
