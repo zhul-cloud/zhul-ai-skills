@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Documentation: color-coded Mermaid global, application-layer and customer due diligence collaboration maps; standardized application README diagrams and explicit implementation boundaries.
 - Application layer: naming standard, application registry, 烛龙客户背调 v0.1.0 draft, exact-name local launcher, eight offline test methods, ADR-0005; natural-language host invocation, installation and business validation pending.
 - Workflow Engine v0.1 draft: local customer due diligence state machine, adapter review, pinned manual skill handoff, report import, renderer/receipt, artifact hashes, 13 offline tests and ADR-0004; no automatic model/research, authenticated approval or real business validation.
 - Semantic Input Adapter draft: host-neutral extraction packet, candidate schema, literal evidence and row containment checks, mandatory review bundle, 13 offline tests and SA-001 planned evaluation; no live model call or approval/execution integration.
