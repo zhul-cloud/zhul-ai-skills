@@ -202,6 +202,22 @@
       "path": "skills/domain/customer-qualification/SKILL.md",
       "status": "draft",
       "dependencies": []
+    },
+    {
+      "name": "customer-message-analysis",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/customer-message-analysis/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "business-english-reply",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/business-english-reply/SKILL.md",
+      "status": "draft",
+      "dependencies": []
     }
   ]
 }
