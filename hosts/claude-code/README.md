@@ -1,0 +1,7 @@
+# Claude Code Host Adapter v0.1.0 (draft)
+Native project-scope skill package. From repository root:
+```sh
+python3 hosts/universal.py export --host claude-code --app "客户背调" --out /tmp/zhul-claude --allow-draft
+python3 hosts/universal.py verify --bundle /tmp/zhul-claude
+```
+After reviewing the package, copy the entire .claude/skills/zhul-customer-due-diligence directory into the chosen project's .claude/skills/ directory (new target only; do not overwrite existing). Start a new session and explicitly request /zhul-customer-due-diligence or 烛龙客户背调; confirm Draft trial and input. No automatic installation. Use available authorized tools; optionally run existing local workflow from matching repository checkout with dependencies and confirmation. Package includes instructions/references, no executable code. Host discovery, prompt behavior and actual tool execution remain untested. [Cross-platform evaluation](../../docs/cross-platform-evaluation.md).
