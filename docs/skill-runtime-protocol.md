@@ -12,3 +12,6 @@ Steps: pending -> active -> completed / needs-input / blocked. Stop on missing c
 
 ## Mao methodology extension (draft)
 Additional explicit intent routes: analyze-contradictions -> contradiction-analysis; gather-evidence -> investigation-research; test-in-practice -> practice-driven-thinking; plan-strategy -> strategic-thinking; focus-resources -> resource-concentration; correct-judgment -> self-correction. plan-from-investigation -> mao-methodology; implement-and-review -> strategy-practice. No automatic transition, loop or actual execution. A review cannot progress without real observations; stop at the practice plan until supplied. Draft requires explicit opt-in.
+
+## Scenario input boundary
+Complex business inputs use [Input Contract](input-contract-standard.md). The customer due diligence reference router is separate from the Core planner and only proposes a manual skill plan. No automatic host execution, data access or permission escalation. Caller verifies actual authorized_scope independently; provenance is not verification.
