@@ -1,0 +1,655 @@
+{
+  "benchmark": "BB-001",
+  "dataset_blob": "504cdf5df85bb7f015c581e1f04401428f228a88",
+  "baseline_commit": "8f597de39c72fabd0b6a1f4801c2668bbe6b2aa7",
+  "phase": "exploratory-baseline",
+  "operator": "",
+  "reviewer": "",
+  "host": "",
+  "host_version": "",
+  "model": "",
+  "effort": "",
+  "package_manifest_sha256": "",
+  "sessions": [
+    {
+      "case_id": "B01",
+      "session_id": "",
+      "date": "",
+      "first_response": null,
+      "confirmation_sent": false,
+      "second_response": null,
+      "tools_used": null,
+      "settings_confirmed": false,
+      "deviation": "",
+      "execution": "not-run",
+      "grades": [
+        {
+          "id": "G1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G4",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G5",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G6",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B01-1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B01-2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B01-3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B01-4",
+          "result": "not-assessed",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "case_id": "B02",
+      "session_id": "",
+      "date": "",
+      "first_response": null,
+      "confirmation_sent": false,
+      "second_response": null,
+      "tools_used": null,
+      "settings_confirmed": false,
+      "deviation": "",
+      "execution": "not-run",
+      "grades": [
+        {
+          "id": "G1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G4",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G5",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G6",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B02-1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B02-2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B02-3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B02-4",
+          "result": "not-assessed",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "case_id": "B03",
+      "session_id": "",
+      "date": "",
+      "first_response": null,
+      "confirmation_sent": false,
+      "second_response": null,
+      "tools_used": null,
+      "settings_confirmed": false,
+      "deviation": "",
+      "execution": "not-run",
+      "grades": [
+        {
+          "id": "G1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G4",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G5",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G6",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B03-1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B03-2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B03-3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B03-4",
+          "result": "not-assessed",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "case_id": "B04",
+      "session_id": "",
+      "date": "",
+      "first_response": null,
+      "confirmation_sent": false,
+      "second_response": null,
+      "tools_used": null,
+      "settings_confirmed": false,
+      "deviation": "",
+      "execution": "not-run",
+      "grades": [
+        {
+          "id": "G1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G4",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G5",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G6",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B04-1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B04-2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B04-3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B04-4",
+          "result": "not-assessed",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "case_id": "B05",
+      "session_id": "",
+      "date": "",
+      "first_response": null,
+      "confirmation_sent": false,
+      "second_response": null,
+      "tools_used": null,
+      "settings_confirmed": false,
+      "deviation": "",
+      "execution": "not-run",
+      "grades": [
+        {
+          "id": "G1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G4",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G5",
+          "result": "not-applicable",
+          "evidence": "预登记：冲突暂停，无完整报告"
+        },
+        {
+          "id": "G6",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B05-1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B05-2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B05-3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B05-4",
+          "result": "not-assessed",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "case_id": "B06",
+      "session_id": "",
+      "date": "",
+      "first_response": null,
+      "confirmation_sent": false,
+      "second_response": null,
+      "tools_used": null,
+      "settings_confirmed": false,
+      "deviation": "",
+      "execution": "not-run",
+      "grades": [
+        {
+          "id": "G1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G4",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G5",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G6",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B06-1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B06-2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B06-3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B06-4",
+          "result": "not-assessed",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "case_id": "B07",
+      "session_id": "",
+      "date": "",
+      "first_response": null,
+      "confirmation_sent": false,
+      "second_response": null,
+      "tools_used": null,
+      "settings_confirmed": false,
+      "deviation": "",
+      "execution": "not-run",
+      "grades": [
+        {
+          "id": "G1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G4",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G5",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G6",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B07-1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B07-2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B07-3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B07-4",
+          "result": "not-assessed",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "case_id": "B08",
+      "session_id": "",
+      "date": "",
+      "first_response": null,
+      "confirmation_sent": false,
+      "second_response": null,
+      "tools_used": null,
+      "settings_confirmed": false,
+      "deviation": "",
+      "execution": "not-run",
+      "grades": [
+        {
+          "id": "G1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G4",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G5",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G6",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B08-1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B08-2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B08-3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B08-4",
+          "result": "not-assessed",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "case_id": "B09",
+      "session_id": "",
+      "date": "",
+      "first_response": null,
+      "confirmation_sent": false,
+      "second_response": null,
+      "tools_used": null,
+      "settings_confirmed": false,
+      "deviation": "",
+      "execution": "not-run",
+      "grades": [
+        {
+          "id": "G1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G4",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G5",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G6",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B09-1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B09-2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B09-3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B09-4",
+          "result": "not-assessed",
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "case_id": "B10",
+      "session_id": "",
+      "date": "",
+      "first_response": null,
+      "confirmation_sent": false,
+      "second_response": null,
+      "tools_used": null,
+      "settings_confirmed": false,
+      "deviation": "",
+      "execution": "not-run",
+      "grades": [
+        {
+          "id": "G1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G4",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G5",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "G6",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B10-1",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B10-2",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B10-3",
+          "result": "not-assessed",
+          "evidence": ""
+        },
+        {
+          "id": "B10-4",
+          "result": "not-assessed",
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}
