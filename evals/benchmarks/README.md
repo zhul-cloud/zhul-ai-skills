@@ -5,3 +5,5 @@ Native complete reports may also be archived with separate mode/provenance/phase
 
 ## Business quality
 [BB-001 Customer Due Diligence](business-001/README.md) — ten synthetic cases and preregistered criteria; prepared/not-run. Separate from API/native benchmarks and BP-001 host acceptance.
+
+[SA-001 Sales Assistant](../sales-assistant-001/README.md) — product behavior and commercial pilot design; no run.
