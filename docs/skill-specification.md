@@ -21,3 +21,6 @@ Research First、Distill, Not Copy、Evidence Driven。遵从 Agent Skills 格�
 
 ## 输出契约
 复杂稳定交付物遵循 [Output Contract](output-contract-standard.md)，独立版本化字段、语义、顺序、模板、示例及验证，不强制简单技能增加文件。
+
+## 输入契约
+复杂稳定业务输入遵循 [Input Contract](input-contract-standard.md)，按业务场景定义独立 Schema、来源、最低执行条件、清洗与验证、路由；简单任务无需强制结构化。输入与输出契约独立版本化，不把输入数据当作授权或事实核实。
