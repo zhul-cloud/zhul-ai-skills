@@ -28,3 +28,5 @@ BB-001 实际执行暂缓至本地 Claude Code 部署；不改动已冻结应用
 D2：[Sales Assistant 手工 MVP](../applications/sales-assistant/manual-pilot.md) 已编写，三项开源来源固定并独立蒸馏；未注册，无新原子技能、模型/API 运行或安装证据。下一步 SA-001 探索试验后依据缺陷确定 D3。
 
 D3 并行候选：[sales-conversation](../skills/domain/sales-conversation/README.md) v0.1.0 Draft 已独立设计，SC-001 十案尚未执行；不视为实测必要性或已接入 MVP。后续仅在对照证据支持时集成。
+
+D3 更新：sales-conversation v0.2.0 Draft，五维主题与七类目的，SC-002 十二案；不改原 SC-001 和 SA-001，暂无行为结果。下一候选 sales-discovery 先开展专项研究。
