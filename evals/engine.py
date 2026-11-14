@@ -162,7 +162,9 @@ def report(directory, grades_path):
     complete=(len(rows)==m["expected"] and all(x.get("status")=="completed" for x in rows)
               and all(v["missing"]==0 for arm in groups.values() for v in arm.values())
               and isinstance(g.get("reviewer"),str) and bool(g["reviewer"].strip()) and len(models)==1 and None not in models)
-    if m["mode"]!="live": verdict="mock-only"
+    if m["mode"]=="native":
+        verdict="inconclusive" if not complete else "native-pilot-only" if m["phase"]=="pilot" else "native-candidate-only"
+    elif m["mode"]!="live": verdict="mock-only"
     elif not complete: verdict="inconclusive"
     elif crit["total"] and crit["rate"]<1: verdict="fail"
     elif exp is None or lift is None: verdict="inconclusive"
@@ -172,7 +174,10 @@ def report(directory, grades_path):
           "model":m["model"],"actual_models":sorted(str(x) for x in models),"max_tokens":m["max_tokens"],
           "base_instructions":m["base_instructions"],"thresholds":th,"reviewer":g.get("reviewer"),
           "groups":groups,"lift":lift,"complete":complete,"behavior_gate":verdict,
-          "host_trigger":"not-run","release_gate":"not-assessed"}
+          "host_trigger":"not-run","release_gate":"not-assessed",
+          "provenance":m.get("provenance","api" if m["mode"]=="live" else "fixture"),
+          "phase":m.get("phase"),"effort":m.get("effort"),
+          "thresholds_met":bool(complete and crit["total"] and crit["rate"]==1 and exp is not None and lift is not None and exp>=th["functional"] and lift+1e-12>=th["min_lift"])}
 
 def regression(old,new):
     for key in ("dataset_sha256","model","actual_models","max_tokens","base_instructions","thresholds"):
