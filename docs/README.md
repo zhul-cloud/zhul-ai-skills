@@ -1,4 +1,6 @@
 # ZHUL Docs | 工程知识导航
+[项目愿景与边界](project-vision.md) · [研发路线](roadmap.md)
+
 本目录是正式规范入口；能力地图见 [Skills](../skills/README.md)，版本状态以注册表为准。
 | 模块 | 文档 |
 |---|---|
