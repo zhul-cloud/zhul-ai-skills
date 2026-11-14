@@ -13,7 +13,7 @@ flowchart TD
  subgraph AP["Business Applications · 业务应用"]
  direction LR
  A1["烛龙客户背调<br/>Draft · 已注册"]:::skill
- A2["烛龙销售助手<br/>Design only"]:::planned
+ A2["烛龙销售助手<br/>Manual pilot · not registered"]:::planned
  A3["烛龙客户开发<br/>Planned"]:::planned
  A4["沟通模式 · 客户解读 / 英文回复<br/>Draft skills, not apps"]:::planned
  A5["烛龙销售成交<br/>Planned"]:::planned
@@ -41,7 +41,7 @@ flowchart TD
 | 规划名称 | 工程 ID | 状态 |
 |---|---|---|
 | 烛龙客户背调 | customer-due-diligence | draft |
-| [烛龙销售助手](sales-assistant/README.md) | sales-assistant | design-only |
+| [烛龙销售助手](sales-assistant/README.md) | sales-assistant | manual-pilot Draft（未注册） |
 | 烛龙客户开发 | customer-development | planned |
 | 烛龙销售成交 | deal-closer | planned |
 | 烛龙智能询价 | procurement-inquiry | planned |
