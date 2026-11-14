@@ -1,2 +1,23 @@
-# zhul-ai-skills
-不仅仅是一个Prompt仓库，而是Zhul的一套可以持续进化的企业AI能力基础设施
+# ZHUL AI Skills
+
+不仅仅是一个 Prompt 仓库，而是 ZHUL 的一套可以持续进化的企业 AI 能力基础设施。
+
+Build once. Reuse everywhere. Evolve continuously.
+
+## 五项工程原则
+
+- 模块化 Modular：单一职责、清晰边界。
+- 标准化 Standardized：统一接口、目录、质量门槛。
+- 可复用 Reusable：分离通用能力与企业知识。
+- 可组合 Composable：显式输入输出及依赖，避免循环依赖。
+- 可进化 Evolvable：版本管理、测试、反馈与持续迭代。
+
+## 导航
+
+- [架构设计](docs/architecture.md)
+- [开发规范](docs/skill-specification.md)
+- [开发指南](docs/development-guide.md)
+- [技能注册表](registry/skills.json)
+- [苏格拉底式提问](skills/core/socratic-questioning/SKILL.md)
+
+ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技能资产的唯一可信源。技能需在支持的平台按其规则安装；Git 提交不等于安装。
