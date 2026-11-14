@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Customer due diligence input v1.0.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "scenario": {
+      "const": "customer-due-diligence"
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "kind": {
+            "enum": [
+              "text",
+              "structured",
+              "image-transcript",
+              "document-extract",
+              "crm-export"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "reference"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "customer": {
+      "type": "object",
+      "properties": {
+        "company_name": {
+          "$ref": "#/$defs/field"
+        },
+        "website": {
+          "$ref": "#/$defs/field"
+        },
+        "country": {
+          "$ref": "#/$defs/field"
+        },
+        "contact_name": {
+          "$ref": "#/$defs/field"
+        },
+        "email": {
+          "$ref": "#/$defs/field"
+        },
+        "phone": {
+          "$ref": "#/$defs/field"
+        },
+        "whatsapp": {
+          "$ref": "#/$defs/field"
+        }
+      },
+      "required": [
+        "company_name",
+        "website",
+        "country",
+        "contact_name",
+        "email",
+        "phone",
+        "whatsapp"
+      ],
+      "additionalProperties": false
+    },
+    "inquiry": {
+      "type": "object",
+      "properties": {
+        "raw_message": {
+          "$ref": "#/$defs/field"
+        },
+        "source": {
+          "$ref": "#/$defs/field"
+        },
+        "products": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "properties": {
+              "brand": {
+                "$ref": "#/$defs/field"
+              },
+              "model": {
+                "$ref": "#/$defs/field"
+              },
+              "quantity": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1,
+                    "maximum": 1000000000
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "uniqueItems": true
+                  },
+                  "status": {
+                    "enum": [
+                      "provided",
+                      "extracted",
+                      "unknown",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "source_ids",
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "brand",
+              "model",
+              "quantity"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required_delivery_date": {
+          "$ref": "#/$defs/field"
+        }
+      },
+      "required": [
+        "raw_message",
+        "source",
+        "products",
+        "required_delivery_date"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "customer_history": {
+          "$ref": "#/$defs/field"
+        },
+        "quotation_history": {
+          "$ref": "#/$defs/field"
+        }
+      },
+      "required": [
+        "customer_history",
+        "quotation_history"
+      ],
+      "additionalProperties": false
+    },
+    "execution_options": {
+      "type": "object",
+      "properties": {
+        "research_mode": {
+          "enum": [
+            "provided-only",
+            "public-research-requested"
+          ]
+        },
+        "output_language": {
+          "const": "zh-CN"
+        },
+        "output_formats": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "markdown",
+              "pdf",
+              "json"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "research_mode",
+        "output_language",
+        "output_formats"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "scenario",
+    "sources",
+    "customer",
+    "inquiry",
+    "context",
+    "execution_options"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "field": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20000
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "provided",
+            "extracted",
+            "unknown",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "source_ids",
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
