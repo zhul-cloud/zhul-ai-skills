@@ -220,3 +220,5 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是 ZH
 - [烛龙销售助手](applications/sales-assistant/README.md) · [产品与能力架构](applications/sales-assistant/product-spec.md) · [SA-001 验收](evals/sales-assistant-001/README.md)。已立项，手工 MVP 指令已编写，未注册或实测。
 
 [手工试用](applications/sales-assistant/manual-pilot.md) · [开源调研](research/analyses/sales-assistant-001.md)。
+
+[烛龙销售沟通 · Draft](skills/domain/sales-conversation/README.md) — 独立候选，未接入冻结销售助手；[专项调研](research/analyses/sales-conversation-001.md)。
