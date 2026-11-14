@@ -1,6 +1,6 @@
 # ZHUL Skills 能力全景
 面向人的导航；执行规则以 SKILL.md 为准，版本和状态以注册表为准。
-当前 23 个 Draft：Core 12、Domain 2、Meta 9；Enterprise 尚无注册技能。
+当前 25 个 Draft：Core 12、Domain 4、Meta 9；Enterprise 尚无注册技能。
 ## 总体架构
 ```mermaid
 flowchart TD
