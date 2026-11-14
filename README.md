@@ -179,3 +179,6 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 
 - [Claude Code 适配](hosts/claude-code/README.md) · [Codex 适配](hosts/codex/README.md)
 - [统一导出与校验](hosts/README.md) · [跨平台评估协议](docs/cross-platform-evaluation.md)
+
+## Distribution Manager (draft)
+- [分发管理中心](distribution/README.md) · [分发协议](docs/distribution-protocol.md)
