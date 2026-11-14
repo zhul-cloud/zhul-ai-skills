@@ -212,3 +212,6 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是 ZH
 
 ## Phase 2 — Business Validation (development)
 - [BB-001 业务质量基准](evals/benchmarks/business-001/README.md) · [问题与验证记录](research/evaluations/business-benchmark-001.md)。合成案例已准备，实际独立行为测试尚未执行。
+
+### Customer Communication Skills (draft)
+- [烛龙客户解读](skills/domain/customer-message-analysis/README.md) · [烛龙英文回复](skills/domain/business-english-reply/README.md) · [迁移记录](research/analyses/customer-communication-001.md)。独立技能，非新增注册应用，宿主行为待验收。
