@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-ROUTES={"direct":None,"diagnose":"socratic-questioning","redesign":"first-principles","diagnose-and-redesign":"thinking-decision","verify-claim":"critical-thinking","analyze-system":"systems-thinking","investigate-cause":"root-cause-analysis","choose-option":"decision-making"}
+ROUTES={"direct":None,"diagnose":"socratic-questioning","redesign":"first-principles","diagnose-and-redesign":"thinking-decision","verify-claim":"critical-thinking","analyze-system":"systems-thinking","investigate-cause":"root-cause-analysis","choose-option":"decision-making","analyze-contradictions":"contradiction-analysis","gather-evidence":"investigation-research","test-in-practice":"practice-driven-thinking","plan-strategy":"strategic-thinking","focus-resources":"resource-concentration","correct-judgment":"self-correction", "plan-from-investigation":"mao-methodology","implement-and-review":"strategy-practice"}
+COMPOSITION_INTENTS={"diagnose-and-redesign","plan-from-investigation","implement-and-review"}
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 def require(ok, message):
@@ -19,7 +20,7 @@ def compile_plan(intent,allow_draft=False,root=ROOT):
     require(registry["schema_version"]==1,"registry schema")
     skills={s["name"]:s for s in registry["skills"]}
     require(len(skills)==len(registry["skills"]),"duplicate skill")
-    if intent=="diagnose-and-redesign":
+    if intent in COMPOSITION_INTENTS:
         reg=read(root/"registry/compositions.json")
         require(reg["schema_version"]==1,"composition schema")
         compositions={c["name"]:c for c in reg["compositions"]}
