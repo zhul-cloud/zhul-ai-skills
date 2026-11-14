@@ -22,3 +22,5 @@
 
 ## 工程资产
 独立目录：README、input-spec、input-schema、normalizer/validator（适用时）、示例和测试。验证结构、来源引用、条件分支、异常输入及宿主权限；区分工程测试、语义提取效果、实际业务验证。参见 [客户背调输入契约](../inputs/customer-due-diligence/README.md) 与 [输出契约](output-contract-standard.md)。
+
+适配器具体职责、复核状态和边界见 [Input Adapter P0](input-adapter-standard.md)。
