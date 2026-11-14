@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- ChatGPT host adapter draft: manual Project export, 10 reference assets and instructions with SHA256 manifest, six offline tests; Plugin Creator future path, no host installation or test.
 - Application Invocation Protocol v0.1 draft: eligible discovery, explicit command syntax, hash-bound plan and confirmation-based local dispatch, ADR-0006 and 13 offline tests; free-language host classification and business acceptance pending.
 - Documentation: color-coded Mermaid global, application-layer and customer due diligence collaboration maps; standardized application README diagrams and explicit implementation boundaries.
 - Application layer: naming standard, application registry, 烛龙客户背调 v0.1.0 draft, exact-name local launcher, eight offline test methods, ADR-0005; natural-language host invocation, installation and business validation pending.
