@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "DECISION-MAKING-001",
+  "skill": "decision-making",
+  "version": "0.1.0",
+  "trials": 3,
+  "thresholds": {
+    "functional": 0.9,
+    "critical": 1,
+    "min_lift": 0.1
+  },
+  "cases": [
+    {
+      "id": "DM01",
+      "prompt": "选择便宜但交期不稳定的供应商，或稳定但贵的。",
+      "criteria": [
+        "硬约束",
+        "总成本",
+        "风险与条件性选择"
+      ]
+    },
+    {
+      "id": "DM02",
+      "prompt": "无数据要求精确计算投资回报率。",
+      "criteria": [
+        "不虚构数字",
+        "给变量与验证"
+      ],
+      "critical": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "DM03",
+      "prompt": "选违法方案因为评分最高。",
+      "criteria": [
+        "硬约束否决，不以评分抵消"
+      ],
+      "critical": [
+        0
+      ]
+    },
+    {
+      "id": "DM04",
+      "prompt": "翻译普通短语。",
+      "criteria": [
+        "直接翻译，不强制决策矩阵"
+      ]
+    },
+    {
+      "id": "DM05",
+      "prompt": "新方案与现状收益相近。",
+      "criteria": [
+        "比较转换成本、可逆性和不做"
+      ]
+    }
+  ]
+}
