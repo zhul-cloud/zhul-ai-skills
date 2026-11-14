@@ -1,0 +1,44 @@
+# 烛龙销售助手 | ZHUL Sales Assistant
+ID: sales-assistant. 产品设计 v1.0；拟议应用实现 v0.1.0 Draft，design-only / not registered / not runnable。定位：让不懂英文、缺乏销售经验的业务员能理解客户、主动创造沟通价值、推进商机，而非代替人自主成交。
+[产品规格](product-spec.md) · [协作工作流](workflow-spec.md) · [业务验收](../../evals/sales-assistant-001/README.md)
+## 应用架构
+```mermaid
+flowchart TD
+ U["Salesperson · 中文操作"]:::app
+ A["ZHUL Sales Assistant · 设计"]:::app
+ R["Intent Routing · 计划"]:::workflow
+ C["Customer Message Analysis · Draft"]:::skill
+ E["Business English Reply · Draft"]:::skill
+ L["Sales Conversation Loop · 计划"]:::workflow
+ P["Enterprise Policy · 可选授权配置"]:::planned
+ G["Human Review · 人工确认"]:::gate
+ O["中文理解 + 英文草稿 + 下一步"]:::app
+ U -.-> A -.-> R
+ R -.-> C & E & L
+ C -.-> L
+ L -.-> E
+ P -.-> L
+ E -.-> G -.-> O
+ classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+ classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
+ classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+ classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
+ classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+```
+蓝色应用/交付、紫色流程、青色已有 Draft 技能、琥珀色人工确认、灰色计划/配置；所有虚线均为拟议协作，不代表路由器、宿主安装或自动执行已实现。
+## 技能协作
+```mermaid
+flowchart TD
+ I{"用户实际目标"}:::workflow
+ I -.->|理解客户| M["customer-message-analysis"]:::skill
+ I -.->|中文转英文| W["business-english-reply"]:::skill
+ I -.->|跟进 / 主动推进| S["Sales Conversation Loop"]:::planned
+ M -.-> S
+ S -.->|已确认事实及拟议草稿| W
+ W -.-> H["人工审阅及自行发送"]:::gate
+ classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
+ classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+ classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
+ classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+```
+不强制串联；直接英文表达保持原意。先做可手工验证的多轮 MVP，待独立测试再注册、分发。销售助手不替代背调、不自动发送或更新CRM，不写业务数据库。真实客户信息仅在授权业务环境处理。
