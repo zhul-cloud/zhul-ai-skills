@@ -1,5 +1,47 @@
 # 烛龙客户背调 | ZHUL Customer Due Diligence
 版本 v0.1.0 Draft；面向 B2B 业务员，核查客户真实背景、采购需求与跟进价值。别名：客户背调、客户背景调查、客户调查、背调客户。工程 ID customer-due-diligence。
+## 应用架构与技能协作
+
+```mermaid
+flowchart TD
+ A["烛龙客户背调<br/>Customer Due Diligence"]:::app
+ I["Input Adapter & Contract<br/>输入适配与标准化"]:::infra
+ A --> I
+ subgraph W["Workflow Engine · 人工交接 MVP"]
+ direction TB
+ G["Input Review Gate<br/>人工输入复核"]:::gate
+ R{"输入路由"}:::workflow
+ S1["Customer Research<br/>客户真实性与背景调查"]:::skill
+ S2["Customer Qualification<br/>客户价值判断"]:::skill
+ H["人工或宿主提交报告 JSON<br/>自动模型执行未接入"]:::gate
+ G --> R
+ R -->|仅公司或完整| S1
+ R -->|仅询盘| S2
+ S1 -.->|完整场景交接| S2
+ S1 -.->|仅公司| H
+ S2 -.-> H
+ end
+ I --> G
+ O["Output Contract & Renderer<br/>报告校验与渲染"]:::infra
+ H --> O
+ subgraph F["Deliverables · 交付物"]
+ direction LR
+ M["Markdown"]:::infra
+ P["PDF"]:::infra
+ J["JSON"]:::infra
+ end
+ O --> M & P & J
+ V["Delivery Review<br/>人工内容与页面复核"]:::gate
+ M & P & J --> V
+ classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+ classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
+ classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+ classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
+ classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
+```
+
+青色为 Domain Skill（Draft），黄色为人工交接与复核门禁；虚线为人工技能交接关系，不表示自动调用。输入有冲突或不足时暂停；报告未生成为 PDF 或未复核时不宣称完整交付。
+
 ## 使用场景
 公司名、网址、邮箱、询盘或两者组合。自然语言设计示例：“烛龙客户背调，帮我调查 Example Automation Ltd.”、“客户背调：分析这条询盘”。这些是未来宿主触发示例，当前 CLI 仅精确解析独立应用名称；不支持整句路由。
 ## 本地调用
