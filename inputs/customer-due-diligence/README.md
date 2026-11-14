@@ -22,3 +22,11 @@ python3 inputs/customer-due-diligence/validate.py /tmp/zhul-input.json
 python3 -m unittest discover -s inputs/customer-due-diligence/tests -v
 ```
 输出路径必须为新文件，normalize CLI 只打印路由，不打印客户内容。校验 CLI 只打印状态和技能计划；输入错误不回显客户原文。实际使用由宿主保护文件权限。无网络调用、无 OCR、无 CRM 写入或自动模型执行。示例全为虚构。
+
+## P0 Input Adapter
+[adapter.py](adapter.py) 支持独立公司名/网址/邮箱、明确标签、带明显询盘信号的文本及映射 JSON，复杂内容需人工确认。从仓库根目录运行：
+```sh
+python3 inputs/customer-due-diligence/adapter.py --kind text --input inputs/customer-due-diligence/examples/inquiry.txt --out /tmp/zhul-text-bundle
+python3 inputs/customer-due-diligence/adapter.py --kind json --input inputs/customer-due-diligence/examples/full.json --out /tmp/zhul-json-bundle
+```
+省略 --input 可从 stdin 粘贴，EOF 结束。无明显线索可显式指定 --text-mode company/inquiry。--out 为新目录，生成 input.json 和 adapter-review.json（输入文件 SHA256 与复核/路由状态）；退出码 0=计划就绪、3=需要输入或复核（候选已保存）、2=无效/写入失败。候选产品匹配必须复核；不允许绕过复核直接执行 standalone route；当前没有自动复核批准流程，调用方人工纠正后再授权。原始文本由宿主保管，hash 不等于来源核实。见 [适配器规范](../../docs/input-adapter-standard.md)。
