@@ -17,3 +17,5 @@
 [Input Adapter P0](input-adapter-standard.md)
 
 [Semantic Input Adapter](semantic-input-adapter.md)
+
+[Workflow Engine Protocol](workflow-engine-protocol.md) · [业务工作流](../workflows/README.md)
