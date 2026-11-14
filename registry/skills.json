@@ -186,6 +186,22 @@
       "path": "skills/core/self-correction/SKILL.md",
       "status": "draft",
       "dependencies": []
+    },
+    {
+      "name": "customer-research",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/customer-research/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "customer-qualification",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/customer-qualification/SKILL.md",
+      "status": "draft",
+      "dependencies": []
     }
   ]
 }
