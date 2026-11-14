@@ -21,3 +21,9 @@ Build once. Reuse everywhere. Evolve continuously.
 - [苏格拉底式提问](skills/core/socratic-questioning/SKILL.md)
 
 ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技能资产的唯一可信源。技能需在支持的平台按其规则安装；Git 提交不等于安装。
+
+## Skill Factory (v0.2 development)
+- [生命周期](docs/skill-lifecycle.md)
+- [开源借鉴规范](docs/open-source-policy.md)
+- [Research Hub](research/README.md)
+- [Skill Creator (draft)](skills/meta/skill-creator/SKILL.md)
