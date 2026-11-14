@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Sales pilot: adapt pinned legacy 烛龙客户背调 into customer-research and customer-qualification Domain drafts, proposed enterprise profile, manual handoff and 12 planned behavioral cases; real customer research, PDF adapter and independent validation pending.
 - Mao Methodology Pack v0.1.0: six independent Core drafts, historical source review, 30 planned behavioral cases and six datasets, two bounded compositions, deterministic routing and two offline test methods; edition/rights review and behavioral validation pending.
 - Thinking Skills Pack: four independent Core drafts, 20 planned behavior cases and four datasets; extended deterministic routing, offline tests; external research and independent behavior verification pending.
 - Runtime & Composition v1.0 draft protocols, deterministic Core plan compiler, versioned thinking-decision registry, 9 offline tests, and synthetic CP-001 walkthrough; host execution and paired composition evaluation pending.
