@@ -19,3 +19,5 @@ jobs:
       - run: python3 -m unittest discover -s scripts/tests -v
       - run: python3 -m pip install -r outputs/customer-due-diligence/requirements.txt
       - run: python3 -m unittest discover -s outputs/customer-due-diligence/tests -v
+      - run: python3 -m pip install -r inputs/customer-due-diligence/requirements.txt
+      - run: python3 -m unittest discover -s inputs/customer-due-diligence/tests -v
