@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Input Contract v1.0: scene-specific customer due diligence Schema, provenance/status rules, deterministic mapped-JSON normalization, advisory routing, 14 offline tests, ADR-0003 and CI integration; semantic extraction, OCR, batch import, host authorization/execution and real business validation pending.
 - Customer report renderer draft: complete JSON Schema validation, deterministic Markdown/PDF assembly from structured data, delivery manifest, seven offline tests and pinned direct dependencies; visual review, raw-output assembly and real customer comparison pending.
 - Output Contract v1.0 and customer due diligence draft: legacy field catalog, JSON Schema, Markdown template, synthetic fixture, semantic validator and eight offline tests; automatic assembly, full schema validation, PDF rendering and business validation pending.
 - Governance: nine engineering principles, Docs as Code standard, README/ADR templates, ADR-0001, lightweight offline documentation validation and seven tests integrated into CI; no skill behavior change.
