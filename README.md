@@ -84,3 +84,10 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 - [Pack guide](docs/mao-methodology-pack.md)
 - [Historical source review and adaptation](research/analyses/mao-methodology-001.md)
 - [Composition registry](registry/compositions.json)
+
+## Sales Skills Pack (draft)
+- [Customer research workflow](docs/customer-research-workflow.md)
+- [Legacy migration record](research/analyses/customer-research-001.md)
+- [Customer research](skills/domain/customer-research/SKILL.md)
+- [Customer qualification](skills/domain/customer-qualification/SKILL.md)
+- [Proposed Fouwell profile](profiles/enterprise/fouwell/customer-research-v0.1.json)
