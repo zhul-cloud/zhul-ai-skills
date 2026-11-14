@@ -28,3 +28,6 @@ flowchart TD
 | [customer-qualification](customer-qualification/README.md) | 采购背景、支付证据、意向、供应、跟进决策 |
 Core 方法参考：调查研究采集事实、批判性思维核验、苏格拉底式提问识别缺口、矛盾分析识别卡点、第一性原理分析需求、科学决策选择行动。非自动调用或程序依赖。
 [迁移记录](../../research/analyses/customer-research-001.md) · [工作流](../../docs/customer-research-workflow.md) · [拟议企业配置](../../profiles/enterprise/fouwell/customer-research-v0.1.json)。手工交接，PDF 尚未适配，无自动 CRM 写入及真实客户验证。
+
+## 标准输出
+[客户背调报告契约](../../outputs/customer-due-diligence/README.md) 定义完整字段、模板与校验；尚未接入自动执行或PDF。
