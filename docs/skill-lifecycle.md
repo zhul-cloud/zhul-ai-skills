@@ -20,3 +20,6 @@ Creator → Tester → Reviewer → 负责人审批。失败返回 Creator；重
 
 ## Research Engine
 Researcher → Analyzer → Evaluator → Distiller 按 [研究协议](research-protocol.md) 交接候选、证据、决策与能力设计。内部已有技能满足需求时允许直接复用，记录理由；缺证返回前一阶段，不得绕过合规门槛。
+
+## Release & Evolution Engine
+Publisher 与 Evolver 遵循 [发布与进化协议](release-protocol.md)。发布须固定版本、验证证据和负责人审批；收集反馈与上游变更后，经 Creator、Tester、Reviewer 回归验证再进入下一次发布。定时跟踪需独立配置调度器。
