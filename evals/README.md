@@ -24,3 +24,13 @@ python3 evals/lab.py calibrate --manifest /tmp/zhul-real/manifest.json --human /
 python3 evals/lab.py archive --report /tmp/zhul-report.json --directory /tmp/zhul-benchmarks
 ```
 Candidate labels do not replace human grades. The manual GitHub Actions experiment is usable only after reviewed merge into main, configuration of the eval-lab environment secret, and explicit paid-run approval. Artifact access is repo-level; share only blind artifact with human grader and keep unblinded evidence restricted procedurally. No actual API run yet.
+
+## Native Eval (ChatGPT subscription)
+See [Native Eval Protocol](../docs/native-eval-protocol.md). No API required.
+```sh
+python3 evals/native.py prepare --dataset evals/datasets/first-principles.json --out /tmp/fp-packet --model YOUR_UI_MODEL --effort YOUR_UI_EFFORT --phase pilot
+python3 evals/native.py import --packet /tmp/fp-packet --answers /path/to/responses.json --out /tmp/fp-native
+python3 evals/native.py report --run /tmp/fp-native --grades /path/to/grades.json --out /tmp/fp-native-report.json
+python3 evals/lab.py archive --report /tmp/fp-native-report.json --directory /tmp/zhul-benchmarks
+```
+Run each prompt from tasks.md in a fresh controlled chat; copy the first complete answer into responses-template.json. Change --phase full for 36 tasks. Native provenance is operator-reported, not authenticated. Pilot and full never issue formal pass; report shows descriptive threshold comparison. Native and API regression are not interchangeable. Do not send sensitive source material. For phone-only execution use the fixed pilot packet linked in the README.
