@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "compositions": [
+    {
+      "name": "thinking-decision",
+      "version": "0.1.0",
+      "status": "draft",
+      "steps": [
+        {
+          "skill": "socratic-questioning",
+          "version": "1.0.0",
+          "purpose": "clarify goal and evidence"
+        },
+        {
+          "skill": "first-principles",
+          "version": "0.1.0",
+          "purpose": "compare options and construct validation"
+        }
+      ]
+    }
+  ]
+}
