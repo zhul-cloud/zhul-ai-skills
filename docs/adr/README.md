@@ -8,3 +8,4 @@
 | [0004 人工交接工作流 MVP](0004-workflow-mvp.md) | Accepted（开发分支，待 PR 合并） |
 | [0005 应用入口与三层命名](0005-application-naming.md) | Accepted（开发分支，待 PR 合并） |
 | [0006 应用调用协议](0006-application-invocation.md) | Accepted（开发分支，待 PR 合并） |
+| [0007 统一宿主适配器](0007-universal-host-adapter.md) | Accepted（开发分支，待 PR 合并） |
