@@ -17,3 +17,6 @@ Use [customer due diligence input](../inputs/customer-due-diligence/README.md) b
 
 ## P0 intake adapter (draft)
 [Text/JSON adapter](../inputs/customer-due-diligence/README.md) accepts explicit text patterns or mapped JSON and stores a candidate plus review manifest. Needs-review blocks the advisory skill plan; manual confirmation is required. This is not automatic semantic extraction or host execution.
+
+## Semantic intake (draft)
+For complex inquiry use the [semantic adapter](../docs/semantic-input-adapter.md) packet/import workflow. All imported candidates remain needs-review with no permitted skill execution. Model extraction, human review authorization and host invocation remain external; technical parameters stay in raw message until a typed contract is designed.
