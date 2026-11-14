@@ -224,3 +224,5 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是 ZH
 [烛龙销售沟通 · Draft](skills/domain/sales-conversation/README.md) — 独立候选，未接入冻结销售助手；[专项调研](research/analyses/sales-conversation-001.md)。
 
 销售沟通 v0.2.0：[双轴沟通模型](skills/domain/sales-conversation/references/conversation-model.md) · [关系场景回归](skills/domain/sales-conversation/tests/relationship-cases.md)。
+
+[烛龙需求挖掘 · Draft](skills/domain/sales-discovery/README.md) · [专项调研](research/analyses/sales-discovery-001.md)。
