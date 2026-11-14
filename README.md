@@ -32,3 +32,11 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 - [Skill Reviewer (draft)](skills/meta/skill-reviewer/SKILL.md)
 - [Evaluation Protocol](docs/evaluation-protocol.md)
 - [Creator 首轮走查](research/evaluations/skill-creator-review-001.md)
+
+## Research Engine (draft)
+- [Research Protocol](docs/research-protocol.md)
+- [repo-researcher](skills/meta/repo-researcher/SKILL.md)
+- [repo-analyzer](skills/meta/repo-analyzer/SKILL.md)
+- [repo-evaluator](skills/meta/repo-evaluator/SKILL.md)
+- [skill-distiller](skills/meta/skill-distiller/SKILL.md)
+- [首轮研究流程桌面走查](research/evaluations/research-engine-walkthrough-001.md)
