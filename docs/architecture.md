@@ -33,3 +33,6 @@ skills/core、skills/meta、skills/domain、skills/enterprise；docs 存规范�
 
 ## Application boundary
 [业务应用](../applications/README.md) 作为用户入口，复用 Input、Workflow、Skill、Output；不构成新的技能依赖层。命名与注册见 [应用标准](application-standard.md)。当前仅本地精确名称入口，不支持自动宿主触发。
+
+## Host adapter
+[Host adaptation](../hosts/README.md) packages approved or explicitly opted-in draft assets for platform-specific manual deployment. No automatic installation or sync. See [protocol](host-adapter-protocol.md).
