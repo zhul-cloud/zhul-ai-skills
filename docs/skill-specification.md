@@ -1,4 +1,4 @@
-# ZHUL AI Skill Specification v1.0
+# ZHUL AI Skill Specification v1.1
 
 五项强制原则：模块化 Modular、标准化 Standardized、可复用 Reusable、可组合 Composable、可进化 Evolvable。每个技能必须单一职责、统一结构、避免企业硬编码、显式依赖、版本可追溯。
 
@@ -10,3 +10,6 @@
 
 ## 版本
 SemVer：破坏性变更 major，新增兼容功能 minor，修复 patch。注册表与变更记录同步。草稿不得标记为 verified，未经实测不得宣称通过。发布前评审并生成可安装包（依据目标平台）。
+
+## 研发与兼容
+Research First、Distill, Not Copy、Evidence Driven。遵从 Agent Skills 格式：name 最长64字符，description 非空且最长1024字符；资源按需读取。外部来源记录在 research 与 upstream registry，版本和许可需核实。Meta 为横向研发层，依赖约束见架构。行为验证采用独立基线对照；发布门槛见 skill-lifecycle.md。
