@@ -21,3 +21,6 @@
 BB-001 实际执行暂缓至本地 Claude Code 部署；不改动已冻结应用资产。Fouwell [评分政策 v0.2 提案](../profiles/enterprise/fouwell/customer-scoring-policy-proposal.md) 已准备，未批准、未启用；合成算例与真实业务校准分开。下一步先取得部署及业务基线证据，再决定评分实现或其他应用的优先级。
 
 用户授权并行重建旧版沟通技能：[客户解读](../skills/domain/customer-message-analysis/README.md) 与 [英文回复](../skills/domain/business-english-reply/README.md) Draft；暂不扩展新应用基础设施或改变客户背调冻结基线。行为与宿主验收待执行。
+
+## Phase 2 并行产品试点：Sales Assistant
+负责人授权启动 [烛龙销售助手](../applications/sales-assistant/README.md) 产品架构 v1.0（拟议实现 v0.1.0 Draft）；[SA-001](../evals/sales-assistant-001/README.md) 14 个合成案例、商业价值试点方案已设计，均未实测。先复用两个沟通技能实现手工宿主 MVP，再按证据决定新增原子技能和注册/分发。BB-001/BP-001 客户背调验收仍待本地执行，不改原基线。
