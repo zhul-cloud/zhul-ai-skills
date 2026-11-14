@@ -12,3 +12,5 @@ flowchart TD
  S -.-> O["输出契约与渲染"]
 ```
 [输入标准](../docs/input-contract-standard.md) · [客户背调](customer-due-diligence/README.md) · [输出中心](../outputs/README.md)。已新增单客户文本与结构化 JSON P0 适配器，确定性清洗及路由计划。复杂自然语言语义抽取、OCR、Excel、CRM/API 连接和自动技能执行仍未实现。详见 [适配器标准](../docs/input-adapter-standard.md)。
+
+[Semantic Input Adapter](../docs/semantic-input-adapter.md) adds a host-neutral model handoff and deterministic candidate import. No model integration or automatic execution; review mandatory.
