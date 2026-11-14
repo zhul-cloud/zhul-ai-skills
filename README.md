@@ -14,6 +14,8 @@ Build once. Reuse everywhere. Evolve continuously.
 
 ## 导航
 
+- [Skills 能力总览（架构图、技能协作与业务地图）](skills/README.md)
+
 - [架构设计](docs/architecture.md)
 - [开发规范](docs/skill-specification.md)
 - [开发指南](docs/development-guide.md)
