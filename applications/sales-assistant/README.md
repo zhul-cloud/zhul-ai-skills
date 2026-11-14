@@ -45,3 +45,6 @@ flowchart TD
 
 ## MVP 试用
 [应用执行指令](mvp-instructions.md) · [Claude Code 手工试用](manual-pilot.md) · [冻结资源](frozen-assets.json) · [开源调研](../../research/analyses/sales-assistant-001.md)。不是自动调用、正式安装或真实测试结果。
+
+## 对客表达质量（后续候选）
+[Human Communication Standard v1.0](../../docs/human-communication-standard.md) 为新增/修订对客能力共同规范；[HCQC-001](../../evals/human-communication-001/README.md) 先对照冻结 MVP 与追加规范的候选，不改冻结执行指令，不声称已集成或生效。
