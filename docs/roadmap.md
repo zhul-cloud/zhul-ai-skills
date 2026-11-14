@@ -16,3 +16,6 @@
 ## 当前行动
 先以脱敏或合成案例比较业务效果，独立审查来源证据和固定报告结构，评分政策批准前不得给数字评分。实际 PDF 与工作流验证独立记录。随后部署同一冻结版本到 ChatGPT、WorkBuddy、Claude Code、Codex，按 BP-001 计划获取观察证据。真实客户数据不进入仓库。未经明确授权不发布、不公开仓库、不改其他项目。
 [试验计划](../evals/business-pilot-001/README.md) · [发布协议](release-protocol.md)
+
+## Phase 2 并行工作
+BB-001 实际执行暂缓至本地 Claude Code 部署；不改动已冻结应用资产。Fouwell [评分政策 v0.2 提案](../profiles/enterprise/fouwell/customer-scoring-policy-proposal.md) 已准备，未批准、未启用；合成算例与真实业务校准分开。下一步先取得部署及业务基线证据，再决定评分实现或其他应用的优先级。
