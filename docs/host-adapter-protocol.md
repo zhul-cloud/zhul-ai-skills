@@ -13,3 +13,6 @@ Explicit user intent, input evidence review, applicable route, Domain skill guid
 
 ## Universal Host Adapter v1.0 (draft)
 One shared asset collector; manual packages for ChatGPT Project, Claude Code (.claude/skills), Codex (.agents/skills). Native wrappers reference identical instructions and assets. Platform directories verified from [official installation guide](https://developers.openai.com/api/reference/cli) and [skills guide](https://developers.openai.com/plugins/build/skills). No executable scripts packaged; local workflow optional from matching checkout. Verify checks expected paths and manifest digests, not signature/authorship. No automatic installation or update. [Cross-platform evaluation](cross-platform-evaluation.md) remains unrun.
+
+## WorkBuddy extension (draft)
+Fourth target: workbuddy. Export uses `skills/` as staging layout, not a claimed client install path. Separate ZIP packaging/verification reuses the universal manifest; upload through client UI per [official documentation](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market). Exact ZIP layout compatibility and host behavior are untested. No automatic installation or private config writes. [Adapter](../hosts/workbuddy/README.md).
