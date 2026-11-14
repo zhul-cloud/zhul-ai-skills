@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-REQUIRED = ("README.md", "skills/README.md", "skills/core/README.md",
+REQUIRED = ("outputs/README.md", "outputs/customer-due-diligence/README.md", "outputs/customer-due-diligence/tests/README.md", "README.md", "skills/README.md", "skills/core/README.md",
     "skills/domain/README.md", "skills/enterprise/README.md", "skills/meta/README.md",
     "docs/README.md", "docs/adr/README.md", "research/README.md",
     "research/analyses/README.md", "research/distillations/README.md",
