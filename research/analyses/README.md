@@ -4,3 +4,5 @@
 [Customer Communication 001](customer-communication-001.md) — 两项旧版沟通技能的固定来源、命名及独立蒸馏。
 
 [Sales Assistant Research 001](sales-assistant-001.md) — 三个固定开源项目选定材料、许可及独立蒸馏；不引入代码。
+
+[Sales Conversation Research 001](sales-conversation-001.md) — 定向开源全文研究及候选拆分决策。
