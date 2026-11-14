@@ -1,13 +1,15 @@
 # Hosts | 平台适配中心
-GitHub 为业务资产唯一可信源。[ChatGPT](chatgpt/README.md) · [Claude Code](claude-code/README.md) · [Codex](codex/README.md)。统一 [导出入口](universal.py)；均为 Draft 手工部署，未实际安装。
+GitHub 为业务资产唯一可信源。[ChatGPT](chatgpt/README.md) · [Claude Code](claude-code/README.md) · [Codex](codex/README.md) · [WorkBuddy](workbuddy/README.md)。统一 [导出入口](universal.py)；均为 Draft 手工部署，未实际安装。
 ```mermaid
 flowchart TD
  C["ChatGPT<br/>Project"]:::app
  L["Claude Code<br/>.claude/skills"]:::app
  D["Codex<br/>.agents/skills"]:::app
+ T["WorkBuddy<br/>ZIP 手工上传"]:::app
  C --> H
  L --> H
  D --> H
+ T --> H
  H["Universal Host Adapter<br/>资产收集 · 布局 · 摘要"]:::app
  A["Application Invocation / Host-assisted draft"]:::infra
  H --> A
@@ -33,4 +35,4 @@ python3 hosts/universal.py verify --bundle /tmp/zhul-codex
 [Host protocol](../docs/host-adapter-protocol.md) · [Cross-platform evaluation](../docs/cross-platform-evaluation.md) · [Tests](tests/README.md)。
 
 ## Managed native deployment
-[Distribution Manager](../distribution/README.md) 支持 Claude Code/Codex 本地显式安装、更新、回滚及文件校验；不是自动更新或宿主验证。ChatGPT 仍手工部署。
+[Distribution Manager](../distribution/README.md) 支持 Claude Code/Codex 本地显式安装、更新、回滚及文件校验；不是自动更新或宿主验证。ChatGPT 与 WorkBuddy 仍手工部署；WorkBuddy 使用 [ZIP 打包工具](workbuddy/README.md)。
