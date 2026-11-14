@@ -176,3 +176,6 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 ## Host Adapters (draft)
 - [平台适配中心](hosts/README.md)
 - [ChatGPT 部署包](hosts/chatgpt/README.md)
+
+- [Claude Code 适配](hosts/claude-code/README.md) · [Codex 适配](hosts/codex/README.md)
+- [统一导出与校验](hosts/README.md) · [跨平台评估协议](docs/cross-platform-evaluation.md)
