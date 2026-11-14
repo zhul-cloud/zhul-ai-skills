@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- 新增 skill-tester、skill-reviewer 0.1.0 草稿，评估协议及 Creator 首轮文档走查。
+- Creator 0.1.1 增加职责交接、触发测试及原子验收；未执行真实模型对照。
 - 九阶段研发流程、开源治理与 Research Hub。
 - Meta 横向研发层、skill-creator 0.1.0 草稿、对照测试计划。
 - 扩展校验器；未完成行为评估，不发布正式版本。
