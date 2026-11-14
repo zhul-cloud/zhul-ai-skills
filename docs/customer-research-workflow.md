@@ -20,3 +20,6 @@ Use [customer due diligence input](../inputs/customer-due-diligence/README.md) b
 
 ## Semantic intake (draft)
 For complex inquiry use the [semantic adapter](../docs/semantic-input-adapter.md) packet/import workflow. All imported candidates remain needs-review with no permitted skill execution. Model extraction, human review authorization and host invocation remain external; technical parameters stay in raw message until a typed contract is designed.
+
+## Local workflow MVP
+[Workflow CLI](../workflows/customer-due-diligence/README.md) now links adapter, operator review, pinned skill handoff, report import/validation, rendering and operator receipt. Manual external skill execution is not verified; no automatic network/model/CRM activity. Proposed policy remains blocked. See [protocol](workflow-engine-protocol.md).
