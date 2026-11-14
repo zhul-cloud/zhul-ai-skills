@@ -11,3 +11,4 @@
 | [0007 统一宿主适配器](0007-universal-host-adapter.md) | Accepted（开发分支，待 PR 合并） |
 | [0008 分发管理 MVP](0008-distribution-manager.md) | Accepted（开发分支，待 PR 合并） |
 | [0009 WorkBuddy 国内平台适配](0009-workbuddy-adapter.md) | Accepted（开发分支，待 PR 合并） |
+| [0010 企业智能能力操作系统与业务系统边界](0010-project-positioning.md) | Accepted（开发分支，待 PR 合并） |
