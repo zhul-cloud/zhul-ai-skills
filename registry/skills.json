@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "name": "socratic-questioning",
+      "version": "1.0.0",
+      "layer": "core",
+      "path": "skills/core/socratic-questioning/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    }
+  ]
+}
