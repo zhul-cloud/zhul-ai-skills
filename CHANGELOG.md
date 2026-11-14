@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- 新增 Research Engine 四个元技能 v0.1.0 草稿、研究协议、20个未执行行为用例及首轮桌面走查。
 - 新增 skill-tester、skill-reviewer 0.1.0 草稿，评估协议及 Creator 首轮文档走查。
 - Creator 0.1.1 增加职责交接、触发测试及原子验收；未执行真实模型对照。
 - 九阶段研发流程、开源治理与 Research Hub。
