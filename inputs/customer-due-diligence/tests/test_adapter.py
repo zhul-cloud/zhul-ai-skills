@@ -1,10 +1,12 @@
 import json
 import sys
 import unittest
+import tempfile
+import hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from adapter import adapt_text,adapt_json,MAX_TEXT
+from adapter import adapt_text,adapt_json,MAX_TEXT,save_bundle
 class AdapterTests(unittest.TestCase):
     def test_company(self):
         d,r=adapt_text("Example Automation Ltd.")
@@ -67,3 +69,18 @@ class AdapterTests(unittest.TestCase):
         d,r=adapt_text("Need 10 pcs Siemens 6ES7214 or 20 pcs Omron CP1E.")
         self.assertEqual(d["inquiry"]["products"],[])
         self.assertEqual(r["plan"]["status"],"needs-review")
+
+    def test_review_bundle(self):
+        d,r=adapt_text("Example")
+        with tempfile.TemporaryDirectory() as t:
+            path=Path(t)/"new"
+            result=save_bundle(path,d,r)
+            self.assertEqual(json.loads((path/"adapter-review.json").read_text())["plan"]["status"],"needs-review")
+            self.assertEqual(result["input_sha256"],hashlib.sha256((path/"input.json").read_bytes()).hexdigest())
+            with self.assertRaises(FileExistsError):save_bundle(path,d,r)
+    def test_company_name_keyword(self):
+        d,r=adapt_text("Company: Price Ltd.")
+        self.assertEqual(r["plan"]["mode"],"company_only")
+    def test_no_decimal_quantity_guess(self):
+        d,r=adapt_text("Need 1.5 pcs Siemens 6ES7214.")
+        self.assertEqual(d["inquiry"]["products"],[])
