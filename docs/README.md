@@ -25,3 +25,5 @@
 [Application Invocation Protocol](application-invocation-protocol.md)
 
 [Host Adapter Protocol](host-adapter-protocol.md)
+
+[跨平台评估协议](cross-platform-evaluation.md)
