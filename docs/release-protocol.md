@@ -9,3 +9,5 @@ Prepare immutable candidate and evidence, request review and owner approval, the
 Record feedback_id, skill/version, host/model, reproducible input (redacted), observed/expected behavior, severity, evidence and owner. Track upstream revision changes and check license/security before adoption. Triage critical risks immediately; recommend disable/rollback but execute only with authority. Compare current and proposed version using frozen baseline and regression set; use SemVer and record design decisions. Close feedback only after evidence and review. Scheduled checks require a real scheduler and explicit setup.
 ## Limits
 A skill file is guidance, not a scheduler, package installer or autonomous deployment service. No independent execution/host or approval means no formal release. For v0.2 development all skills remain draft until verified.
+
+[Distribution Manager](distribution-protocol.md) implements local draft trial deployment only; install receipts and backups are not formal release or verified host behavior.
