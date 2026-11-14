@@ -18,3 +18,6 @@ Research First、Distill, Not Copy、Evidence Driven。遵从 Agent Skills 格�
 新增技能提供同目录 README.md，说明定位、使用场景、能力边界及相关技能链接。同步所属层 README 的能力地图；涉及组合时区分概念关系、注册计划和宿主实际执行。版本与状态以注册表为准；行为规则只在 SKILL.md 维护，不复制全文。
 
 遵循 [工程原则](engineering-principles.md) 与 [文档规范](documentation-standard.md)，静态文档检查纳入 CI。重大决策记录 ADR；不以文档替代行为证据。
+
+## 输出契约
+复杂稳定交付物遵循 [Output Contract](output-contract-standard.md)，独立版本化字段、语义、顺序、模板、示例及验证，不强制简单技能增加文件。
