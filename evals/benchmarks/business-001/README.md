@@ -9,3 +9,6 @@
 ## 局限
 没有真实网络搜索、真实 PDF、独立客户数据、评分校准或平台安装证据。本集不替代 BP-001，不等于发布门禁通过。后续实际报告渲染、来源验证需另测。
 [缺陷观察](../../../research/evaluations/business-benchmark-001.md)
+
+## Baseline execution packet
+[固定任务包](tasks.md) · [会话及评分记录模板](session-record-template.json)。模板只记录预登记判据，不代表执行；实际原始回答与评分保存在本地，不提交 Git。现有 native.py/engine.py 为单技能单轮对照，不能直接替代本应用的多轮确认评估。当前无独立模型会话或已授权付费运行，0/10，需操作者执行。
