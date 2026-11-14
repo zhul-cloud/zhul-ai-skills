@@ -1,0 +1,54 @@
+name: Eval Lab (manual only)
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Approved API model ID"
+        required: true
+        type: string
+      authorize_paid_run:
+        description: "Authorize up to 36 separately billed requests on reviewed main"
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main' && inputs.authorize_paid_run == true
+    environment: eval-lab
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s evals/tests -v
+      - name: Run bounded experiment
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          EVAL_MODEL: ${{ inputs.model }}
+        run: python3 evals/engine.py run --dataset evals/datasets/first-principles.json --out evals/runs/fp001 --mode live --model "$EVAL_MODEL" --max-calls 36 --max-tokens 2048 --allow-api
+      - name: Save blind materials
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fp001-blind
+          path: |
+            evals/runs/fp001/blind.json
+            evals/runs/fp001/grades-template.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Save restricted run evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fp001-evidence
+          path: |
+            evals/runs/fp001/manifest.json
+            evals/runs/fp001/runs.jsonl
+          retention-days: 7
+          if-no-files-found: ignore
