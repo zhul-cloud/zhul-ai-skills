@@ -25,6 +25,10 @@ class PlannerTests(unittest.TestCase):
             self.assertEqual(a["steps"][0]["skill"],name)
             self.assertEqual(len(a["steps"][0]["sha256"]),64)
             self.assertEqual(a["execution"],"not-run")
+    def test_thinking_pack_routes(self):
+        for intent,name in (("verify-claim","critical-thinking"),("analyze-system","systems-thinking"),("investigate-cause","root-cause-analysis"),("choose-option","decision-making")):
+            self.assertEqual(planner.compile_plan(intent,True,self.root)["steps"][0]["skill"],name)
+            with self.assertRaises(ValueError):planner.compile_plan(intent,root=self.root)
     def test_composition_order(self):
         a=planner.compile_plan("diagnose-and-redesign",True,self.root)
         self.assertEqual([x["skill"] for x in a["steps"]],["socratic-questioning","first-principles"])
