@@ -17,6 +17,50 @@
           "purpose": "compare options and construct validation"
         }
       ]
+    },
+    {
+      "name": "mao-methodology",
+      "version": "0.1.0",
+      "status": "draft",
+      "steps": [
+        {
+          "skill": "investigation-research",
+          "version": "0.1.0",
+          "purpose": "gather traceable evidence"
+        },
+        {
+          "skill": "contradiction-analysis",
+          "version": "0.1.0",
+          "purpose": "identify priority tension and stage"
+        },
+        {
+          "skill": "strategic-thinking",
+          "version": "0.1.0",
+          "purpose": "propose conditional staged strategy"
+        }
+      ]
+    },
+    {
+      "name": "strategy-practice",
+      "version": "0.1.0",
+      "status": "draft",
+      "steps": [
+        {
+          "skill": "resource-concentration",
+          "version": "0.1.0",
+          "purpose": "allocate limited resources"
+        },
+        {
+          "skill": "practice-driven-thinking",
+          "version": "0.1.0",
+          "purpose": "design bounded practical test"
+        },
+        {
+          "skill": "self-correction",
+          "version": "0.1.0",
+          "purpose": "revise judgment only when actual results exist"
+        }
+      ]
     }
   ]
 }
