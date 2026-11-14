@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Workflow Engine v0.1 draft: local customer due diligence state machine, adapter review, pinned manual skill handoff, report import, renderer/receipt, artifact hashes, 13 offline tests and ADR-0004; no automatic model/research, authenticated approval or real business validation.
 - Semantic Input Adapter draft: host-neutral extraction packet, candidate schema, literal evidence and row containment checks, mandatory review bundle, 13 offline tests and SA-001 planned evaluation; no live model call or approval/execution integration.
 - Input Adapter P0: bounded text extraction, strict mapped JSON, persisted review bundle, 19 offline test methods and docs; semantic extraction, other modalities and actual execution remain pending.
 - Input Contract v1.0: scene-specific customer due diligence Schema, provenance/status rules, deterministic mapped-JSON normalization, advisory routing, 14 offline tests, ADR-0003 and CI integration; semantic extraction, OCR, batch import, host authorization/execution and real business validation pending.
