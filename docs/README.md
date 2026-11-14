@@ -13,3 +13,5 @@
 [输出契约标准](output-contract-standard.md) · [报告契约目录](../outputs/README.md)
 
 [输入契约标准](input-contract-standard.md) · [输入中心](../inputs/README.md)
+
+[Input Adapter P0](input-adapter-standard.md)
