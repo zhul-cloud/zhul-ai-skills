@@ -23,7 +23,7 @@ class UniversalTests(unittest.TestCase):
                 self.assertIn("name: "+u.SKILL,entry.read_text(encoding="utf-8"))
     def test_shared_assets(self):
         p,m=self.export("chatgpt")
-        for host in ("claude-code","codex"):
+        for host in ("claude-code","codex","workbuddy"):
             q,_=self.export(host)
             for name in (*u.ASSETS,"project-instructions.txt"):
                 self.assertEqual((p/name).read_bytes(),(q/u.TARGETS[host]/u.SKILL/"references"/name).read_bytes())
