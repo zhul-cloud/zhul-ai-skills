@@ -184,3 +184,6 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 - [分发管理中心](distribution/README.md) · [分发协议](docs/distribution-protocol.md)
 
 - [WorkBuddy 国内平台适配](hosts/workbuddy/README.md)
+
+## Business Pilot
+- [BP-001 四平台业务试验](evals/business-pilot-001/README.md) · [试验记录](research/evaluations/business-pilot-001.md)
