@@ -4,3 +4,5 @@
 [SA-001 semantic adapter evaluation plan](semantic-adapter-pilot-001.md) (not run).
 
 [BP-001 four-host business pilot](business-pilot-001.md) — preparation; host execution not-run.
+
+[BB-001 业务质量问题与基准验证](business-benchmark-001.md) — prepared/not-run.
