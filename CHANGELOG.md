@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Eval Lab v0.1: optional model candidate grader, human-label calibration, benchmark summary archive, 8 offline tests and manual main-only paid-run workflow; real experiments and calibration pending.
 - Eval Engine v0.1：独立 Responses API 请求适配、显式调用上限、FP-001 结构化数据集、盲评人工评分、汇总与回归门禁、离线测试及 CI；真实模型测试及宿主验证未执行。
 - FP-001 第一性原理试生产：三个候选、研究/蒸馏/门禁记录、六个预设行为用例与 Core 技能草稿；行为和宿主测试未执行，继续阻断正式发布。
 - 新增 skill-publisher、skill-evolver v0.1.0 草稿、发布与进化协议、14个未执行行为用例及端到端验收计划；九个元技能初版齐备。
