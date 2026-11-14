@@ -13,7 +13,7 @@ REQUIRED = ("hosts/workbuddy/README.md", "distribution/README.md", "distribution
     "evals/native-pilot/README.md", "evals/benchmarks/README.md",
     "runtime/README.md", "registry/README.md", "profiles/README.md",
     "profiles/enterprise/README.md", "profiles/enterprise/fouwell/README.md",
-    "templates/README.md", "scripts/README.md", ".github/README.md")
+    "templates/README.md", "scripts/README.md", ".github/ENGINEERING.md")
 LINK = re.compile(r"(?<!\\)\[[^\]\n]+\]\(([^\s()]+)\)")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
@@ -50,8 +50,14 @@ def inspect_markdown(path, root):
         errors.append(f"{path.relative_to(root)}: unclosed Mermaid fence")
     return errors
 
+def validate_homepage(root):
+    directory = root / ".github"
+    return [".github/" + p.name + ": shadows root project README"
+            for p in directory.iterdir()
+            if p.name.lower() == "readme" or p.name.lower().startswith("readme.")] if directory.is_dir() else []
+
 def validate(root=ROOT):
-    errors = []
+    errors = validate_homepage(root)
     registry = json.loads((root / "registry/skills.json").read_text(encoding="utf-8"))
     required = set(REQUIRED)
     required.update(str(Path(s["path"]).parent / "README.md") for s in registry["skills"])
