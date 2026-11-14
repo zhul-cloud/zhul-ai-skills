@@ -14,3 +14,6 @@ Research First；Distill, Not Copy；Evidence Driven。五项工程原则继续�
 | Evolution | 反馈、回归、上游变更记录 | 重新验证 |
 ## 验证
 在编写指导之前定义评估指标并采集基线；同模型、同输入、同工具权限、独立上下文对照；重复试验并记录版本、结果与成本。未执行不得写成通过。对简单技能可缩小样本量但要披露。无能力增益则修改或放弃。草稿可以进入 PR，不得标记 verified 或发布为正式技能。
+
+## 最小闭环
+Creator → Tester → Reviewer → 负责人审批。失败返回 Creator；重测针对新版本。详见 [评估协议](evaluation-protocol.md)。角色分离不意味着已经配置独立执行器。
