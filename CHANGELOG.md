@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Strategy: enterprise intelligence operating system vision, mission, project scope and roadmap; separate ERP/CRM data ownership; ADR-0010 and updated global architecture. No runtime/skill changes or release.
 - BP-001: frozen four-host draft baseline, eight synthetic cases, independent grading and manual session record; host execution not-run.
 
 - WorkBuddy fourth host: shared export, candidate ZIP pack/verify, six offline tests, four-host evaluation scope and ADR-0009; manual upload, client import not tested.
