@@ -1,0 +1,10 @@
+# ZHUL Sales | Customer Research pilot v0.1.0
+Legacy source and changes: [CR-001](../research/analyses/customer-research-001.md).
+## workflow
+Customer research (fact collection) -> customer qualification (judgment) -> report rendering by host. Explicit manual handoff; no automated calling, data access or CRM updates. Both skills are independent draft entries, not a mandatory chain.
+## Legacy compatibility
+Company-only: modules 1–2, skip inquiry conclusions. Inquiry-only: module 3, identity unverified and low confidence on payment evidence. Both: full. For all routes, prioritize conclusion and evidence, list unavailable fields truthfully; render final recommendations and PDF if supported. Preserve original two-level summary (decision + findings), sections 1–5 and bilingual proper names.
+## Profile
+[Proposed Fouwell industrial-control profile](../profiles/enterprise/fouwell/customer-research-v0.1.json) preserves authenticity weights 40/20/40, follow-up weights 20/20/35/25. Not an approved firm policy. Weighted score = sum(score × weight)/100, all dimensions required, no implicit imputation or rounding. Proposed fractional thresholds resolve legacy integer ambiguity; owner approval and calibration required. Original legacy file required PDF and desktop location/font; no host-specific path/font copied. PDF report generation is a host capability and not coded here; report is incomplete when required renderer unavailable. No claim of official risk clearance.
+## evaluation
+12 synthetic planned cases, no real customer data. Compare legacy, direct baseline and refactored workflow on same input; check factual accuracy, evidence coverage, unsupported claims, prioritization, handoff, report completeness, time. Real-world success measures: business research time and verified-contact/qualified-opportunity rates, not yet measured. No external profile distribution or formal release.
