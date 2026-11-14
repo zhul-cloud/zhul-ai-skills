@@ -1,0 +1,35 @@
+{
+  "pilot": "BP-001",
+  "source_commit": "7235af1dd6fda28ca0a739a03891253f67313229",
+  "ci_run": 43611626727,
+  "application": "customer-due-diligence",
+  "version": "0.1.0",
+  "status": "draft",
+  "mode": "host-assisted",
+  "hosts": [
+    "chatgpt",
+    "claude-code",
+    "codex",
+    "workbuddy"
+  ],
+  "source_git_blobs": {
+    "applications/launch.py": "d9ceda21ab0d3effd0d5694dce1ae5ff7bf1e5f0",
+    "applications/customer-due-diligence/README.md": "d95e9ff083a41043ef12063188df4152219f502b",
+    "skills/domain/customer-research/SKILL.md": "64dde8c7ec6dfed5455b393bcb380ac3de5e8d5c",
+    "skills/domain/customer-qualification/SKILL.md": "85fd3e795ca27c4099d57dc30f222f34b215c98f",
+    "inputs/customer-due-diligence/input-spec.md": "1cc38040e7aabbf77dde250797208052287368cd",
+    "inputs/customer-due-diligence/input-schema.json": "21bd2cb93f46eba0c346d3bdb872ef68a190ddca",
+    "outputs/customer-due-diligence/output-spec.md": "94023adcfde64f75821d2cccbc99b0c8f53c4e19",
+    "outputs/customer-due-diligence/output-schema.json": "6795f8b21500c89aba34d30898e0f7e3f7182e71",
+    "outputs/customer-due-diligence/field-catalog.json": "b8bf7bdf75dfc3685f32749e6b2133e20e40b315",
+    "outputs/customer-due-diligence/templates/report.md": "10eb745325712e691947cee1247782f3905d631a",
+    "profiles/enterprise/fouwell/customer-research-v0.1.json": "7e607e348403c38592711128e449c588b3b0c361",
+    "registry/skills.json": "74324c2926b012867583b99c6e26c257ca9c2d83",
+    "registry/applications.json": "ff1fe36afd5b13d2060938d3d2acf6eddb80c383",
+    "workflows/customer-due-diligence/engine.py": "341a5b99e24c086a3da020ad0eff1cd421a0d325",
+    "hosts/universal.py": "174ec0e33854b8ef7efeebec2cf3bd6d19f6b563",
+    "hosts/workbuddy/package.py": "b96518192e0935a4e8c026541189f764e0e888ff",
+    "hosts/chatgpt/project-instructions.txt": "61fc415fbfd3b3ed81fccfb2705f9e411e7cf6af"
+  },
+  "host_execution": "not-run"
+}
