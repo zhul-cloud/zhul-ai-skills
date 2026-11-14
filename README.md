@@ -27,6 +27,7 @@ Build once. Reuse everywhere. Evolve continuously.
 
 | 模块 | 阅读入口 |
 |---|---|
+| Applications | [业务应用中心](applications/README.md) |
 | Inputs | [输入中心](inputs/README.md) |
 | Skills | [能力地图](skills/README.md) |
 | Docs | [技术规范](docs/README.md) |
@@ -134,3 +135,7 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 - [业务工作流中心](workflows/README.md)
 - [客户背调工作流 MVP](workflows/customer-due-diligence/README.md)
 - [工作流协议](docs/workflow-engine-protocol.md)
+
+## Business Applications (draft)
+- [应用命名与设计标准](docs/application-standard.md)
+- [烛龙客户背调](applications/customer-due-diligence/README.md)
