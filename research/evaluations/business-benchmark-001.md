@@ -14,3 +14,5 @@
 ## 状态
 10个合成案例预先登记；0/10 实际独立会话、0个独立评审。没有基线通过率、候选结果或改进幅度。先运行基线，按缺陷证据修复，不提前改技能或批准企业评分政策。
 [测试资产](../../evals/benchmarks/business-001/README.md)
+
+Baseline execution packet prepared; no independent model session or reviewer yet. No API charge, no host installation, no pass rate. Next execute B01 first, preserve both turns; use separate reviewer.
