@@ -21,7 +21,7 @@ ASSETS={
  "enterprise-profile.json":"profiles/enterprise/fouwell/customer-research-v0.1.json",
 }
 INSTRUCTIONS="hosts/chatgpt/project-instructions.txt"
-TARGETS={"chatgpt":None,"claude-code":".claude/skills","codex":".agents/skills"}
+TARGETS={"chatgpt":None,"claude-code":".claude/skills","codex":".agents/skills","workbuddy":"skills"}
 SKILL="zhul-customer-due-diligence"
 def digest(raw):return hashlib.sha256(raw).hexdigest()
 def collect(app_name,allow_draft=False,root=ROOT):
