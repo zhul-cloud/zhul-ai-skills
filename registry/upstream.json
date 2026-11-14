@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "anthropic-skill-creator",
+      "url": "https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md",
+      "revision": null,
+      "license": "Apache-2.0 (component)",
+      "strategy": "Distill",
+      "status": "preliminary"
+    },
+    {
+      "id": "superpowers-writing-skills",
+      "url": "https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md",
+      "revision": null,
+      "license": "MIT",
+      "strategy": "Distill",
+      "status": "preliminary"
+    },
+    {
+      "id": "agent-skills-spec",
+      "url": "https://agentskills.io/specification",
+      "revision": null,
+      "license": "not reviewed",
+      "strategy": "Adopt format only",
+      "status": "preliminary"
+    }
+  ]
+}
