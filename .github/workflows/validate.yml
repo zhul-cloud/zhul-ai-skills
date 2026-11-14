@@ -22,3 +22,4 @@ jobs:
       - run: python3 -m pip install -r inputs/customer-due-diligence/requirements.txt
       - run: python3 -m unittest discover -s inputs/customer-due-diligence/tests -v
       - run: python3 -m unittest discover -s workflows/customer-due-diligence/tests -v
+      - run: python3 -m unittest discover -s applications/tests -v
