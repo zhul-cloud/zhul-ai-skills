@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Documentation: extend README navigation to research, evaluation, runtime, registry, enterprise profiles, templates, scripts and CI; preserve existing instructions and distinguish implemented capabilities from planned interfaces.
 - Documentation: layered Skills README navigation, 23 per-skill reading guides, Mermaid architecture and conceptual collaboration maps; no runtime or skill behavior change.
 - Sales pilot: adapt pinned legacy 烛龙客户背调 into customer-research and customer-qualification Domain drafts, proposed enterprise profile, manual handoff and 12 planned behavioral cases; real customer research, PDF adapter and independent validation pending.
 - Mao Methodology Pack v0.1.0: six independent Core drafts, historical source review, 30 planned behavioral cases and six datasets, two bounded compositions, deterministic routing and two offline test methods; edition/rights review and behavioral validation pending.
