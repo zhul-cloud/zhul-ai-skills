@@ -13,3 +13,6 @@ Creator 草稿→Tester 计划/原始输出及汇总→Reviewer 审查报告→�
 
 ## Eval Lab v0.1
 见 [实验室指南](eval-lab.md)。语义评分器只生成候选标签，须以人工盲评校准，独立保留集及负责人批准前不得替代人工评分。基准记录仅归档完整真实报告；不自动批准发布。
+
+## Native Eval
+[Native Eval Protocol](native-eval-protocol.md) supports subscription-based manual experiments. Keep mode and provenance distinct. Pilot (12) is exploratory; full (36) is candidate evidence, not automatic release approval. API regression remains API-only until a separate native comparison protocol is verified.
