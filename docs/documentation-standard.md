@@ -9,3 +9,6 @@ README 面向人，SKILL.md 面向 AI 执行，registry 是版本/状态源，te
 重大架构、权限、接口、持久化或质量门禁变更必须新增 ADR：背景、决策、替代方案、取舍、验证及状态。文件编号唯一；旧决策被替代时保留历史并双向链接。普通文字或小修复无需 ADR。模板见 [ADR 模板](../templates/adr-template.md)。
 ## 提交与检查
 同一 PR 更新实现、能力图、README、适用规范、注册表和 CHANGELOG；按影响范围验证。不得提交密钥、真实客户资料或未授权素材。运行 python3 scripts/validate_docs.py：检查必须的 README、标题、注册技能入口、受支持的 Markdown 相对文件链接及 Mermaid 围栏闭合。外链、锚点、引用式链接、HTML、复杂 Markdown 语法与实际渲染不在自动验证范围内，须人工按需复核。CI 不判定文档真实性或完整语义，不替代人工评审。未通过的门禁不得宣称通过。
+
+## 仓库首页例外
+根目录 README.md 是唯一项目首页。GitHub 优先选择 .github 中的 README，因此该目录使用 [ENGINEERING.md](../.github/ENGINEERING.md) 说明 CI 与研发治理；不得新增遮蔽根目录的 README 文件，静态校验检查此约束。

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from validate_docs import inspect_markdown
+from validate_docs import inspect_markdown, validate_homepage
 
 class DocumentationTests(unittest.TestCase):
     def check(self, content):
@@ -27,3 +27,12 @@ class DocumentationTests(unittest.TestCase):
         self.assertEqual(len(self.check("```mermaid\nflowchart TD")), 1)
     def test_closed_mermaid(self):
         self.assertEqual(self.check("```mermaid\nflowchart TD\n```"), [])
+
+    def test_root_readme_priority(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / ".github").mkdir()
+            (root / ".github" / "ENGINEERING.md").write_text("# CI", encoding="utf-8")
+            self.assertEqual(validate_homepage(root), [])
+            (root / ".github" / "README.md").write_text("# CI", encoding="utf-8")
+            self.assertEqual(len(validate_homepage(root)), 1)

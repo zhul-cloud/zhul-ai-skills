@@ -91,7 +91,7 @@ flowchart TD
 | Profiles | [企业配置](profiles/README.md) |
 | Templates | [研发模板](templates/README.md) |
 | Scripts | [校验工具](scripts/README.md) |
-| GitHub | [CI 与治理](.github/README.md) |
+| GitHub | [CI 与治理](.github/ENGINEERING.md) |
 
 ## 导航
 

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Fix GitHub homepage README precedence by moving CI governance to .github/ENGINEERING.md; update navigation and add regression guard.
 - Strategy: enterprise intelligence operating system vision, mission, project scope and roadmap; separate ERP/CRM data ownership; ADR-0010 and updated global architecture. No runtime/skill changes or release.
 - BP-001: frozen four-host draft baseline, eight synthetic cases, independent grading and manual session record; host execution not-run.
 
