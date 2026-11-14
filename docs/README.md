@@ -27,3 +27,5 @@
 [Host Adapter Protocol](host-adapter-protocol.md)
 
 [跨平台评估协议](cross-platform-evaluation.md)
+
+[Distribution Protocol](distribution-protocol.md)
