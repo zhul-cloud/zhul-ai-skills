@@ -1,7 +1,13 @@
-# ZHUL AI Skills Architecture v1.2
+# ZHUL AI Skills Architecture v1.3
 
 ## 定位
-ZHUL 是独立产品系列；GitHub 为唯一可信源，运行平台为消费端。Fouwell 是首个企业实例。
+ZHUL AI Skills 是开放、模块化、可持续进化的企业智能能力操作系统（Enterprise Intelligence Operating System）。[项目愿景与边界](project-vision.md) 为长期方向。GitHub 是工程资产唯一可信源，企业业务事实由外部业务系统管理。Fouwell 是首个企业实践场景，不是通用运行依赖。
+
+## 外部系统边界
+ERP、CRM、OA 为独立系统，可选择通过输入输出契约与执行协议对接；目前未提供生产集成接口。ZHUL 不持久化真实客户主数据、订单、库存或财务。企业授权数据仅在允许环境处理；研发仓库仅保存经授权且复核脱敏的案例或独立合成案例。外部系统不得成为 Core、Domain、Workflow 或应用的必要运行依赖。
+
+## 逻辑层级
+Application（用户入口）；Orchestration（Invocation、Workflow、Runtime、Composition）；Capability（Core、Domain、Enterprise）；Infrastructure（Input、Output、Registry、Distribution）；Evolution（Research、Evaluation、Feedback、Regression，Meta 作为横向研发能力）。Host Adapter 横向连接四平台。此为逻辑视图，不表示每项均已自动执行或独立服务化。九大工程原则贯穿所有层级。
 
 ## 九大工程原则
 | 原则 | 设计约束 | 验收 |
@@ -36,3 +42,6 @@ skills/core、skills/meta、skills/domain、skills/enterprise；docs 存规范�
 
 ## Host adapter
 [Host adaptation](../hosts/README.md) packages approved or explicitly opted-in draft assets for platform-specific manual deployment. No automatic installation or sync. See [protocol](host-adapter-protocol.md).
+
+## Evolution boundary
+按 [路线图](roadmap.md) 冻结基础设施扩展，优先 BP-001 与 Business Benchmark 001；探索与独立评估分开，发布遵守现有门禁。ERP 项目不在本仓库维护。
