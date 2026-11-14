@@ -3,5 +3,5 @@
 | ADR | 状态 |
 |---|---|
 | [0001 九大工程原则与 Docs as Code](0001-nine-engineering-principles.md) | Accepted（开发分支，待 PR 合并） |
-
 | [0002 独立输出契约](0002-output-contract.md) | Accepted（开发分支，待 PR 合并） |
+| [0003 独立输入契约](0003-input-contract.md) | Accepted（开发分支，待 PR 合并） |
