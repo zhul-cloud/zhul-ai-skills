@@ -172,3 +172,7 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 - [烛龙客户背调](applications/customer-due-diligence/README.md)
 
 - [应用调用协议](docs/application-invocation-protocol.md)
+
+## Host Adapters (draft)
+- [平台适配中心](hosts/README.md)
+- [ChatGPT 部署包](hosts/chatgpt/README.md)
