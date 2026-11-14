@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Domain: sales-discovery v0.1.0 Draft candidate, evidence-based need discovery and minimal validation, 10 planned cases; no integration or model run.
 - Domain: sales-conversation v0.2.0 Draft extends relationship value, five themes/seven purposes, opt-in public topic discovery and natural transitions; 12 new SC-002 cases; no auto-contact or live tests.
 - Domain: sales-conversation v0.1.0 Draft candidate, targeted upstream research, four conversation themes, one-goal and hold/stop gates, ten SC-001 planned cases. Frozen MVP unchanged; no behavior claim.
 - Sales Assistant D2: pinned selected materials and MIT licenses from three upstream projects, independent manual-host orchestration instructions, Claude Code pilot guide and frozen assets. No new atomic skill, automated registration, paid API or observed behavior.
