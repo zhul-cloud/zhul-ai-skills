@@ -209,3 +209,6 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是 ZH
 
 ## Business Pilot
 - [BP-001 四平台业务试验](evals/business-pilot-001/README.md) · [试验记录](research/evaluations/business-pilot-001.md)
+
+## Phase 2 — Business Validation (development)
+- [BB-001 业务质量基准](evals/benchmarks/business-001/README.md) · [问题与验证记录](research/evaluations/business-benchmark-001.md)。合成案例已准备，实际独立行为测试尚未执行。
