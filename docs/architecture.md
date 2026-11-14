@@ -20,3 +20,6 @@ skills/core、skills/meta、skills/domain、skills/enterprise；docs 存规范�
 
 ## 生命周期
 采用 [九阶段生命周期](skill-lifecycle.md)；遵守 [开源借鉴规范](open-source-policy.md)。Research Hub 与上游注册表负责证据追溯。注册表维护版本、状态和依赖。平台适配在发布时处理，禁止假定 GitHub 提交自动安装技能。
+
+## Runtime boundary (draft)
+[Runtime protocol](skill-runtime-protocol.md) and [Composition protocol](skill-composition-protocol.md) define host-neutral invocation and bounded sequential cooperation. The reference compiler produces plans only, with explicit draft opt-in. No automatic model execution, installation or permission escalation. Composition registry is separate from skill dependency graph.
