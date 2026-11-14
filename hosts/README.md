@@ -1,17 +1,33 @@
 # Hosts | 平台适配中心
-GitHub 为业务资产唯一可信源；宿主不复制研发逻辑。[ChatGPT](chatgpt/README.md) 为首个适配，Claude/Codex 待规划。
+GitHub 为业务资产唯一可信源。[ChatGPT](chatgpt/README.md) · [Claude Code](claude-code/README.md) · [Codex](codex/README.md)。统一 [导出入口](universal.py)；均为 Draft 手工部署，未实际安装。
 ```mermaid
 flowchart TD
- C["ChatGPT Projects / Plugins"]:::app --> H["Host Adapter · 手工部署包"]:::app
- X["Claude / Codex · Planned"]:::planned -.-> H
- H --> A["Application Invocation"]:::infra
- A --> W["Workflow · 手工交接"]:::workflow
- W --> S["Domain Skills"]:::skill
- S --> O["Output Contract"]:::infra
+ C["ChatGPT<br/>Project"]:::app
+ L["Claude Code<br/>.claude/skills"]:::app
+ D["Codex<br/>.agents/skills"]:::app
+ C --> H
+ L --> H
+ D --> H
+ H["Universal Host Adapter<br/>资产收集 · 布局 · 摘要"]:::app
+ A["Application Invocation / Host-assisted draft"]:::infra
+ H --> A
+ W["Workflow Engine<br/>可选本地人工交接"]:::workflow
+ S["Domain Skills<br/>共享业务指令"]:::skill
+ O["Input / Output Contracts · Profiles"]:::infra
+ A -.-> W
+ A --> S --> O
  classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
  classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
  classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
  classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
- classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
 ```
-图为逻辑关系，非已安装或自动执行。[协议](../docs/host-adapter-protocol.md)。
+实线为导出或逻辑引用，虚线为需匹配 checkout、依赖及授权的本地人工交接，不表示自动执行。
+## Unified export
+```sh
+python3 hosts/universal.py export --host chatgpt --app "客户背调" --out /tmp/zhul-chatgpt --allow-draft
+python3 hosts/universal.py export --host claude-code --app "客户背调" --out /tmp/zhul-claude --allow-draft
+python3 hosts/universal.py export --host codex --app "客户背调" --out /tmp/zhul-codex --allow-draft
+python3 hosts/universal.py verify --bundle /tmp/zhul-codex
+```
+每个输出目录必须是新路径。手工审查并复制；不修改宿主配置、不覆盖已安装目录。摘要检查为本地完整性，不验证作者身份。无自动安装/升级、插件发布、宿主运行或真实业务验收。
+[Host protocol](../docs/host-adapter-protocol.md) · [Cross-platform evaluation](../docs/cross-platform-evaluation.md) · [Tests](tests/README.md)。
