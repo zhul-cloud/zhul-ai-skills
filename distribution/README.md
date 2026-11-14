@@ -1,0 +1,29 @@
+# Distribution Manager | 分发管理中心
+v0.1.0 Draft. [协议](../docs/distribution-protocol.md) · [统一打包](../hosts/README.md) · [测试](tests/README.md).
+```mermaid
+flowchart TD
+ R["GitHub · 可信源码"]:::infra --> P["Universal Host Adapter<br/>Package / Verify"]:::app
+ P --> G["显式确认 / Draft opt-in"]:::gate
+ G --> M["Distribution Manager<br/>Install / Update / Rollback / Status"]:::workflow
+ M --> C["Claude Code<br/>.claude/skills"]:::skill
+ M --> D["Codex<br/>.agents/skills"]:::skill
+ M --> B["Managed Backup<br/>历史包摘要"]:::infra
+ P -.-> H["ChatGPT Project<br/>手工部署"]:::infra
+ classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+ classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
+ classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+ classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
+ classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
+```
+仅可信包、本地项目级目录、单操作者；实线为本地文件流程，虚线为手工部署。先确认真实项目路径，关闭宿主会话，勿将备份目录提交 Git。以下以 Codex 为例（/path/to/project 替换为现有目录）：
+```sh
+python3 hosts/universal.py export --host codex --app "客户背调" --out /tmp/zhul-codex --allow-draft
+python3 hosts/universal.py verify --bundle /tmp/zhul-codex
+python3 distribution/manager.py install --bundle /tmp/zhul-codex --project /path/to/project --confirm --allow-draft
+python3 distribution/manager.py status --host codex --project /path/to/project
+# 新可信包已导出后：
+python3 distribution/manager.py update --bundle /tmp/zhul-codex-new --project /path/to/project --confirm --allow-draft
+# 使用旧 status 返回的 bundle_id：
+python3 distribution/manager.py rollback --host codex --project /path/to/project --bundle-id OLD_BUNDLE_ID --confirm --allow-draft
+```
+Claude Code 使用 claude-code 目标包和 host；ChatGPT 仍走手工 Project 部署。已安装文件校验不等于宿主发现、模型执行成功。未签名、没有正式发布/自动更新/并发控制。禁止覆盖用户自建技能；未知或被修改的目录停止。异常中断时检查备份，不盲目重试。
