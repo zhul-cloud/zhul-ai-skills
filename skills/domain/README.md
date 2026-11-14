@@ -1,5 +1,5 @@
 # Domain Skills | 通用业务能力
-销售方向五项已注册 Draft，其余为规划。
+销售方向六项已注册 Draft，其余为规划。
 ```mermaid
 flowchart TD
  D["Domain Skills"] --> S["销售：初版"]
@@ -11,6 +11,7 @@ flowchart TD
  S --> A["客户解读"]
  S --> E["英文回复"]
  S --> T["主动销售沟通"]
+ S --> X["需求挖掘"]
  S -.-> N["谈判 / 跟进 / 复盘：候选"]
 ```
 ## 客户背调协作
@@ -50,3 +51,5 @@ flowchart TD
 
 ## 主动销售沟通（候选）
 [sales-conversation](sales-conversation/README.md) — 五维话题、七类目的、关系建设、机会发现及下一行动；不承担翻译或多日跟进节奏。可选手工交接客户解读与英文回复，尚未接入销售助手冻结 MVP。
+
+[Sales Discovery](sales-discovery/README.md) — 明确需求、关键缺口及关联机会验证；与销售沟通互补，独立 Draft，未接入冻结 MVP。
