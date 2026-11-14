@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-ROUTES={"direct":None,"diagnose":"socratic-questioning","redesign":"first-principles","diagnose-and-redesign":"thinking-decision"}
+ROUTES={"direct":None,"diagnose":"socratic-questioning","redesign":"first-principles","diagnose-and-redesign":"thinking-decision","verify-claim":"critical-thinking","analyze-system":"systems-thinking","investigate-cause":"root-cause-analysis","choose-option":"decision-making"}
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 def require(ok, message):
