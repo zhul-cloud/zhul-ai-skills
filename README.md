@@ -1,6 +1,19 @@
 # ZHUL AI Skills
 
-不仅仅是一个 Prompt 仓库，而是 ZHUL 的一套可以持续进化的企业 AI 能力基础设施。
+**An Open, Modular and Evolvable Enterprise Intelligence Operating System.**
+
+一个开放、模块化、可持续进化的企业智能能力操作系统。
+
+## Vision · 愿景
+让每一家企业都能够构建、复用、编排、运行和持续进化自己的智能能力。
+
+## Mission · 使命
+将优秀的人类思维方法、专业知识与业务实践，转化为标准化、模块化、可复用、可验证、可持续进化的智能能力。
+
+## Scope · 项目边界
+ZHUL 提供智能能力，不建设 ERP、CRM、OA 或业务主数据系统。外部系统通过标准契约选择性集成；Fouwell 是首个企业实践场景，而非运行依赖。真实业务数据留在授权业务环境，GitHub 只管理工程资产及经授权脱敏或合成的测试案例。开放是项目方向，当前仓库公开及正式发布须另行授权。
+
+[项目愿景](docs/project-vision.md) · [研发路线](docs/roadmap.md)
 
 Build once. Reuse everywhere. Evolve continuously.
 
@@ -27,29 +40,38 @@ Build once. Reuse everywhere. Evolve continuously.
 
 ```mermaid
 flowchart TD
- U["User Layer<br/>用户层"]:::user
- A["Application Layer<br/>业务应用层"]:::app
- W["Workflow Layer<br/>业务流程层"]:::workflow
- S["Skill Layer<br/>Core / Domain / Enterprise"]:::skill
+ U["Users · 企业用户"]:::infra
+ E["External Systems · ERP / CRM / OA<br/>独立项目 · 可选集成"]:::planned
+ A["Application Layer<br/>业务应用"]:::app
+ W["Orchestration<br/>Invocation · Workflow · Runtime · Composition"]:::workflow
+ S["Capability Layer<br/>Core · Domain · Enterprise"]:::skill
+ H["Universal Host Adapter<br/>ChatGPT · Claude Code · Codex · WorkBuddy"]:::app
  U --> A --> W --> S
- subgraph I["Infrastructure · 工程基础设施"]
+ E -.->|标准契约 · 外部集成待实现| A
+ H --- A
+ subgraph I["Infrastructure · 基础设施"]
  direction LR
- I1["Input Center<br/>输入标准化"]:::infra
- I2["Output Center<br/>输出标准化"]:::infra
- I3["Runtime Center<br/>路由与计划"]:::infra
- I4["Registry Center<br/>资产注册"]:::infra
- I5["Evaluation Center<br/>质量评估"]:::infra
- I6["Research Center<br/>研究与进化"]:::infra
+ I1["Input / Output"]:::infra
+ I2["Registry / Distribution"]:::infra
  end
  W --- I
+ subgraph V["Evolution · 横向研发与进化"]
+ direction LR
+ M["Meta Skills"]:::gov
+ R["Research / Evaluation"]:::gov
+ F["Feedback / Regression"]:::gov
+ M --- R --- F
+ end
+ S -.- V
  G["Engineering Governance<br/>九大工程原则 · ADR · Docs as Code · CI"]:::gov
  I --- G
- classDef user fill:#f1f5f9,stroke:#64748b,color:#334155
+ V --- G
  classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
  classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
  classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
  classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
  classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
+ classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
 ```
 
 这是逻辑架构与协作地图，不代表自动宿主执行已经实现。Meta Skills 属于横向研发能力，与业务运行分离；当前应用入口为本地精确名称解析，工作流采用人工交接。
@@ -81,7 +103,7 @@ flowchart TD
 - [技能注册表](registry/skills.json)
 - [苏格拉底式提问](skills/core/socratic-questioning/SKILL.md)
 
-ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技能资产的唯一可信源。技能需在支持的平台按其规则安装；Git 提交不等于安装。
+ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是 ZHUL 工程资产的唯一可信源。技能需在支持的平台按其规则安装；Git 提交不等于安装。
 
 ## Skill Factory (v0.2 development)
 - [生命周期](docs/skill-lifecycle.md)
