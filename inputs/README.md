@@ -3,11 +3,12 @@
 
 ```mermaid
 flowchart TD
- A["文本 / 图片 / 文档 / CRM"] -.-> B["宿主提取：部分待实现"]
+ A["文本 / JSON"] --> B["P0 Adapter：有限提取"]
+ X["图片 / 文档 / CRM"] -.-> B
  B --> C["场景结构化候选输入"]
  C --> N["确定性清洗与校验"]
  N --> R["场景路由计划"]
  R -.-> S["Skill 宿主执行"]
  S -.-> O["输出契约与渲染"]
 ```
-[输入标准](../docs/input-contract-standard.md) · [客户背调](customer-due-diligence/README.md) · [输出中心](../outputs/README.md)。当前只实现单客户结构化 JSON 清洗与路由计划；OCR、自由文本提取器、Excel 批量导入、CRM/API 连接、自动技能执行未实现。
+[输入标准](../docs/input-contract-standard.md) · [客户背调](customer-due-diligence/README.md) · [输出中心](../outputs/README.md)。已新增单客户文本与结构化 JSON P0 适配器，确定性清洗及路由计划。复杂自然语言语义抽取、OCR、Excel、CRM/API 连接和自动技能执行仍未实现。详见 [适配器标准](../docs/input-adapter-standard.md)。
