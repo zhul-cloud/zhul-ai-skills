@@ -34,3 +34,5 @@ python3 evals/native.py report --run /tmp/fp-native --grades /path/to/grades.jso
 python3 evals/lab.py archive --report /tmp/fp-native-report.json --directory /tmp/zhul-benchmarks
 ```
 Run each prompt from tasks.md in a fresh controlled chat; copy the first complete answer into responses-template.json. Change --phase full for 36 tasks. Native provenance is operator-reported, not authenticated. Pilot and full never issue formal pass; report shows descriptive threshold comparison. Native and API regression are not interchangeable. Do not send sensitive source material. For phone-only execution use the fixed pilot packet linked in the README.
+
+For the fixed phone packet use `python3 evals/native.py phone --out /tmp/fp-phone --model YOUR_UI_MODEL --effort YOUR_UI_EFFORT` to generate its matching manifest before importing recorded answers. Record exact UI settings, not assumed backend model. Six native offline tests cover the generator, fixed packet, importer and report.
