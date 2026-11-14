@@ -9,6 +9,7 @@ flowchart TD
  M --> D["Codex<br/>.agents/skills"]:::skill
  M --> B["Managed Backup<br/>历史包摘要"]:::infra
  P -.-> H["ChatGPT Project<br/>手工部署"]:::infra
+ P -.-> T["WorkBuddy<br/>ZIP 手工上传"]:::infra
  classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
  classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
  classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
@@ -26,4 +27,4 @@ python3 distribution/manager.py update --bundle /tmp/zhul-codex-new --project /p
 # 使用旧 status 返回的 bundle_id：
 python3 distribution/manager.py rollback --host codex --project /path/to/project --bundle-id OLD_BUNDLE_ID --confirm --allow-draft
 ```
-Claude Code 使用 claude-code 目标包和 host；ChatGPT 仍走手工 Project 部署。已安装文件校验不等于宿主发现、模型执行成功。未签名、没有正式发布/自动更新/并发控制。禁止覆盖用户自建技能；未知或被修改的目录停止。异常中断时检查备份，不盲目重试。
+Claude Code 使用 claude-code 目标包和 host；ChatGPT 仍走手工 Project 部署；[WorkBuddy](../hosts/workbuddy/README.md) 走 ZIP 上传，manager 不负责其客户端安装或更新。已安装文件校验不等于宿主发现、模型执行成功。未签名、没有正式发布/自动更新/并发控制。禁止覆盖用户自建技能；未知或被修改的目录停止。异常中断时检查备份，不盲目重试。
