@@ -34,6 +34,13 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(result["behavior_gate"],"native-pilot-only")
         self.assertEqual(result["host_trigger"],"not-run")
         self.assertEqual(result["provenance"],"native-user-reported")
+    def test_phone_packet(self):
+        out=self.p/"phone"
+        self.assertEqual(native.phone_packet(out,"UI-model","Medium"),12)
+        m=engine.read(out/"manifest.json")
+        a=engine.read(out/"responses-template.json")
+        self.assertEqual([t["id"] for t in m["tasks"]],[t["id"] for t in a["records"]])
+        self.assertTrue(all(x["model"]=="UI-model" for x in a["records"]))
     def test_reject_reused_session(self):
         packet,a,_=self.make();a["records"][1]["session_id"]=a["records"][0]["session_id"]
         p=self.p/"answers";engine.dump(p,a)
