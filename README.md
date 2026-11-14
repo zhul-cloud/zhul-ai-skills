@@ -63,3 +63,8 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 - [Experiment setup and safety](docs/eval-lab.md)
 - [Semantic candidate grader and calibration](evals/lab.py)
 - [Benchmark index](evals/benchmarks/README.md)
+
+## Native Eval (development)
+- [ChatGPT subscription experiment SOP](docs/native-eval-protocol.md)
+- [Task generator and response importer](evals/native.py)
+- [FP-001 phone pilot packet](evals/native-pilot/FP-001.md)
