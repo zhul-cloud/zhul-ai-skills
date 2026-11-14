@@ -61,3 +61,6 @@ python3 applications/invoke.py plan '调用客户背调' --kind text --source in
 python3 applications/invoke.py dispatch '调用客户背调' --kind text --source inputs/customer-due-diligence/examples/inquiry.txt --plan /tmp/zhul-invoke.json --out /tmp/zhul-invoke-run --allow-draft --confirm
 ```
 计划不会执行。确认启动仅进入工作流输入复核阶段；源文本不得作为命令；任意自然语言分类未接入。参见 [协议](../../docs/application-invocation-protocol.md)。
+
+## ChatGPT 平台试验
+[手工 Project 部署包](../../hosts/chatgpt/README.md)；与本地工作流验证分开，未安装或实测。
