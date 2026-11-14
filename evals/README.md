@@ -1,0 +1,17 @@
+# ZHUL Eval Engine v0.1 (development)
+Local, standard-library Python 3.10+; no external dependency. Research basis: https://developers.openai.com/api/docs/guides/evaluation-best-practices and https://developers.openai.com/api/reference/resources/responses/methods/create (public docs, independent implementation, mutable URLs, not source code copied).
+## Run
+From repository root:
+```sh
+python3 -m unittest discover -s evals/tests -v
+python3 evals/engine.py run --dataset evals/datasets/first-principles.json --out /tmp/zhul-mock --mode mock
+python3 evals/engine.py run --dataset evals/datasets/first-principles.json --out /tmp/zhul-real --mode live --model YOUR_MODEL_ID --max-calls 36 --allow-api
+```
+Live is opt-in, requires OPENAI_API_KEY from environment, separately billed API access; never paste keys into chat or commit. Choose a pinned model revision where available. Only synthetic/redacted data. No tools, history, previous response, or retrieval; same prompt and model across arms, experiment adds reviewed SKILL.md instructions. Each independent request uses store=false (not a guarantee of zero retention). Sequential calls, explicit call cap, max output tokens, no automatic retries. Stop on API error and preserve partial results.
+## Grade
+Open output directory's blind.json (does not include arm/model/digest). A reviewer uninvolved in generation fills a copy of grades-template.json, with reviewer identity and for each criterion pass/fail/not-assessed plus concise evidence. Do not show reviewer manifest.json or runs.jsonl until ratings frozen. Blinding is procedural, not access control. No grader API or semantic auto-judge in v0.1; human labels first, later calibrate model graders.
+```sh
+python3 evals/engine.py report --run /tmp/zhul-real --grades /path/to/grades.json --out /tmp/zhul-report.json
+python3 evals/engine.py regression --previous /path/to/old-report.json --current /tmp/zhul-report.json
+```
+Report validates complete label keys and reasons, separates critical and noncritical, refuses to pass missing/error/mock data. Thresholds are candidate defaults, not owner approval. Regression compares compatible dataset/config/model and rejects critical failure or functional degradation; descriptive not statistical significance. Behavior gate is not overall release gate: independent review, host discovery/trigger, source/legal approval remain separate. Dataset currently development set; independent holdout to be frozen later. Mock is fixture plumbing, never evidence of skill quality. Output folders must be new and kept out of Git; do not commit raw user data. Current real model run not performed.
