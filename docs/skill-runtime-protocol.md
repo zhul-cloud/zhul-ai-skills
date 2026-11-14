@@ -15,3 +15,6 @@ Additional explicit intent routes: analyze-contradictions -> contradiction-analy
 
 ## Scenario input boundary
 Complex business inputs use [Input Contract](input-contract-standard.md). The customer due diligence reference router is separate from the Core planner and only proposes a manual skill plan. No automatic host execution, data access or permission escalation. Caller verifies actual authorized_scope independently; provenance is not verification.
+
+## Workflow MVP boundary
+[Workflow protocol](workflow-engine-protocol.md) is separate from the Core planner: single-scene local manual handoff, state and artifact integrity, not an automatic host executor.
