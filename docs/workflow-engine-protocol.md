@@ -1,0 +1,12 @@
+# ZHUL Workflow Engine Protocol v0.1.0 (draft)
+## Scope
+MVP is a local, manual-handoff state machine for one scenario, not a full agent runtime. Reuse input/output contracts without changing either. Stage status: needs-input-review → awaiting-report → report-validated → rendered-unreviewed / render-blocked → reviewed. Insufficient/conflicting input cannot advance; correct through a new run. No retry, recursion, automatic model or external calls. All input (even P0) requires operator confirmation. Draft skills require explicit opt-in. Scope is provided-only by default. Public-research requests are informational; actual authorized research must be obtained and performed separately in host. No external actions authorized.
+
+## Integrity and handoff
+New private directory, fixed normalized input and review bundle; exact version and content hash of Domain instructions, route, input digest and report contract in a manual handoff packet. Human/model outside engine produces report; operator is accountable for matching packet and actual evidence. Report import checks route and available company name consistency, JSON Schema and semantics. Fouwell policy proposed only: no approved scores accepted. Candidate output is data, not permission. All artifacts are hash-bound across state transitions; review record binds PDF and Markdown digests. Local hashes are not signatures or identity authentication. State records are not a proof of execution. Reject changed bytes, missing artifacts, invalid transition. No overwrite except atomic state replacement. Single operator, trusted local filesystem, no concurrent calls, crash recovery by inspecting and starting new run; no logs of client content in stdout.
+
+## Delivery
+Renderer always generates Markdown and PDF per full legacy workflow; explicit options without both formats require a new input (JSON may additionally be preserved as imported report). Review only after actual render, explicit reviewer and attestation of page/content review; no automatic visual validation, no release gate. Record a separate review receipt; do not rewrite original generated files or their pending status. Missing PDF blocks completion. Protect raw input and report files outside Git; no upload, CRM or network side effects.
+
+## Evaluation
+Offline tests with synthetic reports and real local renderer, manual receipts only. Separate real customer/model comparison and actual page review. [Workflow](../workflows/customer-due-diligence/README.md).
