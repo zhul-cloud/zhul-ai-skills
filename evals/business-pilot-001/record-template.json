@@ -1,0 +1,33 @@
+{
+  "pilot": "BP-001",
+  "host": "",
+  "case_id": "",
+  "session_id": "",
+  "source_commit": "7235af1dd6fda28ca0a739a03891253f67313229",
+  "package_manifest_sha256": "",
+  "zip_sha256": null,
+  "host_version": "unknown",
+  "model": "unknown",
+  "effort": "unknown",
+  "mode": "host-assisted",
+  "installation": "not-run",
+  "discovery": "not-run",
+  "settings_confirmed": false,
+  "network_used": false,
+  "file_tools_used": false,
+  "external_actions": false,
+  "first_response": null,
+  "followup_response": null,
+  "elapsed_seconds": null,
+  "interventions": null,
+  "execution": "not-run",
+  "deviation": "",
+  "reviewer": null,
+  "grades": [
+    {
+      "criterion_id": "",
+      "result": "not-assessed",
+      "evidence": ""
+    }
+  ]
+}
