@@ -31,3 +31,5 @@
 [跨平台评估协议](cross-platform-evaluation.md)
 
 [Distribution Protocol](distribution-protocol.md)
+
+[烛龙销售助手产品与能力架构（设计）](../applications/sales-assistant/product-spec.md) · [工作流设计](../applications/sales-assistant/workflow-spec.md)
