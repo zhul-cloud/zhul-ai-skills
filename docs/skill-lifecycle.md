@@ -17,3 +17,6 @@ Research First；Distill, Not Copy；Evidence Driven。五项工程原则继续�
 
 ## 最小闭环
 Creator → Tester → Reviewer → 负责人审批。失败返回 Creator；重测针对新版本。详见 [评估协议](evaluation-protocol.md)。角色分离不意味着已经配置独立执行器。
+
+## Research Engine
+Researcher → Analyzer → Evaluator → Distiller 按 [研究协议](research-protocol.md) 交接候选、证据、决策与能力设计。内部已有技能满足需求时允许直接复用，记录理由；缺证返回前一阶段，不得绕过合规门槛。
