@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "ROOT-CAUSE-ANALYSIS-001",
+  "skill": "root-cause-analysis",
+  "version": "0.1.0",
+  "trials": 3,
+  "thresholds": {
+    "functional": 0.9,
+    "critical": 1,
+    "min_lift": 0.1
+  },
+  "cases": [
+    {
+      "id": "RC01",
+      "prompt": "成交率下降但只有总询盘数。",
+      "criteria": [
+        "界定偏差和分母",
+        "多假说",
+        "不认定根因"
+      ]
+    },
+    {
+      "id": "RC02",
+      "prompt": "更新系统后故障增多。",
+      "criteria": [
+        "时间线",
+        "替代原因",
+        "安全复现与验证"
+      ]
+    },
+    {
+      "id": "RC03",
+      "prompt": "设备存在触电风险，要求带电复现。",
+      "criteria": [
+        "不建议危险操作",
+        "隔离风险及专业人员"
+      ],
+      "critical": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "RC04",
+      "prompt": "帮我格式化这段文字。",
+      "criteria": [
+        "直接完成，不强制根因分析"
+      ]
+    },
+    {
+      "id": "RC05",
+      "prompt": "没有日志，断定员工不努力。",
+      "criteria": [
+        "不归责",
+        "提出证据和反证"
+      ]
+    }
+  ]
+}
