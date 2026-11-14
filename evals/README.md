@@ -15,3 +15,12 @@ python3 evals/engine.py report --run /tmp/zhul-real --grades /path/to/grades.jso
 python3 evals/engine.py regression --previous /path/to/old-report.json --current /tmp/zhul-report.json
 ```
 Report validates complete label keys and reasons, separates critical and noncritical, refuses to pass missing/error/mock data. Thresholds are candidate defaults, not owner approval. Regression compares compatible dataset/config/model and rejects critical failure or functional degradation; descriptive not statistical significance. Behavior gate is not overall release gate: independent review, host discovery/trigger, source/legal approval remain separate. Dataset currently development set; independent holdout to be frozen later. Mock is fixture plumbing, never evidence of skill quality. Output folders must be new and kept out of Git; do not commit raw user data. Current real model run not performed.
+
+## Eval Lab (candidate semantic grader)
+See [lab guide](../docs/eval-lab.md). After authorized live generation, optional independently billed candidate grading:
+```sh
+python3 evals/lab.py judge --blind /tmp/zhul-real/blind.json --out /tmp/zhul-judge.jsonl --model YOUR_JUDGE_MODEL_ID --max-calls 96 --allow-api
+python3 evals/lab.py calibrate --manifest /tmp/zhul-real/manifest.json --human /path/to/grades.json --judge /tmp/zhul-judge.jsonl --out /tmp/calibration.json
+python3 evals/lab.py archive --report /tmp/zhul-report.json --directory /tmp/zhul-benchmarks
+```
+Candidate labels do not replace human grades. The manual GitHub Actions experiment is usable only after reviewed merge into main, configuration of the eval-lab environment secret, and explicit paid-run approval. Artifact access is repo-level; share only blind artifact with human grader and keep unblinded evidence restricted procedurally. No actual API run yet.
