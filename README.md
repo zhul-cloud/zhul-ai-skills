@@ -119,3 +119,8 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 - [Customer research](skills/domain/customer-research/SKILL.md)
 - [Customer qualification](skills/domain/customer-qualification/SKILL.md)
 - [Proposed Fouwell profile](profiles/enterprise/fouwell/customer-research-v0.1.json)
+
+## Output Contracts (draft)
+- [输出中心](outputs/README.md)
+- [输出契约标准](docs/output-contract-standard.md)
+- [客户背调报告](outputs/customer-due-diligence/README.md)
