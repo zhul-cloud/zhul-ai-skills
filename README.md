@@ -226,3 +226,5 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是 ZH
 销售沟通 v0.2.0：[双轴沟通模型](skills/domain/sales-conversation/references/conversation-model.md) · [关系场景回归](skills/domain/sales-conversation/tests/relationship-cases.md)。
 
 [烛龙需求挖掘 · Draft](skills/domain/sales-discovery/README.md) · [专项调研](research/analyses/sales-discovery-001.md)。
+
+[Human Communication Standard v1.0](docs/human-communication-standard.md) · [HCQC-001](evals/human-communication-001/README.md) — 共享真人化沟通质量规范，候选验收未执行。
