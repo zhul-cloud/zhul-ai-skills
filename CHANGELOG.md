@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Runtime & Composition v1.0 draft protocols, deterministic Core plan compiler, versioned thinking-decision registry, 9 offline tests, and synthetic CP-001 walkthrough; host execution and paired composition evaluation pending.
 - Native Eval: 12/36-task generator, validated import, blind labels, shared descriptive report and segregated archive; 6 offline tests including fixed phone packet; actual ChatGPT runs pending.
 - Eval Lab v0.1: optional model candidate grader, human-label calibration, benchmark summary archive, 8 offline tests and manual main-only paid-run workflow; real experiments and calibration pending.
 - Eval Engine v0.1：独立 Responses API 请求适配、显式调用上限、FP-001 结构化数据集、盲评人工评分、汇总与回归门禁、离线测试及 CI；真实模型测试及宿主验证未执行。
