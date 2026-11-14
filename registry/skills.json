@@ -93,6 +93,19 @@
       "path": "skills/meta/skill-evolver/SKILL.md",
       "status": "draft",
       "dependencies": []
+    },
+    {
+      "name": "first-principles",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/first-principles/SKILL.md",
+      "status": "draft",
+      "dependencies": [],
+      "sources": [
+        "fp-awesome-skills",
+        "fp-danyuchn",
+        "fp-ravenlionx"
+      ]
     }
   ]
 }
