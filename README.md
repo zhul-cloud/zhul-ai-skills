@@ -27,6 +27,7 @@ Build once. Reuse everywhere. Evolve continuously.
 
 | 模块 | 阅读入口 |
 |---|---|
+| Inputs | [输入中心](inputs/README.md) |
 | Skills | [能力地图](skills/README.md) |
 | Docs | [技术规范](docs/README.md) |
 | Research | [研究证据](research/README.md) |
@@ -124,3 +125,7 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 - [输出中心](outputs/README.md)
 - [输出契约标准](docs/output-contract-standard.md)
 - [客户背调报告](outputs/customer-due-diligence/README.md)
+
+## Input Contracts (draft)
+- [输入契约标准](docs/input-contract-standard.md)
+- [客户背调输入契约及路由](inputs/customer-due-diligence/README.md)
