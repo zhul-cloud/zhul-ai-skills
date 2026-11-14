@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- WorkBuddy fourth host: shared export, candidate ZIP pack/verify, six offline tests, four-host evaluation scope and ADR-0009; manual upload, client import not tested.
 - Distribution Manager v0.1 draft: confirmed project-local native installation/update/rollback/status, verified snapshots, 13 offline tests and ADR-0008; ChatGPT manual, no host execution or formal release.
 - Universal Host Adapter v1.0 draft: shared asset collection across ChatGPT Project, Claude Code and Codex native skill exports; integrity verifier, cross-platform evaluation protocol, nine offline tests and ADR-0007. Manual installation only; host behavior and business acceptance not run.
 - ChatGPT host adapter draft: manual Project export, 10 reference assets and instructions with SHA256 manifest, six offline tests; Plugin Creator future path, no host installation or test.
