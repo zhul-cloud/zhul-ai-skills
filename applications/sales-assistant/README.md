@@ -1,5 +1,5 @@
 # 烛龙销售助手 | ZHUL Sales Assistant
-ID: sales-assistant. 产品设计 v1.0；拟议应用实现 v0.1.0 Draft，design-only / not registered / not runnable。定位：让不懂英文、缺乏销售经验的业务员能理解客户、主动创造沟通价值、推进商机，而非代替人自主成交。
+ID: sales-assistant. 产品设计 v1.0；手工试用指令 v0.1.0 Draft，manual-pilot Draft / not registered / host execution not-run。定位：让不懂英文、缺乏销售经验的业务员能理解客户、主动创造沟通价值、推进商机，而非代替人自主成交。
 [产品规格](product-spec.md) · [协作工作流](workflow-spec.md) · [业务验收](../../evals/sales-assistant-001/README.md)
 ## 应用架构
 ```mermaid
@@ -41,4 +41,7 @@ flowchart TD
  classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
  classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
 ```
-不强制串联；直接英文表达保持原意。先做可手工验证的多轮 MVP，待独立测试再注册、分发。销售助手不替代背调、不自动发送或更新CRM，不写业务数据库。真实客户信息仅在授权业务环境处理。
+不强制串联；直接英文表达保持原意。已有手工宿主 MVP 指令，待独立测试再注册、分发。销售助手不替代背调、不自动发送或更新CRM，不写业务数据库。真实客户信息仅在授权业务环境处理。
+
+## MVP 试用
+[应用执行指令](mvp-instructions.md) · [Claude Code 手工试用](manual-pilot.md) · [冻结资源](frozen-assets.json) · [开源调研](../../research/analyses/sales-assistant-001.md)。不是自动调用、正式安装或真实测试结果。
