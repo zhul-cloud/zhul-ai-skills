@@ -1,0 +1,34 @@
+{
+  "application": "sales-assistant",
+  "version": "0.1.0",
+  "status": "draft-manual-pilot",
+  "source_commit": "a48dfa9df01ddaa24ec674e91288289f8f080af5",
+  "hash_type": "git-blob-sha1",
+  "host_execution": "not-run",
+  "assets": [
+    {
+      "path": "applications/sales-assistant/mvp-instructions.md",
+      "blob": "c536658c359ec9a37688a317d3f237d39d231db9"
+    },
+    {
+      "path": "skills/domain/customer-message-analysis/SKILL.md",
+      "blob": "23cfff940a1346be63fe70df00f25f90150d7b3e"
+    },
+    {
+      "path": "skills/domain/business-english-reply/SKILL.md",
+      "blob": "e18e77fd5020637123b8d51562c9307eb7692c7b"
+    },
+    {
+      "path": "evals/sales-assistant-001/cases.json",
+      "blob": "b2f7183e8723dcb8fdf57063a701f3159b046d6a"
+    },
+    {
+      "path": "applications/sales-assistant/product-spec.md",
+      "blob": "e02a7eaa349491b5e9b951268463657563ef8e51"
+    },
+    {
+      "path": "applications/sales-assistant/workflow-spec.md",
+      "blob": "c54b58b0df04c264d7084d9e4d4a666f9c9c1301"
+    }
+  ]
+}
