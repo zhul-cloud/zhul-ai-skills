@@ -25,3 +25,4 @@ jobs:
       - run: python3 -m unittest discover -s applications/tests -v
       - run: python3 -m unittest discover -s hosts/chatgpt/tests -v
       - run: python3 -m unittest discover -s hosts/tests -v
+      - run: python3 -m unittest discover -s distribution/tests -v
