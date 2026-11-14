@@ -48,6 +48,30 @@
       "license": "MIT reported; full text and revision not verified",
       "strategy": "Distill",
       "status": "preliminary"
+    },
+    {
+      "id": "agentic-sales-skills",
+      "url": "https://github.com/Autter-dev/agentic-sales-skills/tree/ed5191cb340be3100c9c7f33ed54584eea1f7823",
+      "revision": "ed5191cb340be3100c9c7f33ed54584eea1f7823",
+      "license": "MIT (LICENSE read; distribution audit pending)",
+      "strategy": "Distill",
+      "status": "preliminary"
+    },
+    {
+      "id": "open-sales-assistant",
+      "url": "https://github.com/zhougeek-bot/open-sales-assistant/tree/50d217539d132c5fa25352ad2423b2ab86c5c931",
+      "revision": "50d217539d132c5fa25352ad2423b2ab86c5c931",
+      "license": "MIT (LICENSE read; distribution audit pending)",
+      "strategy": "Distill",
+      "status": "preliminary"
+    },
+    {
+      "id": "ai-sales-roleplay-coach",
+      "url": "https://github.com/zchstime/ai-sales-roleplay-coach/tree/76a4ab119b4fa54560a9d9af78e399a5da9f3053",
+      "revision": "76a4ab119b4fa54560a9d9af78e399a5da9f3053",
+      "license": "MIT (LICENSE read; distribution audit pending)",
+      "strategy": "Distill",
+      "status": "preliminary"
     }
   ]
 }
