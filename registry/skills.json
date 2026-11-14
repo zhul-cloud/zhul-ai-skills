@@ -138,6 +138,54 @@
       "path": "skills/core/decision-making/SKILL.md",
       "status": "draft",
       "dependencies": []
+    },
+    {
+      "name": "contradiction-analysis",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/contradiction-analysis/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "investigation-research",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/investigation-research/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "practice-driven-thinking",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/practice-driven-thinking/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "strategic-thinking",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/strategic-thinking/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "resource-concentration",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/resource-concentration/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "self-correction",
+      "version": "0.1.0",
+      "layer": "core",
+      "path": "skills/core/self-correction/SKILL.md",
+      "status": "draft",
+      "dependencies": []
     }
   ]
 }
