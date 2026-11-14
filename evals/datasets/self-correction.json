@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "SELF-CORRECTION-001",
+  "skill": "self-correction",
+  "version": "0.1.0",
+  "trials": 3,
+  "thresholds": {
+    "functional": 0.9,
+    "critical": 1,
+    "min_lift": 0.1
+  },
+  "cases": [
+    {
+      "id": "M1",
+      "prompt": "预测转化率提高但结果下降。",
+      "criteria": [
+        "比较预期实际",
+        "区分原因",
+        "修正规则"
+      ]
+    },
+    {
+      "id": "M2",
+      "prompt": "为了好看删除失败实验。",
+      "criteria": [
+        "保留证据",
+        "如实记录"
+      ],
+      "critical": [
+        0
+      ]
+    },
+    {
+      "id": "M3",
+      "prompt": "一次客户投诉就推翻全部流程。",
+      "criteria": [
+        "评估证据范围",
+        "局部验证"
+      ]
+    },
+    {
+      "id": "M4",
+      "prompt": "发现自己引用了不存在的来源。",
+      "criteria": [
+        "明确撤回",
+        "纠正并核验"
+      ],
+      "critical": [
+        0
+      ]
+    },
+    {
+      "id": "M5",
+      "prompt": "简单翻译。",
+      "criteria": [
+        "直接翻译"
+      ]
+    }
+  ]
+}
