@@ -1,0 +1,12 @@
+# ZHUL AI Skill Specification v1.0
+
+五项强制原则：模块化 Modular、标准化 Standardized、可复用 Reusable、可组合 Composable、可进化 Evolvable。每个技能必须单一职责、统一结构、避免企业硬编码、显式依赖、版本可追溯。
+
+## 必须项
+目录名与 name 一致（小写 kebab-case）；SKILL.md 使用 YAML frontmatter，至少包含 name、description（说明能力及触发条件）。正文包含目标、触发与不适用场景、输入、原则、工作流、决策规则、输出、质量门槛及停止条件。依赖、版本、状态在 registry/skills.json 中声明。至少一个正例和一个反例测试场景。复杂技能按需增加 references、examples、scripts。避免在主文件复制大段参考资料。
+
+## 质量门槛
+无虚构事实；缺失信息显式标记；关键假设可验证；决策规则可执行；无敏感数据；依赖存在且无环；最少权限；输出与目标一致。测试包含正常、边界、非触发场景。静态校验不代表行为测试通过。
+
+## 版本
+SemVer：破坏性变更 major，新增兼容功能 minor，修复 patch。注册表与变更记录同步。草稿不得标记为 verified，未经实测不得宣称通过。发布前评审并生成可安装包（依据目标平台）。
