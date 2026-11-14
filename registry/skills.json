@@ -45,6 +45,38 @@
         "anthropic-skill-creator",
         "superpowers-writing-skills"
       ]
+    },
+    {
+      "name": "repo-researcher",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/repo-researcher/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "repo-analyzer",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/repo-analyzer/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "repo-evaluator",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/repo-evaluator/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "skill-distiller",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/skill-distiller/SKILL.md",
+      "status": "draft",
+      "dependencies": []
     }
   ]
 }
