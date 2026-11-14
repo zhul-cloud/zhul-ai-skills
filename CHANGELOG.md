@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Universal Host Adapter v1.0 draft: shared asset collection across ChatGPT Project, Claude Code and Codex native skill exports; integrity verifier, cross-platform evaluation protocol, nine offline tests and ADR-0007. Manual installation only; host behavior and business acceptance not run.
 - ChatGPT host adapter draft: manual Project export, 10 reference assets and instructions with SHA256 manifest, six offline tests; Plugin Creator future path, no host installation or test.
 - Application Invocation Protocol v0.1 draft: eligible discovery, explicit command syntax, hash-bound plan and confirmation-based local dispatch, ADR-0006 and 13 offline tests; free-language host classification and business acceptance pending.
 - Documentation: color-coded Mermaid global, application-layer and customer due diligence collaboration maps; standardized application README diagrams and explicit implementation boundaries.
