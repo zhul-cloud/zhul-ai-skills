@@ -11,3 +11,6 @@ Company-only: modules 1–2, skip inquiry conclusions. Inquiry-only: module 3, i
 
 ## Output contract v1.0.0 (draft)
 Manual handoff uses [report contract](../outputs/customer-due-diligence/README.md); preserve legacy sections and explicit skip markers. Reference assembly from validated JSON and PDF rendering are available as a draft CLI; no automatic assembly from raw skill outputs or host integration yet. No real customer execution. Contract validates data assertions, not external facts.
+
+## Input contract v1.0.0 (draft)
+Use [customer due diligence input](../inputs/customer-due-diligence/README.md) before manual skill handoff. The reference CLI validates normalized candidate JSON and produces advisory full/company_only/inquiry_only or needs-input routing; no automatic host invocation, semantic extraction or research authorization. Output contract route must match the actual authorized execution path; never convert a plan into proof of execution.
