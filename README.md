@@ -68,3 +68,10 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 - [ChatGPT subscription experiment SOP](docs/native-eval-protocol.md)
 - [Task generator and response importer](evals/native.py)
 - [FP-001 phone pilot packet](evals/native-pilot/FP-001.md)
+
+## Skill Runtime & Composition (draft)
+- [Runtime protocol](docs/skill-runtime-protocol.md)
+- [Composition protocol](docs/skill-composition-protocol.md)
+- [Reference planner](runtime/README.md)
+- [Composition registry](registry/compositions.json)
+- [CP-001 walkthrough](research/evaluations/composition-pilot-001.md)
