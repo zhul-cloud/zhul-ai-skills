@@ -2,6 +2,7 @@
 本目录是正式规范入口；能力地图见 [Skills](../skills/README.md)，版本状态以注册表为准。
 | 模块 | 文档 |
 |---|---|
+| 顶层工程治理 | [九大工程原则](engineering-principles.md) · [文档规范](documentation-standard.md) · [架构决策 ADR](adr/README.md) |
 | 架构与开发 | [总体架构](architecture.md) · [技能规范](skill-specification.md) · [开发指南](development-guide.md) |
 | 研发治理 | [生命周期](skill-lifecycle.md) · [开源治理](open-source-policy.md) · [研究协议](research-protocol.md) |
 | 质量与发布 | [评估协议](evaluation-protocol.md) · [Eval Lab](eval-lab.md) · [Native Eval](native-eval-protocol.md) · [发布协议](release-protocol.md) |
