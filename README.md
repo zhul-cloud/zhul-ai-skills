@@ -58,3 +58,8 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 - [Runner, blind rubric and regression instructions](evals/README.md)
 - [FP-001 dataset](evals/datasets/first-principles.json)
 - [Offline engine tests](evals/tests/test_engine.py)
+
+## Eval Lab (development)
+- [Experiment setup and safety](docs/eval-lab.md)
+- [Semantic candidate grader and calibration](evals/lab.py)
+- [Benchmark index](evals/benchmarks/README.md)
