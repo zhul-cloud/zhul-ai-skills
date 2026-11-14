@@ -26,3 +26,5 @@ BB-001 实际执行暂缓至本地 Claude Code 部署；不改动已冻结应用
 负责人授权启动 [烛龙销售助手](../applications/sales-assistant/README.md) 产品架构 v1.0（拟议实现 v0.1.0 Draft）；[SA-001](../evals/sales-assistant-001/README.md) 14 个合成案例、商业价值试点方案已设计，均未实测。先复用两个沟通技能实现手工宿主 MVP，再按证据决定新增原子技能和注册/分发。BB-001/BP-001 客户背调验收仍待本地执行，不改原基线。
 
 D2：[Sales Assistant 手工 MVP](../applications/sales-assistant/manual-pilot.md) 已编写，三项开源来源固定并独立蒸馏；未注册，无新原子技能、模型/API 运行或安装证据。下一步 SA-001 探索试验后依据缺陷确定 D3。
+
+D3 并行候选：[sales-conversation](../skills/domain/sales-conversation/README.md) v0.1.0 Draft 已独立设计，SC-001 十案尚未执行；不视为实测必要性或已接入 MVP。后续仅在对照证据支持时集成。
