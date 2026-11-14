@@ -11,7 +11,7 @@
     },
     {
       "name": "skill-creator",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "layer": "meta",
       "path": "skills/meta/skill-creator/SKILL.md",
       "status": "draft",
@@ -20,6 +20,30 @@
         "anthropic-skill-creator",
         "superpowers-writing-skills",
         "agent-skills-spec"
+      ]
+    },
+    {
+      "name": "skill-tester",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/skill-tester/SKILL.md",
+      "status": "draft",
+      "dependencies": [],
+      "sources": [
+        "anthropic-skill-creator",
+        "superpowers-writing-skills"
+      ]
+    },
+    {
+      "name": "skill-reviewer",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/skill-reviewer/SKILL.md",
+      "status": "draft",
+      "dependencies": [],
+      "sources": [
+        "anthropic-skill-creator",
+        "superpowers-writing-skills"
       ]
     }
   ]
