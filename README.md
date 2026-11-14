@@ -216,5 +216,7 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是 ZH
 ### Customer Communication Skills (draft)
 - [烛龙客户解读](skills/domain/customer-message-analysis/README.md) · [烛龙英文回复](skills/domain/business-english-reply/README.md) · [迁移记录](research/analyses/customer-communication-001.md)。独立技能，非新增注册应用，宿主行为待验收。
 
-### Sales Assistant (design)
-- [烛龙销售助手](applications/sales-assistant/README.md) · [产品与能力架构](applications/sales-assistant/product-spec.md) · [SA-001 验收](evals/sales-assistant-001/README.md)。已立项设计，未注册或运行。
+### Sales Assistant (manual pilot Draft)
+- [烛龙销售助手](applications/sales-assistant/README.md) · [产品与能力架构](applications/sales-assistant/product-spec.md) · [SA-001 验收](evals/sales-assistant-001/README.md)。已立项，手工 MVP 指令已编写，未注册或实测。
+
+[手工试用](applications/sales-assistant/manual-pilot.md) · [开源调研](research/analyses/sales-assistant-001.md)。
