@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Domain: independently distilled customer-message-analysis and business-english-reply v0.1.0 Draft; 16 synthetic planned behavior cases, pinned legacy research and naming; optional manual handoff, no new application registration or host validation.
 - Phase 2 policy design: proposed Fouwell customer scoring v0.2 evidence anchors, approval/risk/route gates, calibration and 13 synthetic acceptance scenarios; no active profile, validator, skill or host package changes. Baseline sessions deferred to local Claude Code.
 - BB-001 baseline: exact manual task packet and session/criterion recording template; independent execution remains not-run.
 - Phase 2: BB-001 ten synthetic business cases, common and scenario-specific quality criteria, frozen baseline and defect observations; independent business evaluation not-run. No real customer data or skill changes.
