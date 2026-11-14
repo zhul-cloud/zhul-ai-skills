@@ -15,3 +15,5 @@
 [输入契约标准](input-contract-standard.md) · [输入中心](../inputs/README.md)
 
 [Input Adapter P0](input-adapter-standard.md)
+
+[Semantic Input Adapter](semantic-input-adapter.md)
