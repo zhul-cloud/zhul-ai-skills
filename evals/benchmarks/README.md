@@ -1,0 +1,2 @@
+# Benchmark index
+No real benchmark results yet. Archive complete live reports locally via lab.py archive; review summaries for confidentiality and provenance before committing. Keep raw prompts, outputs, labels and credentials outside Git. Summaries are not signed attestations. Do not present fixture data as measurements. Compare only compatible datasets, model revisions, and configuration. There is no first real report until API execution and human review have occurred.
