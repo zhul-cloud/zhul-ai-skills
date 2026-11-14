@@ -129,3 +129,8 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 ## Input Contracts (draft)
 - [输入契约标准](docs/input-contract-standard.md)
 - [客户背调输入契约及路由](inputs/customer-due-diligence/README.md)
+
+## Workflow Engine (draft)
+- [业务工作流中心](workflows/README.md)
+- [客户背调工作流 MVP](workflows/customer-due-diligence/README.md)
+- [工作流协议](docs/workflow-engine-protocol.md)
