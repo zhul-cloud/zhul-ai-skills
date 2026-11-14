@@ -2,3 +2,5 @@
 记录候选来源、版本/许可、证据、适用边界、采用策略和不足。历史研究不等同开源许可。已知记录：[Skill Factory](skill-factory-initial.md)、[First Principles](first-principles-001.md)、[Thinking Pack](thinking-pack-001.md)、[Mao Methodology](mao-methodology-001.md)、[Customer Research 旧库迁移](customer-research-001.md)。未完成的来源核验必须明示。
 
 [Customer Communication 001](customer-communication-001.md) — 两项旧版沟通技能的固定来源、命名及独立蒸馏。
+
+[Sales Assistant Research 001](sales-assistant-001.md) — 三个固定开源项目选定材料、许可及独立蒸馏；不引入代码。
