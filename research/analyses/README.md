@@ -6,3 +6,5 @@
 [Sales Assistant Research 001](sales-assistant-001.md) — 三个固定开源项目选定材料、许可及独立蒸馏；不引入代码。
 
 [Sales Conversation Research 001](sales-conversation-001.md) — 定向开源全文研究及候选拆分决策。
+
+[Sales Conversation 002](sales-conversation-002.md) — 用户驱动的关系价值与主动机会发现升级。
