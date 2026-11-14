@@ -1,0 +1,5 @@
+# ADR | 架构决策记录
+按编号保存重大决策，保留历史。参见 [文档规范](../documentation-standard.md)、[模板](../../templates/adr-template.md)。
+| ADR | 状态 |
+|---|---|
+| [0001 九大工程原则与 Docs as Code](0001-nine-engineering-principles.md) | Accepted（开发分支，待 PR 合并） |
