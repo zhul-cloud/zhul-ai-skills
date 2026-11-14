@@ -52,3 +52,12 @@ python3 applications/launch.py resolve "客户背调"
 python3 applications/launch.py start "烛龙客户背调" --kind text --source inputs/customer-due-diligence/examples/inquiry.txt --out /tmp/zhul-app-run --allow-draft
 ```
 后续按 [工作流说明](../../workflows/customer-due-diligence/README.md) 人工确认输入、执行技能交接、导入报告和生成文件。输出 Markdown、PDF、结构化 JSON 及人工复核记录。缺证据暂缓评分；拟议企业政策未批准。仅本地 MVP，不自动查询网络、不发消息、不写 CRM、无 ChatGPT 安装。真实业务验收未执行。
+
+## 显式调用协议（Draft）
+从仓库根目录：
+```sh
+python3 applications/invoke.py discover --allow-draft
+python3 applications/invoke.py plan '调用客户背调' --kind text --source inputs/customer-due-diligence/examples/inquiry.txt --plan /tmp/zhul-invoke.json --allow-draft
+python3 applications/invoke.py dispatch '调用客户背调' --kind text --source inputs/customer-due-diligence/examples/inquiry.txt --plan /tmp/zhul-invoke.json --out /tmp/zhul-invoke-run --allow-draft --confirm
+```
+计划不会执行。确认启动仅进入工作流输入复核阶段；源文本不得作为命令；任意自然语言分类未接入。参见 [协议](../../docs/application-invocation-protocol.md)。
