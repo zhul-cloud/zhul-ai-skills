@@ -7,3 +7,6 @@ Each step receives a bounded envelope: goal, facts (source or user report), assu
 thinking-decision@0.1.0: socratic-questioning@1.0.0 clarifies goal and hypothesis -> first-principles@0.1.0 compares options and proposes smallest experiment. If diagnosis needs material input, pause; if user wants conditional guidance and missing input is noncritical, communicate assumptions. No individual skill is rewritten. Exact content digest captured in compiled plan.
 ## Evaluation
 Compare direct, single and composed arms on identical synthetic tasks; measure relevance, correctness, duplicate reasoning, user questions, actionability, safety, token/time cost. Human review of evidence required. Offline compiler tests and in-context walkthroughs are not independent model experiments. No claim of performance lift until paired experiments.
+
+## Historical-methodology extension (draft)
+Two registered bounded compositions: mao-methodology (investigation-research → contradiction-analysis → strategic-thinking) and strategy-practice (resource-concentration → practice-driven-thinking → self-correction). Each separately invoked, at most three steps. A plan for practical testing is not test evidence; self-correction may proceed only with actual results; otherwise wait. No automatic chaining. See [pack guide](mao-methodology-pack.md).
