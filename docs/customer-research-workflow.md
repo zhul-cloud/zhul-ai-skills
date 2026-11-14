@@ -14,3 +14,6 @@ Manual handoff uses [report contract](../outputs/customer-due-diligence/README.m
 
 ## Input contract v1.0.0 (draft)
 Use [customer due diligence input](../inputs/customer-due-diligence/README.md) before manual skill handoff. The reference CLI validates normalized candidate JSON and produces advisory full/company_only/inquiry_only or needs-input routing; no automatic host invocation, semantic extraction or research authorization. Output contract route must match the actual authorized execution path; never convert a plan into proof of execution.
+
+## P0 intake adapter (draft)
+[Text/JSON adapter](../inputs/customer-due-diligence/README.md) accepts explicit text patterns or mapped JSON and stores a candidate plus review manifest. Needs-review blocks the advisory skill plan; manual confirmation is required. This is not automatic semantic extraction or host execution.
