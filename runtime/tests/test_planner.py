@@ -29,6 +29,17 @@ class PlannerTests(unittest.TestCase):
         for intent,name in (("verify-claim","critical-thinking"),("analyze-system","systems-thinking"),("investigate-cause","root-cause-analysis"),("choose-option","decision-making")):
             self.assertEqual(planner.compile_plan(intent,True,self.root)["steps"][0]["skill"],name)
             with self.assertRaises(ValueError):planner.compile_plan(intent,root=self.root)
+    def test_mao_atomic_routes(self):
+        for intent, name in [["analyze-contradictions","contradiction-analysis"],["gather-evidence","investigation-research"],["test-in-practice","practice-driven-thinking"],["plan-strategy","strategic-thinking"],["focus-resources","resource-concentration"],["correct-judgment","self-correction"]]:
+            self.assertEqual(planner.compile_plan(intent,True,self.root)["steps"][0]["skill"],name)
+            with self.assertRaises(ValueError):planner.compile_plan(intent,root=self.root)
+    def test_mao_compositions(self):
+        for intent, expected in [("plan-from-investigation",["investigation-research","contradiction-analysis","strategic-thinking"]),("implement-and-review",["resource-concentration","practice-driven-thinking","self-correction"])]:
+            plan=planner.compile_plan(intent,True,self.root)
+            self.assertEqual([s["skill"] for s in plan["steps"]],expected)
+            self.assertEqual(plan["execution"],"not-run")
+            self.assertLessEqual(len(plan["steps"]),3)
+            with self.assertRaises(ValueError):planner.compile_plan(intent,root=self.root)
     def test_composition_order(self):
         a=planner.compile_plan("diagnose-and-redesign",True,self.root)
         self.assertEqual([x["skill"] for x in a["steps"]],["socratic-questioning","first-principles"])
