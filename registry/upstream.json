@@ -24,6 +24,30 @@
       "license": "not reviewed",
       "strategy": "Adopt format only",
       "status": "preliminary"
+    },
+    {
+      "id": "fp-awesome-skills",
+      "url": "https://github.com/awesome-skills/first-principles-skill/blob/main/SKILL.md",
+      "revision": null,
+      "license": "MIT reported; full text and revision not verified",
+      "strategy": "Distill",
+      "status": "preliminary"
+    },
+    {
+      "id": "fp-danyuchn",
+      "url": "https://github.com/danyuchn/first-principles-skill",
+      "revision": null,
+      "license": "MIT reported; full text and revision not verified",
+      "strategy": "Distill",
+      "status": "preliminary"
+    },
+    {
+      "id": "fp-ravenlionx",
+      "url": "https://github.com/RavenlionX/first-principles-thinking",
+      "revision": null,
+      "license": "MIT reported; full text and revision not verified",
+      "strategy": "Distill",
+      "status": "preliminary"
     }
   ]
 }
