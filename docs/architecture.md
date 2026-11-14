@@ -1,4 +1,4 @@
-# ZHUL AI Skills Architecture v1.0
+# ZHUL AI Skills Architecture v1.1
 
 ## 定位
 ZHUL 是独立产品系列；GitHub 为唯一可信源，运行平台为消费端。Fouwell 是首个企业实例。
@@ -13,10 +13,10 @@ ZHUL 是独立产品系列；GitHub 为唯一可信源，运行平台为消费�
 | Evolvable 可进化 | SemVer、测试、变更记录、可回滚 | 变更可追溯 |
 
 ## 分层
-Core：思维、分析、决策；Domain：销售、采购、运营、管理；Enterprise：企业参数、政策、SOP。依赖方向 Enterprise → Domain → Core；同层依赖须无环。企业敏感数据不得进入通用层。
+Core：思维、分析、决策；Domain：销售、采购、运营、管理；Enterprise：企业参数、政策、SOP。Meta：技能研发、评估与维护，作为横向研发层，仅依赖 Core/Meta，不承载业务运行逻辑。Domain 可依赖 Core；Enterprise 可依赖 Domain/Core；运行时业务层不得依赖 Meta。同层依赖须无环。企业敏感数据不得进入通用层。
 
 ## 目录
-skills/core、skills/domain、skills/enterprise；docs 存规范；registry 存索引；templates 存模板；scripts 与 tests 存验证；.github/workflows 存 CI。空目录按需创建。
+skills/core、skills/meta、skills/domain、skills/enterprise；docs 存规范；registry 存索引；templates 存模板；scripts 与 tests 存验证；.github/workflows 存 CI。空目录按需创建。
 
 ## 生命周期
-需求→蒸馏→开发→测试→评审→发布→反馈。注册表维护版本、状态和依赖。平台适配在发布时处理，禁止假定 GitHub 提交自动安装技能。
+采用 [九阶段生命周期](skill-lifecycle.md)；遵守 [开源借鉴规范](open-source-policy.md)。Research Hub 与上游注册表负责证据追溯。注册表维护版本、状态和依赖。平台适配在发布时处理，禁止假定 GitHub 提交自动安装技能。
