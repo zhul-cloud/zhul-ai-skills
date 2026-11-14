@@ -53,3 +53,8 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是技
 - [Distillation](research/distillations/first-principles-001.md)
 - [Test plan](skills/core/first-principles/tests/cases.md)
 - [Gate record](research/evaluations/first-principles-001.md)
+
+## Eval Engine (development)
+- [Runner, blind rubric and regression instructions](evals/README.md)
+- [FP-001 dataset](evals/datasets/first-principles.json)
+- [Offline engine tests](evals/tests/test_engine.py)
