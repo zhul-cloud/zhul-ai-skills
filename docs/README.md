@@ -11,3 +11,5 @@
 初学者按架构→技能规范→开发指南阅读；执行者按职责查协议。草稿规范不表示自动执行或正式发布。
 
 [输出契约标准](output-contract-standard.md) · [报告契约目录](../outputs/README.md)
+
+[输入契约标准](input-contract-standard.md) · [输入中心](../inputs/README.md)
