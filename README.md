@@ -4,13 +4,24 @@
 
 Build once. Reuse everywhere. Evolve continuously.
 
-## 五项工程原则
+## 九大工程原则
+
+### 架构设计原则
 
 - 模块化 Modular：单一职责、清晰边界。
 - 标准化 Standardized：统一接口、目录、质量门槛。
 - 可复用 Reusable：分离通用能力与企业知识。
 - 可组合 Composable：显式输入输出及依赖，避免循环依赖。
 - 可进化 Evolvable：版本管理、测试、反馈与持续迭代。
+
+### 知识工程原则
+
+- 自描述 Self-Describing：模块说明目的、使用及边界。
+- 自文档化 Self-Documenting：设计、代码、能力图同步演进。
+- 可验证 Verifiable：验收标准与实际证据。
+- 可追溯 Traceable：来源、决策、版本与变更可回溯。
+
+[工程原则](docs/engineering-principles.md) · [文档规范](docs/documentation-standard.md) · [ADR](docs/adr/README.md)
 
 ## 仓库模块导航
 
