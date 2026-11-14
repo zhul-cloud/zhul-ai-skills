@@ -9,3 +9,5 @@
 | 运行与组合 | [Runtime](skill-runtime-protocol.md) · [Composition](skill-composition-protocol.md) |
 | 能力包 | [Thinking](thinking-skills-pack.md) · [Mao Methodology](mao-methodology-pack.md) · [客户背调](customer-research-workflow.md) |
 初学者按架构→技能规范→开发指南阅读；执行者按职责查协议。草稿规范不表示自动执行或正式发布。
+
+[输出契约标准](output-contract-standard.md) · [报告契约目录](../outputs/README.md)
