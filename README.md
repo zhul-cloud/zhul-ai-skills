@@ -23,6 +23,37 @@ Build once. Reuse everywhere. Evolve continuously.
 
 [工程原则](docs/engineering-principles.md) · [文档规范](docs/documentation-standard.md) · [ADR](docs/adr/README.md)
 
+## ZHUL 全局架构
+
+```mermaid
+flowchart TD
+ U["User Layer<br/>用户层"]:::user
+ A["Application Layer<br/>业务应用层"]:::app
+ W["Workflow Layer<br/>业务流程层"]:::workflow
+ S["Skill Layer<br/>Core / Domain / Enterprise"]:::skill
+ U --> A --> W --> S
+ subgraph I["Infrastructure · 工程基础设施"]
+ direction LR
+ I1["Input Center<br/>输入标准化"]:::infra
+ I2["Output Center<br/>输出标准化"]:::infra
+ I3["Runtime Center<br/>路由与计划"]:::infra
+ I4["Registry Center<br/>资产注册"]:::infra
+ I5["Evaluation Center<br/>质量评估"]:::infra
+ I6["Research Center<br/>研究与进化"]:::infra
+ end
+ W --- I
+ G["Engineering Governance<br/>九大工程原则 · ADR · Docs as Code · CI"]:::gov
+ I --- G
+ classDef user fill:#f1f5f9,stroke:#64748b,color:#334155
+ classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+ classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
+ classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+ classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
+ classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
+```
+
+这是逻辑架构与协作地图，不代表自动宿主执行已经实现。Meta Skills 属于横向研发能力，与业务运行分离；当前应用入口为本地精确名称解析，工作流采用人工交接。
+
 ## 仓库模块导航
 
 | 模块 | 阅读入口 |
