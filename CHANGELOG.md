@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Domain: sales-conversation v0.1.0 Draft candidate, targeted upstream research, four conversation themes, one-goal and hold/stop gates, ten SC-001 planned cases. Frozen MVP unchanged; no behavior claim.
 - Sales Assistant D2: pinned selected materials and MIT licenses from three upstream projects, independent manual-host orchestration instructions, Claude Code pilot guide and frozen assets. No new atomic skill, automated registration, paid API or observed behavior.
 - Sales Assistant: approved product initiative, design-only architecture and workflow, Sales Conversation Loop and four conversation themes; SA-001 14 synthetic cases and controlled business-value pilot plan. No registry/runtime/host changes or observed results.
 - Domain: independently distilled customer-message-analysis and business-english-reply v0.1.0 Draft; 16 synthetic planned behavior cases, pinned legacy research and naming; optional manual handoff, no new application registration or host validation.
