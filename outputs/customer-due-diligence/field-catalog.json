@@ -1,0 +1,532 @@
+{
+  "contract_id": "customer-due-diligence",
+  "version": "1.0.0",
+  "status": "draft",
+  "legacy_blob": "0d02b1e160d16917dde3259e1f6338ae2f8861ef",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "核心结论",
+      "groups": [
+        "summary"
+      ]
+    },
+    {
+      "id": "module1",
+      "title": "模块一：客户真实性核查",
+      "groups": [
+        "basic",
+        "existence",
+        "website",
+        "risk"
+      ],
+      "scorecard": "authenticity"
+    },
+    {
+      "id": "module2",
+      "title": "模块二：公司背景与行业关联",
+      "groups": [
+        "imports",
+        "fit",
+        "purchase",
+        "suppliers"
+      ]
+    },
+    {
+      "id": "module3",
+      "title": "模块三：跟进价值判断",
+      "groups": [
+        "inquiry",
+        "scenario",
+        "supply",
+        "payment",
+        "intent",
+        "contact"
+      ]
+    },
+    {
+      "id": "module4",
+      "title": "模块四：最终结论与行动建议",
+      "groups": [
+        "decision"
+      ],
+      "scorecard": "followup"
+    },
+    {
+      "id": "module5",
+      "title": "模块五：生成 PDF 报告",
+      "groups": [
+        "pdf"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "summary",
+      "label": "核心结论",
+      "fields": [
+        {
+          "id": "priority",
+          "label": "跟进优先级"
+        },
+        {
+          "id": "total_score",
+          "label": "综合评分"
+        },
+        {
+          "id": "main_constraint",
+          "label": "主要矛盾"
+        },
+        {
+          "id": "first_action",
+          "label": "第一步行动"
+        },
+        {
+          "id": "identity",
+          "label": "客户身份"
+        },
+        {
+          "id": "supply",
+          "label": "产品货源"
+        },
+        {
+          "id": "finding",
+          "label": "关键发现"
+        },
+        {
+          "id": "obstacle",
+          "label": "最大障碍"
+        }
+      ]
+    },
+    {
+      "id": "basic",
+      "label": "基本信息表",
+      "fields": [
+        {
+          "id": "company",
+          "label": "公司全称"
+        },
+        {
+          "id": "country_city",
+          "label": "所在国家/城市"
+        },
+        {
+          "id": "address",
+          "label": "公司地址"
+        },
+        {
+          "id": "postal_code",
+          "label": "邮编"
+        },
+        {
+          "id": "website",
+          "label": "官网地址"
+        },
+        {
+          "id": "registration",
+          "label": "税号/注册号"
+        },
+        {
+          "id": "founded",
+          "label": "成立时间"
+        },
+        {
+          "id": "business",
+          "label": "主营业务"
+        },
+        {
+          "id": "principal",
+          "label": "法人/负责人姓名"
+        },
+        {
+          "id": "employees",
+          "label": "员工规模"
+        },
+        {
+          "id": "revenue",
+          "label": "年营收/公司规模"
+        },
+        {
+          "id": "customer_type",
+          "label": "客户类型"
+        },
+        {
+          "id": "contact_name",
+          "label": "联系人姓名"
+        },
+        {
+          "id": "contact_role",
+          "label": "联系人职位"
+        },
+        {
+          "id": "email",
+          "label": "联系人邮箱"
+        },
+        {
+          "id": "phone",
+          "label": "联系人电话"
+        },
+        {
+          "id": "whatsapp",
+          "label": "WhatsApp"
+        },
+        {
+          "id": "trade_history",
+          "label": "历史进出口记录"
+        }
+      ]
+    },
+    {
+      "id": "existence",
+      "label": "公司存在性",
+      "fields": [
+        {
+          "id": "registration_record",
+          "label": "工商数据库有注册记录"
+        },
+        {
+          "id": "office",
+          "label": "有真实办公地址"
+        },
+        {
+          "id": "directory",
+          "label": "LinkedIn 或行业目录有公司收录"
+        },
+        {
+          "id": "principal_verified",
+          "label": "法人/负责人信息可查证"
+        }
+      ]
+    },
+    {
+      "id": "website",
+      "label": "网站可信度",
+      "fields": [
+        {
+          "id": "domain_age",
+          "label": "域名注册超过1年"
+        },
+        {
+          "id": "content_quality",
+          "label": "网站内容完整专业"
+        },
+        {
+          "id": "contact_verified",
+          "label": "联系方式真实可用"
+        },
+        {
+          "id": "corporate_email",
+          "label": "使用企业邮箱"
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "label": "风险扫描",
+      "fields": [
+        {
+          "id": "fraud",
+          "label": "欺诈/骗货投诉记录核查"
+        },
+        {
+          "id": "sanctions",
+          "label": "制裁风险核查"
+        },
+        {
+          "id": "litigation",
+          "label": "重大法律纠纷核查"
+        }
+      ]
+    },
+    {
+      "id": "imports",
+      "label": "2.1 历史进口记录摘要",
+      "fields": [
+        {
+          "id": "has_imports",
+          "label": "是否有进口记录"
+        },
+        {
+          "id": "latest_import",
+          "label": "最近一次进口时间"
+        },
+        {
+          "id": "categories",
+          "label": "进口产品类别"
+        },
+        {
+          "id": "amount",
+          "label": "进口金额量级"
+        },
+        {
+          "id": "origins",
+          "label": "主要进口来源国"
+        },
+        {
+          "id": "industrial_control",
+          "label": "是否进口过工控类产品"
+        },
+        {
+          "id": "conclusion",
+          "label": "关键结论"
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "label": "2.2 与工业控制产品的业务匹配度",
+      "fields": [
+        {
+          "id": "rating",
+          "label": "匹配度评级"
+        },
+        {
+          "id": "conclusion",
+          "label": "本次匹配度结论"
+        }
+      ]
+    },
+    {
+      "id": "purchase",
+      "label": "2.3 采购规模与频率推断",
+      "fields": [
+        {
+          "id": "order_value",
+          "label": "单次采购金额估算"
+        },
+        {
+          "id": "frequency",
+          "label": "采购频率估算"
+        },
+        {
+          "id": "potential",
+          "label": "客户价值潜力"
+        },
+        {
+          "id": "basis",
+          "label": "推断依据"
+        }
+      ]
+    },
+    {
+      "id": "suppliers",
+      "label": "2.4 供应商格局与切入机会",
+      "fields": [
+        {
+          "id": "existing",
+          "label": "是否有现有供应商"
+        },
+        {
+          "id": "origin",
+          "label": "现有供应商来源"
+        },
+        {
+          "id": "switching",
+          "label": "切换供应商难度"
+        },
+        {
+          "id": "entry",
+          "label": "我们的切入机会"
+        },
+        {
+          "id": "value",
+          "label": "我们的差异化价值点"
+        }
+      ]
+    },
+    {
+      "id": "inquiry",
+      "label": "3.1 询盘类型识别",
+      "fields": [
+        {
+          "id": "types",
+          "label": "询盘类型"
+        },
+        {
+          "id": "features",
+          "label": "特征"
+        },
+        {
+          "id": "distance",
+          "label": "距离成交（定性）"
+        }
+      ]
+    },
+    {
+      "id": "scenario",
+      "label": "3.2 采购背景推断",
+      "fields": [
+        {
+          "id": "scenario",
+          "label": "场景"
+        },
+        {
+          "id": "signals",
+          "label": "识别信号"
+        },
+        {
+          "id": "concern",
+          "label": "客户心理（假说）"
+        },
+        {
+          "id": "meaning",
+          "label": "对我们的意义"
+        }
+      ]
+    },
+    {
+      "id": "supply",
+      "label": "3.3 货源与价格两要素分析",
+      "fields": [
+        {
+          "id": "availability",
+          "label": "货源评估"
+        },
+        {
+          "id": "lead_time",
+          "label": "货期预估"
+        },
+        {
+          "id": "sensitivity",
+          "label": "价格敏感度判断"
+        },
+        {
+          "id": "market_price",
+          "label": "市场价格参考"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "label": "3.4 客户有没有钱？",
+      "fields": [
+        {
+          "id": "score",
+          "label": "有钱评分"
+        },
+        {
+          "id": "basis",
+          "label": "评分依据"
+        },
+        {
+          "id": "terms",
+          "label": "首单付款方式建议"
+        }
+      ]
+    },
+    {
+      "id": "intent",
+      "label": "3.5 近期会不会成交？",
+      "fields": [
+        {
+          "id": "score",
+          "label": "近期成交评分"
+        },
+        {
+          "id": "basis",
+          "label": "评分依据"
+        },
+        {
+          "id": "window",
+          "label": "预计成交时间窗口"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "label": "3.6 联系人人性分析",
+      "fields": [
+        {
+          "id": "assessment",
+          "label": "联系人判断"
+        },
+        {
+          "id": "basis",
+          "label": "判断依据"
+        },
+        {
+          "id": "concern",
+          "label": "他最可能的核心顾虑"
+        },
+        {
+          "id": "authority",
+          "label": "决策权判断"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "label": "最终结论与行动建议",
+      "fields": [
+        {
+          "id": "main_constraint",
+          "label": "本次背调主要矛盾"
+        },
+        {
+          "id": "priority",
+          "label": "跟进优先级"
+        },
+        {
+          "id": "verify",
+          "label": "必须核实清单"
+        },
+        {
+          "id": "action",
+          "label": "具体行动建议"
+        }
+      ]
+    },
+    {
+      "id": "pdf",
+      "label": "生成 PDF 报告",
+      "fields": [
+        {
+          "id": "status",
+          "label": "PDF交付状态"
+        },
+        {
+          "id": "filename",
+          "label": "文件名"
+        },
+        {
+          "id": "review",
+          "label": "排版复核结果"
+        }
+      ]
+    }
+  ],
+  "scorecards": {
+    "authenticity": {
+      "company_credibility": 40,
+      "website_professionalism": 20,
+      "risk_status": 40
+    },
+    "followup": {
+      "authenticity": 20,
+      "payment_evidence": 20,
+      "near_term_intent": 35,
+      "supply_availability": 25
+    }
+  },
+  "route_skips": {
+    "company_only": [
+      "module3"
+    ],
+    "inquiry_only": [
+      "module1",
+      "module2"
+    ],
+    "full": []
+  },
+  "statuses": [
+    "用户提供",
+    "已确认",
+    "搜索后未找到",
+    "搜索受限",
+    "未搜索",
+    "未提供",
+    "推断",
+    "不适用"
+  ]
+}
