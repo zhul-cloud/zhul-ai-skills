@@ -12,6 +12,21 @@ Build once. Reuse everywhere. Evolve continuously.
 - 可组合 Composable：显式输入输出及依赖，避免循环依赖。
 - 可进化 Evolvable：版本管理、测试、反馈与持续迭代。
 
+## 仓库模块导航
+
+| 模块 | 阅读入口 |
+|---|---|
+| Skills | [能力地图](skills/README.md) |
+| Docs | [技术规范](docs/README.md) |
+| Research | [研究证据](research/README.md) |
+| Evals | [评估实验](evals/README.md) |
+| Runtime | [路由与计划](runtime/README.md) |
+| Registry | [资产注册](registry/README.md) |
+| Profiles | [企业配置](profiles/README.md) |
+| Templates | [研发模板](templates/README.md) |
+| Scripts | [校验工具](scripts/README.md) |
+| GitHub | [CI 与治理](.github/README.md) |
+
 ## 导航
 
 - [Skills 能力总览（架构图、技能协作与业务地图）](skills/README.md)
