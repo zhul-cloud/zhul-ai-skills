@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Phase 2 policy design: proposed Fouwell customer scoring v0.2 evidence anchors, approval/risk/route gates, calibration and 13 synthetic acceptance scenarios; no active profile, validator, skill or host package changes. Baseline sessions deferred to local Claude Code.
 - BB-001 baseline: exact manual task packet and session/criterion recording template; independent execution remains not-run.
 - Phase 2: BB-001 ten synthetic business cases, common and scenario-specific quality criteria, frozen baseline and defect observations; independent business evaluation not-run. No real customer data or skill changes.
 - Fix GitHub homepage README precedence by moving CI governance to .github/ENGINEERING.md; update navigation and add regression guard.
