@@ -8,40 +8,11 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"applications"))
 from launch import resolve,require
 
-ASSETS={
- "application.md":"applications/customer-due-diligence/README.md",
- "customer-research.md":"skills/domain/customer-research/SKILL.md",
- "customer-qualification.md":"skills/domain/customer-qualification/SKILL.md",
- "input-spec.md":"inputs/customer-due-diligence/input-spec.md",
- "input-schema.json":"inputs/customer-due-diligence/input-schema.json",
- "output-spec.md":"outputs/customer-due-diligence/output-spec.md",
- "output-schema.json":"outputs/customer-due-diligence/output-schema.json",
- "field-catalog.json":"outputs/customer-due-diligence/field-catalog.json",
- "report-template.md":"outputs/customer-due-diligence/templates/report.md",
- "enterprise-profile.json":"profiles/enterprise/fouwell/customer-research-v0.1.json",
-}
-INSTRUCTIONS="hosts/chatgpt/project-instructions.txt"
+sys.path.insert(0,str(ROOT/"hosts"))
+from universal import ASSETS,INSTRUCTIONS,collect
 def digest(raw):return hashlib.sha256(raw).hexdigest()
 def export(app_name,out,allow_draft=False,root=ROOT):
-    app=resolve(app_name,root)
-    require(app["id"]=="customer-due-diligence","unsupported application")
-    require(app["status"] in {"verified","released"} or (allow_draft and app["status"]=="draft"),"draft opt-in required")
-    require(app["version"]=="0.1.0","adapter instructions version mismatch")
-    records=[]
-    payload={}
-    registry=json.loads((root/"registry/skills.json").read_text(encoding="utf-8"))
-    skills={s["path"]:s for s in registry["skills"]}
-    for name,src in {**ASSETS,"project-instructions.txt":INSTRUCTIONS}.items():
-        path=(root/src).resolve()
-        require(path.is_relative_to(root.resolve()) and path.is_file(),"asset missing")
-        raw=path.read_bytes()
-        require(len(raw)<=1_000_000,"asset size")
-        row={"file":name,"source":src,"sha256":digest(raw),"role":"instructions" if src==INSTRUCTIONS else "reference"}
-        if src.startswith("skills/"):
-            skill=skills[src]
-            require(skill["status"]=="verified" or (allow_draft and skill["status"]=="draft"),"skill status")
-            row.update(skill=skill["name"],version=skill["version"],status=skill["status"])
-        records.append(row);payload[name]=raw
+    app,payload,records=collect(app_name,allow_draft,root)
     manifest={"protocol":"chatgpt-host-v0.1","application_id":app["id"],"application_version":app["version"],"application_status":app["status"],"installation":"not-run","host_validation":"not-run","mode":"manual-project","files":records}
     out=Path(out).resolve();out.mkdir(mode=0o700,exist_ok=False)
     for name,raw in payload.items():
