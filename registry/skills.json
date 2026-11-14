@@ -77,6 +77,22 @@
       "path": "skills/meta/skill-distiller/SKILL.md",
       "status": "draft",
       "dependencies": []
+    },
+    {
+      "name": "skill-publisher",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/skill-publisher/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "skill-evolver",
+      "version": "0.1.0",
+      "layer": "meta",
+      "path": "skills/meta/skill-evolver/SKILL.md",
+      "status": "draft",
+      "dependencies": []
     }
   ]
 }
