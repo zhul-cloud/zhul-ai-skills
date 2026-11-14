@@ -65,9 +65,12 @@ def calibrate(manifest_path,human_path,judge_path,min_labels=30,min_agreement=.9
 
 def archive(report_path, directory):
     raw=Path(report_path).read_bytes(); report=json.loads(raw)
-    engine.require(report["mode"]=="live" and report["complete"] is True,"only complete live reports")
-    engine.require(report["behavior_gate"] in ("pass","fail"),"no inconclusive summaries")
+    engine.require(report["mode"] in ("live","native") and report["complete"] is True,"only complete real reports")
+    engine.require(report["behavior_gate"] in (("pass","fail") if report["mode"]=="live" else ("native-pilot-only","native-candidate-only")),"no inconclusive summaries")
     summary={k:report[k] for k in ("dataset_sha256","skill_sha256","model","actual_models","thresholds","groups","lift","behavior_gate","host_trigger","release_gate")}
+    summary["mode"]=report["mode"]
+    for k in ("provenance","phase","effort","thresholds_met"):
+        if k in report:summary[k]=report[k]
     summary["report_sha256"]=engine.digest(raw)
     summary["status"]="reported-not-release-approved"
     path=Path(directory);path.mkdir(parents=True,exist_ok=True)
