@@ -6,6 +6,7 @@ v0.1.0 Draft · K05 · manual host candidate, not registered or installed. Conte
 <summary>Mermaid source · 应用架构与能力协作</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  U["User · 创作目标 / 受众 / 原创经验"]
  K["Fixed Knowledge · 来源证据 / 知识版本"]
