@@ -10,3 +10,5 @@
 [Sales Conversation 002](sales-conversation-002.md) — 用户驱动的关系价值与主动机会发现升级。
 
 [Sales Discovery 001](sales-discovery-001.md) — 固定来源全文研究与独立候选。
+
+[Sales Follow-up 001](sales-follow-up-001.md) — 固定开源及旧版材料、独立蒸馏。
