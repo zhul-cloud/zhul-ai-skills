@@ -271,3 +271,6 @@ PR #26 initial head bb0447f8, CI #1486 success. Added tracked README/SVG invento
 
 ## Engineering Final Acceptance · Mermaid presentation increment
 PR #27 initial head 8a6d6074 CI #1502 success; updated 24 README files containing previously inventoried inline Mermaid blocks, preserving graph logic and existing SVGs. Remote diff at 0a07c2db contains 24 README paths only. New CI, actual render, independent review and owner authorization for main merge are pending; no frozen changes, release, real source retry or commercial claims. Continue from latest integration/phase4-consolidation; verify exact head before review.
+
+## Main baseline and historical branches · 2026-11-15
+Owner approved merge and cleanup, then approved historical disposition. PR #27 merged to main at 26ef4a4bf1b7af0bfae61af120afb2297381780f; candidate CI #1542 success. This archive commit retains the original PR #17 handover and PR #9 alternative as parents, without importing their file trees. #17 exact content already in HANDOVER; #9 duplicate implementation deliberately excluded per ADR-0017. All new R&D starts from main. Remote branch deletion remains unexecuted by this connector; verify ancestry and actual deletion separately. Independent review, actual visual rendering, real source/host/business acceptance and release remain open.
