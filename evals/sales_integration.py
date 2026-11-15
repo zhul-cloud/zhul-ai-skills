@@ -231,9 +231,22 @@ def report(root, run, grades1, grades2, out):
                                 "lift_pp": None if lift is None else round(100 * lift, 6),
                                 "threshold_met": bool(ids and complete and r["gate"] and lift is not None and lift >= .1 - 1e-12)})
     complete = all(x["result"] != "not-assessed" for x in rows) and all(x["record"]["status"] == "completed" for x in ev)
+    # Baseline failures are observed evidence, not an automatic candidate failure.
+    # Every candidate arm and negative control must satisfy its critical gate.
+    candidate_rows = [x for x in rows if
+                      (x["suite"] == "SA-001" and x["arm"] in ("B", "C")) or
+                      (x["suite"] == "HCQC-001" and x["arm"] == "C") or
+                      (x["suite"] == "SAI-001" and x["arm"] in ("O", "D"))]
+    candidate_critical_ok = bool(candidate_rows) and all(
+        x["result"] == "pass" for x in candidate_rows if x["critical"])
+    eligible = [x for x in comparisons if x["threshold_met"]]
+    decision = "blocked"
+    if complete and m["phase"] == "formal" and candidate_critical_ok:
+        decision = "retain-baseline" if not eligible else "review-required"
     result = {"benchmark": m["benchmark"], "phase": m["phase"], "provenance": m["provenance"],
               "complete": complete, "disagreements": disagreements, "overall": stats(rows),
-              "comparisons": comparisons, "decision": "review-required" if complete and m["phase"] == "formal" else "blocked",
+              "candidate_critical_ok": candidate_critical_ok,
+              "comparisons": comparisons, "decision": decision,
               "release_authorized": False, "internal_invocation": "not-observed"}
     with Path(out).open("x", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
