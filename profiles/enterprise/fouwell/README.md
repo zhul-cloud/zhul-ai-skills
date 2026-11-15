@@ -4,3 +4,5 @@
 
 ## v0.2 评分政策设计（未启用）
 [评分政策提案](customer-scoring-policy-proposal.md) · [合成验收算例](customer-scoring-policy-cases.md)。继承权重，新增证据锚点、风险及审批门禁、校准方案。现有 v0.1 配置与应用冻结基线保持不变。
+
+[销售跟进节奏提案](sales-follow-up-policy-proposal.md) — 未批准，1-2-4-7 口径待核实，不自动启用。
