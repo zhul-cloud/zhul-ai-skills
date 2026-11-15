@@ -60,3 +60,6 @@ Draft PR #3 已建立；CI #982 / #986 均通过，最新受测代码 f0b57dd4 �
 
 ## PX-02 负责人实践反馈
 已蒸馏 [主动询盘成交旅程](../knowledge/sales/methodology/proactive-inquiry-journey.md)，记录 Fouwell 现行接待、采购等待期主动聊天、报价及四轮价值跟进；区分实践描述与条件化设计，具体间隔和降价权限仍待确认。知识地图及用户旅程已更新。无需新增 Skill；冻结资产与 Codex 行为评估门禁不变。PX-03 后续可将企业可批准节奏与商务权限作为配置需求。
+
+## PX-03 个性化配置设计
+[Personalization Specification v0.1.0](../applications/sales-assistant/personalization-spec.md) 已提交：三层逻辑输入、权限/事实/偏好冲突规则、Fouwell 四轮价值跟进与未批准节奏提案区分、十项 UX 验收候选。没有实际生产规则批准、加载器、持久化或注册变更。下一步 PX-04 输出与交互交付规范，然后汇总 Codex 接管包；冻结 MVP、SAI-001 及 P3-04 门禁保持。
