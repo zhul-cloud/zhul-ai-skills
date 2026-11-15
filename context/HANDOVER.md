@@ -109,3 +109,6 @@ C02 可行性结论：现有 `evals/sales_integration.py` 明确是离线 manual
 
 ## Phase 4-K02 企业与销售知识库（负责人要求继续）
 K01 PR #5 固定头 a95b00bc 的 CI #1137 成功（非内容/业务验收），合并尚未确认。K02 在 K01 之上独立分支 feat/phase4-k02-sales-knowledge 交付 [销售全旅程地图](../knowledge/sales/lifecycle-map.md)、[来源盘点](../knowledge/sales/enterprise-source-inventory.md)、[记录](../knowledge/phase4-k02.md)。九个业务场景、十项企业资产类别；不移植未经确认或授权的企业原始 SOP、私有资料和业务政策。下一步确认当前权威版本/许可、维护人及脱敏范围；K03 产品技术知识来源为候选建议。CI、独立审查与真实效果分别记录；原 Phase 2/3 门禁不变。
+
+## K02 · Fouwell 销售 SOP 权威版本确认
+负责人明确指定五份 Fouwell SOP v1.0 与客户生命周期简图为销售业务依据。实际读取五份工作簿共75表、35详细 Stage；[权威记录](../profiles/enterprise/fouwell/sales-sop-authority.md) 登记六项文件 SHA256、阶段/结果/交接及内部差异（详细阶段总览和 Checklist 暂作索引，非擅自修正原件）。其他历史 SOP 不再并列为权威；原件、私有链接和原始案例不入 Git。J01–J09 仍为通用场景，企业阶段不覆盖通用 Skill。未确认细节、其他商务政策和运行授权另行确认；不触发自动操作，冻结与验证门禁不变。更新在 K02 PR #6，状态以 GitHub 为准。
