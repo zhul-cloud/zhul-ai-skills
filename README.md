@@ -395,3 +395,9 @@ ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力�
 
 ### Knowledge Value Chain · Offline Draft Pilot
 [运行与验证指南](workflows/knowledge_value_chain/README.md) — K04–K06 合成端到端工程候选。多格式文本/侧车受控输入、人工编辑证据、三渠道草稿、知识产品及模拟反馈；不代表实际平台接入或变现，真实知识与独立评审门禁仍开放。
+
+### Online Knowledge Engineering · 在线知识工程
+
+![Online Knowledge Engineering · 在线知识工程](docs/assets/architecture/online-knowledge-engineering.svg)
+
+[在线知识工程架构](docs/online-knowledge-engineering.md) · [在线采集候选](workflows/knowledge_value_chain/online-intake.md)。Skill 按能力、Adapter 按来源、Application 按业务目标编排；K04.1 URL 来源契约与 K04.2 公开 HTTPS 读取候选，真实平台接入与独立验收未完成。
