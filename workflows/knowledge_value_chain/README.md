@@ -31,3 +31,6 @@ K06: derives a draft checklist product from approved draft scope, with audience,
 
 ## Implementation limits
 This draft provides the smallest executable contract demonstration; future tasks include reviewed adapters for PDF/OCR/audio/video, independent semantic comparison and originality evaluation, staged workflow for intake-only/feedback-pending, controlled model integration if separately authorized, real publication/feedback evidence, and rights review. Do not confuse Markdown drafts with finished media or a real marketplace. No new runtime service, registered Skill, dependency, external access or automatic publish.
+
+## Online intake extension (Draft)
+[Online intake](online-intake.md) provides separate opt-in URL capture and a versioned source record; it does not change this offline command or accept the captured data automatically. Live access, source rights and the manual bridge require actual review. The two overlapping offline prototypes (#9/#10) need consolidation before main integration.
