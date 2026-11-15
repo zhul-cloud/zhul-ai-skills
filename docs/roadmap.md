@@ -93,3 +93,6 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 
 ## Cross-cutting R&D governance · Open Capability Strategy
 负责人认可 [开放复用策略](open-capability-strategy.md)，不作为新增基础设施阶段；全资产适用，先评估成熟开源再选择，实现与能力契约解耦，切换按既有评估/发布门禁。RKP-001 [首个 WeChat 选择记录](../workflows/knowledge_value_chain/wechat-implementation-selection.md) 仍需实际工具级安全/许可/可访问来源验证。维持 Phase 4 真实验收优先级与 Phase 2/3 冻结。
+
+## K06 · One Knowledge, Multiple Products (Draft direction)
+[Multi-format product strategy](knowledge-product-format-strategy.md): owner endorsed PDF, images, templates, audio/video, AI and combinations according to user needs. Pause WeChat live verification; prioritize image-based RKP-002 internal experience. Actual manual prototypes exist outside Git; formal source rights, independent reviews and commercial acceptance remain open. No new infrastructure or frozen changes.
