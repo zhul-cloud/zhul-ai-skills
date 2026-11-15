@@ -335,8 +335,20 @@ PR [#28](https://github.com/zhul-cloud/zhul-ai-skills/pull/28) 已合并，最�
 
 ## 本轮验收盘点与可执行推进（2026-11-16）
 
-本地 `docs/acceptance-followup` 从上述 main 建立，纠正已合并/未实施等过期状态；负责人随后明确选择下一轮“知识助手：真实材料 → 学习/价值评估 → 独立复核”，已同步[路线图](../docs/roadmap.md)。首份材料路径与希望解决的问题尚待提供，未开始 source intake 或真实试验；不计入正式 KE/KA，不授权发布、商业用途或知识登记，不扩大为私人 Wiki 全量扫描。原 BB-001 暂停、RKP-001 暂停及所有既有门禁不变。第二主体独立离线安全审查六文件、28项临时合成断言通过，无真实网络或上游执行；仅关闭代码子项，真实 egress/来源/宿主仍开放。[五例 HCQC 静态评审](../knowledge/phase4-k03-review.md#r05--话术索引与-hcqcpartial)发现 PH-02 附件缺失不等于资料待核实，候选升级 v0.1.1 并独立复核；十段正向中英示例未变，不等于课程保真/来源权利/模型效果验收。
+本地 `docs/acceptance-followup` 从上述 main 建立，纠正已合并/未实施等过期状态；负责人随后明确选择“知识助手：真实材料 → 学习/价值评估 → 独立复核”，后续 RKP-005 记录见下，已同步[路线图](../docs/roadmap.md)。不计入正式 KE/KA，不授权发布、商业用途或知识登记，不扩大为私人 Wiki 全量扫描。原 BB-001 暂停、RKP-001 暂停及所有既有门禁不变。第二主体独立离线安全审查六文件、28项临时合成断言通过，无真实网络或上游执行；仅关闭代码子项，真实 egress/来源/宿主仍开放。[五例 HCQC 静态评审](../knowledge/phase4-k03-review.md#r05--话术索引与-hcqcpartial)发现 PH-02 附件缺失不等于资料待核实，候选升级 v0.1.1 并独立复核；十段正向中英示例未变，不等于课程保真/来源权利/模型效果验收。
 
 [视觉复核](../docs/internet-visual-design-standard.md#7-2026-11-16-本地-svg-独立视觉复核)实际渲染15张本地SVG，553处文本；仅修 Discover01 对比度，复验通过。GitHub首页、24 README Mermaid、手机可读性仍未核。SAI verify及全新134/402任务包的矩阵/逐字消息/v1.1绑定/空未运行记录检查通过，临时包已清理；正式执行须C02确认后重新生成。原host pilot30会话未覆盖后加的codex-cloud，须首次执行前独立预登记cohort/目标矩阵，未擅改分母。
 
 本轮必要检查：`python scripts/validate_docs.py`通过；`python scripts/audit_visual_assets.py`为104 README/15 SVG/15图像/24 pending/0 error；`git diff --check`通过。XML逐元素比对仅01 fill变化、文字和拓扑全等；skills/registry/冻结/cases/rubric/pins无改动。无运行逻辑变更，不重复全套328项回归；PR #28 CI证据不转作本轮新提交CI。提交仅本地待审阅，未push/合并/发布；确切revision见本轮Git提交。
+
+## RKP-005 · 现有项目文档学习与价值评估（2026-11-16）
+
+负责人请研发方建议选材，本轮选用已有[主动询盘成交旅程 v0.1.0](../knowledge/sales/methodology/proactive-inquiry-journey.md)，目标为“客户报价后没回复，下一步怎样做、何时等/停”。这是 owner-practice 研发候选记录，含明确标注的合成例，实践效果未验证；不是新客户或新外部来源。源 Git blob `853753e7c6ca51cf8de256457fa523aed4bea189`，整份 4611 bytes 的 SHA-256 `66239ea967dbe317a4fac33d88ea1a9560e6266d73492978b31bf1d275a0185f`；原文件未改。
+
+可信本地宿主实际执行 provided_intake 和 bridge，source/task ID `RKP-005-EXISTING-DOC`，cohort `owner-reported`、category `knowledge`、read true、derive false、value/comparison unknown、identity/editorial null。canonical record SHA-256 `f25b6733722ceeb247179d634541e9fe7978fa5c6cc1d6ae16e984cf5089aaea`；record 为 provided-text / schema 0.1.1 / partial，覆盖声明仅提供的 UTF-8 文本，未独立查验原始媒介或底层权利。两次 record/text 匹配；learn exit 0 / planned，仅直接学习计划；evaluate exit 2 / needs-input，原因是先确认适用衍生权限，未为跑通更改 flag 或代码。既有 [preview](../applications/knowledge-assistant/preview.py) 在非 learn 路由先检查 derive_scope；CLI 未加载技能、执行模型或生成知识资产，不代表自动端到端全部通过。专属系统 Temp 后续已不可访问，未能证明手工删除；无永久源副本或完整工具日志入库。
+
+另行 manual-agent 生成者请求 `gpt-6.1-sol / medium`，实际读取应用 mvp-instructions、knowledge-evaluator/SKILL、上述主源、proactive-sales、sales-follow-up/SKILL 五文件；仅应用与 Evaluator 作为执行指令，后两项为比较资料，未执行 sales-follow-up 技能。评价为 reuse-candidate，原始模型输出保留在本次聊天。隔离 Reviewer 请求 `gpt-6.1-sol / high`、fork none，读取同五文件及 knowledge-reviewer/SKILL，未提供作者思路；精确后端型号未知。首次摘要 v1 为 changes-required：遗漏约定等待的三类例外，及持续无反馈且无批准上限时的人工复核/暂停。主代理只接管这两处摘要修订，来源与技能不变；v2 定点复验为 ready-for-owner-review，保持 reuse-candidate。Reviewer 静态检查“明日约定但今日主动询问”“已核实重要交期变化”“持续沉默、有新资料但无批准上限”三个条件例；这不是重跑生成者行为测试、正式 KE/KA、用户效果或政策批准。
+
+本次最终摘要 v2（上限与节奏补充来自对照 sales-follow-up，非主源新增事实）：客户收到报价后没回复，先补齐未答问题、应补资料或未兑现承诺。有约定先等；客户主动请求、真实重要更新或必要且已授权的履约事项可另行处理。无约定且适宜联系时，简短确认收件或疑问；已确认收到就不重复问。按需补真实匹配资料，不把沉默当嫌贵、不自动降价；有回复就按实际问题调整。明确拒绝或退订时停止营销；无新价值、不适宜接触或达到获批上限则暂停或结束本次跟进。持续无反馈且没有批准上限时，建议人工复核并暂停后续营销跟进；未批准的节奏不写成固定天数。四轮仅是参考，效果与最佳间隔尚未验证。
+
+下一步由负责人判断是否有帮助，CLI 权限语义后续核对；无新增知识资产、登记、公开、商业或企业政策授权，底层权利未核验。KE-001 仍 0/216、KA-001 仍 0/144，冻结、BB-001/RKP-001 暂停及所有既有门禁不变。本次仅两份现有文档更新，文档静态检查与 diff 检查通过，不将其当成语义或行为验证；未 push/merge/发布。
