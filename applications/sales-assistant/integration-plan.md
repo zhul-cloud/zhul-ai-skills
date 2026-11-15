@@ -49,3 +49,6 @@
 
 ## P3-02 设计更新
 [编排规范](orchestration-spec.md) 与 [22 项路由冲突设计用例](routing-cases.md) 已编写；[ADR 0013](../../docs/adr/0013-sales-assistant-orchestration.md) Proposed。P3-01 完整静态门禁仍开放。P3-03 下一步：固定实验输入、资源摘要、分组及独立盲评判据。未实现自动路由/运行、未修改冻结资产。
+
+## P3-03 预登记更新
+[SAI-001](../../evals/sales-integration-001/README.md) 已准备：53 案例、134 case-arm cells、402 formal sessions/host cohort；增加 O 组隔离编排增益，D 为单专项受控加载。固定资产及用例摘要见 freeze.json；评审判据独立；沿用既有 100%/90%/10pp 门禁。未运行，本地静态检查待完成，P3-04 仍受独立证据门禁阻断。
