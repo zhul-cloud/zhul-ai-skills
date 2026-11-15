@@ -60,3 +60,6 @@ Input shape is as table states; use demo report's corresponding objects as templ
 
 ## Integration pilot supplement
 Use [real knowledge pilot](real-knowledge-pilot.md) with explicitly supplied UTF-8 or an approved actual URL; both converge on the same bridge report. Separate supplied-text synthetic demo tests no HTTP attribution. Outputs outside repository enforced. [ADR-0017](../../docs/adr/0017-phase4-integration.md) records #9/#10 disposition; no duplicate implementation promoted.
+
+## Product format selection (owner-endorsed Draft)
+[One Knowledge, Multiple Products](../../docs/knowledge-product-format-strategy.md) defines format selection by user need, value and verification rather than default Excel/checklist. RKP-002 internal manual image/PDF prototype experience is distinct from the existing checklist CLI contract. No schema, renderer, runtime, permission or publication change; real feedback pending.
