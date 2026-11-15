@@ -31,3 +31,6 @@ flowchart TD
 
 ## 客户开发知识增量
 [客户开发方法论](methodology/customer-development.md) · [四维客户价值匹配](frameworks/customer-value-match.md) · [行动指南](../../skills/domain/customer-development/references/development-playbook.md) · [教学案例](cases/development-cases-001.md)。Draft，独立评估未执行。
+
+## 销售教练知识增量
+[销售教练方法论](methodology/sales-coaching.md) · [六维行为成长模型](frameworks/sales-coaching-loop.md) · [陪练指南](../../skills/domain/sales-coaching/references/coaching-playbook.md) · [教学案例](cases/coaching-cases-001.md)。Draft，独立评估未执行。
