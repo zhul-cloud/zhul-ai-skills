@@ -1,6 +1,6 @@
 # ZHUL Skills 能力全景
 面向人的导航；执行规则以 SKILL.md 为准，版本和状态以注册表为准。
-当前 28 个 Draft：Core 12、Domain 7、Meta 9；Enterprise 尚无注册技能。
+当前 29 个 Draft：Core 12、Domain 8、Meta 9；Enterprise 尚无注册技能。
 ## 总体架构
 ```mermaid
 flowchart TD
@@ -24,3 +24,5 @@ flowchart TD
 [架构](../docs/architecture.md) · [运行协议](../docs/skill-runtime-protocol.md) · [组合协议](../docs/skill-composition-protocol.md) · [技能注册表](../registry/skills.json) · [组合注册表](../registry/compositions.json)
 
 [烛龙销售跟进](domain/sales-follow-up/README.md) — 时机、价值、节奏、反馈；Draft。
+
+[烛龙异议处理](domain/objection-handling/README.md) — 明确顾虑、证据与授权解决路径，Draft。
