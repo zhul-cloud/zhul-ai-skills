@@ -2,7 +2,7 @@
 
 ## 当前接管快照（2026-11-16）
 
-本轮起点为 main `1391210433a6839bf22ae18723d04767614383e6`；PR #28 已合并，最终 head `10c639ef3efe023fd77ad48b8494e9222e90136b` 的 push/PR CI 及合并后 main CI 四组合全部成功。原修复分支本地/远端已清理，本轮 `docs/acceptance-followup` 经 [PR #29](https://github.com/zhul-cloud/zhul-ai-skills/pull/29) 交付；本快照及末尾 PR #29 段为合并前固定候选记录，最终 main/合并 revision 以 PR 与 Git 为准。[PR #28 合并后接管](#pr-28-合并后接管2026-11-16)及末尾本轮记录优先于下方历史候选/未合并描述。注册表仍38项 Draft，Domain 17（销售11 + 知识6）。当前优先次序见[路线图](../docs/roadmap.md)，完整门禁见[验收矩阵](../docs/phase4-integration-acceptance.md)。K03/真实 K04.5、KE 0/216、KA 0/144、CF 0/60、KP not-run、SAI 探索 0/134 / 正式 0/402、NS 0/8、BP/BB 及发布门禁继续开放。
+本轮 RKP-006 从干净 main `17ad7fcbe48ab8ec6b55b6861b80c64f7a8abcfa` 开始；PR #28/#29 已合并，先前合并前候选记录保留为历史。本地分支 `test/knowledge-manual-acceptance` 尚未push/合并。[RKP-006 唯一证据](../applications/knowledge-assistant/validation/rkp-006-manual-chain.md)保留原五轮、首次独立复核的两项low功能失败、一般性未冻结指令修订940b415与新五轮/独立合成题：等待例外/日期版本已修复，当前适用性仍一项low；51d2de1再澄清后仅单T1 fresh首答的可见文本判据经continued独立复核通过，限ready-for-owner-review；未重跑T2–T5/合成题，不是第三五轮或最终版全协议通过。真实工具/写入/联网行为因缺独立原始trace仍not-assessed，负责人已回复“我不懂,你觉得呢”，实用性/用户验收未确认；不能由root技术判断代替用户验收。注册表仍38项Draft，Domain17（销售11+知识6），六项知识pin不变。[路线图](../docs/roadmap.md)及[验收矩阵](../docs/phase4-integration-acceptance.md)为当前门禁入口；K03/真实K04.5、KE0/216、KA0/144、CF0/60、KP not-run、SAI探索0/134/正式0/402、NS0/8、BP/BB及发布门禁继续开放，RKP-001保持暂停。
 
 ## 历史迁移记录
 
