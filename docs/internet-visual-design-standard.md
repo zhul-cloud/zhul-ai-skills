@@ -51,3 +51,6 @@
 
 ## 5. Visual acceptance inventory
 PR #26 first style migration head bb0447f8 CI #1486 success. Added [read-only tracked visual audit](../scripts/audit_visual_assets.py) to existing Validate CI. It enumerates Git-tracked README.md, common Markdown/HTML image references, inline Mermaid indicators and architecture SVG XML/ID references; reports remaining legacy/other assets and incomplete reference forms. It is a static check, not a full Markdown parser, renderer or independent reviewer. The latest CI log is the inventory evidence; no claim of full coverage until read. Actual rendering and contrast checks remain separate.
+
+## 6. Inline Mermaid presentation
+Use the same base theme and role palette for inline README Mermaid diagrams: blue application, violet orchestration, teal skill, amber governance, neutral infrastructure/planning. Keep explicit dashed/planned distinctions and graph text/topology intact. All 24 README files identified in CI #1495 now have the theme applied to their existing Mermaid blocks; actual GitHub rendering and mobile readability remain unverified. These existing diagrams are source presentation updates, not newly designed architecture.
