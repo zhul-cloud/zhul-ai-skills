@@ -26,3 +26,5 @@
 | [0016 在线知识工程架构](0016-online-knowledge-engineering.md) | 负责人认可方向，工程候选待评审 |
 
 | [0017 Phase 4 集成基线](0017-phase4-integration.md) | Proposed（集成评审，不代表发布批准） |
+
+| [0018 Native-first 工具调用](0018-native-knowledge-tools.md) | 负责人认可方向，Draft 待评审 |
