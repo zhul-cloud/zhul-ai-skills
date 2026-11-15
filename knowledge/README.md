@@ -1,0 +1,3 @@
+# ZHUL Knowledge | 知识资产中心
+知识是可以供人学习、供技能按需参考的版本化文档，不是新运行层、数据库或自动知识检索服务。当前首个领域：[Sales Knowledge Base](sales/README.md)。
+遵循 [知识沉淀规范](../docs/knowledge-standard.md)。业务执行仍以 SKILL.md、已确认企业政策和宿主权限为准；知识中的例子不构成授权。真实客户数据不进入仓库。
