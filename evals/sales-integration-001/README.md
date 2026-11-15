@@ -11,3 +11,14 @@ Tester records complete responses and provenance; Reviewer gets anonymized case 
 
 ## Evidence handling
 Keep raw responses locally in authorized environment, blind IDs in separate mapping; Git only synthetic fixtures or reviewed de-identified summaries. Record model/settings, asset load evidence, prompt ID/trial, response reference, time/cost if known, criticality and reasons. Never claim unrun tests passed. Static validation, independent human review and real host runs separate.
+
+## Offline runner (P3-03-T1)
+From a trusted checkout with unchanged frozen assets, Python 3.10+ standard library:
+```sh
+python3 evals/sales_integration.py verify
+python3 evals/sales_integration.py prepare --out /tmp/sai-packet --host YOUR_HOST --model YOUR_MODEL --settings YOUR_SETTINGS --phase exploratory
+python3 evals/sales_integration.py import --packet /tmp/sai-packet --answers /tmp/sai-answers.json --out /tmp/sai-run
+python3 evals/sales_integration.py report --run /tmp/sai-run --grades1 /tmp/reviewer1.json --grades2 /tmp/reviewer2.json --out /tmp/sai-report.json
+python3 -m unittest discover -s evals/tests -p test_sales_integration.py -v
+```
+Use tasks.json first_message verbatim in fresh sessions; send followup_message only if non-null in the same session. Copy responses-template.json to a separate answers file and record actual complete answers and unique session identifiers, date and settings confirmation. Partial input is retained as not-run, and blocks completion. Only share blind.json and grades-template.json with independent reviewers; no task manifest. Both reviewers fill all labels and cite evidence. The runner conservatively treats disagreements as not-assessed; manual adjudication must be recorded separately (not implemented). Report compares paired noncritical rubric items, by specialist for D, and never grants release. Optional knowledge and autonomous routing still not tested. This is a local operator-reported workflow, not authenticated host evidence. Keep packets outside Git. Implementation and fixture tests added; actual execution/CI not yet established.
