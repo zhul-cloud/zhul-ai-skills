@@ -5,15 +5,15 @@
 |---|---|---|---|
 | KD-WORLDVIEW | Worldview 共享认知 | available-draft | [六模块及原则](worldview/README.md)；WV-001 独立评估 |
 | KD-SALES | Sales 销售 | available-draft | [销售知识库](sales/README.md)；SOP、行动指南与经验证培训案例 |
-| KD-PRODUCT | Product & Technical 产品技术 | planned | 规格资料来源、分类选型、兼容性、鉴别与质量边界 |
-| KD-PROCUREMENT | Procurement & Supply Chain 采购供应链 | planned | 寻源、比价、供应商评价、谈判与履约异常 |
+| KD-PRODUCT | Product & Technical 产品技术 | planned (entry only) | [入口](product/README.md)；通用分类、选型和证据方法待建；商品主数据归 ERP |
+| KD-PROCUREMENT | Procurement & Supply Chain 采购供应链 | planned (entry only) | [入口](procurement/README.md)；寻源、比价、供应商评价、谈判与履约异常正文待建 |
 | KD-MARKETING | Marketing & Growth 营销增长 | planned | 渠道、SEO、内容、商机增量与指标 |
 | KD-FULFILLMENT | Fulfillment & Service 履约售后 | planned | 质检、交付、物流、售后与服务复盘 |
 | KD-FINANCE | Finance & Operations 财务经营 | planned | 指标定义、利润成本、现金风险；真实数据在业务系统 |
 | KD-MANAGEMENT | Organization & Management 组织管理 | planned | 职责、培训、协作、管理流程 |
-| KD-ENTERPRISE | Enterprise SOP & Profile 企业专属 | partial / proposed | [配置索引](../profiles/README.md)、[Fouwell 配置提案](../profiles/enterprise/fouwell/README.md)；SOP 权威源、政策审批及版本清单未核实 |
+| KD-ENTERPRISE | Enterprise SOP & Profile 企业专属 | partial / proposed | [配置索引](../profiles/README.md)、[Fouwell 配置提案](../profiles/enterprise/fouwell/README.md)；五套详细 Excel SOP 权威源已确认，其他政策审批和来源仍待核实 |
 | KD-EXPERIENCE | Practice & Experience 实践经验 | available-draft (partial) | [销售合成案例](sales/cases/README.md)、[主动询盘旅程](sales/methodology/proactive-inquiry-journey.md)；授权复盘和失败案例 |
-所有待建域均是目录规划，不宣称存在独立知识资产或已确定负责人。partial 表示部分有入口；按资产状态分别确认。首批建议销售/产品/采购，实际顺序由业务价值、权威来源和负责人批准决定。
+所有待建域均是目录规划，不宣称存在独立知识资产或已确定负责人。partial 表示部分有入口；按资产状态分别确认。优先依据 K03 真实来源、价值与授权；商品资料排除，后续 ERP 对接。实际顺序由业务价值、权威来源和负责人批准决定。
 
 ## 首批固定引用样本（3 项）
 以下从既有文件索引，不修改原文；共同基线 commit：0331eafcb7c8e549636f290bc8f913fc5f2527a5。所有样本效果证据 not-run；尚无新消费者绑定，实际加载 not-run，维护负责人 unknown；不构成企业政策授权。
@@ -37,3 +37,6 @@ K-ENTERPRISE-002 · [Fouwell 销售 SOP 权威记录 v1.0](../profiles/enterpris
 ## K03 话术候选
 
 K-SALES-PHRASE-001 · [销售沟通合成示例 001](sales/playbooks/phrase-examples-001.md) · v0.1.0 · available-draft / unreviewed / not-run；开发者 HCQC 自查已记录。五类原创合成示例来自场景级研究，不复制课程原文、不修改冻结资产。
+
+## K03 治理与候选审阅
+本目录为唯一知识域与资产入口；[来源索引](source-registry.md) 补充来源导航，[统一模板](../templates/knowledge-asset-template.md) 用于新资产。建设 / 内容评审 / 独立效果 / 授权四轴遵循基础规范。K03 [补充审计](phase4-k03-review.md) 为非独立评审；个人 Wiki 台账、来源许可、企业候选核准仍待核，未整体验收。
