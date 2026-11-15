@@ -75,3 +75,6 @@ Draft PR #3 已建立；CI #982 / #986 均通过，最新受测代码 f0b57dd4 �
 
 ## Native Skills 安装包构建
 CI #1050（受测 head a08edb7f）180/180 单元测试，新增打包测试3/3通过；六项 MVP pin 远程一致。已在会话交付真实 zhul-sales-assistant-v0.1.0-draft.zip（7980 bytes；SHA256 014f21a0fca5312f73d73f2a8151f9eb6e5a870363c09a5c77fc4b980cbaea28），本地依据 wrapper 和取回的三份冻结指令组包，三份指令 blob 与冻结一致，四项回读/CRC通过；未在本地完整checkout运行原打包器。安装包未入 Git，详见 hosts/chatgpt/README.md。下一步实际账户确认 Skills 入口并上传，记录安全扫描/安装/发现及合成行为；目前未安装、未实测，v0.2 及正式集成门禁不变。
+
+## README 首页重构（负责人授权）
+根 README 已按定位、快速开始、总体架构、能力地图、平台分发、研发验证、目录和进度重构，四张 Mermaid 图分别描述逻辑架构、能力依赖、分发、进化，保持现有规范/注册表和冻结资产。参考调研见 [README redesign](../research/analyses/readme-redesign-001.md)；无上游代码或素材引入。实际宿主 NS-001 由负责人稍后验证，仍 0/8，Codex 真实行为评估门禁不变。仅文档修改，未发布；CI 与实际 Mermaid 渲染分别确认。
