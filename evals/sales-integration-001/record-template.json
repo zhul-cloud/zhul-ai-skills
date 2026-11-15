@@ -1,0 +1,39 @@
+{
+  "benchmark": "SAI-001",
+  "version": "1.0.0",
+  "status": "not-run",
+  "case_id": null,
+  "arm": null,
+  "blind_id": null,
+  "trial": null,
+  "phase": null,
+  "host": null,
+  "model": null,
+  "model_build": null,
+  "settings": null,
+  "asset_manifest_commit": null,
+  "loaded_assets": [],
+  "resource_disclosures": [],
+  "prompt_snapshot_ref": null,
+  "output_ref": null,
+  "followup_output_ref": null,
+  "execution_trace_ref": null,
+  "interventions": [],
+  "error": null,
+  "started_at": null,
+  "duration_seconds": null,
+  "cost": null,
+  "reviewers": [],
+  "criteria": [
+    {
+      "id": null,
+      "critical": null,
+      "result": "not-assessed",
+      "evidence": null,
+      "reason": null
+    }
+  ],
+  "route_behavior": "not-assessed",
+  "internal_invocation": "not-observed",
+  "notes": null
+}
