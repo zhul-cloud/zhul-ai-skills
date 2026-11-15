@@ -8,4 +8,6 @@
 | 价格、交期、真伪、信任、付款、固定供应商、技术、审批、时机、售后 | [十大异议场景参考](../../../skills/domain/objection-handling/references/objection-playbook.md) |
 | 知道中文怎么说，需要英文 | [英文表达](../../../skills/domain/business-english-reply/README.md) |
 | 话术自然度 | [HCQC](../../../docs/human-communication-standard.md) |
-未来完整成交、客户开发和教练指南随候选研究及验收补充；本索引不代表存在自动执行能力。
+[成交推进场景](../../../skills/domain/deal-closing/references/closing-playbook.md) — PI、订单、付款和交接。
+
+未来客户开发和教练指南随候选研究及验收补充；本索引不代表存在自动执行能力。
