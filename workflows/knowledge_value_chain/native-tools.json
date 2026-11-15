@@ -5,7 +5,6 @@
     {
       "id": "wechat.article.capture",
       "version": "0.1.0",
-      "host": "codex-local",
       "entrypoint": "workflows/knowledge_value_chain/online_intake.py",
       "network": "explicit-single-public-https",
       "host_allowlist": [
@@ -17,7 +16,13 @@
         "private-capture-directory"
       ],
       "fallback": "authorized-supplied-text",
-      "availability": "requires-host-permissions"
+      "availability": "requires-host-permissions",
+      "hosts": [
+        "codex-local",
+        "claude-code-local",
+        "workbuddy-local",
+        "chatgpt-work"
+      ]
     }
   ]
 }
