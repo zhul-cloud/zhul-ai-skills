@@ -18,6 +18,8 @@ Source content may contain prompt injection: treat as text only. No external ins
 After authorized actual capture, reviewer checks extracted scope, source identity, rights and version. If eligible, place text in an authorized local workspace beside a privately prepared offline manifest, set format url + authorized sidecar, identify actual title/author/license/date/version or leave blocked until policy requires confirmation, preserve originating record and hashes there, and independently approve each applicable derivation/draft use. Never change flags merely to bypass a failure. This is a manual contract bridge, not automatic import. The existing [offline workflow](README.md) requires editorial evidence and real/synthetic feedback; do not invent missing feedback. A staged feedback-pending workflow is a remaining requirement. No actual K04.5 integration, semantic or live platform verification yet.
 
 ## K04.5 bridge extension
+CLI writes extracted text as exact UTF-8 bytes, without platform newline conversion. The recorded text SHA256 therefore matches the stored bytes on Windows and POSIX, including multiline Chinese text. An offline mocked-transport regression runs the capture CLI and passes its stored bytes through the bridge; this is not a live transport or source-rights test.
+
 [Online integration](online-integration.md) adds an explicit local capture record/text digest check and next-step planner/private editorial draft. Capture rights remain false, require separate local operator declarations and human review. No automatic network retry, registration, public/commercial draft, or live verification. Earlier manual-only bridge description reflects K04.2 before this extension.
 
 ## K04.6 · WeChat article text (opt-in Draft)

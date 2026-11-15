@@ -1,7 +1,7 @@
 # Phase 4 · Integration & Acceptance
-2026-11-15 · Draft integration review. Owner authorized entering integration phase. Do not expand feature scope or treat engineering as real effect.
+2026-11-15 · Offline engineering Draft merged; real acceptance remains open. [PR #16](https://github.com/zhul-cloud/zhul-ai-skills/pull/16) merged as `f096943fadcedda5922941b042623f512cfafee5`; PR head `7e99f1b` passed [CI #1324](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43703185823). This does not authorize release or establish real effect. Historical pre-merge evidence is retained below; current fixes/tests are recorded in [HANDOVER](../context/HANDOVER.md#windows-integrity-review).
 ## Frozen engineering baseline and consolidation
-Main before integration: 55fa3c2d329ec3f82e3615ae338b2d2f4334559a. Latest stacked head d3897a14c98759f187b14cc53c56ac0ce28846b8. Observed exact PR heads and Actions all success:
+Main before integration: 55fa3c2d329ec3f82e3615ae338b2d2f4334559a. Historical stacked head d3897a14c98759f187b14cc53c56ac0ce28846b8. Observed exact PR heads and Actions all success:
 | PR | head | CI | disposition |
 |---|---|---|---|
 | #8 | 8d2af4b9 | 1258 | retain K03 developer audit |
@@ -14,11 +14,11 @@ Main before integration: 55fa3c2d329ec3f82e3615ae338b2d2f4334559a. Latest stacke
 | #15 | d3897a14 | 1320 | retain Content Assistant and product feedback |
 #9 vs #10: both use human evidence excerpt and deterministic drafts, not AI. #9 supports inline text, normalized whitespace hash duplicate reporting, CNY-like arbitrary currency codes, optional feedback, stricter classification/license and output location; #10 supports bounded Office text nodes, sidecars, separate read/derive/public/commercial flags, CNY/USD and exact source digests; its later bridge and content/product stages supply pending feedback, per-channel authored sections, distinct purposes and version binding. Keep #10–#15 as one canonical path, adopt #9 boundary improvements, not its parallel files/CLI, dedup semantics or weaker unified draft scope. Numeric limits max 10^12 / six fractional decimal places; caller declarations still not authentication. No raw source upload. [ADR-0017](adr/0017-phase4-integration.md).
 ## Integration gates
-| Gate | Required evidence | State before final CI/merge |
+| Gate | Required evidence | Current state / historical evidence |
 |---|---|---|
-| I01 branch/dependency/diff | exact ancestry, all prior CI, one main-target candidate and duplicate disposition | developer comparison done; actual integration PR/merge separately verify |
-| I02 engineering regression | registry/doc tests, old offline pipeline, mocked HTTPS demo, supplied text demo and stage CLI regressions | prior 72 workflows tests and mock demo success; repeat at candidate and main exact revision |
-| I03 freeze | historical 18 paths + 6 knowledge candidate pins match exact blobs, unchanged manifests; registry Draft only | verify candidate/main tree |
+| I01 branch/dependency/diff | exact ancestry, all prior CI, one main-target candidate and duplicate disposition | PR #16 merged as f096943; #9 duplicate implementation excluded; no release |
+| I02 engineering regression | registry/doc tests, old offline pipeline, mocked HTTPS demo, supplied text demo and stage CLI regressions | PR head 7e99f1b CI #1324 passed; subsequent local Windows 3.13 fix regression: 297 tests (293 pass, 4 explicit skips), two static checks and three demos; remote matrix pending; details in HANDOVER |
+| I03 freeze | historical 18 paths + 6 knowledge candidate pins match exact blobs, unchanged manifests; registry Draft only | main audit: 18 sales frozen paths + 6 knowledge candidate pins match Git objects; CRLF checkout correction preserves original hashes |
 | I04 Docs as Code | application/integration SVG in Git, corresponding embeds and editable source; XML/relative link check; actual rendering | structural review/CI and manual visual check separate |
 | I05 owner pilot preparation | self-authored text or selected authorized source, staged guide, no synthetic-as-real | local supplied-text path and pilot guide; no real trial yet |
 | A01 K03 | R01–R08 local source coverage, semantics, permissions, enterprise facts, independent review and owner | open, see [K03 handover](../knowledge/phase4-k03-handover.md) |

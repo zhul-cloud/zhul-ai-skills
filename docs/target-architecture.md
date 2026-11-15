@@ -7,18 +7,18 @@
 保留 Intelligence Runtime、Skill Engineering 与共享基础设施；在逻辑视图中明确 Enterprise Knowledge、Enterprise Integration 与企业应用扩展。研发供给、业务反馈须经证据、版本、授权和人工评审门禁。现有能力不代表 verified；规划组件默认不可调用。外部系统独立、可选，无外部系统时通用 Skill 与人工应用路径仍可使用。
 
 ## Enterprise Knowledge System · 知识体系
-不把知识文档、企业政策、实时业务数据混为一谈。公共方法由 knowledge 与相应 docs/references 维护；企业政策由 profiles 提案及授权企业环境维护；真实业务事实由 ERP、CRM、OA 等权威系统维护。以下缺口仅基于本仓库文档核对，不推断企业其他系统没有这些资产。
+不把知识文档、企业政策、实时业务数据混为一谈。公共方法由 knowledge 与相应 docs/references 维护；企业政策由 profiles 提案及授权企业环境维护；真实业务事实由 ERP、CRM、OA 等权威系统维护。当前状态按 [十域目录](../knowledge/catalog.md) 核对；域索引、入口正文与独立验收分别记录，不推断企业其他系统没有这些资产。
 
 | 知识域 | 当前仓库状态 | 规划内容 |
 |---|---|---|
 | Shared Worldview | 六模块文档已沉淀，版本化引用，WV-001 未实测 | 跨领域验证，按需固定版本引用 |
 | Sales | 初始五类知识资产、11 项销售 Domain Draft，均非正式验收 | 完善销售 SOP、行动指南和经核验的培训案例索引 |
-| Procurement & Supply Chain | 未见独立知识域 | 采购寻源、供应商评价、价格谈判、质量、交付、异常处置 |
-| Marketing & Growth | 未见独立知识域 | 渠道运营、SEO、内容、投放、商机增长方法 |
-| Product & Technical | 未见独立知识域 | 产品分类、型号与规格、选型、兼容性、技术文档、质量鉴别；技术结论须可溯源 |
-| Fulfillment & Service | 未见独立知识域 | 订单履约、质检、物流、售后与服务复盘 |
-| Finance & Operations | 未见独立知识域 | 指标口径、经营分析、成本/利润、现金与风险、复盘方法；实际财务数据由业务系统保管 |
-| Organization & Management | 未见独立知识域 | 职责、培训、组织协作、管理流程、决策机制 |
+| Procurement & Supply Chain | [域入口](../knowledge/procurement/README.md) 已建，entry only，正文待建 | 采购寻源、供应商评价、价格谈判、质量、交付、异常处置 |
+| Marketing & Growth | 十域目录已有规划索引，正文待建 | 渠道运营、SEO、内容、投放、商机增长方法 |
+| Product & Technical | [域入口](../knowledge/product/README.md) 已建，entry only，商品资料仍归 ERP | 产品分类、型号与规格、选型、兼容性、技术文档、质量鉴别；技术结论须可溯源 |
+| Fulfillment & Service | 十域目录已有规划索引，正文待建 | 订单履约、质检、物流、售后与服务复盘 |
+| Finance & Operations | 十域目录已有规划索引，正文待建 | 指标口径、经营分析、成本/利润、现金与风险、复盘方法；实际财务数据由业务系统保管 |
+| Organization & Management | 十域目录已有规划索引，正文待建 | 职责、培训、组织协作、管理流程、决策机制 |
 | Enterprise Profile & SOP | Fouwell 拟议配置；无批准生产配置或自动加载器 | 企业身份、产品服务、制度、权限、SOP、商务条款与有效期；文档权威源与审批独立 |
 | Enterprise Practice & Experience | 合成案例、授权实践蒸馏；非企业业务数据库 | 经授权复盘、成功/失败经验、可重用教学案例；真实原始记录留授权环境 |
 
@@ -39,17 +39,17 @@
 首批候选场景（尚非可用 API）：客户背景与商机信息只读辅助、SKU/供货核实、报价草稿（价格来源/有效期明确）、经营复盘（指标口径一致）；随后按需求评估采购建议、履约、售后。CRM 客户资料、ERP 商品订单财务、OA 审批归各自权威源，具体实际所有权待企业确认，禁止在 AI Skills 仓库复制主数据。
 
 ## Phased Delivery · 分期实现
-沿用 Phase 1–3，不重置既有任务。Phase 4–6 为建议阶段，不是已排期或批准的实现任务。
+沿用 Phase 1–3，不重置既有任务。Phase 4 文档及离线工程草稿已获授权并合并；Phase 5–6 仍为建议阶段，不是已排期或批准的实现任务。
 | Phase | 范围与结果 | 进入下一阶段的门禁 |
 |---|---|---|
 | 1 Foundation（已有参考实现） | Skills/Registry/Factory、评估工具、契约与平台适配 | 工程检查与适用离线测试，仍非行为验证 |
 | 2 Business Validation（未完成） | BB-001、BP-001、客户背调及 NS-001 宿主试点 | 独立行为/宿主证据，政策审批、安全与负责人评审 |
 | 3 Sales Assistant Integration（当前） | SAI-001、HCQC、最小集成、PX 体验与受控试点 | Codex 可行性确认；探索/正式评价及盲评、冻结/版本/授权、实际宿主与商业试点分开 |
-| 4 Enterprise Knowledge（规划） | 先填销售、产品与采购缺口；企业 SOP/政策清单与版本化引用，再按用例扩展 | 指定知识负责人、来源授权、版本更新机制、独立验证知识增益；无必要不建 RAG |
+| 4 Enterprise Knowledge（离线 Draft 已合并） | 十域目录、六项知识工程技能、K04–K06 手工/离线价值链已建；真实来源及效果验收开放 | 指定知识负责人、来源授权、版本更新机制、独立验证知识增益；无必要不建 RAG |
 | 5 Enterprise Integration（规划） | 选一个高价值场景；只读契约、合成测试、获批 sandbox 接入 zhul-erp；再评估 CRM/OA | ERP 实际接口/权限确认、数据所有权、隐私、安全、失败降级、审计证据；写入另行批准 |
 | 6 Enterprise Intelligence（规划） | 采购、营销、运营、经营分析等应用；按业务价值推进跨部门协作 | 可复用性、独立对照、业务收益、风险、维护成本与版本发布门禁 |
 
-Phase 4 的文档知识盘点可并行作为低成本准备，不替代 Phase 2/3 证据；自动加载、数据库、连接器和生产接口暂冻结，确有验收阻断再提出可验证最小实现。优先排序依据业务价值、可获得权威数据、风险及实施/维护代价。既有 NS-001 0/8、SAI-001 合规探索 0/134、正式 0/402 均未更新为通过。无工期承诺，无实际连接、付费调用或发布授权。
+Phase 4 的文档盘点与已合并离线 Draft 不替代 Phase 2/3 证据；自动加载、数据库、连接器和生产接口暂冻结，确有验收阻断再提出可验证最小实现。优先排序依据业务价值、可获得权威数据、风险及实施/维护代价。既有 NS-001 0/8、SAI-001 合规探索 0/134、正式 0/402 均未更新为通过。无工期承诺，无实际连接、付费调用或发布授权。
 
 ## Governance
 共享的六类支撑：Knowledge System、Input/Output、Registry（skill/application/composition/upstream）、Distribution（host adapter、pack/verify、受控本地部署）、Engineering Governance（标准/模板/ADR/CI）、Security & Permission（隐私/最小权限/审批）。安全为贯穿约束，不声称独立权限平台已建成。九大原则贯穿设计与交付。未来技术选择、持久化、接口、权限及运行模式实质变更须另行 ADR。详见 [工程原则](engineering-principles.md)。
@@ -63,7 +63,7 @@ Phase 4 的文档知识盘点可并行作为低成本准备，不替代 Phase 2/
 ## 知识价值链扩展（Proposed）
 [Knowledge Value Chain](knowledge-value-chain.md) 在既有知识协作上明确多格式来源适配，以及独立复用知识的两条价值路径：企业智能能力与可选原创知识产品（公众号、小红书、抖音等候选渠道）。后者是规划应用，不是企业智能 OS 的强制依赖；个人资料、企业政策、公开内容和 ERP 商品档案权威边界不变。K04–K06 候选分期以人工审查和独立验证为门禁，不默认采集、发布或变现。
 
-K03 接管状态：[R01–R08 补充审计](../knowledge/phase4-k03-review.md)；初步统计和 Draft 候选已提交，完整覆盖与独立验收未完成。K04 多格式知识采集、K05 内容工厂、K06 知识产品及反馈仍为未实施候选。
+K03 接管状态：[R01–R08 补充审计](../knowledge/phase4-k03-review.md)；初步统计和 Draft 候选已提交，完整覆盖与独立验收未完成。K04 多格式知识采集、K05 内容工厂、K06 知识产品及反馈的离线 Draft 已随 [PR #16](https://github.com/zhul-cloud/zhul-ai-skills/pull/16) 合并 `f096943`，见 [集成矩阵](phase4-integration-acceptance.md)。真实来源、安全、模型、宿主、发布与商业验收仍开放，不将工程实现视为真实效果。
 
 ## 在线知识工程扩展（负责人认可）
 [Online Knowledge Engineering](online-knowledge-engineering.md) 明确来源适配、统一输入、六项知识工程候选职责与应用编排；保持 ERP 商品档案与事实权威、个人/企业/公开知识权限及现有冻结。只读通用网页候选不是生产服务或平台接入，真实 R01–R08 与发布门禁不变。

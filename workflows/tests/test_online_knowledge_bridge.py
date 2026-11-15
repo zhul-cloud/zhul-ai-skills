@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -121,7 +122,11 @@ class OnlineBridgeTests(unittest.TestCase):
             self.assertEqual((source/"source-text.txt").read_bytes(),self.text)
     def test_symlink(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);(root/"original").write_bytes(b"x");(root/"link").symlink_to(root/"original")
+            root=Path(tmp);(root/"original").write_bytes(b"x")
+            try:(root/"link").symlink_to(root/"original")
+            except OSError as exc:
+                if os.name=="nt" and exc.winerror==1314:self.skipTest("Windows symlink privilege unavailable")
+                raise
             with self.assertRaises(b.BridgeError):b.read_local(root,"link",100)
     def test_stop(self):
         r=b.bridge(self.record,None,{**self.req,"intent":"stop"})

@@ -51,7 +51,7 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 ### 2. 开发者本地检查
 
-从获授权的开发分支 checkout 根目录执行；核心校验使用 Python 3（CI 使用 Python 3.12），其他工作流测试按模块说明安装经审阅的依赖。
+从获授权的开发分支 checkout 根目录执行；CI 覆盖 Ubuntu / Windows、Python 3.12 / 3.13。完整回归前按模块说明安装经审阅的依赖；仓库 `.gitattributes` 将文本固定为 LF，保持冻结字节跨平台一致。
 
 ```bash
 python3 scripts/validate.py
@@ -60,6 +60,8 @@ python3 -m unittest discover -s evals/tests -v
 ```
 
 这些命令不会证明模型能力或宿主安装。完整检查参见 [CI 与治理](.github/ENGINEERING.md)。
+
+装好依赖后使用 `python scripts/run_checks.py` 运行三项静态检查（技能、文档及视觉资产审计）、11 套离线测试和三条合成 demo；输出仅存系统临时目录并自动清理。根目录 `unittest discover` 不能替代此入口。Windows 无符号链接权限时的 skip 与目录联接回归应单独报告。
 
 ## Architecture
 
@@ -167,7 +169,7 @@ flowchart TD
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
     E["Enterprise · 企业技能<br/>企业专属能力（规划）"]:::planned
-    D["Domain · 领域技能<br/>销售 / 未来其他业务领域"]:::skill
+    D["Domain · 领域技能<br/>销售 / 知识工程 / 未来其他领域"]:::skill
     C["Core · 核心技能<br/>思考 / 分析 / 决策 / 实践"]:::skill
     M["Meta · 技能研发工厂<br/>研究 / 创建 / 测试 / 评审 / 进化"]:::gov
     K["Knowledge · 可复用知识"]:::infra
@@ -203,7 +205,7 @@ flowchart TD
 | [烛龙知识助手](applications/knowledge-assistant/README.md) | 学习、知识价值判断、比较、蒸馏和登记提案 | 手工 Draft；未注册、独立行为验收待完成 |
 | [烛龙内容助手](applications/content-assistant/README.md) | 基于获准知识的内容创作与产品交接 | 手工 Draft；未注册，真实创作与商业验收待完成 |
 
-其他业务应用为规划方向，见 [应用目录](applications/README.md)。独立 Skill 与已注册应用不是同一概念。
+[知识助手](applications/knowledge-assistant/README.md) 与 [内容助手](applications/content-assistant/README.md) 已有手工/离线 Draft，其他业务应用按价值规划，见 [应用目录](applications/README.md)。独立 Skill 与已注册应用不是同一概念。
 
 ### Skill Library · 技能库
 
@@ -445,6 +447,8 @@ flowchart TD
 | Release | 未获得正式发布授权 |
 
 已记录的工程证据：[CI #1087](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43679033428)（上一轮双体系架构提交的静态及工程测试成功，限定受测版本）；[CI #1050](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43676070303)（180 项单元测试通过，限定受测版本）；[SAI 工程验证](evals/sales-integration-001/engineering-validation.md)。
+
+Phase 4 早期工程合并证据：[PR #16](https://github.com/zhul-cloud/zhul-ai-skills/pull/16)，PR head `7e99f1b` 的 [CI #1324](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43703185823) 成功，合并 commit `f096943`。这是已合并离线 Draft 的工程证据，真实门禁未通过。本轮五项修复与跨平台 CI 的结果另见 [当前交接](context/HANDOVER.md#windows-integrity-review)。
 
 下一步优先真实模型与宿主验证，根据证据最小集成，而非继续扩展基础设施。具体研发任务见 [Roadmap](docs/roadmap.md)、[Codex Handover](applications/sales-assistant/codex-handover.md) 与 [HANDOVER](context/HANDOVER.md)。
 

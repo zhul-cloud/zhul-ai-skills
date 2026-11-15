@@ -373,8 +373,8 @@ def main(argv=None, wechat_parser=None):
         with (args.out/"source-record.json").open("x",encoding="utf-8") as f:
             f.write(json.dumps(record,ensure_ascii=False,indent=2)+"\n")
         if text is not None:
-            with (args.out/"source-text.txt").open("x",encoding="utf-8") as f:
-                f.write(text)
+            with (args.out/"source-text.txt").open("xb") as f:
+                f.write(text.encode("utf-8"))
         print("Partial public-source capture; review required." if text is not None else "Blocked; see local source record.")
         return 0 if text is not None else 2
     except (IntakeError,OSError) as exc:

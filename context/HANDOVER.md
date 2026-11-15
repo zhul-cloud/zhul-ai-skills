@@ -1,5 +1,11 @@
 # ZHUL 研发上下文交接 | 2026-11-15
 
+## 当前接管快照（2026-11-16）
+
+当前研发基线为远端 main `9251ddf566ce29598eadbc117699d713d5eaca79`（已含 PR #27 工程归并及首页同步）；历史 PR #16 CI #1324 仅为旧基线证据。注册表为 38 项 Draft，其中 Domain 17（销售 11 + 知识 6）。本轮工作分支 `fix/windows-integrity-review`；五项修复、跨平台回归和剩余验证见 [本轮条目](#windows-integrity-review)，其状态优先于下方历史候选描述。K03/真实 K04.5、KE 0/216、KA 0/144、CF 0/60、KP not-run、SAI 探索 0/134 / 正式 0/402、NS 0/8、BP/BB 及发布门禁继续开放。
+
+## 历史迁移记录
+
 状态：部分历史上下文恢复；本文件为迁移快照，不替代正式规范或 ADR。完整原始长会话尚不可检索，未恢复的历史决策为未知。
 
 ## 权威入口
@@ -184,9 +190,36 @@ PR #13 head fb1aabc136cfc37d895bc6a3b6b63e27586dfd7d CI #1305 成功。分支 fe
 ## K05 / K06 · 内容创作工厂与知识产品反馈（Draft）
 负责人要求连续完成 K05、K06 研发。基线 PR #14 head 546e059dd3daad18adabad38f9858e4feb25c0ec，CI #1313 通过。分支 feat/content-products-feedback；[内容助手](../applications/content-assistant/README.md)、[分阶段契约与 demo](../workflows/knowledge_value_chain/content-products-feedback.md)、[CF/KP 验收](../evals/content-products-001/README.md)，两张独立 SVG 已嵌入首页/模块。复用 #10 pipeline 和 K04.5 bridge；#9 optional feedback 及单 cohort 设计参考，未合并或关闭。真实内容通过手工宿主协作，程序只绑定人为稿件/来源摘要与用途声明、生成 Markdown 包和清单产品、实验及反馈计算，权限/独立审查未验证；反馈缺失 pending，合成数据净收益40 CNY 非真实。真实 CF 0/60，KP 实际试验 not-run，K03/K04.5/KE/KA/SAI 与冻结、权限、发布门禁不变；未接通平台或调用模型。实际测试/CI 与合并看 PR。后续真实知识由负责人授权验证，未整体验收；#8–#14 与 #9/#10 整合待审。
 
-## Phase 4 Integration & Acceptance · 最新候选
+## Phase 4 Integration & Acceptance · 历史候选（已由 PR #16 合并状态更新）
 负责人启动集成验收。main 55fa3c2d；#8–#15 旧头 CI 均通过；选择 #8/#10–#15 ancestry（d3897a14），不引入 #9 重复代码，保留其历史并采纳边界修复，见 [ADR-0017](../docs/adr/0017-phase4-integration.md)。分支 integration/phase4-acceptance， [验收矩阵](../docs/phase4-integration-acceptance.md)、[真实知识试验手册](../workflows/knowledge_value_chain/real-knowledge-pilot.md)；提供文本 v0.1.1 入口同 bridge，明确不是 HTTP，原 URL v0.1.0 保持。输出必须在仓库外，分类/许可/合成队列与数值和 XML 范围收紧；双入口合成演示及 CLI 测试。当前是集成候选，CI/审批/main 合并以实际记录为准；不能关闭 K03、真实 K04.5、KE 0/216、KA 0/144、CF 0/60、KP not-run、正式发布门禁。真实源和个人材料留本地；不调用付费模型、外部发布或交易。下一步以真实授权自有知识小样试验，独立审查及负责人决定。
 
+<a id="windows-integrity-review"></a>
+
+## 2026-11-15 本地五项修复与跨平台回归
+
+负责人授权修复审查发现的五类问题：Windows Junction/其他重解析点路径边界、CRLF checkout 使冻结 pin 校验不可用、SAI evidence 分组字段可被篡改（例如 R12 的 O 改为 A）、HCQC 六维评审遗漏、online_intake 文本模式写盘在 Windows 生成 CRLF 导致正文摘要不符。首页、蓝图、路线图及交接状态另作附带同步。修复基于 `f096943`，工作分支 `fix/windows-integrity-review`；本条目随本地修复提交，确切 revision 见 Git/交付答复；以下验证为原修复提交 451cb8d 的本地历史记录，首次记录时未 push 或发布。
+
+新增 `.gitattributes` 以自动识别文本并固定 LF；本机原先干净 checkout 的 462 个 CRLF 文本仅在恢复后与 HEAD 原始对象完全相等时写回，未改变冻结清单、pin 或注册表 Git 内容，也未修改 `core.autocrlf`。新增 Windows/Ubuntu × Python 3.12/3.13 CI、统一离线检查入口、临时 Git `core.autocrlf=true` checkout 与四类真实离线入口回归；合成 demo 输出置系统临时目录并清理。各模块安全修复与 SAI review protocol v1.1 详情以模块权威文档及实际 diff 为准；补充 review protocol v1.1 为 `prepared-not-run`；旧冻结字节与生成器消息不变，不重写冻结 v1.0，不计真实模型结果，也不因工程检查通过放开真实模型门槛。
+
+最终工程验证：集成停写后，在 Windows / Python 3.13.17 的系统临时独立 venv 中安装经审阅的 jsonschema 4.23.0 / reportlab 4.2.5 wheels，执行 `python scripts/run_checks.py`，exit 0。两项静态检查通过（38 项技能、受支持文档链接），11 套测试共 297 项：293 通过、4 skip、0 failure/error；三条合成 demo 均 exit 0，RUNNER_TEMP 下测试/demo 产物已清空。先前 264/276 仅为修复前历史结果。Ubuntu/Windows × Python 3.12/3.13 四组合 CI 已配置，远端尚未运行本轮提交；本机仅实测 Windows 3.13。真实来源、模型、宿主、商业效果、正式发布继续未验收。本轮未改变逻辑架构；两张既有 SVG 只同步 17 Domain / 38 总数及知识工程标签，布局与拓扑未变，XML 可解析；GitHub 页面实际渲染未核；XML 检查不等于渲染通过。独立代码评审已完成；评审者另跑 evals 39/39、SAI 16/16，并确认 baseline N/A 不能掩盖候选低于 90% 的反例。此为独立代码/合成工程评审，不能替代独立真实会话、双人盲评或负责人发布验收。该历史记录时无 push/PR/merge 授权。2026-11-16 负责人已明确授权推送、创建 PR、修复 CI，CI 与独立工程复核通过后合并 main；真实来源/宿主试验与正式发布门禁不变。
+
+| 最终 suite | 总数 | 通过 | skip |
+|---|---:|---:|---:|
+| evals/tests | 39 | 39 | 0 |
+| runtime/tests | 12 | 12 | 0 |
+| scripts/tests | 10 | 10 | 0 |
+| outputs/customer-due-diligence/tests | 15 | 15 | 0 |
+| inputs/customer-due-diligence/tests | 46 | 46 | 0 |
+| workflows/customer-due-diligence/tests | 13 | 13 | 0 |
+| applications/tests | 36 | 36 | 0 |
+| hosts/chatgpt/tests | 9 | 9 | 0 |
+| hosts/tests | 15 | 15 | 0 |
+| distribution/tests | 20 | 18 | 2 |
+| workflows/tests | 82 | 80 | 2 |
+
+Skip 原因：一个 POSIX 父目录别名用例在 Windows 不适用，另三个符号链接用例缺少 Windows 特权（WinError 1314）；六个真实 Windows Junction 用例实际通过，不把 skip 计为通过。隔离 Git checkout 已验证 core.autocrlf=true、原冻结字节、binary 保真及 SAI verify/销售打包与回读/知识 scaffold/FP phone 四类入口。PowerShell 子进程 exit 7 原样传播、runner 遇首个失败停止的回归均通过。
+
+冻结复核：销售 18 个唯一路径与知识 6 项 candidate pin 原始字节匹配；冻结清单、知识 asset-pins、skills/registry 与 HEAD 无变化，SAI 原 freeze/cases/rubric 保持。全部 tracked/new UTF-8 文本 raw 检查无 CRLF；补充协议 SHA256 为 `5f6f7822e13a3a80e9ab47ad1c5242ee7f77097b7837d40189379b56d273ff22`。最终只补验证记录与 ADR 评审状态后重跑文档检查及 diff 检查，不把本地测试写成远端 CI 或真实模型成绩。
 ## K04.6 · WeChat first (candidate)
 Owner approved staged platform adapter research after RKP-001 ordinary web access failure. [Pinned research](../research/analyses/platform-source-adapters-001.md) and [runbook](../workflows/knowledge_value_chain/online-intake.md). PR #18 branch research/platform-source-adapters, existing main f096943fadcedda5922941b042623f512cfafee5 (PR #16 merged; #17 separate handover draft). Implemented opt-in short WeChat link text parser using existing HTTPS, no retry/bypass or upstream imports; bridge exact partial coverage and digests; synthetic regression added. No actual adapter network execution, full upstream security review or source rights; source link/text not committed. CI/merge status separately verify. Next verify exact candidate CI, independent egress/access terms and single authorized real article in trusted checkout; if blocked, authorized supplied text fallback. No paid model, publication or registration. A01–A07 and frozen assets remain unchanged; Xiaohongshu/Douyin not implemented.
 
@@ -277,3 +310,19 @@ Owner approved merge and cleanup, then approved historical disposition. PR #27 m
 
 ## Root README architecture synchronization · owner directive
 Owner confirmed removal of non-main branches; GitHub branches API observed main only. Base 7206c269f08ab5734cdef0a8e8a1199d9a3260e9. Root README reorganized existing 15 versioned SVGs into current architecture sections (10 knowledge-engineering views), embeds former native/host/open-capability links, corrects Domain count to 17 and main consolidation status. AGENTS and documentation standard now require same-change homepage synchronization for every major architecture change. No new logical architecture or code; actual rendering, CI and independent acceptance remain separate. RKP-001 paused; no production release or commercial claims.
+
+## 2026-11-16 修复分支与最新 main 集成（待验收）
+
+已获负责人授权推进 push / PR / CI 并在通过独立工程复核后合并 main。推送前发现远端 main 已前进至 `9251ddf566ce29598eadbc117699d713d5eaca79`，正常 merge 保留其 WeChat/native/host 功能、视觉样式与治理文档；online intake UTF-8 bytes 修复保留，视觉静态审计纳入统一 runner，ADR 冲突改用 [ADR-0020](../docs/adr/0020-evaluation-review-integrity.md)。旧 297 项只表示原修复提交 Windows 3.13 的历史结果；最新集成版本的完整本机与远端四组合 CI、独立复核及确切 revision 将按实际证据补记。目前未合并修复 PR，不宣称真实来源、模型、宿主、商业或发布验收。
+
+集成停写后实测 Windows / Python 3.13.17 独立临时 venv，`python scripts/run_checks.py` exit 0：三项静态检查通过，11 suites 共 328 项（324 pass、4 skip、0 failure/error），其中 scripts 11 项、workflow 112 项；其他 suite 计数同上表。视觉审计 104 README / 15 SVG / 15 unique local README images / 24 pending inline Mermaid / 0 static errors，实际渲染与独立视觉验收未做。四项 skip 理由同原修复记录，六项真实 Junction 通过；新视觉审计 exit 9 保留且停止后续 suite/demo 的回归通过；三条合成 demo exit 0，RUNNER_TEMP 已清空。相对最新 main，skills、registry、销售冻结清单、知识 pins 与 SAI freeze/cases/rubric 无差异。此处为合并工作树的实际工程检查；远端 CI 和固定提交独立复核仍待补记，未执行新真实源调用或付费模型。
+
+### PR #28 固定集成候选工程验收
+
+修复候选已 push，PR [#28](https://github.com/zhul-cloud/zhul-ai-skills/pull/28) open / ready for review；固定实现 head `3a8507cc13f34d9820e6dda6dcacedc5ae6e47d9`，base `9251ddf566ce29598eadbc117699d713d5eaca79`。此 head 有两个父提交（原修复 `451cb8d` 与最新 main），保留双方历史，无 force push。GitHub 显示 mergeable；未更改权限/保护，保护 API 为 404、rules API 为私有库套餐不支持 403，不将此视为已验证有保护。
+
+已核此实现 head 的 push CI [#1547](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43733544209) 和 PR CI [#1548](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43733587097) 全部四组合成功。逐 job 读取 PR CI 日志：Ubuntu / Python 3.12、3.13 均 328 项 = 322 pass + 6 Windows-only Junction skip；Windows / Python 3.12、3.13 均 328 项 = 327 pass + 1 POSIX-only skip，三个 symlink 用例在 CI Windows 实际通过。每组合三项静态检查与三条合成 demo 成功；视觉审计为 104 / 15 / 15 / 24 pending / 0 error，同前述本地范围。不能用 CI Windows 的权限覆盖替代本机明确 skip，也不将 Ubuntu 的 Junction skip 算作通过。
+
+另一个隔离评审会话对固定 `3a8507cc` 全部 32 文件相对最新 main 的 diff 复核，无阻塞；在正常用户权限 Windows 环境独立运行三项静态检查、evals 39/39、scripts 11/11、distribution 20（18 pass / 2 skip，六项真实 Junction 通过）、workflows 112（110 pass / 2 skip），合计 182 项 = 178 pass + 4 skip，exit 0。此为评审者独立实测子集，与实施者完整 328 项区分。评审确认 402 条生成消息与原 baseline 相同、冻结清单/资产 byte 与 pin 一致、两张 SVG 属性与拓扑同最新 main，仅修改文字标签。真实模型会话、双人盲评、实际 GitHub 渲染、宿主/来源/业务效果及正式发布门禁均不因工程评审通过而关闭。
+
+本段随最终证据文档提交，确切后继文档 head 见 Git；仅文档增量，随后需对该最终 head 重跑四组合 CI 并复核增量，成功后才按已获授权安全合并。当前尚未 merge；后续实际 PR merge commit 和本地同步以 GitHub/Git 为准，不为提前记录合并另作 main 直推。

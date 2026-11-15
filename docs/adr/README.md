@@ -30,3 +30,5 @@
 | [0018 Native-first 工具调用](0018-native-knowledge-tools.md) | 负责人认可方向，Draft 待评审 |
 
 | [0019 开放能力复用与可替换实现](0019-open-capability-strategy.md) | 负责人认可方向，规范待评审 |
+
+| [0020 评估证据关联与 HCQC 评审完整性](0020-evaluation-review-integrity.md) | Authorized repair candidate（独立代码评审已完成，集成复核/真实行为及发布验收仍开放） |
