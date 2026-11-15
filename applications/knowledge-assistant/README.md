@@ -9,6 +9,7 @@ ID knowledge-assistant · v0.1.0 Draft · manual-pilot candidate, not registered
 <summary>Mermaid source · 应用架构逻辑图</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  U["User · 链接 / 资料 / 笔记"]:::app
  A["ZHUL Knowledge Assistant · Draft"]:::app
@@ -24,16 +25,17 @@ flowchart TD
  R -.-> O
  O -.-> E -.-> K
  K -.-> C
- classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
- classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
- classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
- classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+ classDef app fill:#EAF0FF,stroke:#2455D6,color:#17233E
+ classDef workflow fill:#F1ECFF,stroke:#6941C6,color:#17233E
+ classDef gate fill:#FFF3D9,stroke:#975711,color:#17233E
+ classDef planned fill:#F6F8FF,stroke:#64748B,color:#475569,stroke-dasharray:5 4
 ```
 
 </details>
 
 ## 技能协作
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  I{"Goal · 当前目标"}:::workflow
  L["Direct learning · 快速学习"]:::app
@@ -46,10 +48,10 @@ flowchart TD
  P["Publisher · 登记方案"]:::skill
  I -.-> L & C & E & A & D & R
  D -.-> R -.-> G -.-> P
- classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
- classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
- classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
- classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
+ classDef workflow fill:#F1ECFF,stroke:#6941C6,color:#17233E
+ classDef app fill:#EAF0FF,stroke:#2455D6,color:#17233E
+ classDef skill fill:#E8F8F5,stroke:#087D79,color:#17233E
+ classDef gate fill:#FFF3D9,stroke:#975711,color:#17233E
 ```
 蓝色应用/交付，紫色计划，青色六项注册 Draft，琥珀色人为门禁，灰色候选边界。虚线均为概念或手工交接，不是自动执行。参考 [preview.py](preview.py) 仅选择下一步及可选固定文本 scaffold；不读取来源、不调用任何网络/模型、不写文件、不登记知识，未接入 launch/invoke 或新 registry 项。真实线上验证 K04.5、K05 内容助手、许可及独立验收另行处理。
 ## K04.5 integration candidate
