@@ -48,3 +48,6 @@ D3 候选：[deal-closing](../skills/domain/deal-closing/README.md) v0.1.0 Draft
 D3 候选：[customer-development](../skills/domain/customer-development/README.md) v0.1.0 Draft，CD-001 18案、客户开发知识资产与 HCQC 待独立验收；无自动联系、监控、数据采集、Worldview 运行绑定或冻结MVP变更。下一原子候选 sales-coaching。
 
 D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 Draft，SCO-001 18案及教练知识资产待独立验收；11项规划销售Domain原子技能草稿齐备，不等于产品完成。下一步盘点冻结与候选资产、静态检查、预登记应用级路由与对照验收，再按证据决定最小集成；不默认全量加载或改变冻结MVP。无自动员工考核或外部操作。
+
+## Phase 3 — Sales Assistant Integration
+负责人启动 [销售助手集成与验证工程](../applications/sales-assistant/integration-plan.md)。远程资产摘要已核对，路由及对照方案为计划稿；本地静态检查及独立行为测试未执行。按证据推进最小集成，Phase 2 未完成验收仍保留。
