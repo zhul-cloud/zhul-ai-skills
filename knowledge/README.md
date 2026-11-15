@@ -16,3 +16,6 @@
 
 ## Knowledge Collaboration · 知识协作
 [知识协作架构](../docs/knowledge-collaboration-architecture.md)：个人/企业/外部知识源，经筛选、去重、蒸馏和评审形成版本化知识；Skill 按需引用并独立验证；商品档案及实时业务事实由未来授权 ERP 接口提供。[K03 知识发现计划](phase4-k03-plan.md) 未执行；不进行自动同步或原件入库。
+
+## Knowledge Value Chain（规划）
+[多格式输入与知识价值链](../docs/knowledge-value-chain.md)：受控采集、知识工程、版本化资产、智能能力及可选原创内容产品；个人/企业/公开范围分离，发布和商业使用须独立授权。当前无自动采集、平台发布或商品档案迁移。
