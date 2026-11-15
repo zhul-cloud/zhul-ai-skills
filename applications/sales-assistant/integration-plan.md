@@ -64,3 +64,6 @@ Draft PR #3 created; CI #982 passed 176 tests; gate fix and regression CI #986 p
 
 ## 并行设计工作 PX-01
 负责人同意在 Codex 接管真实模型验证前推进 [产品与使用体验设计](experience-design.md)。PX-01 为设计工作，不替代 P3-03-T3 或 P3-04 门禁；后续可推进场景旅程与交互案例、个性化需求草稿。无运行时或注册变更。
+
+## 并行设计 PX-02
+[用户旅程设计](user-journey.md) 已编写：九类销售场景、四组连续合成走查及体验验收候选。未执行行为测试、不更改冻结基线或 SAI-001。下一步 PX-03 个性化配置需求，仅设计；正式集成仍待 Codex 评估证据。
