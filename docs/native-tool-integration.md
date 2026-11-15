@@ -27,3 +27,6 @@ Output: blocked (preflight or valid blocked capture), execution-failed (timeout/
  
 ## Host usage and validation
 Use [native instructions](../applications/knowledge-assistant/native-pilot-instructions.md) only with explicit pilot consent and trusted checkout. Run relevant tests: `python3 -m unittest discover -s workflows/tests -v`; `python3 scripts/validate_docs.py`; then use the runbook in actual Codex after independent security/egress approval. Record exact HEAD, host/model/settings, actual tool call/result, scopes, coverage, and no-retry evidence privately. Only reviewed non-sensitive summary enters Git. Synthetic mocked process and offline denied CLI are engineering tests, not a real host/model trial. K03, K04.5, KE/KA/CF/KP, frozen assets and release gates remain open.
+
+## Cross-host extension (Draft)
+[Host Capability Adapter](host-capability-adapter.md) extends the single tool's host declaration to codex-local, claude-code-local, workbuddy-local and chatgpt-work, with additional --confirm-native-capabilities required. Prior Codex-only text records the initial design. ChatGPT Chat remains manual browser/provided-text only; no general dispatcher, no verified host claims. See updated [native instructions](../applications/knowledge-assistant/native-pilot-instructions.md).
