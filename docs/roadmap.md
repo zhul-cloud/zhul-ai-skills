@@ -60,3 +60,6 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 
 ## Phase 4-K02 — 企业与销售知识库建设
 负责人要求继续，K01 CI #1137 已通过，合并/独立评审待确认；K02 从 K01 固定头建立候选，交付 [九场景知识地图](../knowledge/sales/lifecycle-map.md)、[企业来源盘点](../knowledge/sales/enterprise-source-inventory.md)、[验收记录](../knowledge/phase4-k02.md)。企业源版本、许可及负责人待确认；K03 产品与技术知识源盘点为后续建议，不新增检索、企业数据库或生产接入。
+
+## Phase 4-K03 — Knowledge Discovery & Distillation（计划）
+负责人认可 [知识协作架构](knowledge-collaboration-architecture.md)，使用个人本地 Wiki 作为候选源、跳过商品资料（未来 ERP 对接）。此任务调整原 K03 产品资料盘点候选；[本地审计及蒸馏计划](../knowledge/phase4-k03-plan.md) 未执行，先只读盘点与评审，后经授权分批沉淀；不迁移原件、不增加运行设施。
