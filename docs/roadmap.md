@@ -63,3 +63,6 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 
 ## Phase 4-K03 — Knowledge Discovery & Distillation（计划）
 负责人认可 [知识协作架构](knowledge-collaboration-architecture.md)，使用个人本地 Wiki 作为候选源、跳过商品资料（未来 ERP 对接）。此任务调整原 K03 产品资料盘点候选；[本地审计及蒸馏计划](../knowledge/phase4-k03-plan.md) 未执行，先只读盘点与评审，后经授权分批沉淀；不迁移原件、不增加运行设施。
+
+## Phase 4-K04–K06 — Knowledge Value Chain（候选）
+负责人提出多格式知识采集与内容输出/变现目标。依 [知识价值链](knowledge-value-chain.md) / [ADR-0015](adr/0015-knowledge-value-chain.md) 提议：K04 多格式输入与来源契约（先少量获准样本）；K05 原创内容工厂 MVP（文章、图文、口播稿，人工审核）；K06 知识产品及反馈验证。K03 仍先进行本地只读知识盘点，跳过商品资料。候选编号与范围待评审；均未实施，不默认获取平台内容、账号授权或实际发布，不影响 Phase 2/3 及 Phase 5 门禁。
