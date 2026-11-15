@@ -28,6 +28,38 @@ PLATFORMS = {
 class IntakeError(ValueError):
     pass
 
+# Only our own fixed validation messages may become diagnostics; never expose
+# an arbitrary transport exception, URL, response body or credentials.
+BLOCK_CODES = {
+    "non-public DNS answer blocked": "dns-non-public",
+    "unsupported address family": "dns-family",
+    "no usable public DNS answer": "dns-empty",
+    "non-200 response; no redirect or authentication retry": "http-non-200",
+    "compressed content blocked": "response-compressed",
+    "unsupported response media": "response-media",
+    "ambiguous response length": "response-length",
+    "response too large": "response-size",
+    "bounded HTML response required": "wechat-response-format",
+    "platform verification/deletion page": "wechat-access-page",
+    "missing, duplicate or malformed article container": "wechat-container",
+    "article container contains no text": "wechat-empty",
+}
+
+def block_reason(exc):
+    if isinstance(exc, IntakeError):
+        code = BLOCK_CODES.get(str(exc), "validation-rejected")
+    elif isinstance(exc, ssl.SSLError):
+        code = "tls-error"
+    elif isinstance(exc, socket.gaierror):
+        code = "dns-error"
+    elif isinstance(exc, TimeoutError):
+        code = "network-timeout"
+    elif isinstance(exc, UnicodeError):
+        code = "text-decoding"
+    else:
+        code = "transport-or-parser-error"
+    return "transport or extraction blocked: " + code
+
 def require(ok, msg):
     if not ok:
         raise IntakeError(msg)
@@ -261,7 +293,7 @@ def collect(source_id,url,*,allowed_hosts,network_authorized=False,public_scope_
         text=parse_wechat(media,data) if route=="wechat" else parse(media,data)
     except (IntakeError,OSError,UnicodeError,http.client.HTTPException,ValueError) as exc:
         # No sensitive locator or response body in error message.
-        return {**base,"reason":"transport or extraction blocked: "+type(exc).__name__},None
+        return {**base,"reason":block_reason(exc)},None
     return {**base,"status":"partial","coverage":WECHAT_COVERAGE if route=="wechat" else "supplied HTTPS response text only; not verified article/main content",
             "source_sha256":sha(data),"text_sha256":sha(text.encode("utf-8")),
             "reason":None},text

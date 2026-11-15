@@ -203,3 +203,7 @@ PR #19 head 1413dafd4694fbe34c9f9ac8eb9c0c86796290fd CI #1361 succeeded (status 
 ## RKP-001 实际 Native 单次尝试（2026-11-15）
 
 负责人确认公开非敏感、本地阅读与 Draft 评估/分析/蒸馏/审核范围，并要求不重复确认同类资料。基于 `2015651`（代码仍为 `395179c`）实际运行 Host planner → native wrapper → WeChat Adapter 子进程一次，结果 blocked/not-read；capture_validated=true 仅表示阻断记录结构有效，不代表正文采集。无 source-text，原因只有通用 IntakeError，无法区分网络校验/响应/解析原因；无重试、浏览器替代或限制绕过。仅开发者 egress 检查和宿主执行批准，独立安全审查仍未完成。见 [实际执行记录](../applications/knowledge-assistant/native-validation-record.md)。后续可在新任务中使用获授权正文/HTML，保持提供文本与 HTTP 来源区别；不虚构后续知识工程。
+
+## RKP-001 失败原因排查
+
+旧记录只保存 IntakeError 且无原始响应，不能追溯具体触发检查。本次只做 DNS 诊断，授权执行环境返回公网地址；不证明失败当时的解析或 HTTP 结果。确定发现可观测性缺陷：多类拒绝压成异常类型。已为 existing reason 字符串补固定安全分类码与脱敏回归，101 workflows 测试通过；未更改权限、网络行为、schema 或重试政策。无文章 HTTP 重试，真实来源依然 not-read；后续记录见 Native validation record。

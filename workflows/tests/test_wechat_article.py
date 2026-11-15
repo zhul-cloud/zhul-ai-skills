@@ -84,6 +84,26 @@ class WeChatAdapterTest(unittest.TestCase):
     def test_non_html(self):
         self.assertEqual(self.capture(media="text/plain")[0]["status"], "blocked")
 
+    def test_safe_failure_diagnostics(self):
+        examples = [
+            (b"<title>captcha</title>", "wechat-access-page"),
+            (b"<html>No container</html>", "wechat-container"),
+            (b"<div id='js_content'><img src='x'></div>", "wechat-empty"),
+            (b"\xff", "text-decoding"),
+        ]
+        for data, code in examples:
+            with self.subTest(code=code):
+                rec, text, calls = self.capture(data)
+                self.assertTrue(rec["reason"].endswith(code))
+                self.assertEqual(len(calls), 1)
+                self.assertIsNone(text)
+                bridge.validate_record(rec)
+        for message in ("secret URL https://example.com/private", "cookie=private"):
+            self.assertNotIn(message, intake.block_reason(intake.IntakeError(message)))
+            self.assertNotIn(message, intake.block_reason(OSError(message)))
+        self.assertTrue(intake.block_reason(intake.IntakeError(
+            "non-200 response; no redirect or authentication retry")).endswith("http-non-200"))
+
     def test_bridge_learn_and_tamper(self):
         rec, text, _ = self.capture()
         req = {"app":"knowledge-assistant","allow_draft":True,"intent":"learn",

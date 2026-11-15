@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Fix: preserve safe allowlisted intake failure categories instead of IntakeError-only diagnostics; add redaction and parser failure regressions (101 workflow tests); no network retry or permission change.
 - Validation: actual owner-authorized RKP-001 Codex native invocation returned a valid blocked/not-read record with no body; preserve no-retry and provenance limits, no downstream knowledge result claimed.
 - Validation: record Codex RKP-001 instruction/pin checks and 100 offline workflow tests at 395179c; preserve unconfirmed source/egress gates and explicitly report no live acquisition.
 - Draft cross-host knowledge capability routing: ChatGPT Chat/Work, Codex, Claude Code, WorkBuddy; offline route checks, fixed WeChat wrapper host extension and capability confirmation, distinct manual browser provenance, synthetic tests, host pilot instructions and bilingual SVG. No MCP, new Skill, actual installation/host/network verification or release.
