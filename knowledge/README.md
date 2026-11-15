@@ -25,3 +25,5 @@
 [K03 未执行任务与网页端交接](phase4-k03-handover.md)：K03 尚未整体验收，按此清单继续。
 
 [K03-R01–R08 接管审计](phase4-k03-review.md) · [来源索引](source-registry.md)：统一以 [资产目录](catalog.md)、基础规范和正式模板为权威入口；保留未完成来源核查、独立评审与发布门禁。
+
+[离线知识价值链 MVP](../workflows/knowledge_value_chain/README.md) · K04–K06 合成工程试验；K03 原始资料/独立验收仍开放，未发布或真实变现。
