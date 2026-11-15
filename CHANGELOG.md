@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Governance: owner-endorsed open capability strategy across all assets, Adopt/Adapt/Distill/Build evidence-based selection, stable contracts and explicit version/rollback gates; ADR-0019, architecture SVG/mermaid, WeChat first implementation selection record; no runtime, frozen assets, external execution or release change.
 - Draft Adapt: use pinned MIT agent-wechat-reader offline extraction in WeChat HTTP-200 path; preserve copyright, existing network policy and v0.1.0 record; strict text/visibility adaptations, baseline comparison and access-check tests. No upstream live execution or RKP-001 retry; actual source still blocked.
 - Handover: save RKP-001 diagnostic and upstream-reuse continuation for ChatGPT web; implementation paused at owner request, source acquisition/adoption remain incomplete.
 - Research: compare pinned upstream WeChat executables with current backend, verify MIT and reader offline self-test, recommend narrowly adapted reuse; no upstream live request or adoption success claimed.
