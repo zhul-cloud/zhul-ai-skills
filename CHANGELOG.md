@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Sales Assistant Phase 3: bounded orchestration proposal, SAI-001 preregistration (53 cases, 134 cells), offline multi-arm manual evaluation adapter and fixture tests. Static/behavior execution pending; frozen MVP unchanged.
 - Knowledge: RP-001 exploratory interactive roleplay, customer interest alignment and long-term value negotiation v1.0, sales philosophy v1.1; explicitly separate simulated feedback, approval gaps and actual business evidence. No skill or frozen runtime changes.
 - Domain: sales-coaching v0.1.0 Draft, pinned upstream research, evidence-based behavior review and roleplay, HCQC, 18 planned cases; methodology, six-dimensional model, playbook and five teaching cases. All eleven planned sales domain drafts registered; no employment assessment, automated operations or frozen asset changes.
 - Domain: customer-development v0.1.0 Draft, pinned upstream study, new/dormant/existing account development and four-dimensional value match, HCQC, 18 planned cases; methodology, model, playbook and five teaching cases. No automated outreach or frozen asset change.
