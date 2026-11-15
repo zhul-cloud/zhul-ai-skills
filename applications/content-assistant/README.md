@@ -6,6 +6,7 @@ v0.1.0 Draft · K05 · manual host candidate, not registered or installed. Conte
 <summary>Mermaid source · 应用架构与能力协作</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  U["User · 创作目标 / 受众 / 原创经验"]
  K["Fixed Knowledge · 来源证据 / 知识版本"]
@@ -43,3 +44,5 @@ Topic/value analysis reuses knowledge-evaluator and existing decision/critical-t
 ## Workflow
 Explicit app selection + Draft consent → goal/audience and supplied fixed knowledge → scoped topic and evidence ledger → separate authored outputs with claim references → local pack contract check → independent editorial review + owner decision → separately authorized human publication or K06. Only the local pack formatting/checking code is deterministic. Scope assertions are not authenticated permission; no automatic publish, actual accounts, model call, graphic rendering, video generation, payment, customer data or new persistence. 
 [Manual AI host instructions](mvp-instructions.md) · [Workflow and CLI](../../workflows/knowledge_value_chain/content-products-feedback.md) · [CF-001 / KP-001 evaluation](../../evals/content-products-001/README.md).
+
+For handoff to K06 product design, use [product design standard](../../docs/knowledge-product-design-standard.md) after corresponding scope review. No product creation/publishing capability is implied by this link.

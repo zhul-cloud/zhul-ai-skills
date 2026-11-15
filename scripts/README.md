@@ -9,6 +9,6 @@ python3 -m unittest discover -s runtime/tests -v
 
 文档校验：`python3 scripts/validate_docs.py`；测试：`python3 -m unittest discover -s scripts/tests -v`。检查必须的 README、标题正文、受支持的相对链接与 Mermaid 围栏；不检查外部链接、锚点、渲染或语义。详见 [文档规范](../docs/documentation-standard.md)。
 
-完整离线检查入口为 `python scripts/run_checks.py`：需要 Git、Python 3.12/3.13 和经审阅的 `inputs/customer-due-diligence/requirements.txt`、`outputs/customer-due-diligence/requirements.txt` 依赖。依次执行两项静态检查、11 套 unittest 和三条合成 demo，任一命令失败即返回其退出状态；不安装依赖、不调用网络或模型。Demo 写入系统临时目录（CI 使用 `RUNNER_TEMP`）并自动清理，不产生仓库交付物。checkout 测试只在临时小型 Git 仓库提交合成测试快照，实际测试 `core.autocrlf=true` 的检出及四类离线入口，不写用户 Git 配置或本项目历史。
+完整离线检查入口为 `python scripts/run_checks.py`：需要 Git、Python 3.12/3.13 和经审阅的 `inputs/customer-due-diligence/requirements.txt`、`outputs/customer-due-diligence/requirements.txt` 依赖。依次执行三项静态检查（技能、文档及视觉资产审计）、11 套 unittest 和三条合成 demo，任一命令失败即返回其退出状态；不安装依赖、不调用网络或模型。Demo 写入系统临时目录（CI 使用 `RUNNER_TEMP`）并自动清理，不产生仓库交付物。checkout 测试只在临时小型 Git 仓库提交合成测试快照，实际测试 `core.autocrlf=true` 的检出及四类离线入口，不写用户 Git 配置或本项目历史。
 
 仓库 `.gitattributes` 为自动识别的文本固定 LF，二进制不转换；旧 checkout 的换行修复须先确认没有既有内容变化，只恢复与 HEAD 对象完全相同的文本，不能重算或替换冻结哈希。CI 四组合与权限覆盖说明见 [工程治理](../.github/ENGINEERING.md)。

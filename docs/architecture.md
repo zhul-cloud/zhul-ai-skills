@@ -13,7 +13,7 @@ Application（用户入口）；Orchestration（Invocation、Workflow、Runtime�
 [Intelligence Runtime / Skill Engineering 双体系总览](../README.md) 将原有 Application、Orchestration、Capability 归入业务运行视图，将原有横向 Evolution 与 Meta 研发能力归入研发进化视图。研发视图明确包含 [Research Hub](../research/README.md)、[Meta Skills](../skills/meta/README.md)、[Eval Engine / Eval Lab / Native Eval](../evals/README.md) 和 [Release & Evolution](release-protocol.md)。两者共享 Knowledge、Profiles、Input/Output、Registry、Host Adapter、Distribution、Docs/ADR/CI、模板与校验工具。受控研发交付供给业务能力，授权且脱敏复核的业务反馈进入研究、评估与回归；不构成业务运行对 Meta 的依赖，不表示自动多 Agent 流水线、生产接口或新增基础设施已实现。此为原有逻辑层的重新分组与可视化，不改变既有架构决策、接口、权限或门禁。
 
 ## 长期目标架构（规划）
-[Target Architecture & Delivery Blueprint](target-architecture.md) 将企业知识体系、可选业务系统集成与跨部门应用纳入目标视图，Phase 4 文档基础与 K04–K06 离线 Draft 已经 PR #16 合并 `f096943`；真实验收开放，Phase 5–6 为候选分期。现有运行、研发体系及边界不变。ERP 独立拥有业务主数据和交易执行权限，知识及企业政策保持分离。当前不建设新自动检索设施或生产连接器，不默认加载企业配置；具体实现须经独立需求证据和评审。
+[Target Architecture & Delivery Blueprint](target-architecture.md) 将企业知识体系、可选业务系统集成与跨部门应用纳入目标视图，Phase 4 文档基础与 K04–K06 离线 Draft 已经 PR #16 合并 `f096943`，后续 native/host/WeChat 及视觉工程经 PR #27 归并；真实验收开放，Phase 5–6 为候选分期。现有运行、研发体系及边界不变。ERP 独立拥有业务主数据和交易执行权限，知识及企业政策保持分离。当前不建设新自动检索设施或生产连接器，不默认加载企业配置；具体实现须经独立需求证据和评审。
 
 ## Knowledge Collaboration · 知识协作（逻辑视图）
 [知识协作架构 v1.0](knowledge-collaboration-architecture.md) 与 [ADR-0014](adr/0014-knowledge-collaboration.md) 明确个人、企业、外部知识来源经研发工程筛选蒸馏后形成版本化参考资产；Skill 独立执行与验证，ERP 独立承载商品档案/业务事实。非生产调用链，不新增自动同步、检索或运行时依赖。
@@ -57,3 +57,6 @@ skills/core、skills/meta、skills/domain、skills/enterprise；docs 存规范�
 
 ## Evolution boundary
 按 [路线图](roadmap.md) 冻结基础设施扩展，优先 BP-001 与 Business Benchmark 001；探索与独立评估分开，发布遵守现有门禁。ERP 项目不在本仓库维护。
+
+## Open capability implementation · 能力定义与实现解耦（研发治理）
+[开放能力复用策略及架构图](open-capability-strategy.md) / [ADR-0019](adr/0019-open-capability-strategy.md)。稳定能力契约与可选实现分离；Adopt/Adapt/Distill/Build 由现有 Registry、模块清单、固定版本和评审显式绑定，不新建通用注册中心、动态执行引擎或 MCP。当前只是逻辑规范与首个实践记录，不代表运行时替换功能已实现。

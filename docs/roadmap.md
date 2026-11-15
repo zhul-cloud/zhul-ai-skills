@@ -15,7 +15,7 @@
 
 ## 当前工程快照
 
-Phase 4 离线 Draft 已由 PR #16 合并 main `f096943`（PR head `7e99f1b` / CI #1324 成功）；38 项注册技能全部为 Draft，Domain 为销售 11 + 知识工程 6。五项本地修复与跨平台回归见 [当前交接](../context/HANDOVER.md#windows-integrity-review)。下方分期按研发先后保留记录，早期候选/待实施表述以当前快照和末尾集成状态更新为准；真实来源、独立模型/宿主、安全、业务效果及正式发布均未完成。
+Phase 4 离线 Draft 先由 PR #16 合并 `f096943`，后续原生工具、宿主与视觉工程由 PR #27 归并；本轮整合远端 main `9251ddf566ce29598eadbc117699d713d5eaca79`。38 项注册技能全部为 Draft，Domain 为销售 11 + 知识工程 6。五项本地修复与跨平台回归见 [当前交接](../context/HANDOVER.md#windows-integrity-review)。下方分期按研发先后保留记录，早期候选/待实施表述以当前快照和末尾集成状态更新为准；真实来源、独立模型/宿主、安全、业务效果及正式发布均未完成。
 
 ## 当前行动
 先以脱敏或合成案例比较业务效果，独立审查来源证据和固定报告结构，评分政策批准前不得给数字评分。实际 PDF 与工作流验证独立记录。随后部署同一冻结版本到 ChatGPT、WorkBuddy、Claude Code、Codex，按 BP-001 计划获取观察证据。真实客户数据不进入仓库。未经明确授权不发布、不公开仓库、不改其他项目。
@@ -75,7 +75,7 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 在 K03 真实来源验收仍开放的前提下，交付 [离线知识价值链 MVP](../workflows/knowledge_value_chain/README.md) 的合成试验，K04 受控多格式输入、K05 编辑证据到三渠道草稿、K06 清单产品与模拟反馈计算。此为工程试验，不替代 K03 关闭条件，不代表 AI 蒸馏、真实内容/宿主、渠道发布或变现验证。受测版本与 CI 以 PR 记录为准；后续真实知识由负责人在授权环境验证。
 
 ## Phase 4-K04.1–K04.5 — Online Knowledge Engineering（启动）
-负责人认可 [在线架构](online-knowledge-engineering.md) 与 [ADR-0016](adr/0016-online-knowledge-engineering.md)。K04.1 初版 URL 来源契约；K04.2 opt-in 通用 HTTPS 文本读取候选，平台识别只回退，不读取受限内容；K04.3 六项知识能力研究、简报与独立对照；K04.4 Knowledge Assistant 手工宿主；K04.5 首个获准真实来源端到端验证。K04.3–K04.5 后续已具备六项 Draft 技能、手工应用与离线桥接，实际获准在线试验仍未执行；K05 AI 内容质量与 K06 知识产品真实效果仍待独立验收。离线 #9/#10 并行实现重叠，本次采用 #10 候选基线，集成前差异评审。K03 真实源门禁未关闭，不自动发布、交易、调用付费模型或连接社媒账号。
+负责人认可 [在线架构](online-knowledge-engineering.md) 与 [ADR-0016](adr/0016-online-knowledge-engineering.md)。K04.1 初版 URL 来源契约；K04.2 opt-in 通用 HTTPS 文本读取候选，平台识别只回退，不读取受限内容；K04.3 六项知识能力研究、简报与独立对照；K04.4 Knowledge Assistant 手工宿主；K04.5 首个获准真实来源端到端验证。K04.3–K04.5 后续已具备六项 Draft 技能、手工应用与离线桥接，真实在线内容获取及端到端验收仍未完成；RKP-001 原生尝试阻断、后续已暂停，详见 [原生验证记录](../applications/knowledge-assistant/native-validation-record.md) 与 [HANDOVER](../context/HANDOVER.md)；K05 AI 内容质量与 K06 知识产品真实效果仍待独立验收。离线 #9/#10 并行实现重叠，本次采用 #10 候选基线，集成前差异评审。K03 真实源门禁未关闭，不自动发布、交易、调用付费模型或连接社媒账号。
 
 ## K04.3 — Knowledge Engineering Skills（Draft 候选）
 [六职责设计对照](../research/analyses/knowledge-engineering-001.md)；六项 Domain v0.1.0 Draft、24 合成用例及 [KE-001](../evals/knowledge-engineering-001/README.md) 独立对照设计，0/216 实际正式会话。无硬依赖、新网络能力、自动绑定或正式发布。下一 K04.4 Knowledge Assistant 手工宿主候选，须明确 Draft、权限和实际加载，K04.5 真实获准在线验证另行审查。K03、冻结及真实模型门禁不变。
@@ -90,4 +90,16 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 负责人明确连续推进两阶段。交付 [内容助手手工候选](../applications/content-assistant/README.md)（未注册）、[阶段契约、CLI 和合成贯通试验](../workflows/knowledge_value_chain/content-products-feedback.md)、双语应用/集成 SVG、[CF/KP 独立评估](../evals/content-products-001/README.md)。独立写作职责先在应用内部验证，不注册重复技能；K06 清单产品、实验门槛、待采反馈、证据关联、合成/报告未核计算与改进建议。真实模型/内容质量（CF 0/60）、真实知识权限、平台接入/发布、实际商业验证（KP not-run）仍开放；K03 K04.5 KE/KA 与销售冻结门禁不变，#9/#10 重叠已在 PR #16 按 ADR-0017 收敛，保留 #9 历史而不引入重复实现。合成工程通过不等于 Phase 4 整体验收。下一优先真实授权知识试验与独立评审，而非扩张基础设施。
 
 ## Phase 4 Integration & Acceptance — 工程 Draft 已合并，真实验收开放
-[集成验收矩阵](phase4-integration-acceptance.md) / [ADR-0017](adr/0017-phase4-integration.md)：收敛 #8/#10–#15 到单一 main-target 候选；#9 保留历史但不引入重复实现。修复缺失的分类/许可/合成队列/输出边界与有限数值/UTF-8 XML 检查；补真实自有知识的本地提供文本入口及 [试验手册](../workflows/knowledge_value_chain/real-knowledge-pilot.md)。[PR #16](https://github.com/zhul-cloud/zhul-ai-skills/pull/16) 已合并至 main `f096943`，PR head `7e99f1b` 的 [CI #1324](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43703185823) 成功；本轮后续修复与 Windows 回归独立记录在 [当前交接](../context/HANDOVER.md#windows-integrity-review)。A01–A07 真实来源、网络/安全、KE/KA/CF/KP、登记/发布独立开放，无正式发版或实际业务执行；先验收，不扩张基础设施。
+[集成验收矩阵](phase4-integration-acceptance.md) / [ADR-0017](adr/0017-phase4-integration.md)：收敛 #8/#10–#15 到单一 main-target 候选；#9 保留历史但不引入重复实现。修复缺失的分类/许可/合成队列/输出边界与有限数值/UTF-8 XML 检查；补真实自有知识的本地提供文本入口及 [试验手册](../workflows/knowledge_value_chain/real-knowledge-pilot.md)。[PR #16](https://github.com/zhul-cloud/zhul-ai-skills/pull/16) 已合并至 main `f096943`，PR head `7e99f1b` 的 [CI #1324](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43703185823) 成功；后续 PR #27 工程归并与历史归档已合并；本轮修复与 Windows 回归独立记录在 [当前交接](../context/HANDOVER.md#windows-integrity-review)。A01–A07 真实来源、网络/安全、KE/KA/CF/KP、登记/发布独立开放，无正式发版或实际业务执行；先验收，不扩张基础设施。
+
+## K04.6–K04.7 — Native tools and host capability pilot (Draft)
+[Native tools](native-tool-integration.md) · [Host capability adapter](host-capability-adapter.md). Owner endorsed four platforms, ChatGPT Chat/Work as separate modes; reuse native scripts or browser without MCP or additional runtime. Candidate offline router, fixed tool invocation, manual browser learning/provenance and 30-session host pilot plan. Actual host and real source gates open; prioritize real trial over further infrastructure.
+
+## Cross-cutting R&D governance · Open Capability Strategy
+负责人认可 [开放复用策略](open-capability-strategy.md)，不作为新增基础设施阶段；全资产适用，先评估成熟开源再选择，实现与能力契约解耦，切换按既有评估/发布门禁。RKP-001 [首个 WeChat 选择记录](../workflows/knowledge_value_chain/wechat-implementation-selection.md) 仍需实际工具级安全/许可/可访问来源验证。维持 Phase 4 真实验收优先级与 Phase 2/3 冻结。
+
+## K06 · One Knowledge, Multiple Products (Draft direction)
+[Multi-format product strategy](knowledge-product-format-strategy.md): owner endorsed PDF, images, templates, audio/video, AI and combinations according to user needs. Pause WeChat live verification; prioritize image-based RKP-002 internal experience. Actual manual prototypes exist outside Git; formal source rights, independent reviews and commercial acceptance remain open. No new infrastructure or frozen changes.
+
+## K06 · Knowledge Product Design Standard v1.0 (Draft)
+Owner approved creation of [design standard](knowledge-product-design-standard.md) and [acceptance template](../templates/knowledge-product-design-template.md). RKP-002/003 manual image/PDF prototype series inform initial visual defaults, content structure and G1–G7 checks; no independent business validation, unverified source/derived content or artifacts in Git. Next prioritize actual internal user feedback and rights/independent review, not new infrastructure. Existing K06 CLI/checklist and Phase 4/frozen gates unchanged.

@@ -29,6 +29,7 @@ def main():
     try:
         run("scripts/validate.py")
         run("scripts/validate_docs.py")
+        run("scripts/audit_visual_assets.py")
         for suite in SUITES:
             run("-m", "unittest", "discover", "-s", suite, "-v")
         with tempfile.TemporaryDirectory(prefix="zhul-checks-", dir=os.environ.get("RUNNER_TEMP")) as tmp:

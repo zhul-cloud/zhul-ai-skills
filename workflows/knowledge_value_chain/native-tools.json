@@ -1,0 +1,33 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "tools": [
+    {
+      "id": "wechat.article.capture",
+      "version": "0.1.0",
+      "entrypoint": "workflows/knowledge_value_chain/online_intake.py",
+      "network": "explicit-single-public-https",
+      "host_allowlist": [
+        "mp.weixin.qq.com"
+      ],
+      "timeout_seconds": 30,
+      "result_contract": "workflows/knowledge_value_chain/source-record-schema.json",
+      "side_effects": [
+        "private-capture-directory"
+      ],
+      "fallback": "authorized-supplied-text",
+      "availability": "requires-host-permissions",
+      "hosts": [
+        "codex-local",
+        "codex-cloud",
+        "claude-code-local",
+        "workbuddy-local",
+        "chatgpt-work"
+      ],
+      "implementation_candidates": {
+        "zhul-adapt": "workflows/knowledge_value_chain/online_intake.py",
+        "upstream-tool-candidate": "workflows/knowledge_value_chain/wechat_adopt_tool.py"
+      }
+    }
+  ]
+}

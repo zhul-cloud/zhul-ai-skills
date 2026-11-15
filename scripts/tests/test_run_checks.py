@@ -23,3 +23,18 @@ class CheckRunnerTests(unittest.TestCase):
                                     capture_output=True, timeout=30)
             self.assertEqual(result.returncode, 7, result.stderr)
             self.assertFalse((Path(tmp) / "should-not-exist").exists())
+
+    def test_visual_audit_failure_stops_before_suites_and_demos(self):
+        with tempfile.TemporaryDirectory(prefix="zhul-runner-") as tmp:
+            scripts = Path(tmp) / "scripts"
+            scripts.mkdir()
+            (scripts / "run_checks.py").write_bytes((ROOT / "scripts/run_checks.py").read_bytes())
+            for name in ("validate.py", "validate_docs.py"):
+                (scripts / name).write_bytes(b"raise SystemExit(0)\n")
+            (scripts / "audit_visual_assets.py").write_bytes(b"raise SystemExit(9)\n")
+            result = subprocess.run([sys.executable, str(scripts / "run_checks.py")],
+                                    env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
+                                    capture_output=True, timeout=30)
+            self.assertEqual(result.returncode, 9, result.stderr)
+            self.assertNotIn(b"unittest", result.stdout)
+            self.assertNotIn(b"pipeline.py", result.stdout)

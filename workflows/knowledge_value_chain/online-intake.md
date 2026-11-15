@@ -21,3 +21,29 @@ After authorized actual capture, reviewer checks extracted scope, source identit
 CLI writes extracted text as exact UTF-8 bytes, without platform newline conversion. The recorded text SHA256 therefore matches the stored bytes on Windows and POSIX, including multiline Chinese text. An offline mocked-transport regression runs the capture CLI and passes its stored bytes through the bridge; this is not a live transport or source-rights test.
 
 [Online integration](online-integration.md) adds an explicit local capture record/text digest check and next-step planner/private editorial draft. Capture rights remain false, require separate local operator declarations and human review. No automatic network retry, registration, public/commercial draft, or live verification. Earlier manual-only bridge description reflects K04.2 before this extension.
+
+## K04.6 · WeChat article text (opt-in Draft)
+First platform candidate reuses the existing public HTTPS transport and returns the same URL record schema (0.1.0); only the exact host and short article path are supported. By default all platform routes still return blocked. The additional flag is a caller declaration, not permission authentication; before real use confirm access terms, source scope and isolated egress/security review. Use a trusted local process with an external deadline, not an exposed service.
+```bash
+python3 workflows/knowledge_value_chain/online_intake.py 'https://mp.weixin.qq.com/s/EXAMPLE' --source-id RKP-001 --allow-host mp.weixin.qq.com --authorize-network --confirm-public-scope --enable-wechat-article --out /tmp/zhul-wechat-pilot
+python3 -m unittest discover -s workflows/tests -v
+```
+EXAMPLE is a placeholder, not a tested source. One GET only, no retries, redirects, cookies, browser spoofing, media downloads, credentials or query strings. Parses a single closed js_content HTML container, omits script/style/embedded elements, rejects known visible challenge/deletion indicators outside the body, malformed/duplicate/missing or empty containers and non-UTF-8/oversized or non-HTML responses. Unknown shapes may fail or be incomplete; detection is heuristic, not authentication or rendered-page verification. Metadata remains unknown in existing schema; text-only partial coverage, no image/video or CSS-rendered visibility. Blocked output has no text/digests and must not be retried automatically. Authorized supplied text remains the fallback. No direct upstream dependencies; see [pinned research](../../research/analyses/platform-source-adapters-001.md).
+Bridge validates exact WeChat locator and coverage, record/text digest, explicit Draft and usage scopes as before; only manual learning/assessment or independently approved private draft. Use [pilot handbook](real-knowledge-pilot.md). Synthetic mocked regression in workflows/tests/test_wechat_article.py is not actual network, host, independent security or business proof. RKP-001 ordinary browser retry inaccessible; actual adapter live run not performed. Xiaohongshu/Douyin still blocked.
+
+## Safe failure diagnostics
+
+Blocked reason strings now distinguish fixed categories such as dns-non-public, http-non-200, response-media, wechat-access-page, wechat-container and wechat-empty. Unknown exceptions remain generic; no response body, URL, credentials or arbitrary exception message is exposed. These codes explain a validation rejection, not platform-wide availability or rights. Old IntakeError-only records cannot recover their original reason; no automatic retry is added.
+
+Non-200 responses now report `http-status-NNN` using a validated numeric status only. The response body and Location are not read or persisted by this diagnostic; redirect rejection remains unchanged.
+
+Redirect failures additionally retain only a fixed target category: missing, unsafe, cross-host, access-check, article-candidate or other. Location is inspected as a string, never persisted or followed; query values and raw paths are excluded from diagnostics. access-check is a conservative path-marker classification, not evidence of the destination page contents.
+
+## RKP-001 · adapted upstream extraction (Draft)
+[Review and adoption comparison](../../research/analyses/wechat-adopt-comparison-001.md), [reader](wechat_reader.py), [MIT license](wechat-reader-LICENSE.txt). WeChat HTTP-200 extraction now calls the pinned upstream-derived offline parser. Container validation and plain-text writer are modified for existing text coverage, hidden/duplicate roots and safe resource omission; no external network code is adopted. Existing transport, short-link/allowlist, no redirect, diagnostics, private output, source record v0.1.0 and bridge remain unchanged. Metadata observations are not written or verified; prior parser is offline comparison only. RKP-001 access-check HTTP 302 occurs before extraction; no new attempt authorized or performed here. On blocked results stop. A separately approved accessible source may test extraction; actual live/security review remains open. No fallback that bypasses platform restrictions.
+
+## Open capability selection
+[WeChat 实现选择记录](wechat-implementation-selection.md) applies the owner-endorsed [open capability strategy](../../docs/open-capability-strategy.md) without changing runtime, network policy or source contract. Current Adapt binding unchanged; standalone Adopt is research-only pending compliant execution review. No automatic alternate on access denial.
+
+## Fixed upstream comparison candidate
+[Adopt-first tool candidate](wechat-adopt-first.md) adds an explicit original-parser implementation selectable before a request by the existing native wrapper. Source record v0.1.0 and bounded transport remain unchanged; a comparison mismatch is blocked, never an alternate request. No default binding change or new service.

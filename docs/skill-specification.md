@@ -12,7 +12,7 @@
 SemVer：破坏性变更 major，新增兼容功能 minor，修复 patch。注册表与变更记录同步。草稿不得标记为 verified，未经实测不得宣称通过。发布前评审并生成可安装包（依据目标平台）。
 
 ## 研发与兼容
-Research First、Distill, Not Copy、Evidence Driven。遵从 Agent Skills 格式：name 最长64字符，description 非空且最长1024字符；资源按需读取。外部来源记录在 research 与 upstream registry，版本和许可需核实。Meta 为横向研发层，依赖约束见架构。行为验证采用独立基线对照；发布门槛见 skill-lifecycle.md。
+Research First、Reuse First、Contract First、Evidence Driven。按 [开放能力复用策略](open-capability-strategy.md) 优先评估 Adopt/Adapt/Distill/Build；允许合法直接采用成熟 Skill，仍须满足本规范、固定上游版本/许可、输入输出/权限、依赖与独立行为评估。实际注册的名称、版本和路径不隐式指向浮动上游；更换实现须经回归与批准，不改冻结基线。遵从 Agent Skills 格式：name 最长64字符，description 非空且最长1024字符；资源按需读取。外部来源记录在 research 与 upstream registry，版本和许可需核实。Meta 为横向研发层，依赖约束见架构。行为验证采用独立基线对照；发布门槛见 skill-lifecycle.md。
 
 ## 面向人的文档
 新增技能提供同目录 README.md，说明定位、使用场景、能力边界及相关技能链接。同步所属层 README 的能力地图；涉及组合时区分概念关系、注册计划和宿主实际执行。版本与状态以注册表为准；行为规则只在 SKILL.md 维护，不复制全文。

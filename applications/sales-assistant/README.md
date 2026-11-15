@@ -3,6 +3,7 @@ ID: sales-assistant. 产品设计 v1.0；手工试用指令 v0.1.0 Draft，manua
 [产品规格](product-spec.md) · [协作工作流](workflow-spec.md) · [业务验收](../../evals/sales-assistant-001/README.md)
 ## 应用架构
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  U["Salesperson · 中文操作"]:::app
  A["ZHUL Sales Assistant · 设计"]:::app
@@ -19,15 +20,16 @@ flowchart TD
  L -.-> E
  P -.-> L
  E -.-> G -.-> O
- classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
- classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
- classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
- classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
- classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+ classDef app fill:#EAF0FF,stroke:#2455D6,color:#17233E
+ classDef workflow fill:#F1ECFF,stroke:#6941C6,color:#17233E
+ classDef skill fill:#E8F8F5,stroke:#087D79,color:#17233E
+ classDef gate fill:#FFF3D9,stroke:#975711,color:#17233E
+ classDef planned fill:#F6F8FF,stroke:#64748B,color:#475569,stroke-dasharray:5 4
 ```
 蓝色应用/交付、紫色流程、青色已有 Draft 技能、琥珀色人工确认、灰色计划/配置；所有虚线均为拟议协作，不代表路由器、宿主安装或自动执行已实现。
 ## 技能协作
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  I{"用户实际目标"}:::workflow
  I -.->|理解客户| M["customer-message-analysis"]:::skill
@@ -36,10 +38,10 @@ flowchart TD
  M -.-> S
  S -.->|已确认事实及拟议草稿| W
  W -.-> H["人工审阅及自行发送"]:::gate
- classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
- classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
- classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
- classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+ classDef workflow fill:#F1ECFF,stroke:#6941C6,color:#17233E
+ classDef skill fill:#E8F8F5,stroke:#087D79,color:#17233E
+ classDef gate fill:#FFF3D9,stroke:#975711,color:#17233E
+ classDef planned fill:#F6F8FF,stroke:#64748B,color:#475569,stroke-dasharray:5 4
 ```
 不强制串联；直接英文表达保持原意。已有手工宿主 MVP 指令，待独立测试再注册、分发。销售助手不替代背调、不自动发送或更新CRM，不写业务数据库。真实客户信息仅在授权业务环境处理。
 

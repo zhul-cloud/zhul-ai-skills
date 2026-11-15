@@ -3,6 +3,7 @@
 ## 应用层架构
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  U["用户业务请求"]:::user
  D["Application Discovery & Routing<br/>应用发现与路由"]:::app
@@ -30,12 +31,12 @@ flowchart TD
  W["Workflow Engine<br/>人工交接 MVP"]:::workflow
  P["Invocation Plan<br/>版本/摘要与人工确认"]:::gate
  A1 --> P --> W
- classDef user fill:#f1f5f9,stroke:#64748b,color:#334155
- classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
- classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
- classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
- classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
- classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+ classDef user fill:#F0F3FA,stroke:#64748B,color:#17233E
+ classDef app fill:#EAF0FF,stroke:#2455D6,color:#17233E
+ classDef workflow fill:#F1ECFF,stroke:#6941C6,color:#17233E
+ classDef skill fill:#E8F8F5,stroke:#087D79,color:#17233E
+ classDef gate fill:#FFF3D9,stroke:#975711,color:#17233E
+ classDef planned fill:#F6F8FF,stroke:#64748B,color:#475569,stroke-dasharray:5 4
 ```
 
 蓝色：应用入口与注册表；青色：已注册的 Draft 应用；紫色：工作流；琥珀色：确认门禁；灰色虚线：规划能力。实线表示当前参考实现的接口关系，不代表已在 ChatGPT 安装或完成业务验证。规划应用未注册、不可调用。

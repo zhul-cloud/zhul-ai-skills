@@ -1,4 +1,4 @@
-# ADR-0018 · SAI Evidence and HCQC Review Integrity
+# ADR-0020 · SAI Evidence and HCQC Review Integrity
 
 Status: implemented and independently code-reviewed; owner release/model acceptance pending; 2026-11-15. Supplemental review protocol remains prepared-not-run. No host/model execution or release approval.
 

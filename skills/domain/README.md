@@ -1,6 +1,7 @@
 # Domain Skills | 通用业务能力
 销售方向十一项与知识工程六项已注册 Draft；行为验证未完成。
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  D["Domain Skills"] --> S["销售：初版"]
  D --> K["知识工程：Draft"]
@@ -22,6 +23,7 @@ flowchart TD
 ```
 ## 客户背调协作
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  A{"输入"} -->|公司信息或两者都有| R["客户背调：事实与证据"]
  A -->|仅询盘| Q["价值判断：身份待核实"]
@@ -46,6 +48,7 @@ Core 方法参考：调查研究采集事实、批判性思维核验、苏格拉
 
 ## 沟通能力协作（概念、手工交接）
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  U{用户目标} -->|理解客户| A[客户解读]
  U -->|已有回复意图| E[英文回复]

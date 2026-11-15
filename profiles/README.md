@@ -1,6 +1,7 @@
 # Profiles | 企业配置
 可复用业务方法在 [Domain](../skills/domain/README.md)，企业政策与参数在本目录；不得将敏感客户信息、内部报价、账号或凭据提交源码。
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  D["Domain 通用业务方法"] --> H["宿主：显式输入与授权"]
  P["企业已批准配置"] --> H

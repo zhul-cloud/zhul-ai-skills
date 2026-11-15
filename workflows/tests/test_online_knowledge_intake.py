@@ -85,6 +85,39 @@ class OnlineIntakeTests(unittest.TestCase):
         with patch.object(m,"public_addresses",return_value=[(socket.AF_INET,("93.184.216.34",443))]),patch.object(m,"PinnedHTTPS",return_value=conn):
             with self.assertRaises(m.IntakeError):m.https_transport("example.com","/")
             conn.request.assert_called_once();conn.close.assert_called_once()
+
+    def test_http_status_diagnostic_without_response_body(self):
+        for status in (301, 302, 403, 429, 503):
+            conn=Mock(); response=conn.getresponse.return_value; response.status=status
+            with self.subTest(status=status), patch.object(m,"public_addresses",return_value=[(socket.AF_INET,("93.184.216.34",443))]),patch.object(m,"PinnedHTTPS",return_value=conn):
+                rec,text=self.capture(transport=m.https_transport)
+                suffix="; redirect-missing" if status in (301,302) else ""
+                self.assertEqual(rec["reason"],"transport or extraction blocked: http-status-"+str(status)+suffix)
+                self.assertEqual(rec["status"],"blocked")
+                self.assertIsNone(text)
+                self.assertIsNone(rec["source_sha256"])
+                conn.request.assert_called_once()
+                response.read.assert_not_called()
+                conn.close.assert_called_once()
+        self.assertNotIn("private",m.block_reason(m.HTTPStatusError("private")))
+
+    def test_redirect_classification_never_follows_or_exposes_location(self):
+        for location,kind in [("/mp/verifycode?token=SECRET","access-check"),
+                              ("https://example.com/s?token=SECRET","article-candidate"),
+                              ("https://other.example/s?token=SECRET","cross-host"),
+                              ("http://example.com/s","unsafe"),
+                              ("https://user:SECRET@example.com/s","unsafe"),
+                              ("/other?token=SECRET","other"),("", "missing")]:
+            conn=Mock();response=conn.getresponse.return_value;response.status=302
+            response.getheader.return_value=location
+            with self.subTest(kind=kind),patch.object(m,"public_addresses",return_value=[(socket.AF_INET,("93.184.216.34",443))]),patch.object(m,"PinnedHTTPS",return_value=conn):
+                rec,text=self.capture(transport=m.https_transport)
+                self.assertTrue(rec["reason"].endswith("redirect-"+kind))
+                self.assertNotIn("SECRET",rec["reason"])
+                self.assertIsNone(text)
+                conn.request.assert_called_once()
+                response.read.assert_not_called()
+                conn.close.assert_called_once()
     def test_real_transport_bounded(self):
         conn=Mock();response=conn.getresponse.return_value;response.status=200
         response.getheader.side_effect=lambda k,default="": {"Content-Encoding":"identity","Content-Type":"text/plain"}.get(k,default)

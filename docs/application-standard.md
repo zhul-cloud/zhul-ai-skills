@@ -17,3 +17,6 @@
 
 ## Application / Integration Architecture assets
 按负责人最新要求，应用架构图与集成架构图必须作为独立 SVG 工程资产随同一 PR 持久化；原 Mermaid/可编辑图源保留，模块文档和根 README 展示或导航，不能仅在研发对话展示。详细命名、视觉状态、同步及验收以 [文档规范 · 架构图工程资产交付](documentation-standard.md) 为准。技能协作图继续依原视觉规范维护；作为应用/集成架构交付时同样适用独立 SVG 要求。
+
+## Internet-native visual design
+工程架构图采用 [统一互联网原生视觉规范](internet-visual-design-standard.md)，保留已有节点、状态色、关系、人工/自动边界、独立 SVG 路径及可编辑源。蓝紫品牌头部不替代状态语义；此为视觉升级，不改变应用契约及功能。

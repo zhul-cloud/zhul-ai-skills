@@ -11,6 +11,7 @@ v0.1.0，负责人授权建设，内容为初始知识沉淀，未经过独立�
 | Skill | [销售能力地图](../../skills/domain/README.md) | 执行规则，不复制到知识库 |
 ## 协作关系
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  P["Philosophy"] --> M["Methodology"]
  M --> F["Framework"]
