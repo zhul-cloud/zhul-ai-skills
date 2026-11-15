@@ -12,6 +12,9 @@ Application（用户入口）；Orchestration（Invocation、Workflow、Runtime�
 ## 总体架构的两大体系（现有架构的展示口径）
 [Intelligence Runtime / Skill Engineering 双体系总览](../README.md) 将原有 Application、Orchestration、Capability 归入业务运行视图，将原有横向 Evolution 与 Meta 研发能力归入研发进化视图。研发视图明确包含 [Research Hub](../research/README.md)、[Meta Skills](../skills/meta/README.md)、[Eval Engine / Eval Lab / Native Eval](../evals/README.md) 和 [Release & Evolution](release-protocol.md)。两者共享 Knowledge、Profiles、Input/Output、Registry、Host Adapter、Distribution、Docs/ADR/CI、模板与校验工具。受控研发交付供给业务能力，授权且脱敏复核的业务反馈进入研究、评估与回归；不构成业务运行对 Meta 的依赖，不表示自动多 Agent 流水线、生产接口或新增基础设施已实现。此为原有逻辑层的重新分组与可视化，不改变既有架构决策、接口、权限或门禁。
 
+## 长期目标架构（规划）
+[Target Architecture & Delivery Blueprint](target-architecture.md) 将企业知识体系、可选业务系统集成与跨部门应用纳入目标视图，Phase 4–6 为候选分期；现有运行、研发体系及边界不变。ERP 独立拥有业务主数据和交易执行权限，知识及企业政策保持分离。当前不建设新自动检索设施或生产连接器，不默认加载企业配置；具体实现须经独立需求证据和评审。
+
 ## 九大工程原则
 | 原则 | 设计约束 | 验收 |
 |---|---|---|
