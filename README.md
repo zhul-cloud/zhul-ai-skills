@@ -226,7 +226,7 @@ flowchart TD
 
 ![Knowledge Collaboration Architecture · 知识协作架构](docs/assets/architecture/knowledge-collaboration-architecture.svg)
 
-[Knowledge Collaboration Architecture · 知识协作架构](docs/knowledge-collaboration-architecture.md) 明确个人、企业及外部知识源经受控知识工程形成版本化资产，Skill 按需引用与独立验证，ERP 独立维护商品档案及实际业务数据；[K03 盘点计划](knowledge/phase4-k03-plan.md) 未执行。
+[Knowledge Collaboration Architecture · 知识协作架构](docs/knowledge-collaboration-architecture.md) 明确个人、企业及外部知识源经受控知识工程形成版本化资产，Skill 按需引用与独立验证，ERP 独立维护商品档案及实际业务数据；[K03 盘点计划](knowledge/phase4-k03-plan.md) 已有初步本地统计及 Draft 候选，[R01–R08 接管审计](knowledge/phase4-k03-review.md) 已提交审阅候选，整体验收未完成。
 
 #### Knowledge Value Chain · 知识价值链
 
