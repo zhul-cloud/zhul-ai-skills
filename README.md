@@ -18,6 +18,8 @@
 - **Vision · 愿景**：让每一家企业都能够构建、复用、编排、运行和持续进化自己的智能能力。
 - **Mission · 使命**：将优秀的人类思维方法、专业知识与业务实践，转化为标准化、模块化、可复用、可验证、可持续进化的智能能力。
 
+**Skill 是可版本化的能力单元**（SKILL.md + 必要参考资源与验收）；Application 面向完整业务目标，可复用多个 Skill 和契约；Knowledge 是参考资产而非自动运行指令。简单任务无需强制编排。
+
 ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或财务主数据。ERP、CRM、OA 保持独立；Fouwell 是首个企业实践场景，不是通用运行依赖。
 
 [愿景与项目边界](docs/project-vision.md) · [应用中心](applications/README.md)
@@ -86,23 +88,28 @@ flowchart TD
         SF["Skill Factory · Meta Skills<br/>Creator / Tester / Reviewer"]:::gov
         EV["Evaluation Infrastructure · 评估<br/>Eval Engine / Eval Lab / Native Eval"]:::gov
         EL["Release & Evolution · 发布与进化<br/>Publisher / Evolver / Feedback / Regression"]:::gov
-        RE -.-> SF -.-> EV -.-> EL
+        RE -.-> SF -.-> EV
+        EL -.-> EV
     end
     subgraph I["C · Shared Infrastructure | 共享基础设施与工程治理"]
         direction LR
-        K["Knowledge / Profiles<br/>知识与企业配置"]:::infra
-        C["Input / Output<br/>输入输出契约"]:::infra
+        K["Knowledge / Profiles<br/>Worldview / Domain Knowledge / 企业政策"]:::infra
+        C["Input / Output<br/>输入适配 / 契约 / 输出校验与渲染"]:::infra
         P["Registry / Distribution<br/>注册、宿主适配与分发"]:::infra
-        G["Docs / ADR / CI<br/>规范、模板、校验与治理"]:::infra
+        G["Governance · Docs / ADR / CI<br/>规范、模板、校验、安全与人工审批"]:::infra
     end
     H -.-> A
     H -.-> RE
-    EV -.->|受控研发供给| S
-    S -.->|业务反馈| EL
+    H -.->|独立 Skill 试用| S
+    EV -.-> Q["Review Gate · 证据与人工授权<br/>Draft 试用 / 正式发布分别控制"]:::gov
+    Q -.-> P
+    P -.->|受控版本交付| S
+    S -.->|授权、脱敏业务反馈| EL
+    EL -.->|反馈与回归| RE
     O --- C
     S -.-> K
-    EL --- P
     SF --- G
+    Q --- G
     X["External Systems · ERP / CRM / OA<br/>独立业务系统 · 可选集成未实现"]:::planned
     X -.-> A
     classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
@@ -122,6 +129,12 @@ flowchart TD
 | Evaluation Infrastructure · 评估设施 | [Eval Engine](evals/README.md)、[Eval Lab](docs/eval-lab.md)、[Native Eval](docs/native-eval-protocol.md)：离线工具、候选评审和独立宿主试验 |
 | Release & Evolution · 发布与进化 | [生命周期](docs/skill-lifecycle.md)、[发布协议](docs/release-protocol.md)：版本、反馈、回归、评审和授权发布 |
 | Shared Infrastructure · 共享支撑 | [注册](registry/README.md)、[分发](distribution/README.md)、[技术规范](docs/README.md)、[CI](.github/ENGINEERING.md)，以及知识、配置、输入输出契约与模板校验 |
+
+**两条使用路径**：业务应用通过场景输入、编排与 Skill 交付结果；简单任务或独立思维 Skill 可由合适宿主直接使用，不必经过应用工作流。现有本地 Core planner 仅编译已分类意图；宿主原生发现与实际调用需独立验收。
+
+**业务交付边界**：复杂业务资料经 [输入适配](inputs/README.md) → 确定性清洗/校验与人工确认 → 场景路由计划、Skill 人工交接 → [输出契约](outputs/README.md) 的校验、必要渲染和人工复核；简单对话无需强制结构化。现有参考实现限具体场景，语义自动提取、外部业务连接与通用执行器未实现。
+
+**研发供给边界**：评估结果不得直接触发部署；Draft 试验须显式许可，正式发布须同版本证据、独立评审、安全/许可检查和负责人批准。真实业务反馈经授权及脱敏复核后进入研究与回归，不自动写回运行指令。
 
 蓝色：应用；紫色：编排；青色：原子能力；琥珀色：研发与进化；灰色：共享支撑。实线表达逻辑职责或参考实现关系，不是生产调用链；虚线表示人工接入、参考、研发协作、反馈或规划集成。Meta Skills 不进入业务运行依赖；评估和发布仍遵守独立验证与人工授权门禁。现有 Runtime 仅编译计划，工作流采用人工交接；不存在已经完成的通用自动模型执行、自动多 Agent 研发流水线或生产外部系统接口。
 
@@ -327,13 +340,15 @@ flowchart TD
 | ChatGPT Native Skill | v0.1.0 ZIP 已构建；NS-001 宿主验收 0/8，等待操作者验证 |
 | Release | 未获得正式发布授权 |
 
-已记录的工程证据：[CI #1050](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43676070303)（180 项单元测试通过，限定受测版本）；[SAI 工程验证](evals/sales-integration-001/engineering-validation.md)。
+已记录的工程证据：[CI #1087](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43679033428)（上一轮双体系架构提交的静态及工程测试成功，限定受测版本）；[CI #1050](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43676070303)（180 项单元测试通过，限定受测版本）；[SAI 工程验证](evals/sales-integration-001/engineering-validation.md)。
 
 下一步优先真实模型与宿主验证，根据证据最小集成，而非继续扩展基础设施。具体研发任务见 [Roadmap](docs/roadmap.md)、[Codex Handover](applications/sales-assistant/codex-handover.md) 与 [HANDOVER](context/HANDOVER.md)。
 
 ## Governance · 协作与安全
 
-遵守 [AGENTS.md](AGENTS.md)、[开源借鉴规范](docs/open-source-policy.md)、[应用调用协议](docs/application-invocation-protocol.md) 与 [CHANGELOG](CHANGELOG.md)。Github 是工程资产的唯一可信源；真实客户资料、原始报告、敏感交易信息及凭据不得进入仓库。未经授权不公开仓库、不发布、不执行外部业务操作。许可证与公开分发须经独立审查。
+贯穿运行与研发的 [评估门禁](docs/evaluation-protocol.md)、[发布协议](docs/release-protocol.md)、[对客沟通质量](docs/human-communication-standard.md) 和 [知识版本引用](docs/worldview-reference-standard.md) 是现有治理规则，不代表已实现统一权限服务或自动审核器。宿主权限、人工确认、数据隔离及工具授权分别负责各自边界。
+
+遵守 [AGENTS.md](AGENTS.md)、[开源借鉴规范](docs/open-source-policy.md)、[应用调用协议](docs/application-invocation-protocol.md) 与 [CHANGELOG](CHANGELOG.md)。GitHub 是工程资产的唯一可信源；真实客户资料、原始报告、敏感交易信息及凭据不得进入仓库。未经授权不公开仓库、不发布、不执行外部业务操作。许可证与公开分发须经独立审查。
 
 README 表达项目定位、导航和逻辑架构；执行规则以 SKILL.md、正式规范、注册表及冻结清单为准。
 
