@@ -316,3 +316,13 @@ Owner confirmed removal of non-main branches; GitHub branches API observed main 
 已获负责人授权推进 push / PR / CI 并在通过独立工程复核后合并 main。推送前发现远端 main 已前进至 `9251ddf566ce29598eadbc117699d713d5eaca79`，正常 merge 保留其 WeChat/native/host 功能、视觉样式与治理文档；online intake UTF-8 bytes 修复保留，视觉静态审计纳入统一 runner，ADR 冲突改用 [ADR-0020](../docs/adr/0020-evaluation-review-integrity.md)。旧 297 项只表示原修复提交 Windows 3.13 的历史结果；最新集成版本的完整本机与远端四组合 CI、独立复核及确切 revision 将按实际证据补记。目前未合并修复 PR，不宣称真实来源、模型、宿主、商业或发布验收。
 
 集成停写后实测 Windows / Python 3.13.17 独立临时 venv，`python scripts/run_checks.py` exit 0：三项静态检查通过，11 suites 共 328 项（324 pass、4 skip、0 failure/error），其中 scripts 11 项、workflow 112 项；其他 suite 计数同上表。视觉审计 104 README / 15 SVG / 15 unique local README images / 24 pending inline Mermaid / 0 static errors，实际渲染与独立视觉验收未做。四项 skip 理由同原修复记录，六项真实 Junction 通过；新视觉审计 exit 9 保留且停止后续 suite/demo 的回归通过；三条合成 demo exit 0，RUNNER_TEMP 已清空。相对最新 main，skills、registry、销售冻结清单、知识 pins 与 SAI freeze/cases/rubric 无差异。此处为合并工作树的实际工程检查；远端 CI 和固定提交独立复核仍待补记，未执行新真实源调用或付费模型。
+
+### PR #28 固定集成候选工程验收
+
+修复候选已 push，PR [#28](https://github.com/zhul-cloud/zhul-ai-skills/pull/28) open / ready for review；固定实现 head `3a8507cc13f34d9820e6dda6dcacedc5ae6e47d9`，base `9251ddf566ce29598eadbc117699d713d5eaca79`。此 head 有两个父提交（原修复 `451cb8d` 与最新 main），保留双方历史，无 force push。GitHub 显示 mergeable；未更改权限/保护，保护 API 为 404、rules API 为私有库套餐不支持 403，不将此视为已验证有保护。
+
+已核此实现 head 的 push CI [#1547](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43733544209) 和 PR CI [#1548](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43733587097) 全部四组合成功。逐 job 读取 PR CI 日志：Ubuntu / Python 3.12、3.13 均 328 项 = 322 pass + 6 Windows-only Junction skip；Windows / Python 3.12、3.13 均 328 项 = 327 pass + 1 POSIX-only skip，三个 symlink 用例在 CI Windows 实际通过。每组合三项静态检查与三条合成 demo 成功；视觉审计为 104 / 15 / 15 / 24 pending / 0 error，同前述本地范围。不能用 CI Windows 的权限覆盖替代本机明确 skip，也不将 Ubuntu 的 Junction skip 算作通过。
+
+另一个隔离评审会话对固定 `3a8507cc` 全部 32 文件相对最新 main 的 diff 复核，无阻塞；在正常用户权限 Windows 环境独立运行三项静态检查、evals 39/39、scripts 11/11、distribution 20（18 pass / 2 skip，六项真实 Junction 通过）、workflows 112（110 pass / 2 skip），合计 182 项 = 178 pass + 4 skip，exit 0。此为评审者独立实测子集，与实施者完整 328 项区分。评审确认 402 条生成消息与原 baseline 相同、冻结清单/资产 byte 与 pin 一致、两张 SVG 属性与拓扑同最新 main，仅修改文字标签。真实模型会话、双人盲评、实际 GitHub 渲染、宿主/来源/业务效果及正式发布门禁均不因工程评审通过而关闭。
+
+本段随最终证据文档提交，确切后继文档 head 见 Git；仅文档增量，随后需对该最终 head 重跑四组合 CI 并复核增量，成功后才按已获授权安全合并。当前尚未 merge；后续实际 PR merge commit 和本地同步以 GitHub/Git 为准，不为提前记录合并另作 main 直推。
