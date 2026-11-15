@@ -89,3 +89,5 @@ flowchart TD
 [在线集成](../workflows/knowledge_value_chain/online-integration.md) 补齐 URL 来源 record/文本摘要与可信操作者单独声明的桥接；复用 reference preview 和离线证据映射，学习/采集/评估/分析为计划，蒸馏为人工编辑私有草稿，反馈 pending；不自动生成公开内容或入库。模拟传输及 CLI 工程测试与真实网络、安全与内容评审分开；真实 URL、独立评审与宿主/模型仍未执行，K04.5 整体开放。下一 K05 为隔离内容工厂候选，不解除真实源门禁。
 
 [Knowledge Assistant Application Architecture · 烛龙知识助手应用架构图](assets/architecture/knowledge-assistant-architecture.svg) 为 K04.4/K04.5 应用逻辑视图，补充分源、路由、草稿及人工门禁；非在线工程总体架构的替代，未新增功能。
+
+[Online Knowledge Integration Architecture · 在线知识集成架构图](assets/architecture/online-knowledge-integration.svg) · K04.5 桥接、单步计划、私有草稿、失败回退和独立评审边界；与 [权威集成文档](../workflows/knowledge_value_chain/online-integration.md) 一致，不表示真实联网验收。

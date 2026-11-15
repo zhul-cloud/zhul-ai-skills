@@ -2,6 +2,12 @@
 2026-11-15 · Draft engineering candidate. Baseline PR #13 fb1aabc136cfc37d895bc6a3b6b63e27586dfd7d, CI #1305 passed. Actual network transport, independent security/content/model review and actual registration not-run. Owner requested continued R&D; no separately chosen and approved real URL for a repository-adapter trial has been supplied.
 
 ## Contract bridge
+
+![ZHUL Online Knowledge Integration · 在线知识集成架构](../../docs/assets/architecture/online-knowledge-integration.svg)
+
+<details>
+<summary>Mermaid source · 集成逻辑图</summary>
+
 ```mermaid
 flowchart TD
  A["Opt-in public HTTPS adapter"] -.-> B["Source record + extracted text"]
@@ -14,6 +20,9 @@ flowchart TD
  G -.-> K["Authorized future registration"]
  B -.-> F["Blocked · new authorized excerpt / capture"]
 ```
+
+</details>
+
 Solid lines are deterministic local calls/inputs; dashed lines require explicit operator action, real network capability, human evidence or a future approved step. No claimed skill/model invocation.
 - [bridge.py](bridge.py) takes an existing captured record, extracted bytes and explicit local request. Validates URL v0.1.0 record shape/invariants, matches canonical JSON record SHA256 and extracted UTF-8 digest, and checks observation timestamp/recognized route. The original HTTP response is not retained/reverified. Hash match is not an authenticated signature, origin, license, truth or independent review.
 - Capture authorization fields must remain false. Separate operator declarations are reported, not verified; exclude sensitive, product and unknown categories, deny by default. Allow learn/collect/evaluate/compare/distill/stop only; no registration or content handoff. Mark source partial; preserve source response digest as reported and text digest as checked. Stop on mismatch, reuse without duplicate, conflict without merging. Blocked capture requests new authorized material, no retry or automatic fallback.

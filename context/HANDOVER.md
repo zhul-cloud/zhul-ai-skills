@@ -177,3 +177,6 @@ PR #13 head fb1aabc136cfc37d895bc6a3b6b63e27586dfd7d CI #1305 成功。分支 fe
 
 ## K04.4/K04.5 应用架构图补全
 负责人指出首页缺独立知识助手架构图。补齐 [SVG](../docs/assets/architecture/knowledge-assistant-architecture.svg)，嵌入根 README、知识助手 README，应用索引及在线工程架构导航同步；保留原 Mermaid 应用与技能协作图。仅图文补充，未改 Skill、冻结、注册、运行或验收门禁。基线 PR #13 CI #1305 / PR #14 CI #1309 成功（限旧受测头），本次更新在 PR #14，main 未合并；新 CI 与实际渲染另核。
+
+## 架构图工程资产交付（负责人明确要求）
+后续研发输出的应用/集成架构图必须随同一 PR 沉淀为独立 SVG，保留 Mermaid/可编辑图源，模块文档和项目首页展示或导航，提交时提供实际仓库链接与检查状态；见 [文档规范](../docs/documentation-standard.md)、根 AGENTS、应用规范及研发协作规范。补齐 [K04.5 集成架构 SVG](../docs/assets/architecture/online-knowledge-integration.svg)，根 README 及权威集成文档同步嵌入。PR #14 旧头 8c295804 CI #1311 已通过；本次规范与图仅文档变更，最新 CI/渲染/合并以实际证据为准。未回溯全面历史图盘点，不改变冻结及独立验收门禁。

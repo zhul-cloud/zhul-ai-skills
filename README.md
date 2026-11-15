@@ -410,4 +410,8 @@ ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力�
 
 [应用入口](applications/knowledge-assistant/README.md) · [手工试用](applications/knowledge-assistant/manual-pilot.md) · [KA-001](evals/knowledge-assistant-001/README.md)。K04.4 手工应用编排和单步离线路由候选，未注册/安装/实际模型执行；K04.5 真实在线验证待执行。
 
+### Online Knowledge Integration · 在线知识集成架构
+
+![ZHUL Online Knowledge Integration · 在线知识集成架构](docs/assets/architecture/online-knowledge-integration.svg)
+
 [K04.5 在线知识集成](workflows/knowledge_value_chain/online-integration.md) · URL 采集记录与正文摘要 → 知识助手单步计划 → 私有编辑知识候选；合成工程测试与真实网络/安全/内容评审分别验收，真实试验尚未执行、未验收。

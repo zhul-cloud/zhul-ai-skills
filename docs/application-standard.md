@@ -14,3 +14,6 @@
 
 ## Invocation Protocol
 新增 [应用调用协议](application-invocation-protocol.md)，精确名称与显式调用前缀支持发现、计划和确认启动，任意自然语言属于宿主待验证能力。旧 launch CLI 保留本地兼容入口；新协议为推荐入口，并非不可绕过的安全边界。
+
+## Application / Integration Architecture assets
+按负责人最新要求，应用架构图与集成架构图必须作为独立 SVG 工程资产随同一 PR 持久化；原 Mermaid/可编辑图源保留，模块文档和根 README 展示或导航，不能仅在研发对话展示。详细命名、视觉状态、同步及验收以 [文档规范 · 架构图工程资产交付](documentation-standard.md) 为准。技能协作图继续依原视觉规范维护；作为应用/集成架构交付时同样适用独立 SVG 要求。
