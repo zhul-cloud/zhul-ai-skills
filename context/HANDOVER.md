@@ -245,3 +245,6 @@ Remote intake head `716bbc108d0986e13567b452955af93ab2881bf4`. [Adoption compari
 Cloud 与原有 `codex-local` 不同，未冒充。最小适配已登记独立 `codex-cloud` host ID、脚本 route、manifest、文档和测试；仍是 Draft，flags 只是声明，不是权限证明。独立审查确认固定字节可离线验证；候选仍执行受限 ZHUL transport，Reader `main/fetch_once/urllib` 不调用。Cloud unrestricted 网络不构成独立安全/egress 审批，transport 使用直接 numeric-IP TLS、不使用继承代理。
 
 本次未重试 RKP-001 的 HTTP 302 access-check 链接，也未执行任何真实采集。真实采集前仍需独立安全/egress 审查、另一个明确获准且普通可访问的微信公众号链接、来源权限/权利确认，以及以 `codex-cloud` 记录实际调用和覆盖；在此之前不读取、蒸馏、注册或发布任何来源正文。
+
+## RKP-002 · Image Knowledge Validation / Multi-format product direction
+Owner paused RKP-001 live validation and approved image/PDF internal prototypes. [Format strategy and non-sensitive pilot summary](../docs/knowledge-product-format-strategy.md). Actual manual ChatGPT visual reading and two artifacts (image model and five-page PDF) delivered in chat; no raw/derived source or artifact bytes in Git due to unresolved rights. No formal skill installation, independent review, catalog registration, bridge/CF/KP CLI execution, public or commercial approval or actual feedback. Next gather owner internal experience; verify source rights, independent quality and approved use before broader test. Base PR #23 head 396cc04bec045b5e038cd03c30f01449672436e7. No automatic RKP-001 retry; frozen and release gates unchanged.
