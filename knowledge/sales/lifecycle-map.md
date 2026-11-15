@@ -32,3 +32,6 @@ flowchart LR
 
 ## Fixed design sources
 在 K01 分支快照 a95b00bc6511cc618d391b50410972d27ddbef56 中回读：PX-02 user-journey.md blob 4c16e1330d79478401b0994529a072544242f952；proactive-inquiry-journey.md blob 853753e7c6ca51cf8de256457fa523aed4bea189；proactive-sales.md blob 23978ffca866c00977158c5654750cbc0b6a1ffe；PX-03 personalization-spec.md blob 59f154741079538f7d18c42b333d76d6a51995a4。以上为编辑来源固定记录，不是实际 Skill 加载；其他链接仅为导航。后续按独立知识增益评估与企业实际 SOP 审批验证，不改 SA/SAI 冻结。
+
+## 企业实践引用（Fouwell）
+[负责人确认的 Fouwell 五套 SOP v1.0](../../profiles/enterprise/fouwell/sales-sop-authority.md) 是企业业务权威源；本通用 J01–J09 场景不是企业 Stage，不覆盖 D/S/F/A/G 阶段编号及实际 Gate。SOP 内部差异需负责人澄清，候选运行映射和实测另行评审。保持通用 Skill 与企业流程独立。
