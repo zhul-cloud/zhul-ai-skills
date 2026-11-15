@@ -10,6 +10,8 @@ from host_capabilities import SCRIPT_HOSTS
 ROOT = Path(__file__).resolve().parents[2]
 ENTRY = "workflows/knowledge_value_chain/online_intake.py"
 TOOL_ID = "wechat.article.capture"
+CANDIDATE = "workflows/knowledge_value_chain/wechat_adopt_tool.py"
+IMPLEMENTATIONS = {"zhul-adapt": ENTRY, "upstream-tool-candidate": CANDIDATE}
 DEADLINE = 30
 
 def tool():
@@ -19,14 +21,16 @@ def tool():
                 "host_allowlist": ["mp.weixin.qq.com"], "timeout_seconds": DEADLINE,
                 "result_contract": "workflows/knowledge_value_chain/source-record-schema.json",
                 "side_effects": ["private-capture-directory"], "fallback": "authorized-supplied-text",
-                "availability": "requires-host-permissions"}
+                "availability": "requires-host-permissions",
+                "implementation_candidates": IMPLEMENTATIONS}
     bridge.need(data == {"schema_version":"0.1.0","status":"draft","tools":[expected]},
                 "unrecognized tool manifest")
     return expected
 
 def invoke(*, url, source_id, out, host, allow_draft=False, authorize_network=False,
            confirm_public_scope=False, confirm_egress_review=False,
-           confirm_knowledge_non_sensitive=False, confirm_native_capabilities=False, runner=None):
+           confirm_knowledge_non_sensitive=False, confirm_native_capabilities=False, runner=None,
+           implementation="zhul-adapt", upstream_script=None, confirm_implementation_review=False):
     """Host-supplied declarations are not authenticated grants; actual sandbox governs access."""
     result = {"tool": TOOL_ID, "status": "blocked", "invocation_attempted": False,
               "capture_validated": False, "plan": None, "reason": None,
@@ -36,6 +40,8 @@ def invoke(*, url, source_id, out, host, allow_draft=False, authorize_network=Fa
         return result
     try:
         spec = tool()
+        bridge.need(implementation in IMPLEMENTATIONS, "unknown implementation")
+        result["implementation"] = implementation
         bridge.need(host in spec["hosts"] and allow_draft is True and authorize_network is True
                     and confirm_public_scope is True and confirm_egress_review is True
                     and confirm_knowledge_non_sensitive is True
@@ -46,13 +52,25 @@ def invoke(*, url, source_id, out, host, allow_draft=False, authorize_network=Fa
         domain, path = bridge.intake.normalize(url, set(spec["host_allowlist"]))
         bridge.need(domain == bridge.intake.WECHAT_HOST and bridge.intake.WECHAT_PATH.fullmatch(path),
                     "only WeChat short article URLs")
+        if implementation == "upstream-tool-candidate":
+            bridge.need(confirm_implementation_review is True and upstream_script is not None,
+                        "explicit candidate review and pinned dependency required")
+            upstream_script = Path(upstream_script)
+            bridge.need(upstream_script.is_absolute() and not upstream_script.is_symlink()
+                        and upstream_script.is_file() and not upstream_script.resolve().is_relative_to(ROOT),
+                        "external pinned script required")
+        else:
+            bridge.need(upstream_script is None and confirm_implementation_review is False,
+                        "unexpected candidate arguments")
         out = Path(out)
         bridge.pipeline.check_output(out)
         bridge.need(out.parent.is_dir() and not out.parent.is_symlink(), "existing private parent required")
         out = out.resolve()
-        argv = [sys.executable, "-I", str(ROOT / ENTRY), url, "--source-id", source_id,
+        argv = [sys.executable, "-I", str(ROOT / IMPLEMENTATIONS[implementation]), url, "--source-id", source_id,
                 "--allow-host", domain, "--authorize-network", "--confirm-public-scope",
                 "--enable-wechat-article", "--out", str(out)]
+        if implementation == "upstream-tool-candidate":
+            argv[3:3] = ["--upstream-script", str(upstream_script), "--confirm-implementation-review"]
         # Fixed executable and arguments; no arbitrary shell or model-generated command.
         result["invocation_attempted"] = True
         child = (runner or subprocess.run)(argv, cwd=ROOT, shell=False, timeout=DEADLINE,
@@ -99,6 +117,9 @@ def main():
     p.add_argument("--confirm-egress-review",action="store_true")
     p.add_argument("--confirm-knowledge-non-sensitive",action="store_true")
     p.add_argument("--confirm-native-capabilities",action="store_true")
+    p.add_argument("--implementation",choices=tuple(IMPLEMENTATIONS),default="zhul-adapt")
+    p.add_argument("--upstream-script",type=Path)
+    p.add_argument("--confirm-implementation-review",action="store_true")
     args = p.parse_args()
     result = invoke(**vars(args))
     print(json.dumps(result,ensure_ascii=False,allow_nan=False))
