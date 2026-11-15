@@ -36,3 +36,6 @@ python3 hosts/universal.py verify --bundle /tmp/zhul-codex
 
 ## Managed native deployment
 [Distribution Manager](../distribution/README.md) 支持 Claude Code/Codex 本地显式安装、更新、回滚及文件校验；不是自动更新或宿主验证。ChatGPT 与 WorkBuddy 仍手工部署；WorkBuddy 使用 [ZIP 打包工具](workbuddy/README.md)。
+
+## Native knowledge capability routing (separate Draft)
+[Four-platform host capability adapter](../docs/host-capability-adapter.md) · [cross-host pilot](../applications/knowledge-assistant/host-pilot-instructions.md). Complements existing distribution, not a new exporter or install claim. Actual permission, shell/Python, checkout/network or native browser observations are required. No MCP or automatic fallback after denial.
