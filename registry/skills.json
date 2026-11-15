@@ -266,6 +266,14 @@
       "path": "skills/domain/customer-development/SKILL.md",
       "status": "draft",
       "dependencies": []
+    },
+    {
+      "name": "sales-coaching",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/sales-coaching/SKILL.md",
+      "status": "draft",
+      "dependencies": []
     }
   ]
 }
