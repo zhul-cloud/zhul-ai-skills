@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Draft Adapt: use pinned MIT agent-wechat-reader offline extraction in WeChat HTTP-200 path; preserve copyright, existing network policy and v0.1.0 record; strict text/visibility adaptations, baseline comparison and access-check tests. No upstream live execution or RKP-001 retry; actual source still blocked.
 - Handover: save RKP-001 diagnostic and upstream-reuse continuation for ChatGPT web; implementation paused at owner request, source acquisition/adoption remain incomplete.
 - Research: compare pinned upstream WeChat executables with current backend, verify MIT and reader offline self-test, recommend narrowly adapted reuse; no upstream live request or adoption success claimed.
 - Diagnostics: classify redirect targets without persisting or following Location; 103 offline workflow tests pass. RKP-001-R4 observed an access-check redirect and acquisition stopped.
