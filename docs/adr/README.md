@@ -16,3 +16,5 @@
 | [0011 知识资产与智能执行分离](0011-knowledge-assets.md) | Accepted（开发分支，待 PR 合并） |
 
 | [0012 共享认知底座及版本化引用](0012-worldview-reference.md) | Accepted（开发分支，待 PR 合并） |
+
+| [0013 销售助手有界能力编排](0013-sales-assistant-orchestration.md) | Proposed（待评审与验证） |
