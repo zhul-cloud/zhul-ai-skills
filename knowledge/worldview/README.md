@@ -10,6 +10,7 @@
 | Practice & Evolution | 验证与修正 | [实践与进化](practice-and-evolution.md) |
 [共同决策原则](decision-principles.md) · [来源及改编说明](source-notes.md) · [版本引用协议](../../docs/worldview-reference-standard.md) · [WV-001](../../evals/worldview-001/README.md)
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  W["Worldview：共享判断视角"] -.-> C["Core Skills：通用思考方法"]
  W -.-> K["领域知识：Sales / 其他规划领域"]
