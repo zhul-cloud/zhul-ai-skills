@@ -1,6 +1,6 @@
 # Phase 4-K03 · Personal Wiki Discovery Audit
 
-状态：Draft audit · 只读盘点完成 · 未迁移、未蒸馏、未验证 · 2026-11-15
+状态：Draft audit · 初步只读统计 · 覆盖未对账 · 候选已另行编辑、未整体验收 · 2026-11-15
 
 本报告只记录安全聚合结果和候选方向。个人 Wiki 原件保留在授权环境，详细文件清单、内容摘录和敏感标识不进入 Git。
 
@@ -10,14 +10,14 @@
 - 来源：负责人指定的个人本地 Wiki；仅只读访问
 - 支持格式：本轮以 UTF-8 Markdown 作为可审计知识文档；其他格式仅计为未审计，不自动解析或迁移
 - 处理：递归枚举 → 目录边界筛选 → Markdown 可读性检查 → 标题/长度/主题聚合 → 与现有 ZHUL 知识目录比对
-- 原件状态：本次未写入、重命名、移动或删除；审计前已观察到个人 Wiki 工作树存在大量预先变更，因而无法证明整个来源目录在更长时间窗口内未变化
+- 原件状态：原审计报告称未写入、重命名、移动或删除；无审计前后完整哈希快照。审计前已观察到个人 Wiki 工作树存在大量预先变更，因而无法证明整个来源目录在更长时间窗口内未变化
 
-## Reconciled inventory
+## Preliminary inventory (not reconciled)
 
 | Category | Count | Treatment |
 |---|---:|---|
 | Wiki files observed | 22,798 | 仅作总量背景，不代表知识覆盖量 |
-| Eligible Markdown documents | 166 | 已读取并进入候选分析 |
+| Eligible Markdown documents | 166 | 脚本读取与主题聚合，非逐文件语义审计 |
 | Eligible documents unreadable | 0 observed | 仍需后续对非 UTF-8/二进制资料单独处理 |
 | Eligible non-Markdown files | 26 | 未读取内容，保留为未审计（24 PNG、1 无扩展名、1 SQL） |
 | Exact normalized duplicates | 0 clusters observed | 不代表没有语义重复 |
@@ -33,13 +33,13 @@
 |---|---|---|---|
 | Sales methods and communication | `sources`、`scripts`、部分 `concepts` 与 `trade-notes` | 与 `knowledge/sales/`、Sales Domain Draft 和 K02 销售旅程有明显主题重叠 | 优先做去重和来源权威审查；没有增量的内容只建立引用，不复制 |
 | Procurement methods | `procurement` 与采购相关来源条目 | `knowledge/procurement/` 只有入口，暂无正文资产 | 高优先候选；先确认是否为个人笔记、公开资料或企业 SOP，再蒸馏通用方法 |
-| SEO/GEO and content operations | `seo-geo`，部分分析类文档 | 当前 ZHUL 没有独立 Marketing 知识域；与 K04 Content Factory 有潜在关系 | 中优先候选；K03 只做知识筛选，内容生产和发布留给 K04 |
+| SEO/GEO and content operations | `seo-geo`，部分分析类文档 | 当前 ZHUL 没有独立 Marketing 知识域；与 K05 Content Factory 有潜在关系 | 中优先候选；K03 只做知识筛选，内容草稿生产留给 K05，实际发布另行授权 |
 | AI concepts and knowledge architecture | `ai-concepts` 与少量分析文档 | 与 Worldview、知识协作架构和价值链设计有交集 | 低量高价值候选；必须区分个人观点、外部事实和 ZHUL 已有决策 |
 | General frameworks and personal development | `体系` 与部分 `concepts` | 与现有 Worldview/Core 方法有可能重叠，且个人属性较强 | 暂不迁移；只保留候选索引，等待范围和授权确认 |
 
 ## Duplicate and conflict findings
 
-未发现规范化全文的字节级重复。语义层面存在以下待核问题：
+报告未观察到规范化全文重复簇；原始去重口径和逐文件台账待核。语义层面存在以下待核问题：
 
 1. Sales 来源可能重复已有销售方法论、Playbook 和 Skill 指令；必须先判断新增证据、适用范围和授权，不得把话术原文批量复制到 `knowledge/sales/`。
 2. Procurement 来源可能包含企业实际流程或供应商事实；在权威来源、负责人和授权不明时，只能保留“待核”状态。
@@ -68,7 +68,7 @@
 
 ### K03-C · SEO/GEO knowledge candidates
 
-- 目标类型：`methodology` / `playbook`，后续可供 K04 Content Factory 参考
+- 目标类型：`methodology` / `playbook`，后续可供 K05 Content Factory 参考
 - 来源状态：多来源混合，许可和时效待核
 - 价值假设：形成可追溯的内容与搜索方法资产
 - 约束：不直接发布、不承诺排名或流量、不复制第三方文章
@@ -100,4 +100,7 @@
 3. Product/Model/Spec 排除范围继续由 ERP 承担
 4. 每组知识评审人和是否允许形成小规模非敏感衍生条目
 
-在上述确认前，本报告不触发迁移、批量蒸馏、Skill 修改、运行时加载、K04 内容生产或任何发布动作。
+在上述确认前，本报告不触发迁移、批量蒸馏、Skill 修改、运行时加载、K05 内容生产或任何发布动作。
+
+## R01–R08 补充
+[接管审计](phase4-k03-review.md) 确认十类 Markdown 计数和为166；22,798 总观察数、158/30 分类量及约3,000 排除量不能对账为互斥全量，未知不补数。原26个非 Markdown 未读，源覆盖、许可和独立评审继续开放。
