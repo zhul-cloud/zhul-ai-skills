@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Domain: sales-coaching v0.1.0 Draft, pinned upstream research, evidence-based behavior review and roleplay, HCQC, 18 planned cases; methodology, six-dimensional model, playbook and five teaching cases. All eleven planned sales domain drafts registered; no employment assessment, automated operations or frozen asset changes.
 - Domain: customer-development v0.1.0 Draft, pinned upstream study, new/dormant/existing account development and four-dimensional value match, HCQC, 18 planned cases; methodology, model, playbook and five teaching cases. No automated outreach or frozen asset change.
 - Domain: deal-closing v0.1.0 Draft, pinned upstream study, evidence-based commitment and readiness gates, HCQC, 18 planned cases; closing methodology, model, playbook and five teaching cases. No automated transaction or frozen asset change.
 - Knowledge: shared Worldview v1.0.0, six modules, user concept mapping, decision principles, versioned reference protocol, ADR 0012 and 12 planned WV-001 cases; no new skill, runtime binding or frozen asset change.
