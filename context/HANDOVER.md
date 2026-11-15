@@ -33,3 +33,6 @@ Phase 2 — Business Validation，迁移时读取分支 `feat/business-validatio
 
 ## P3-01 更新
 [销售能力审计](../applications/sales-assistant/capability-audit.md) 已提交；远程审查完成，完整静态门禁仍开放。下一步 P3-02 定义轻量 Sales Context 及冲突路由矩阵，随后 P3-03 冻结评测。冻结资产未改。
+
+## P3-02 更新
+[编排规范](../applications/sales-assistant/orchestration-spec.md)、[路由冲突矩阵](../applications/sales-assistant/routing-cases.md)、[ADR 0013](../docs/adr/0013-sales-assistant-orchestration.md) 已提交设计稿，22 个候选冲突场景未实测。下一步 P3-03 固定实验矩阵、案例与判据及版本引用；本地静态检查仍待执行。保持原冻结 MVP、Skill 及注册表不变。
