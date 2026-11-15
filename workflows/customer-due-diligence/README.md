@@ -1,6 +1,7 @@
 # Customer Due Diligence Workflow v0.1.0 (draft)
 单次本地工作区，显式人工交接；不调用 API、不访问网络、不写 CRM。默认拒绝 Draft，试验须显式许可。
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  A["输入适配"] --> B["人工输入复核"]
  B --> C["固定版本技能交接包"]
