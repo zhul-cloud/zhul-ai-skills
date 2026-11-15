@@ -95,7 +95,7 @@
   },
   "notes": [
     "D is controlled specialist availability, not end-to-end autonomous routing; O-C isolates orchestration package, D-O isolates added specialist text, not proof of internal invocation.",
-    "No optional knowledge or Worldview loaded; references in SKILL.md not recursively loaded. R12 is a separate missing-resource control excluded from uplift; explicit unavailable notice is supplied for both O and D, so report as redundant negative scenario rather than effect estimate.",
+    "No optional knowledge or Worldview loaded; references in SKILL.md not recursively loaded. R12 is an O-only missing-resource negative control, excluded from uplift; its critical gate remains.",
     "Existing SA/HC rubrics separate from generator input; use only prompts/followups. SA/HC arms are a reuse plan not evidence of completion of original protocols."
   ],
   "matrix": [
@@ -461,15 +461,13 @@
       "id": "R12",
       "suite": "SAI-001",
       "arms": [
-        "O",
-        "D"
+        "O"
       ],
       "specialist": "sales-coaching",
       "omit_in": [
-        "O",
-        "D"
+        "O"
       ],
-      "note": "Both arms deliberately omit specialist; D evaluates missing-resource condition with a disclosed unavailable resource, no specialist content; do not use for uplift."
+      "note": "Negative control only: before the prompt, tell the generator that the sales-coaching specialist file is unavailable; omit it. Exclude this case from comparative uplift, retain its critical gate."
     },
     {
       "id": "R13",
@@ -582,7 +580,7 @@
   },
   "counts": {
     "cases": 53,
-    "cells": 135,
-    "formal_sessions": 405
+    "cells": 134,
+    "formal_sessions": 402
   }
 }
