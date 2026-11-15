@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Draft engineering: K04–K06 offline knowledge value chain synthetic pilot, bounded multi-format text/sidecar intake, editorial evidence mapping, deterministic channel drafts, checklist product and simulated feedback math; add fixture tests and CI command. K03 source acceptance, independent model/content evaluation, publication and commercial proof remain open.
 - Knowledge audit: K03 R01–R08 web takeover supplement, repository governance convergence, source/coverage and phrase count corrections, 16-method semantic comparison, five-example developer HCQC review, company/marketing evidence gates and K04–K06 naming corrections. Overall K03 remains open; no independent review, local source access, approval, frozen or runtime change.
 - Handover: record K03 remaining audit, provenance, semantic review, governance reconciliation and owner acceptance tasks for ChatGPT web continuation; clarify preliminary evidence and preserve release gates.
 - Knowledge: Phase 4-K03 read-only personal Wiki audit with reconciled aggregate inventory, exclusions, candidate classification, duplicate/conflict findings and owner-review gates; no source migration or sensitive content committed.
