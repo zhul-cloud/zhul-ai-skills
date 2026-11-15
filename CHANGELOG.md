@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Draft native knowledge tool integration: one fixed WeChat tool manifest, bounded native Python invocation, capture integrity checks and learning plan, explicit host/scope/egress gates, synthetic process and offline CLI tests, independent Codex runbook, ADR-0018 and bilingual SVG. No MCP, new runtime, Skill pin or release; actual source/host and independent security not-run.
 - Draft K04.6: pinned MIT WeChat parser design research, opt-in exact short-link text-only adapter using existing bounded HTTPS, partial record and bridge validation, mock regression; defaults and other platforms blocked. No third-party executable import, actual source/host/security verification, new Skill, registry or release.
 - Phase 4 integration: ADR-0017 single canonical workflow, fail-closed source classification/license/cohort, out-of-repository output, bounded metrics and UTF-8 XML checks, separately labeled supplied-text intake, staged CLI regressions and owner pilot/acceptance matrix. No live, independent model/business acceptance or release.
 - K05/K06 Draft: manual Content Assistant, independent editorial channel authoring contract, fixed version/scoped draft declarations, staged checklist product and experiment, pending or cohort-bound feedback and qualitative improvement candidates; synthetic mock capture-to-content-to-product demo and tests, bilingual application/integration SVG and independent acceptance plan. No real model, approval verification, publication, revenue or release.
