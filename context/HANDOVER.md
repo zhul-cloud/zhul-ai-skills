@@ -257,3 +257,14 @@ Owner paused RKP-001 live validation and approved image/PDF internal prototypes.
 
 ## Visual Upgrade Acceptance · inventory step
 PR #26 initial head bb0447f8, CI #1486 success. Added tracked README/SVG inventory script and existing CI step so complete checkout can expose missing references, legacy/other imagery, inline Mermaid and SVG parse/id defects. New CI and inventory results not yet observed at writing; visual render/contrast and independent review remain open. Continue from docs/internet-visual-upgrade; do not merge before review. No runtime/frozen/release changes.
+
+## PR #17 历史接管记录（归并保留，不覆盖后续状态）
+以下原始交接段落属于 2026-11-15 PR #17 的历史证据，不能覆盖更新的 RKP 和工程状态。
+
+## Phase 4 Draft 集成完成 / 真实知识与应用价值验收接管（2026-11-15）
+当前会话恢复上一轮结论并通过 GitHub 核实：PR #16 closed/merged，merge commit `f096943fadcedda5922941b042623f512cfafee5`；与接管时 main compare identical（0 ahead/behind）。#8/#10–#15 经 #16 集成，#9 为未合并的历史替代方案，见 ADR-0017；不重复合并。PR head `7e99f1bdd17b204f618671b4e9e3f696419e5874`，Actions #1324 (run 43703185823) 成功，validate job 的静态、单元测试和三个合成 demo 步骤成功。本次未重新执行测试；历史会话报告 38 Draft Skills、18/18 冻结资产、6/6 知识 Skill pins、12 张 SVG、81/81 workflow tests、9/9 集成测试，计数及 blob/渲染未在本次逐项重验。
+
+下一任务：照 [真实知识试验手册](../workflows/knowledge_value_chain/real-knowledge-pilot.md) 及 [集成验收矩阵](../docs/phase4-integration-acceptance.md)，在可信本地 checkout 首先由负责人选择一份非敏感自有笔记或明确许可文本，确认来源、实际覆盖和用途；先 learn（只读），依实际增量、单独衍生授权与独立评审决定是否进入私有知识候选，然后按实际审批进入内容草稿、产品假设、反馈。真实在线 URL 须单独批准来源及安全/egress。未经许可不从 Wiki 批量迁移，不写入真实源/客户/交易数据，不调用付费模型、自动登记、发布或交易。A01–A07 保持开放或阻断；KE-001 0/216、KA-001 0/144、CF-001 0/60、KP-001 not-run；Phase 2/3 门禁及冻结资产保持。首个真实来源、各用途许可、试验宿主及独立评审证据尚未提供。完整原始历史会话未恢复，不补造历史决策。此次为文档接管同步，未改变代码、架构、冻结资产或发布状态；提交独立 PR，待评审。
+
+## Phase 4 Engineering Consolidation · 当前接管
+统一候选分支 integration/phase4-consolidation，基线 PR #26 head 5c33364009e45c275a73be71ae836444e87f6928；main f096943fadcedda5922941b042623f512cfafee5。#18–#26 为连续依赖链，保留 #17 唯一新增历史交接段落，未改变历史门禁。[集成记录](../docs/phase4-consolidation.md)。CI #1495 实际成功，111 workflow tests，104 README/15 SVG/12 unique images/24 README Mermaid/0 static errors。24 个固定资源 Git blob 逐项一致、三份 manifest 与 main 相同、38 skills 全 Draft，registry blob 不变。当前候选新提交 CI 待核；未合并 main、未关闭旧 PR、未独立评审或实际渲染。后续按记录补验证及授权，不恢复暂停的 RKP-001，不新增运行设施。
