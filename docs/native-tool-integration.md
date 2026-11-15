@@ -30,3 +30,6 @@ Use [native instructions](../applications/knowledge-assistant/native-pilot-instr
 
 ## Cross-host extension (Draft)
 [Host Capability Adapter](host-capability-adapter.md) extends the single tool's host declaration to codex-local, claude-code-local, workbuddy-local and chatgpt-work, with additional --confirm-native-capabilities required. Prior Codex-only text records the initial design. ChatGPT Chat remains manual browser/provided-text only; no general dispatcher, no verified host claims. See updated [native instructions](../applications/knowledge-assistant/native-pilot-instructions.md).
+
+## Explicit WeChat implementation candidate (Draft)
+The fixed manifest and wrapper permit the default zhul-adapt or opt-in upstream-tool-candidate; see [Adopt-first runbook](../workflows/knowledge_value_chain/wechat-adopt-first.md). This is not a general dispatcher; candidate requires a reviewed local pinned script, comparison checks and explicit selection before request. No upstream network CLI or fallback. Actual independent review and eligible live trial remain open.
