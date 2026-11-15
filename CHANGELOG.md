@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Diagnostics: classify redirect targets without persisting or following Location; 103 offline workflow tests pass. RKP-001-R4 observed an access-check redirect and acquisition stopped.
 - Fix: retain validated numeric HTTP error status without reading body or following redirects; 102 workflow regressions pass. Owner-authorized RKP-001-R3 observed HTTP 302, no article acquired.
 - Validation: explicit owner-authorized RKP-001-R2 diagnostic retry returned http-non-200 before body extraction; no further request, content capture or downstream result.
 - Fix: preserve safe allowlisted intake failure categories instead of IntakeError-only diagnostics; add redaction and parser failure regressions (101 workflow tests); no network retry or permission change.

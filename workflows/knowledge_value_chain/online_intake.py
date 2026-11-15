@@ -29,9 +29,33 @@ class IntakeError(ValueError):
     pass
 
 class HTTPStatusError(IntakeError):
-    def __init__(self, status):
+    def __init__(self, status, location=None, host=None):
         self.status = status
+        self.redirect_class = redirect_class(location, host) if status in (301,302,303,307,308) else None
         super().__init__("non-200 response; no redirect or authentication retry")
+
+def redirect_class(location, host):
+    """Classify only; never resolve, follow or persist the Location value."""
+    if not isinstance(location,str) or not location:
+        return "missing"
+    if len(location)>2048 or not location.isascii() or any(ord(c)<33 or ord(c)==127 for c in location) or "\\" in location:
+        return "unsafe"
+    try:
+        p=urlsplit(location)
+        if p.username or p.password or (p.scheme and p.scheme!="https") or p.port not in (None,443):
+            return "unsafe"
+        if p.netloc and (not host or p.hostname!=host):
+            return "cross-host"
+        if not p.netloc and (p.scheme or not p.path.startswith("/") or p.path.startswith("//")):
+            return "unsafe"
+        path=p.path.lower()
+        if any(x in path for x in ("verify","captcha","challenge","login","auth")):
+            return "access-check"
+        if p.path=="/s" or p.path.startswith("/s/"):
+            return "article-candidate"
+        return "other"
+    except ValueError:
+        return "unsafe"
 
 # Only our own fixed validation messages may become diagnostics; never expose
 # an arbitrary transport exception, URL, response body or credentials.
@@ -53,6 +77,8 @@ BLOCK_CODES = {
 def block_reason(exc):
     if isinstance(exc, HTTPStatusError) and type(exc.status) is int and 100 <= exc.status <= 599:
         code = "http-status-" + str(exc.status)
+        if exc.redirect_class:
+            code += "; redirect-" + exc.redirect_class
     elif isinstance(exc, IntakeError):
         code = BLOCK_CODES.get(str(exc), "validation-rejected")
     elif isinstance(exc, ssl.SSLError):
@@ -143,7 +169,7 @@ def https_transport(host,path):
         response = conn.getresponse()
         # No redirects, proxies, auth, cookies, JS or external resource loading.
         if response.status != 200:
-            raise HTTPStatusError(response.status)
+            raise HTTPStatusError(response.status, response.getheader("Location") if response.status in (301,302,303,307,308) else None, host)
         require(response.getheader("Content-Encoding","identity").lower()=="identity","compressed content blocked")
         ctype=response.getheader("Content-Type","")
         media=ctype.split(";",1)[0].strip().lower()

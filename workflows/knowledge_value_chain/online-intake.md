@@ -34,3 +34,5 @@ Bridge validates exact WeChat locator and coverage, record/text digest, explicit
 Blocked reason strings now distinguish fixed categories such as dns-non-public, http-non-200, response-media, wechat-access-page, wechat-container and wechat-empty. Unknown exceptions remain generic; no response body, URL, credentials or arbitrary exception message is exposed. These codes explain a validation rejection, not platform-wide availability or rights. Old IntakeError-only records cannot recover their original reason; no automatic retry is added.
 
 Non-200 responses now report `http-status-NNN` using a validated numeric status only. The response body and Location are not read or persisted by this diagnostic; redirect rejection remains unchanged.
+
+Redirect failures additionally retain only a fixed target category: missing, unsafe, cross-host, access-check, article-candidate or other. Location is inspected as a string, never persisted or followed; query values and raw paths are excluded from diagnostics. access-check is a conservative path-marker classification, not evidence of the destination page contents.
