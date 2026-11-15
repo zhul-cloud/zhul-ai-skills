@@ -3,3 +3,5 @@
 真实实践反馈只能在授权业务环境处理，进入Git须授权、脱敏复核、无可重识别组合。案例标注来源、事实、策略、反馈、结果、限制；无真实反馈则写未知。失败案例同样重要，不制造成功故事。
 
 [成交推进教学合成案例](closing-cases-001.md) 五案；[DC-001 独立验收](../../../skills/domain/deal-closing/tests/cases.md) 18案，未运行。
+
+[客户开发教学合成案例](development-cases-001.md) 五案；[CD-001 独立验收](../../../skills/domain/customer-development/tests/cases.md) 18案，未运行。
