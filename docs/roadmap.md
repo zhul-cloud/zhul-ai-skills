@@ -59,10 +59,10 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 负责人明确启动 K01；复用现有文档架构，建设 [基础规范](enterprise-knowledge-standard.md)、[知识资产目录](../knowledge/catalog.md)、[条目模板](../templates/knowledge-asset-template.md) 和 [验收记录](../knowledge/phase4-k01.md)。仅 K01 文档型工作获授权；K02 之后为候选，Phase 2/3 验证、实测及冻结门禁仍保留，不新增运行设施。
 
 ## Phase 4-K02 — 企业与销售知识库建设
-负责人要求继续，K01 CI #1137 已通过，合并/独立评审待确认；K02 从 K01 固定头建立候选，交付 [九场景知识地图](../knowledge/sales/lifecycle-map.md)、[企业来源盘点](../knowledge/sales/enterprise-source-inventory.md)、[验收记录](../knowledge/phase4-k02.md)。企业源版本、许可及负责人待确认；K03 产品与技术知识源盘点为后续建议，不新增检索、企业数据库或生产接入。
+负责人要求继续，K01 CI #1137 已通过、PR #5 已合并，独立评审待确认；K02 从 K01 固定头建立候选，交付 [九场景知识地图](../knowledge/sales/lifecycle-map.md)、[企业来源盘点](../knowledge/sales/enterprise-source-inventory.md)、[验收记录](../knowledge/phase4-k02.md)。五套详细 Excel SOP 已确认为业务权威源；其他来源许可和维护人待核；PR #6 已合并、CI #1222 通过，K03 后续调整为知识发现与蒸馏，不新增检索、企业数据库或生产接入。
 
 ## Phase 4-K03 — Knowledge Discovery & Distillation（计划）
-负责人认可 [知识协作架构](knowledge-collaboration-architecture.md)，使用个人本地 Wiki 作为候选源、跳过商品资料（未来 ERP 对接）。此任务调整原 K03 产品资料盘点候选；[本地审计及蒸馏计划](../knowledge/phase4-k03-plan.md) 未执行，先只读盘点与评审，后经授权分批沉淀；不迁移原件、不增加运行设施。
+负责人认可 [知识协作架构](knowledge-collaboration-architecture.md)，使用个人本地 Wiki 作为候选源、跳过商品资料（未来 ERP 对接）。此任务调整原 K03 产品资料盘点候选；[本地审计及蒸馏计划](../knowledge/phase4-k03-plan.md) 已有初步本地统计、派生候选和 PR #7 合并记录，整体验收开放；[R01–R08 接管补充](../knowledge/phase4-k03-review.md) 执行仓库可核查任务，源证据和独立评审未完成；不迁移原件、不增加运行设施。
 
 ## Phase 4-K04–K06 — Knowledge Value Chain（候选）
-负责人提出多格式知识采集与内容输出/变现目标。依 [知识价值链](knowledge-value-chain.md) / [ADR-0015](adr/0015-knowledge-value-chain.md) 提议：K04 多格式输入与来源契约（先少量获准样本）；K05 原创内容工厂 MVP（文章、图文、口播稿，人工审核）；K06 知识产品及反馈验证。K03 仍先进行本地只读知识盘点，跳过商品资料。候选编号与范围待评审；均未实施，不默认获取平台内容、账号授权或实际发布，不影响 Phase 2/3 及 Phase 5 门禁。
+负责人提出多格式知识采集与内容输出/变现目标。依 [知识价值链](knowledge-value-chain.md) / [ADR-0015](adr/0015-knowledge-value-chain.md) 提议：K04 多格式输入与来源契约（先少量获准样本）；K05 原创内容工厂 MVP（文章、图文、口播稿，人工审核）；K06 知识产品及反馈验证。K03 仍先完成本地只读覆盖对账、来源核验及负责人评审，跳过商品资料。候选编号与范围待评审；均未实施，不默认获取平台内容、账号授权或实际发布，不影响 Phase 2/3 及 Phase 5 门禁。
