@@ -1,10 +1,10 @@
 # Product & Technical Knowledge
 
-状态：Draft · Phase 4-K01 建域 · 未验证、未自动加载
+状态：planned（仅入口，无领域知识正文）· 未评审、未验证、未自动加载
 
 ## Overview
 
-维护产品分类、型号与规格、选型、兼容性、技术文档和质量鉴别的可追溯知识索引。
+拟维护通用产品分类、选型、兼容性与鉴别的可追溯方法。K03 排除具体商品档案、型号和规格资料，未来由授权 ERP 对接。
 
 ## Initial scope
 
@@ -23,6 +23,6 @@
 
 ## References
 
-- [Domain Map](../domain-map.md)
+- [Knowledge Catalog](../catalog.md)
 - [Source Registry](../source-registry.md)
 - [Knowledge Asset Standard](../../docs/knowledge-standard.md)

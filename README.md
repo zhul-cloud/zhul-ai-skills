@@ -203,7 +203,7 @@ flowchart TD
 
 ### Skill Library · 技能库
 
-截至 2026-11-15，注册表包含 **32 个 Draft Skills**，不表示已通过行为验收。
+截至 2026-11-15，注册表包含 **38 个 Draft Skills**，不表示已通过行为验收。
 
 | 层级 | 数量 | 代表能力与入口 |
 |---|---:|---|
@@ -226,7 +226,7 @@ flowchart TD
 
 ![Knowledge Collaboration Architecture · 知识协作架构](docs/assets/architecture/knowledge-collaboration-architecture.svg)
 
-[Knowledge Collaboration Architecture · 知识协作架构](docs/knowledge-collaboration-architecture.md) 明确个人、企业及外部知识源经受控知识工程形成版本化资产，Skill 按需引用与独立验证，ERP 独立维护商品档案及实际业务数据；[K03 盘点计划](knowledge/phase4-k03-plan.md) 未执行。
+[Knowledge Collaboration Architecture · 知识协作架构](docs/knowledge-collaboration-architecture.md) 明确个人、企业及外部知识源经受控知识工程形成版本化资产，Skill 按需引用与独立验证，ERP 独立维护商品档案及实际业务数据；[K03 盘点计划](knowledge/phase4-k03-plan.md) 已有初步本地统计及 Draft 候选，[R01–R08 接管审计](knowledge/phase4-k03-review.md) 已提交审阅候选，整体验收未完成。
 
 #### Knowledge Value Chain · 知识价值链
 
@@ -374,7 +374,10 @@ flowchart TD
 | SAI-001 | 53 个案例、134 个探索会话、402 个正式会话/宿主 cohort；合规实际完成 0/134、0/402 |
 | ChatGPT Native Skill | v0.1.0 ZIP 已构建；NS-001 宿主验收 0/8，等待操作者验证 |
 | Phase 4-K01 | 文档型基础规范、十域目录及模板候选；CI #1137 通过，独立验收待完成 |
-| Phase 4-K02 | 销售全旅程知识地图与企业来源盘点候选；企业现行 SOP 及授权待确认 |
+| Phase 4-K02 | 销售全旅程知识地图；五套详细 SOP Excel 权威源确认，其他企业授权待核 |
+| Phase 4-K03 | 初步审计与候选，真实来源及独立验收仍开放 |
+| Phase 4-K04–K06 | Draft 工程候选；合成集成测试与真实知识/模型/变现门禁分开 |
+| Phase 4 Integration & Acceptance | [集成验收矩阵](docs/phase4-integration-acceptance.md) · [真实知识试验](workflows/knowledge_value_chain/real-knowledge-pilot.md) |
 | Release | 未获得正式发布授权 |
 
 已记录的工程证据：[CI #1087](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43679033428)（上一轮双体系架构提交的静态及工程测试成功，限定受测版本）；[CI #1050](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43676070303)（180 项单元测试通过，限定受测版本）；[SAI 工程验证](evals/sales-integration-001/engineering-validation.md)。
@@ -392,3 +395,40 @@ README 表达项目定位、导航和逻辑架构；执行规则以 SKILL.md、�
 ---
 
 ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力。
+
+### Knowledge Value Chain · Offline Draft Pilot
+[运行与验证指南](workflows/knowledge_value_chain/README.md) — K04–K06 合成端到端工程候选。多格式文本/侧车受控输入、人工编辑证据、三渠道草稿、知识产品及模拟反馈；不代表实际平台接入或变现，真实知识与独立评审门禁仍开放。
+
+### Online Knowledge Engineering · 在线知识工程
+
+![Online Knowledge Engineering · 在线知识工程](docs/assets/architecture/online-knowledge-engineering.svg)
+
+[在线知识工程架构](docs/online-knowledge-engineering.md) · [在线采集候选](workflows/knowledge_value_chain/online-intake.md)。Skill 按能力、Adapter 按来源、Application 按业务目标编排；K04.1 URL 来源契约与 K04.2 公开 HTTPS 读取候选，真实平台接入与独立验收未完成。
+
+[Knowledge Engineering Skills · 六项知识工程 Draft](skills/domain/README.md) · [KE-001 独立评估计划](evals/knowledge-engineering-001/README.md)。Collector / Evaluator / Analyzer / Distiller / Reviewer / Publisher，候选独立注册，实际行为与应用编排待验证。
+
+### ZHUL Knowledge Assistant · 烛龙知识助手（Draft）
+
+![ZHUL Knowledge Assistant Architecture · 烛龙知识助手应用架构](docs/assets/architecture/knowledge-assistant-architecture.svg)
+
+[应用入口](applications/knowledge-assistant/README.md) · [手工试用](applications/knowledge-assistant/manual-pilot.md) · [KA-001](evals/knowledge-assistant-001/README.md)。K04.4 手工应用编排和单步离线路由候选，未注册/安装/实际模型执行；K04.5 真实在线验证待执行。
+
+### Online Knowledge Integration · 在线知识集成架构
+
+![ZHUL Online Knowledge Integration · 在线知识集成架构](docs/assets/architecture/online-knowledge-integration.svg)
+
+[K04.5 在线知识集成](workflows/knowledge_value_chain/online-integration.md) · URL 或合法提供文本的来源记录与正文摘要 → 知识助手单步计划 → 私有编辑知识候选；合成工程测试与真实网络/安全/内容评审分别验收，真实试验尚未执行、未验收。
+
+### ZHUL Content Assistant · 烛龙内容助手（K05 Draft）
+
+![Content Assistant Architecture · 烛龙内容助手应用架构](docs/assets/architecture/content-assistant-architecture.svg)
+
+[内容助手](applications/content-assistant/README.md) · [手工创作指令](applications/content-assistant/mvp-instructions.md)；按知识版本与用途声明组织三渠道独立编辑稿，模型及真实公开内容未验收。
+
+### Knowledge Products & Feedback · 知识产品与反馈（K06 Draft）
+
+![Knowledge Products & Feedback · 知识产品与反馈集成架构](docs/assets/architecture/knowledge-products-feedback-integration.svg)
+
+[分阶段运行指南](workflows/knowledge_value_chain/content-products-feedback.md) · [CF/KP 评估](evals/content-products-001/README.md)。可编辑清单、试验假设/阈值、待验证反馈与净收益计算；合成不代表真实变现。
+
+[Phase 4 集成验收](docs/phase4-integration-acceptance.md) · [真实知识试验操作手册](workflows/knowledge_value_chain/real-knowledge-pilot.md) · [ADR-0017](docs/adr/0017-phase4-integration.md)。本地自有笔记/摘录可用专门入口进入同一桥接；不代表在线来源试验或正式发布已验收。

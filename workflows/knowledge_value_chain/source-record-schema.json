@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZHUL Unified Knowledge Source Record v0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_id",
+    "source_type",
+    "adapter",
+    "locator",
+    "observed_at",
+    "status",
+    "coverage",
+    "source_sha256",
+    "text_sha256",
+    "license",
+    "author",
+    "title",
+    "read_scope",
+    "derive_authorized",
+    "publication_draft_authorized",
+    "commercial_draft_authorized",
+    "reason"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "source_type": {
+      "const": "url"
+    },
+    "adapter": {
+      "enum": [
+        "public-web",
+        "wechat",
+        "xiaohongshu",
+        "douyin"
+      ]
+    },
+    "locator": {
+      "type": "string",
+      "format": "uri"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "partial",
+        "blocked"
+      ]
+    },
+    "coverage": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "text_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "license": {
+      "const": "unknown"
+    },
+    "author": {
+      "type": "null"
+    },
+    "title": {
+      "type": "null"
+    },
+    "read_scope": {
+      "const": "public-candidate"
+    },
+    "derive_authorized": {
+      "const": false
+    },
+    "publication_draft_authorized": {
+      "const": false
+    },
+    "commercial_draft_authorized": {
+      "const": false
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "partial"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_sha256": {
+            "type": "string"
+          },
+          "text_sha256": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "blocked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_sha256": {
+            "type": "null"
+          },
+          "text_sha256": {
+            "type": "null"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

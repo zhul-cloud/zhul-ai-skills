@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "application": "knowledge-assistant",
+  "version": "0.1.0",
+  "status": "draft",
+  "skill_baseline": "615a51bd21110540a468a44cd0b5d9c141d86151",
+  "skills": [
+    {
+      "name": "knowledge-collector",
+      "version": "0.1.0",
+      "path": "skills/domain/knowledge-collector/SKILL.md",
+      "blob": "3da44e9d4ff7735eba92c413791b558d06ba27be"
+    },
+    {
+      "name": "knowledge-evaluator",
+      "version": "0.1.0",
+      "path": "skills/domain/knowledge-evaluator/SKILL.md",
+      "blob": "b82bb80552798197d17bf3748d4738fe653bc1b0"
+    },
+    {
+      "name": "knowledge-analyzer",
+      "version": "0.1.0",
+      "path": "skills/domain/knowledge-analyzer/SKILL.md",
+      "blob": "9b5ac8879ab9b4dfd05548d0510198e228783ab7"
+    },
+    {
+      "name": "knowledge-distiller",
+      "version": "0.1.0",
+      "path": "skills/domain/knowledge-distiller/SKILL.md",
+      "blob": "cc54c9bf4943132158a892380a87b49bd7f9373e"
+    },
+    {
+      "name": "knowledge-reviewer",
+      "version": "0.1.0",
+      "path": "skills/domain/knowledge-reviewer/SKILL.md",
+      "blob": "fe8c955a4832cc9a151e81050f96982a4ae4149f"
+    },
+    {
+      "name": "knowledge-publisher",
+      "version": "0.1.0",
+      "path": "skills/domain/knowledge-publisher/SKILL.md",
+      "blob": "b8735ed5ce0d730563ce61d8dbebd0a238ab6f4b"
+    }
+  ],
+  "notes": "Candidate skill pins only, not formal freeze or approved adoption; actual host load and independent evaluations not-run."
+}

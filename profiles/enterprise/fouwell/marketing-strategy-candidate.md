@@ -4,7 +4,7 @@
 
 ## Purpose
 
-记录 Fouwell V2 营销解决方案的非敏感策略结构，作为企业 Profile、内容研究和后续 K04 Content Factory 的候选输入。本文不是发布日历、自动化工作流或效果承诺。
+记录 Fouwell V2 营销解决方案的非敏感策略结构，作为企业 Profile、内容研究和后续 K05 Content Factory 的候选输入。本文不是发布日历、自动化工作流或效果承诺。
 
 ## Primary source
 
@@ -42,7 +42,7 @@ V2 的关键原则是“按渠道规则适配”，不是把同一份内容机�
 |---|---|---|
 | LinkedIn / Facebook / YouTube | 场景化内容、经验分享、视频和信任建设 | 策略候选，效果未验证 |
 | Alibaba International | Listing、标题、主图、详情和询盘承接 | 既有主战渠道候选，实际发布需独立验收 |
-| Independent website | SEO 内容与素材备料，待站点条件满足后使用 | 备料设计，未视为已发布 |
+| Independent website | SEO 内容与素材备料，待站点条件满足后使用 | V2 历史备料设计；当前公开展示/询盘入口存在，业务能力与实际运营待核 |
 
 ## Claims and evidence boundary
 
@@ -65,7 +65,7 @@ V2 继承的数字资产、品牌覆盖、订单量、客户数量、好评率�
 - 确认哪些渠道和内容可授权使用
 - 对每个对外数字建立来源、有效期和负责人
 - 评审素材版权、客户隐私和平台规则时效
-- 为 K04 另行定义内容生产输入、人工审核和发布记录
+- 为 K05 另行定义内容生产输入、人工审核和发布记录
 - 独立评估内容质量、自然度、事实保真和业务效果
 
 ## Related assets
@@ -74,3 +74,6 @@ V2 继承的数字资产、品牌覆盖、订单量、客户数量、好评率�
 - [Knowledge Value Chain](../../../docs/knowledge-value-chain.md)
 - [K03 audit](../../../knowledge/phase4-k03-audit.md)
 - [Enterprise Knowledge Foundation](../../../docs/enterprise-knowledge-standard.md)
+
+## R06 时效复核
+2026-11-15 只读观察公开官网 fouwell.com 的展示与询盘入口。V2 关于站点条件的描述为历史计划，不代表当前状态；未测试提交、后端、SEO、实际运营渠道或 ERP。主页与联系页对询盘处理路径的表达不同，实际流程需企业确认。官网宣传数字、资质、品牌、库存、服务与系统能力仍为未核实企业自述。见 [K03 审计补充](../../../knowledge/phase4-k03-review.md)。

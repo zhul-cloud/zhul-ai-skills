@@ -1,0 +1,16 @@
+{
+  "app": "knowledge-assistant",
+  "allow_draft": true,
+  "intent": "learn",
+  "task_id": "DEMO-01",
+  "cohort": "owner-reported",
+  "record_sha256": "REPLACE_WITH_ACTUAL_CANONICAL_RECORD_SHA256",
+  "text_sha256": "REPLACE_WITH_ACTUAL_TEXT_SHA256_OR_NULL_IF_BLOCKED",
+  "category": "unknown",
+  "read_authorized": false,
+  "derive_authorized": false,
+  "value": "unknown",
+  "comparison": "unknown",
+  "identity": null,
+  "editorial": null
+}

@@ -22,3 +22,7 @@
 | [0014 知识协作架构与权威源边界](0014-knowledge-collaboration.md) | 负责人认可，待 PR 评审 |
 
 | [0015 多格式知识采集与价值链](0015-knowledge-value-chain.md) | Proposed（详细方案待评审） |
+
+| [0016 在线知识工程架构](0016-online-knowledge-engineering.md) | 负责人认可方向，工程候选待评审 |
+
+| [0017 Phase 4 集成基线](0017-phase4-integration.md) | Proposed（集成评审，不代表发布批准） |

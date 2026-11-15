@@ -1,0 +1,68 @@
+{
+  "mode": "synthetic",
+  "sources": [
+    {
+      "id": "SYN-01",
+      "format": "md",
+      "file": "synthetic.md",
+      "category": "methodology",
+      "sensitivity": "non-sensitive",
+      "read_authorized": true,
+      "derive_authorized": true,
+      "publication_draft_authorized": true,
+      "commercial_draft_authorized": true,
+      "synthetic": true,
+      "title": "合成决策笔记",
+      "author": "synthetic fixture",
+      "origin_ref": "fixture:SYN-01",
+      "version": "1",
+      "license": "synthetic-original",
+      "observed_date": "2026-11-15"
+    }
+  ],
+  "editorial": {
+    "reviewed_by": "synthetic-fixture-not-independent",
+    "decision": "increment",
+    "approval_scope": "draft-only",
+    "knowledge_id": "SYN-K-01",
+    "version": "0.1.0",
+    "title": "先验证假设，再扩大投入",
+    "audience": "小团队创业者",
+    "own_insight": "将一个大决定缩小为可撤回的小试验。",
+    "limitations": "仅为合成教学方法，不代表商业效果已经验证。",
+    "related_asset": "Worldview / first principles",
+    "comparison_reason": "合成教学例用于测试引用与输出流程，不证明知识增量。",
+    "claims": [
+      {
+        "source_id": "SYN-01",
+        "kind": "source_view",
+        "evidence": "先写出最关键的可验证假设。",
+        "statement": "明确哪个假设会改变决策。"
+      },
+      {
+        "source_id": "SYN-01",
+        "kind": "design_inference",
+        "evidence": "小规模试验后再决定是否扩大投入。",
+        "statement": "为小试验预设观察指标与停止条件。"
+      }
+    ]
+  },
+  "product": {
+    "problem": "团队缺少低成本验证决策的检查清单",
+    "demand_hypothesis": "目标受众可能愿意使用可打印清单；需要真实访谈验证"
+  },
+  "feedback": {
+    "evidence_type": "synthetic",
+    "currency": "CNY",
+    "views": 1000,
+    "interactions": 80,
+    "qualified_needs": 20,
+    "paid_orders": 4,
+    "gross_revenue": 200,
+    "refunds": 20,
+    "fees": 10,
+    "other_cost": 30,
+    "hours": 2,
+    "hourly_cost": 50
+  }
+}

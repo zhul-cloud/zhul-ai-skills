@@ -12,3 +12,10 @@ README 面向人，SKILL.md 面向 AI 执行，registry 是版本/状态源，te
 
 ## 仓库首页例外
 根目录 README.md 是唯一项目首页。GitHub 优先选择 .github 中的 README，因此该目录使用 [ENGINEERING.md](../.github/ENGINEERING.md) 说明 CI 与研发治理；不得新增遮蔽根目录的 README 文件，静态校验检查此约束。
+
+## 架构图工程资产交付（项目负责人明确要求，2026-11-15）
+应用架构图（Application Architecture）及集成架构图（Integration Architecture）属于必交付工程资产。凡在研发对话、方案设计、评审或交付中输出并用于项目建设的此类图，无论 Draft、规划、现状或已实现，均必须在同一研发 PR 中保存为独立、可版本化的 SVG；不能只留聊天截图、临时渲染、外部图片链接或仅有 Mermaid。实质相同视图复用现有资产并更新，避免多份权威源；若图只是被否决的探索替代方案，按 ADR/研究证据标注，不将其当成已选架构。
+- 统一目录 `docs/assets/architecture/`，稳定英文 kebab-case 名称（例如 `knowledge-assistant-architecture.svg`、`online-knowledge-integration.svg`）；SVG 自包含、文本可读、无脚本与外部资源。保留已有 Mermaid/可编辑源（优先在对应规范折叠展示）；源图与 SVG 同步，历史由 Git 维护。
+- 对应应用/集成模块 README 或权威设计文档必须直接嵌入 SVG（相对路径），根 README 对应用与集成总体视图直接展示；详细辅助视图可从根 README 或模块索引导航，避免重复大图。更新相关文档、CHANGELOG，必要时 HANDOVER；图不另造架构权威。
+- 沿用 [应用视觉标准](application-standard.md)：中英文标题/职责、统一配色、分层与箭头、图例；标明 Draft/规划/已实现/已验证区别，明确真实数据权威、人工/授权/失败门禁及执行边界。不将逻辑关系误绘为已自动运行的调用链。禁止在图或源中包含敏感资料、凭据、私有路径或未经许可素材。
+- 交付验收：确认本轮所有应用及集成架构图均已登记在实际 Git 变更中，图文件、可编辑源、README 相对引用和版本一致；运行现有文档检查，检查 SVG XML 基本结构，人工比对实际设计/代码、图例和 GitHub 页面渲染。无法实际检查渲染或 CI 时如实列待核；不得将静态检查当作渲染、真实性、独立模型或业务验证。交付报告须有图文件与 PR/Commit 链接、未合并和验证状态；没有入库证据不得称图已沉淀。适用于 ChatGPT、Codex 及其他研发宿主；不要求另建服务，不改变冻结、保密、发布和真实验收门禁。

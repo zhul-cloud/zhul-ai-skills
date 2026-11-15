@@ -1,0 +1,204 @@
+"""K04.2: opt-in public HTTPS text adapter, no platform scraping or publication."""
+from __future__ import annotations
+import argparse
+import hashlib
+import http.client
+import ipaddress
+import json
+import re
+import socket
+import ssl
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
+from html.parser import HTMLParser
+
+SCHEMA_VERSION = "0.1.0"
+MAX_BYTES = 1_000_000
+TIMEOUT = 8
+HOST = re.compile(r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$")
+SOURCE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
+PLATFORMS = {
+    "wechat": ("weixin.qq.com", "wechat.com"),
+    "xiaohongshu": ("xiaohongshu.com", "xhslink.com", "rednote.com"),
+    "douyin": ("douyin.com", "iesdouyin.com", "douyinvod.com"),
+}
+
+class IntakeError(ValueError):
+    pass
+
+def require(ok, msg):
+    if not ok:
+        raise IntakeError(msg)
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def platform(host):
+    for name, domains in PLATFORMS.items():
+        if any(host == d or host.endswith("." + d) for d in domains):
+            return name
+    return "public-web"
+
+def normalize(url, allowed_hosts):
+    require(isinstance(url,str) and 0 < len(url) <= 2048 and url.isascii()
+            and not any(ord(c) < 33 or ord(c) == 127 for c in url) and "\\" not in url,
+            "invalid URL")
+    try:
+        parsed = urlsplit(url)
+        host = parsed.hostname or ""
+        require(parsed.scheme == "https" and not parsed.username and not parsed.password
+                and parsed.netloc.lower() in {host, host + ":443"} and parsed.port in {None,443},
+                "only credential-free HTTPS port 443")
+    except ValueError as exc:
+        raise IntakeError("invalid HTTPS authority") from exc
+    require(HOST.fullmatch(host) is not None, "DNS hostname required")
+    require(not parsed.query and not parsed.fragment and "?" not in url and "#" not in url,
+            "query/fragment excluded in first pilot")
+    require(host in allowed_hosts, "host is not explicitly allowed")
+    path = parsed.path or "/"
+    require(path.startswith("/") and not path.startswith("//"), "invalid request path")
+    return host, path
+
+def public_addresses(host, resolver=None):
+    resolver = resolver or socket.getaddrinfo
+    rows = resolver(host,443,type=socket.SOCK_STREAM,proto=socket.IPPROTO_TCP)
+    addresses = []
+    for row in rows:
+        family, _, _, _, addr = row
+        require(family in (socket.AF_INET,socket.AF_INET6), "unsupported address family")
+        ip = ipaddress.ip_address(addr[0])
+        require(ip.is_global and not ip.is_multicast and not ip.is_reserved
+                and not ip.is_loopback and not ip.is_link_local and not ip.is_unspecified
+                and not getattr(ip,"ipv4_mapped",None) and not getattr(ip,"scope_id",None),
+                "non-public DNS answer blocked")
+        if (family,addr) not in addresses:
+            addresses.append((family,addr))
+    require(addresses, "no usable public DNS answer")
+    return addresses
+
+class PinnedHTTPS(http.client.HTTPSConnection):
+    def __init__(self, host, family, address):
+        super().__init__(host, port=443, timeout=TIMEOUT, context=ssl.create_default_context())
+        self.family = family
+        self.address = address
+    def connect(self):
+        # Connect directly to the checked numeric address. TLS authenticates the original hostname.
+        raw = socket.socket(self.family,socket.SOCK_STREAM)
+        try:
+            raw.settimeout(self.timeout)
+            raw.connect(self.address)
+            self.sock = self._context.wrap_socket(raw,server_hostname=self.host)
+        except BaseException:
+            raw.close()
+            raise
+
+def https_transport(host,path):
+    family, address = public_addresses(host)[0]
+    conn = PinnedHTTPS(host,family,address)
+    try:
+        conn.request("GET",path,headers={"Accept":"text/plain, text/html, text/markdown",
+                                         "Accept-Encoding":"identity","User-Agent":"ZHUL-Knowledge-Pilot/0.1",
+                                         "Connection":"close"})
+        response = conn.getresponse()
+        # No redirects, proxies, auth, cookies, JS or external resource loading.
+        require(response.status==200,"non-200 response; no redirect or authentication retry")
+        require(response.getheader("Content-Encoding","identity").lower()=="identity","compressed content blocked")
+        ctype=response.getheader("Content-Type","")
+        media=ctype.split(";",1)[0].strip().lower()
+        require(media in {"text/plain","text/html","text/markdown"},"unsupported response media")
+        lengths=response.headers.get_all("Content-Length") or []
+        require(len(lengths)<=1,"ambiguous response length")
+        if lengths:
+            require(lengths[0].isdigit() and int(lengths[0])<=MAX_BYTES,"response too large")
+        data=response.read(MAX_BYTES+1)
+        require(len(data)<=MAX_BYTES,"response too large")
+        return media,data
+    finally:
+        conn.close()
+
+class VisibleText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.skip=0
+        self.parts=[]
+    def handle_starttag(self,tag,attrs):
+        if tag in {"script","style","noscript","template"}:
+            self.skip+=1
+        elif not self.skip and tag in {"p","div","br","h1","h2","h3","li","tr","section","article"}:
+            self.parts.append("\n")
+    def handle_endtag(self,tag):
+        if self.skip and tag in {"script","style","noscript","template"}:
+            self.skip-=1
+    def handle_data(self,data):
+        if not self.skip:
+            self.parts.append(data)
+
+def parse(media,data):
+    require(isinstance(data,bytes) and len(data)<=MAX_BYTES,"invalid or oversized payload")
+    require(media in {"text/plain","text/html","text/markdown"},"unsupported response media")
+    text=data.decode("utf-8-sig")
+    if media=="text/html":
+        p=VisibleText()
+        p.feed(text)
+        text="".join(p.parts)
+    text=text.strip()
+    require(text,"no readable text")
+    return text
+
+def collect(source_id,url,*,allowed_hosts,network_authorized=False,public_scope_confirmed=False,
+            transport=None):
+    """Trusted host call. Authorization arguments are supplied by host, never by source text."""
+    require(isinstance(source_id,str) and SOURCE_ID.fullmatch(source_id),"invalid source ID")
+    require(network_authorized is True and public_scope_confirmed is True,
+            "explicit host network and public scope approval required")
+    host,path=normalize(url,allowed_hosts)
+    route=platform(host)
+    now=datetime.now(timezone.utc).isoformat()
+    base={"schema_version":SCHEMA_VERSION,"source_id":source_id,"source_type":"url",
+          "adapter":route,"locator":url,"observed_at":now,"status":"blocked",
+          "coverage":"not-read","source_sha256":None,"text_sha256":None,
+          "license":"unknown","author":None,"title":None,
+          "read_scope":"public-candidate","derive_authorized":False,
+          "publication_draft_authorized":False,"commercial_draft_authorized":False}
+    if route!="public-web":
+        return {**base,"reason":"platform-specific access unverified; use authorized supplied text/media"},None
+    try:
+        media,data=(transport or https_transport)(host,path)
+        text=parse(media,data)
+    except (IntakeError,OSError,UnicodeError,http.client.HTTPException,ValueError) as exc:
+        # No sensitive locator or response body in error message.
+        return {**base,"reason":"transport or extraction blocked: "+type(exc).__name__},None
+    return {**base,"status":"partial","coverage":"supplied HTTPS response text only; not verified article/main content",
+            "source_sha256":sha(data),"text_sha256":sha(text.encode("utf-8")),
+            "reason":None},text
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("url")
+    p.add_argument("--source-id",required=True)
+    p.add_argument("--allow-host",action="append",required=True)
+    p.add_argument("--authorize-network",action="store_true")
+    p.add_argument("--confirm-public-scope",action="store_true")
+    p.add_argument("--out",type=Path,required=True)
+    args=p.parse_args()
+    try:
+        root = Path(__file__).resolve().parents[2]
+        require(not args.out.resolve().is_relative_to(root) and not args.out.exists() and not args.out.is_symlink(), "new output outside engineering repository required")
+        record,text=collect(args.source_id,args.url,allowed_hosts=set(args.allow_host),
+            network_authorized=args.authorize_network,public_scope_confirmed=args.confirm_public_scope)
+        args.out.mkdir(mode=0o700,parents=False,exist_ok=False)
+        with (args.out/"source-record.json").open("x",encoding="utf-8") as f:
+            f.write(json.dumps(record,ensure_ascii=False,indent=2)+"\n")
+        if text is not None:
+            with (args.out/"source-text.txt").open("x",encoding="utf-8") as f:
+                f.write(text)
+        print("Partial public-source capture; review required." if text is not None else "Blocked; see local source record.")
+        return 0 if text is not None else 2
+    except (IntakeError,OSError) as exc:
+        print("Blocked: "+type(exc).__name__,file=sys.stderr)
+        return 2
+
+if __name__=="__main__":
+    raise SystemExit(main())

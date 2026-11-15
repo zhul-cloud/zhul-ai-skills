@@ -154,3 +154,35 @@ K01 PR #5 固定头 a95b00bc 的 CI #1137 成功（非内容/业务验收），�
 ## 最新交接：K03 未完成任务移交 ChatGPT 网页端
 
 负责人授权提交本轮候选及剩余任务并合并 main。完整未执行清单、关闭条件、审计证据限制与网页端接手顺序见 [K03 剩余任务交接](../knowledge/phase4-k03-handover.md)。该记录优先于此前笼统的“审计完成”说法；K03 整体验收未完成。合并为研发草稿整合，不是独立验证或发布。
+
+## K03-R01–R08 网页端接管补充
+最新基线 main 55fa3c2d329ec3f82e3615ae338b2d2f4334559a，PR #7 已合并，CI #1228 成功；MVP/SAI 冻结18/18一致。见 [接管审计补充](../knowledge/phase4-k03-review.md)。R04 统一 catalog、基础规范、正式模板与 source-registry 补充来源导航，旧 map/template 降为兼容入口；产品/采购只有入口。R02 已对16个派生话术方法比较现有规则，R05 34个索引/五例静态自查，R03 安全初步台账，R06 官网展示和询盘入口存在（实际功能、企业数字/资质及渠道需有权确认），R07 统计、链接和任务编号纠错候选。未读取本地 Wiki 原件，不证明源文件未变化；R01/R03/R05 本地原始证据、R02 源级逐项语义、R06 实际业务证据与 R08 独立/负责人验收仍开放；K03 尚未整体验收。K04–K06 未启动，不改冻结、敏感资料、真实模型与正式发布门禁。本轮分支 docs/phase4-k03-web-audit，待 PR 评审，实际 CI/合并以 GitHub 为准。
+
+历史纠错：K03-F 中“K04 Content Factory”为旧编号误记，统一以 K04 多格式采集 / K05 Content Factory / K06 Knowledge Products & Feedback 为准；早期未合并/未盘点描述仅为历史快照，不覆盖最新 PR #7 与补充审计状态。
+
+## K04–K06 合成工程接管
+负责人授权自动继续至知识产品与变现验证，真实知识由其后续验证。保留 K03-R01–R08 源级/独立/负责人验收；本轮在独立分支 feat/knowledge-value-chain-mvp（依赖 K03 审计 PR #8）建设 [离线知识价值链 MVP](../workflows/knowledge_value_chain/README.md)，用合成样本验证采集、证据映射、三渠道草稿、检查清单产品、反馈及净收益计算；人工编辑而非独立模型，媒体使用授权侧车而非声称直接识别，真实商业效果未验证。CI 与合并状态以实际 PR 为准。不得更改冻结、付费调用、读取私人 Wiki、发布或执行交易；不将合成收入计入真实结果。
+
+## 在线知识工程启动（2026-11-15）
+负责人认可架构并要求开始研发。基线 PR #10 head cd8dc8876b97d173615d939c0aad2b74deb4fb0e CI #1277 成功；PR #9 head e8e9e7c992ec55abac82419a151d38d66717793f CI #1262 成功，两份离线实现职责重叠，均未合并，本轮选择 #10 候选基线，不自动合并/关闭 #9。分支 feat/online-knowledge-engineering；[在线架构](../docs/online-knowledge-engineering.md)、[ADR-0016](../docs/adr/0016-online-knowledge-engineering.md)、[图](../docs/assets/architecture/online-knowledge-engineering.svg)、[运行指南](../workflows/knowledge_value_chain/online-intake.md)。K04.1 URL 来源 envelope/schema，K04.2 显式授权 HTTPS 读取候选、允许域、DNS 检查、TLS、无重定向、受限平台回退及 mock 测试。无真实网络连接试验或安全独立审查，非生产服务；K04.3–K04.5 待研发，K05/K06 真实效果待验证。K03 源验收、冻结、模型、敏感资料和正式发布门禁不变。实际 CI、PR 及合并以 GitHub 为准。
+
+## K04.3 · 知识工程 Skills（候选）
+基于 PR #11 head c4a114c95e5ee79c8afa718b1cad11314d7394dd，CI #1297 通过。分支 feat/knowledge-engineering-skills；[研究对照](../research/analyses/knowledge-engineering-001.md)，六项 Domain Draft 0.1.0（collector/evaluator/analyzer/distiller/reviewer/publisher），无硬依赖、仅手工交接；[KE-001](../evals/knowledge-engineering-001/README.md) 24 合成案例 A/B/C 216 正式计划，0/216 not-run，未独立验证。既有知识规范复用，未复制源资料、未实际登记知识或增加平台权限。下一 K04.4 手工 Knowledge Assistant、K04.5 真实获准集成；保留 K03/付费模型/冻结/发布门禁。分支依赖 PR #11，#8/#9/#10/#11 尚待整合，实际 CI/PR 以 GitHub 为准。
+
+## K04.4 · ZHUL Knowledge Assistant（手工宿主候选）
+PR #12 head 615a51bd21110540a468a44cd0b5d9c141d86151 CI #1302 成功，六项 Draft 为固定引用（非正式冻结），KE-001 仍 0/216。分支 feat/knowledge-assistant-mvp；[产品与手工试用](../applications/knowledge-assistant/README.md)、[单步参考路由](../applications/knowledge-assistant/preview.py)、[KA-001](../evals/knowledge-assistant-001/README.md) 16 合成场景 0/144 正式会话。preview 使用本地操作者声明、只输出下一步计划或 scaffold，不核实真实权限/评审，不实际读取来源、联网、调用 Skill/模型、写文件、登记或发布。未接 launch/invoke/registry；真实宿主未验收。下一 K04.5 获准公开来源、实际解析证据、失败恢复、独立安全和输入桥接验证；K03 源级、冻结、真实模型/成本、权限、正式发布门禁与 #9/#10 离线收敛问题不变。依赖 PR #12，实际 CI 与 PR 状态以 GitHub 为准。
+
+## K04.5 · 在线知识工程集成（Draft）
+PR #13 head fb1aabc136cfc37d895bc6a3b6b63e27586dfd7d CI #1305 成功。分支 feat/online-knowledge-integration；[在线集成](../workflows/knowledge_value_chain/online-integration.md)、[bridge.py](../workflows/knowledge_value_chain/bridge.py)、请求模板和模拟采集/路由/证据私有草稿/CLI 测试。使用已存在 URL 捕获记录与实际文本、明确操作者单独权限声明，摘要一致不等于原始响应、来源、许可或真实性获独立认证；反馈 pending，未实际模型、Skill、登记、发布或营收。不自动联网、重试或写知识库。真实指定 URL 和独立安全环境未就绪，真实试验 not-run、K04.5 整体开放；下一 K05 隔离内容工厂候选可继续，保留全部真实验证门禁、K03、KE-001/KA-001 和冻结。依赖 #13，#8/#9/#10/#11/#12/#13 尚未整合，#9/#10 收敛待审。CI 与实际 PR 以 GitHub 为准。
+
+## K04.4/K04.5 应用架构图补全
+负责人指出首页缺独立知识助手架构图。补齐 [SVG](../docs/assets/architecture/knowledge-assistant-architecture.svg)，嵌入根 README、知识助手 README，应用索引及在线工程架构导航同步；保留原 Mermaid 应用与技能协作图。仅图文补充，未改 Skill、冻结、注册、运行或验收门禁。基线 PR #13 CI #1305 / PR #14 CI #1309 成功（限旧受测头），本次更新在 PR #14，main 未合并；新 CI 与实际渲染另核。
+
+## 架构图工程资产交付（负责人明确要求）
+后续研发输出的应用/集成架构图必须随同一 PR 沉淀为独立 SVG，保留 Mermaid/可编辑图源，模块文档和项目首页展示或导航，提交时提供实际仓库链接与检查状态；见 [文档规范](../docs/documentation-standard.md)、根 AGENTS、应用规范及研发协作规范。补齐 [K04.5 集成架构 SVG](../docs/assets/architecture/online-knowledge-integration.svg)，根 README 及权威集成文档同步嵌入。PR #14 旧头 8c295804 CI #1311 已通过；本次规范与图仅文档变更，最新 CI/渲染/合并以实际证据为准。未回溯全面历史图盘点，不改变冻结及独立验收门禁。
+
+## K05 / K06 · 内容创作工厂与知识产品反馈（Draft）
+负责人要求连续完成 K05、K06 研发。基线 PR #14 head 546e059dd3daad18adabad38f9858e4feb25c0ec，CI #1313 通过。分支 feat/content-products-feedback；[内容助手](../applications/content-assistant/README.md)、[分阶段契约与 demo](../workflows/knowledge_value_chain/content-products-feedback.md)、[CF/KP 验收](../evals/content-products-001/README.md)，两张独立 SVG 已嵌入首页/模块。复用 #10 pipeline 和 K04.5 bridge；#9 optional feedback 及单 cohort 设计参考，未合并或关闭。真实内容通过手工宿主协作，程序只绑定人为稿件/来源摘要与用途声明、生成 Markdown 包和清单产品、实验及反馈计算，权限/独立审查未验证；反馈缺失 pending，合成数据净收益40 CNY 非真实。真实 CF 0/60，KP 实际试验 not-run，K03/K04.5/KE/KA/SAI 与冻结、权限、发布门禁不变；未接通平台或调用模型。实际测试/CI 与合并看 PR。后续真实知识由负责人授权验证，未整体验收；#8–#14 与 #9/#10 整合待审。
+
+## Phase 4 Integration & Acceptance · 最新候选
+负责人启动集成验收。main 55fa3c2d；#8–#15 旧头 CI 均通过；选择 #8/#10–#15 ancestry（d3897a14），不引入 #9 重复代码，保留其历史并采纳边界修复，见 [ADR-0017](../docs/adr/0017-phase4-integration.md)。分支 integration/phase4-acceptance， [验收矩阵](../docs/phase4-integration-acceptance.md)、[真实知识试验手册](../workflows/knowledge_value_chain/real-knowledge-pilot.md)；提供文本 v0.1.1 入口同 bridge，明确不是 HTTP，原 URL v0.1.0 保持。输出必须在仓库外，分类/许可/合成队列与数值和 XML 范围收紧；双入口合成演示及 CLI 测试。当前是集成候选，CI/审批/main 合并以实际记录为准；不能关闭 K03、真实 K04.5、KE 0/216、KA 0/144、CF 0/60、KP not-run、正式发布门禁。真实源和个人材料留本地；不调用付费模型、外部发布或交易。下一步以真实授权自有知识小样试验，独立审查及负责人决定。

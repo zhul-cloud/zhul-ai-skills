@@ -49,3 +49,9 @@
 [知识协作架构 v1.0](knowledge-collaboration-architecture.md) · [K03 本地知识发现计划](../knowledge/phase4-k03-plan.md) — 个人/企业知识源、知识工程、Skills 与 ERP 的协作边界。
 
 [知识价值链 · Knowledge Value Chain](knowledge-value-chain.md) — Proposed，多格式知识获取、蒸馏、能力与原创内容输出；[ADR-0015](adr/0015-knowledge-value-chain.md)。
+
+[在线知识工程架构 v1.0](online-knowledge-engineering.md) · [ADR-0016](adr/0016-online-knowledge-engineering.md) — 统一输入、来源适配器、六项能力及知识助手候选。
+
+[K05 内容助手](../applications/content-assistant/README.md) · [K06 知识产品及反馈](../workflows/knowledge_value_chain/content-products-feedback.md) · [CF/KP 评估](../evals/content-products-001/README.md)。两张独立 SVG 嵌入模块/项目首页。
+
+[Phase 4 Integration & Acceptance](phase4-integration-acceptance.md) · [ADR-0017](adr/0017-phase4-integration.md) · [真实知识试验](../workflows/knowledge_value_chain/real-knowledge-pilot.md)。

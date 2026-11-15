@@ -16,4 +16,4 @@
 
 ## 营销策略候选（V2 主版本）
 
-[Marketing Strategy Candidate v2.0.0](marketing-strategy-candidate.md)：以 Fouwell 营销解决方案 V2 为主来源，供企业 Profile 和 K04 内容工厂研究；未验证、未自动执行、未发布。
+[Marketing Strategy Candidate v2.0.0](marketing-strategy-candidate.md)：以 Fouwell 营销解决方案 V2 为主来源，供企业 Profile 和 K05 内容工厂研究；未验证、未自动执行、未发布。

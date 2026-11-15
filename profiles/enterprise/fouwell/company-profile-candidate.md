@@ -61,3 +61,6 @@ Fouwell（福州福唯科技有限公司）是一家面向全球客户提供工�
 - [Knowledge Collaboration Architecture](../../../docs/knowledge-collaboration-architecture.md)
 - [Enterprise Knowledge Foundation](../../../docs/enterprise-knowledge-standard.md)
 - [K03 audit](../../../knowledge/phase4-k03-audit.md)
+
+## R06 事实审批补充
+公开官网的企业名称与工业自动化供应定位是自述佐证，不是独立证据或对外主张批准。逐项保留企业身份/主营、资质/证书有效性及公开权、服务能力、数字指标及其时间窗/口径/权威记录、授权范围和维护者；全部待有权负责人确认。无确认不将候选用于正式对外承诺。见 [K03 审计补充](../../../knowledge/phase4-k03-review.md)。

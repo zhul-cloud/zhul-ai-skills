@@ -1,8 +1,9 @@
 # Domain Skills | 通用业务能力
-销售方向十一项已注册 Draft，其余为规划。
+销售方向十一项与知识工程六项已注册 Draft；行为验证未完成。
 ```mermaid
 flowchart TD
  D["Domain Skills"] --> S["销售：初版"]
+ D --> K["知识工程：Draft"]
  D --> P["采购：规划"]
  D --> M["营销：规划"]
  D --> O["经营管理：规划"]
@@ -68,3 +69,18 @@ flowchart TD
 [Customer Development](customer-development/README.md) — 新客开发、沉睡激活、老客增长与四维价值匹配；未集成冻结 MVP。
 
 [Sales Coaching](sales-coaching/README.md) — 学习型复盘、合成陪练、复训与行为证据；未集成冻结 MVP。
+
+## Knowledge Engineering · 知识工程（Draft）
+[Knowledge Collector · 知识采集](knowledge-collector/README.md) — 单独使用或手工交接；无自动调用。
+
+[Knowledge Evaluator · 知识价值评估](knowledge-evaluator/README.md) — 单独使用或手工交接；无自动调用。
+
+[Knowledge Analyzer · 知识分析](knowledge-analyzer/README.md) — 单独使用或手工交接；无自动调用。
+
+[Knowledge Distiller · 知识蒸馏](knowledge-distiller/README.md) — 单独使用或手工交接；无自动调用。
+
+[Knowledge Reviewer · 知识评审](knowledge-reviewer/README.md) — 单独使用或手工交接；无自动调用。
+
+[Knowledge Publisher · 知识资产登记](knowledge-publisher/README.md) — 单独使用或手工交接；无自动调用。
+
+[KE-001](../../evals/knowledge-engineering-001/README.md) · 真实独立测试未执行，登记不等于采用/发布。
