@@ -18,3 +18,5 @@
 | [0012 共享认知底座及版本化引用](0012-worldview-reference.md) | Accepted（开发分支，待 PR 合并） |
 
 | [0013 销售助手有界能力编排](0013-sales-assistant-orchestration.md) | Proposed（待评审与验证） |
+
+| [0014 知识协作架构与权威源边界](0014-knowledge-collaboration.md) | 负责人认可，待 PR 评审 |
