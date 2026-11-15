@@ -10,3 +10,6 @@
 
 ## Phase 4-K01 · 企业知识基础
 [知识资产目录](catalog.md) · [基础规范](../docs/enterprise-knowledge-standard.md) · [条目模板](../templates/knowledge-asset-template.md) · [K01 交付记录](phase4-k01.md)。十个逻辑知识域登记现有入口和待建缺口，三项既有知识固定版本引用；不等于十个知识库已经建成。企业事实仍在各自权威系统，实际企业政策仍需审批。候选文档工程，独立验收待完成。
+
+## Phase 4-K02 · 企业与销售知识库
+[交付记录](phase4-k02.md) · [销售全旅程地图](sales/lifecycle-map.md) · [企业知识源盘点](sales/enterprise-source-inventory.md)。现行企业 SOP、版本与授权待负责人确认；不复制原始资料，不激活企业政策。
