@@ -52,3 +52,6 @@
 
 ## P3-03 预登记更新
 [SAI-001](../../evals/sales-integration-001/README.md) 已准备：53 案例、134 case-arm cells、402 formal sessions/host cohort；增加 O 组隔离编排增益，D 为单专项受控加载。固定资产及用例摘要见 freeze.json；评审判据独立；沿用既有 100%/90%/10pp 门禁。未运行，本地静态检查待完成，P3-04 仍受独立证据门禁阻断。
+
+## P3-03-T1 Runner
+Offline manual-host adapter and fixture tests added under evals. See [SAI-001 usage](../../evals/sales-integration-001/README.md). Tool execution, CI and independent model results remain pending; no integration authorization.
