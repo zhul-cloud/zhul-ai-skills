@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Domain: sales-follow-up v0.1.0 Draft, pinned upstream research, feedback-dependent cadence, relationship maintenance, HCQC and 14 planned SF-001 cases; Fouwell cadence proposal inactive; frozen MVP unchanged.
 - Quality governance: Human Communication Standard v1.0, HCQC-001 16 synthetic cases and independent comparison plan; applies to new/revised customer-facing candidates, frozen runtime assets unchanged.
 - Domain: sales-discovery v0.1.0 Draft candidate, evidence-based need discovery and minimal validation, 10 planned cases; no integration or model run.
 - Domain: sales-conversation v0.2.0 Draft extends relationship value, five themes/seven purposes, opt-in public topic discovery and natural transitions; 12 new SC-002 cases; no auto-contact or live tests.
