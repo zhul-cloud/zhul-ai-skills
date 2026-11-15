@@ -67,3 +67,6 @@ Draft PR #3 created; CI #982 passed 176 tests; gate fix and regression CI #986 p
 
 ## 并行设计 PX-02
 [用户旅程设计](user-journey.md) 已编写：九类销售场景、四组连续合成走查及体验验收候选。未执行行为测试、不更改冻结基线或 SAI-001。下一步 PX-03 个性化配置需求，仅设计；正式集成仍待 Codex 评估证据。
+
+## 并行设计 PX-03
+[个性化配置需求](personalization-spec.md) 已编写，企业/业务员/客户商机三层边界、权限与适用性冲突、Fouwell 实践映射及十项体验验收候选。未批准生产政策、未实现加载或持久化；真实行为及 P3-04 门禁不变。下一候选设计 PX-04 输出与交互交付规范。
