@@ -1,6 +1,7 @@
 # Meta Skills | 技能研发工厂
 9 个 Draft，横向研发层，不是业务运行依赖。
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  D["Discovery"] --> R["Research"] --> A["Analysis"] --> E["Evaluation"] --> S["Distillation"] --> N["Engineering"] --> V["Validation"] --> P["Release"] --> L["Evolution"]
  L -.-> D
