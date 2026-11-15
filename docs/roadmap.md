@@ -2,26 +2,23 @@
 
 本路线为项目方向与优先级，不是工期承诺、发布计划或已实现清单。基础设施范围暂冻结；只为实际业务验收发现的问题做必要修复。
 
-负责人已选择“知识助手：真实材料 → 学习/价值评估 → 独立复核”。在 RKP-005 现有项目实践记录与[只读评价契约](adr/0021-read-scoped-value-evaluation.md)基础上，[RKP-006](../applications/knowledge-assistant/validation/rkp-006-manual-chain.md)已把真实 supplied-text、bridge 计划、实际 scaffold 与 fresh 手工模型回答串起；首轮独立复核发现等待例外和来源时效两项 low 功能遗漏。未冻结应用指令作一般性提醒后，940b415新五轮/独立合成题复评已修复等待例外和日期版本，当前适用性仍一项low失败；51d2de1再作通用澄清，仅单T1 fresh定点的可见文本判据经continued独立复核通过、限ready-for-owner-review，未重跑其余四轮或合成题。负责人已回复“我不懂,你觉得呢”，实用性与用户验收尚未确认；当前评估术语过于抽象，后续应给出清楚可用建议和限制，真实工具/写入/联网行为无独立原始 trace，不能由生成者自报认定通过。这不是自动端到端、原生安装、客户效果或正式 KE/KA 证据。BB-001/RKP-001 暂停不变；无新知识资产、登记、公开、商业用途或企业政策授权，不扫描私人 Wiki。
+当前版本、真实行为计数、已验范围、门禁与本轮授权范围统一见[交接快照](../context/HANDOVER.md#当前状态)；逐版模型响应及复核仅维护于 [RKP-006 唯一证据](../applications/knowledge-assistant/validation/rkp-006-manual-chain.md)。
 
-| 优先级 | 任务 | 门禁/当前状态 |
+| 优先级 | 方向 | 推进条件与权威入口 |
 |---|---|---|
-| 已完成准备 | 本轮基线与独立复核 | PR #28/#29 已合并，接管 main17ad7fc；离线安全28项断言、五例静态内容审阅/PH-02修订复验、本地15张SVG渲染/01对比度修复复验为既有独立证据；不等于本轮模型或客户效果验收 |
-| P0 · 发现时 | 实际验收阻断 | 后续若出现安全/关键语义缺陷，先定点修复复验；当前独立检查未留阻塞级代码缺陷，不以此取消来源/egress/宿主/行为门禁，不重启暂停的 RKP-001 |
-| P1 · 复核及负责人反馈 | 知识助手：现有项目文档手工链及真实帮助 | RKP-006 原始五轮与首评两项 low 功能失败保留；940b415新五轮/合成题复评仍有一项时效low；51d2de1只单T1定点的文本判据复核通过；不是第三五轮或最终版全协议通过。17项planner通过属于940版本，51d只文档/diff检查，未重跑333项；行为trace、实用性与用户验收、正式 KE/KA 仍开放。RKP-002/003仅内部原型，004仅分析 |
-| P1 · 可并行 | SAI-001 执行准备 | C02 核实真实独立宿主/模型、隔离与工具关闭、权限及成本；重新生成绑定 review protocol v1.1 的完整包。探索 0/134、正式 0/402，旧 starter 不可直接作为新协议证据 |
-| P1 · 准备后 | KE/KA/CF 独立评测 | 独立 Tester 固定版本、逐字任务/加载/工具限制及盲评包；分别 0/216、0/144、0/60，不能用合成或 CI 代替真实会话 |
-| P1 · 授权范围内 | K03-R01–R08 | 先复核已有候选与最小来源证据、权利及企业事实，再完成隔离内容评审/负责人验收；不全量迁移或扫描私人 Wiki |
-| P2 · 宿主就绪后 | 客户背调与销售宿主/体验验收 | BB-001 十案暂停至 Claude Code 部署；BP-001 首轮32探索/96正式、NS-001 0/8、host-capability原30会话及 PX 产品体验均独立保留；新增 codex-cloud cohort/目标矩阵须首次执行前预登记，不能默认已被原30覆盖 |
-| P2 · 单独决策 | 产品、评分政策与发布 | KP-001 not-run；客户评分政策未批准；行为、宿主、来源权利、安全及负责人发布授权齐备后再决定，不按本清单自动发布 |
-| 后续 | 扩展应用或外部接口 | 首个业务闭环有证据后再按价值选择；基础设施范围继续冻结，保持 ERP/CRM 独立 |
+| P0 · 发现时 | 实际验收阻断 | 先处理安全或关键语义缺陷；指令/技能修订按[独立验证规则](rd-collaboration-standard.md#4-independence--独立验证)复测 |
+| P1 | 最小真实行为验证 | 先固定版本和预登记，核实独立宿主/模型、隔离、工具限制、权限及成本；[SAI](../evals/sales-integration-001/README.md)、[KE](../evals/knowledge-engineering-001/README.md)、[KA](../evals/knowledge-assistant-001/README.md)分别执行，不混合 cohort |
+| P1 · 授权范围内 | 知识助手实用性及 K03 | 依据原始证据和负责人反馈选择下一小步；[K03-R01–R08](../knowledge/phase4-k03-handover.md)，不批量扫描私人 Wiki |
+| P2 · 条件满足后 | 客户背调、销售宿主与产品 | 依各线独立预登记及来源/权利/发布门禁，不因工程通过自动部署、发布或评分 |
+| 后续 | 扩展应用或外部接口 | 首个业务闭环有证据后再按价值选择；保持 ERP/CRM 独立，新增基础设施须有实际验收阻断依据 |
 
 ## 当前工程快照
 
-Phase 4 离线 Draft 经 PR #16/#27 归并，PR #28/#29 已合并；本轮接管 main `17ad7fcbe48ab8ec6b55b6861b80c64f7a8abcfa`。PR #29 固定候选 d81a231 的四组合 CI #1553 为每组合333项（Windows332 pass/1 skip，Ubuntu327 pass/6 skip）；本机329 pass/4 skip与独立定点复核分开，不能转换为 RKP-006 的新CI或行为成绩。确切历史交付与评审范围见[交接](../context/HANDOVER.md)及[验收矩阵](phase4-integration-acceptance.md)。本轮本地分支尚未push/合并，38项 Skill 仍为Draft，六项知识pin不变。下方分期保留历史；正式来源权利、独立模型/宿主、业务效果及发布门禁仍开放。
+见[交接](../context/HANDOVER.md#当前状态)、[历史工程证据归档](../context/archive/HANDOVER-2026-11-16-before-compaction.md)与[验收矩阵](phase4-integration-acceptance.md)。以下分期是历史研发方向及交付记录，不自动构成新任务授权。
 
 ## 当前行动
-执行顺序按上表：以 RKP-006 定点文本复核为依据给出清楚、可用且保留限制的建议；负责人实用性/验收仍未确认，再据实际帮助与剩余证据缺口决定下一小步；SAI 与 KE/KA/CF 的独立试验准备保持各自宿主、权限及评审条件。评分政策批准前不得给数字评分；实际 PDF、安装发现、业务效果和工作流分别验证。部署、付费调用、新在线来源、对外发布及外部项目修改不因本次盘点自动获授权。真实客户数据不进入仓库。
+
+以[交接本轮范围](../context/HANDOVER.md#当前状态)为准。真实客户资料不入库，部署、付费调用、新在线来源、外部项目修改和对外发布需各自明确授权。
 [试验计划](../evals/business-pilot-001/README.md) · [发布协议](release-protocol.md)
 
 ## Phase 2 并行工作
@@ -57,7 +54,7 @@ D3 候选：[customer-development](../skills/domain/customer-development/README.
 D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 Draft，SCO-001 18案及教练知识资产待独立验收；11项规划销售Domain原子技能草稿齐备，不等于产品完成。下一步盘点冻结与候选资产、静态检查、预登记应用级路由与对照验收，再按证据决定最小集成；不默认全量加载或改变冻结MVP。无自动员工考核或外部操作。
 
 ## Phase 3 — Sales Assistant Integration
-负责人启动 [销售助手集成与验证工程](../applications/sales-assistant/integration-plan.md)。路由及对照方案为 Draft；当前工程静态/回归已通过 PR #28 验证，真实独立行为测试仍为0/134、0/402。先完成 C02 及 v1.1 完整任务包，再按证据决定最小集成；Phase 2 未完成验收仍保留。
+负责人启动 [销售助手集成与验证工程](../applications/sales-assistant/integration-plan.md)。路由及对照方案为 Draft；既有工程及真实行为证据见[交接](../context/HANDOVER.md#当前状态)。先完成 C02 及 v1.1 完整任务包，再按证据决定最小集成；Phase 2 未完成验收仍保留。
 
 ## 分期蓝图（Phase 4 离线 Draft 已合并，Phase 5–6 候选）
 见 [Target Architecture & Delivery Blueprint](target-architecture.md)。Phase 4 企业知识（文档资产与授权引用优先）；Phase 5 独立 ERP/CRM/OA 集成（只读契约、确认接口与权限、合成验证、获批试点）；Phase 6 跨部门智能应用（按价值与风险排序）。保留 Phase 2/3 真实验证任务与冻结门禁；规划不是当期实施、工期承诺或发布授权。知识盘点可先做低成本准备，基础设施建设须有实际阻断证据。
@@ -81,16 +78,16 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 负责人认可 [在线架构](online-knowledge-engineering.md) 与 [ADR-0016](adr/0016-online-knowledge-engineering.md)。K04.1 初版 URL 来源契约；K04.2 opt-in 通用 HTTPS 文本读取候选，平台识别只回退，不读取受限内容；K04.3 六项知识能力研究、简报与独立对照；K04.4 Knowledge Assistant 手工宿主；K04.5 首个获准真实来源端到端验证。K04.3–K04.5 后续已具备六项 Draft 技能、手工应用与离线桥接，真实在线内容获取及端到端验收仍未完成；RKP-001 原生尝试阻断、后续已暂停，详见 [原生验证记录](../applications/knowledge-assistant/native-validation-record.md) 与 [HANDOVER](../context/HANDOVER.md)；K05 AI 内容质量与 K06 知识产品真实效果仍待独立验收。离线 #9/#10 并行实现重叠，本次采用 #10 候选基线，集成前差异评审。K03 真实源门禁未关闭，不自动发布、交易、调用付费模型或连接社媒账号。
 
 ## K04.3 — Knowledge Engineering Skills（Draft 候选）
-[六职责设计对照](../research/analyses/knowledge-engineering-001.md)；六项 Domain v0.1.0 Draft、24 合成用例及 [KE-001](../evals/knowledge-engineering-001/README.md) 独立对照设计，0/216 实际正式会话。无硬依赖、新网络能力、自动绑定或正式发布。下一 K04.4 Knowledge Assistant 手工宿主候选，须明确 Draft、权限和实际加载，K04.5 真实获准在线验证另行审查。K03、冻结及真实模型门禁不变。
+[六职责设计对照](../research/analyses/knowledge-engineering-001.md)；六项 Domain v0.1.0 Draft、24 合成用例及 [KE-001](../evals/knowledge-engineering-001/README.md) 独立对照设计；当前计数见[交接](../context/HANDOVER.md#当前状态)。无硬依赖、新网络能力、自动绑定或正式发布。下一 K04.4 Knowledge Assistant 手工宿主候选，须明确 Draft、权限和实际加载，K04.5 真实获准在线验证另行审查。K03、冻结及真实模型门禁不变。
 
 ## K04.4 — Knowledge Assistant（手工 Draft）
-基于 K04.3 六项候选，提供 [知识助手](../applications/knowledge-assistant/README.md) 产品/工作流/手工指令、离线单步 preview 及固定 Skill pin；[KA-001](../evals/knowledge-assistant-001/README.md) 16 场景、144 正式会话计划 0/144。未注册、未安装、未自动调用或完成真实独立验收。下一 K04.5：获准公开网页一次真实试验、覆盖和来源证据、失败恢复、独立安全审查、授权输入桥接；平台 API 与真实 K03 门禁仍开放，K05/K06 不以模拟为真实效果。
+基于 K04.3 六项候选，提供 [知识助手](../applications/knowledge-assistant/README.md) 产品/工作流/手工指令、离线单步 preview 及固定 Skill pin；[KA-001](../evals/knowledge-assistant-001/README.md) 16 场景、144 正式会话计划；当前计数见[交接](../context/HANDOVER.md#当前状态)。未注册、未安装、未自动调用或完成真实独立验收。下一 K04.5：获准公开网页一次真实试验、覆盖和来源证据、失败恢复、独立安全审查、授权输入桥接；平台 API 与真实 K03 门禁仍开放，K05/K06 不以模拟为真实效果。
 
 ## K04.5 — Online Knowledge Integration（Draft）
 [桥接及真实试验指南](../workflows/knowledge_value_chain/online-integration.md)：已有 URL 捕获记录/提取文本实际摘要校验，显式本地用途声明，Knowledge Assistant 下一步与可选私有编辑草稿，反馈待采；测试使用合成且 mock 网络。未单独指定真实 URL、独立安全/内容评审及真实宿主，K04.5 整体验收开放；不自动写入。K05 Content Factory 可以在隔离合成样本上继续研发，不能把草稿或模拟收入视为真实效果。K03、KE-001、KA-001、冻结以及发布门禁不变。
 
 ## K05 / K06 — Content Factory → Knowledge Products & Feedback（Draft）
-负责人明确连续推进两阶段。交付 [内容助手手工候选](../applications/content-assistant/README.md)（未注册）、[阶段契约、CLI 和合成贯通试验](../workflows/knowledge_value_chain/content-products-feedback.md)、双语应用/集成 SVG、[CF/KP 独立评估](../evals/content-products-001/README.md)。独立写作职责先在应用内部验证，不注册重复技能；K06 清单产品、实验门槛、待采反馈、证据关联、合成/报告未核计算与改进建议。真实模型/内容质量（CF 0/60）、真实知识权限、平台接入/发布、实际商业验证（KP not-run）仍开放；K03 K04.5 KE/KA 与销售冻结门禁不变，#9/#10 重叠已在 PR #16 按 ADR-0017 收敛，保留 #9 历史而不引入重复实现。合成工程通过不等于 Phase 4 整体验收。下一优先真实授权知识试验与独立评审，而非扩张基础设施。
+负责人明确连续推进两阶段。交付 [内容助手手工候选](../applications/content-assistant/README.md)（未注册）、[阶段契约、CLI 和合成贯通试验](../workflows/knowledge_value_chain/content-products-feedback.md)、双语应用/集成 SVG、[CF/KP 独立评估](../evals/content-products-001/README.md)。独立写作职责先在应用内部验证，不注册重复技能；K06 清单产品、实验门槛、待采反馈、证据关联、合成/报告未核计算与改进建议。真实模型/内容质量、知识权限、平台接入/发布及商业验证见[当前门禁](../context/HANDOVER.md#当前状态)；K03 K04.5 KE/KA 与销售冻结门禁不变，#9/#10 重叠已在 PR #16 按 ADR-0017 收敛，保留 #9 历史而不引入重复实现。合成工程通过不等于 Phase 4 整体验收。下一优先真实授权知识试验与独立评审，而非扩张基础设施。
 
 ## Phase 4 Integration & Acceptance — 工程 Draft 已合并，真实验收开放
 [集成验收矩阵](phase4-integration-acceptance.md) / [ADR-0017](adr/0017-phase4-integration.md)：收敛 #8/#10–#15 到单一 main-target 候选；#9 保留历史但不引入重复实现。修复缺失的分类/许可/合成队列/输出边界与有限数值/UTF-8 XML 检查；补真实自有知识的本地提供文本入口及 [试验手册](../workflows/knowledge_value_chain/real-knowledge-pilot.md)。[PR #16](https://github.com/zhul-cloud/zhul-ai-skills/pull/16) 已合并至 main `f096943`，PR head `7e99f1b` 的 [CI #1324](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43703185823) 成功；后续 PR #27 工程归并与历史归档已合并；本轮修复与 Windows 回归独立记录在 [当前交接](../context/HANDOVER.md#windows-integrity-review)。A01–A07 真实来源、网络/安全、KE/KA/CF/KP、登记/发布独立开放，无正式发版或实际业务执行；先验收，不扩张基础设施。
