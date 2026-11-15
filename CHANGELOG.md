@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Visual acceptance: add read-only tracked README/image inventory and SVG static audit to existing validation; distinguish actual render/review from automated checks.
 - Draft visual migration: owner-endorsed internet-native design tokens; restyle 15 known architecture SVGs in place and unify product/application/documentation visual rules; full checkout inventory and actual render/review pending. No functional or release change.
 - Draft K06: owner-endorsed knowledge product design standard v1.0 and reusable design/acceptance template; brand/content/format/version checks, G1–G7 gates, RKP-003 non-sensitive summary. No runtime or release change.
 - Draft governance: owner-endorsed One Knowledge, Multiple Products strategy and non-sensitive RKP-002 internal prototype summary; pause WeChat live trial, no runtime/schema/assets/release change.
