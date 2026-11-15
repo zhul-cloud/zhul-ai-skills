@@ -58,3 +58,6 @@ Offline manual-host adapter and fixture tests added under evals. See [SAI-001 us
 
 ## P3-03-T2 engineering validation
 Draft PR #3 created; CI #982 passed 176 tests; gate fix and regression CI #986 passed 177 tests (5 SAI). [Engineering evidence](../../evals/sales-integration-001/engineering-validation.md). Remote static checks passed at tested code revision. Actual exploration 0/134, formal 0/402; next select controlled host/model/settings, generate operator packet and collect independent responses and blind grades. P3-04 remains blocked; no merge or release authorization.
+
+## P3-03-T3 负责人决定
+真实模型验证延后至 Codex 自动化执行；手工逐案测试暂停。Task-01 用户提交原始回答一条，来源设置未确认、未导入/评审，不计合规实验完成。后续先验证执行器、独立会话、模型/宿主/配置与授权计费；若切换宿主或协议，执行前独立登记并保持冻结基线及评审门禁。P3-04 仍阻断，无发布授权。
