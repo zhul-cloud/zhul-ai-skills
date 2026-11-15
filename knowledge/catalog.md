@@ -23,3 +23,10 @@
 | K-SALES-001 | philosophy / v1.1 | [销售核心思想](sales/philosophy/sales-philosophy.md)；关系与价值导向，不代表证实转化规律；负责人认可的设计讨论 | 91d4efc1ac5109621cf5df321bb040fafba24a21 |
 | K-SALES-002 | methodology / v0.1.0 | [主动询盘成交旅程](sales/methodology/proactive-inquiry-journey.md)；负责人实践蒸馏，实际折扣和节奏未授权，不是政策 | 853753e7c6ca51cf8de256457fa523aed4bea189 |
 引用记录需进一步明确候选、实际加载、授权、适用限制与独立证据；见 [模板](../templates/knowledge-asset-template.md)。历史文档本身仍为权威源；逐项内容审查尚待独立评审，不标记 verified。
+
+## K02 新资产（Draft）
+| ID | 类型 / 版本 | 入口与状态 |
+|---|---|---|
+| K-SALES-003 | framework / v0.1.0 | [全旅程知识地图](sales/lifecycle-map.md)，available-draft / unreviewed / not-run；来源固定于条目，无企业授权含义 |
+| K-ENTERPRISE-001 | source-inventory / snapshot | [企业知识源盘点](sales/enterprise-source-inventory.md)，available-draft / unreviewed / not-run；批准与负责人 unknown，只记录资产类别 |
+各条目的实际引用对象与加载情况尚未建立；候选采用者须固定本次条目实际版本和摘要。非企业现行制度。
