@@ -162,3 +162,6 @@ K01 PR #5 固定头 a95b00bc 的 CI #1137 成功（非内容/业务验收），�
 
 ## K04–K06 合成工程接管
 负责人授权自动继续至知识产品与变现验证，真实知识由其后续验证。保留 K03-R01–R08 源级/独立/负责人验收；本轮在独立分支 feat/knowledge-value-chain-mvp（依赖 K03 审计 PR #8）建设 [离线知识价值链 MVP](../workflows/knowledge_value_chain/README.md)，用合成样本验证采集、证据映射、三渠道草稿、检查清单产品、反馈及净收益计算；人工编辑而非独立模型，媒体使用授权侧车而非声称直接识别，真实商业效果未验证。CI 与合并状态以实际 PR 为准。不得更改冻结、付费调用、读取私人 Wiki、发布或执行交易；不将合成收入计入真实结果。
+
+## 在线知识工程启动（2026-11-15）
+负责人认可架构并要求开始研发。基线 PR #10 head cd8dc8876b97d173615d939c0aad2b74deb4fb0e CI #1277 成功；PR #9 head e8e9e7c992ec55abac82419a151d38d66717793f CI #1262 成功，两份离线实现职责重叠，均未合并，本轮选择 #10 候选基线，不自动合并/关闭 #9。分支 feat/online-knowledge-engineering；[在线架构](../docs/online-knowledge-engineering.md)、[ADR-0016](../docs/adr/0016-online-knowledge-engineering.md)、[图](../docs/assets/architecture/online-knowledge-engineering.svg)、[运行指南](../workflows/knowledge_value_chain/online-intake.md)。K04.1 URL 来源 envelope/schema，K04.2 显式授权 HTTPS 读取候选、允许域、DNS 检查、TLS、无重定向、受限平台回退及 mock 测试。无真实网络连接试验或安全独立审查，非生产服务；K04.3–K04.5 待研发，K05/K06 真实效果待验证。K03 源验收、冻结、模型、敏感资料和正式发布门禁不变。实际 CI、PR 及合并以 GitHub 为准。
