@@ -2,11 +2,12 @@
 import argparse
 import json
 
-SCRIPT_HOSTS = ("codex-local", "claude-code-local", "workbuddy-local", "chatgpt-work")
+SCRIPT_HOSTS = ("codex-local", "codex-cloud", "claude-code-local", "workbuddy-local", "chatgpt-work")
 POLICY = {
     "chatgpt-chat": ("browser",),
     "chatgpt-work": ("browser", "script"),
     "codex-local": ("script", "browser"),
+    "codex-cloud": ("script", "browser"),
     "claude-code-local": ("script", "browser"),
     "workbuddy-local": ("script", "browser"),
 }

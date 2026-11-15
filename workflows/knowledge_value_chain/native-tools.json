@@ -19,6 +19,7 @@
       "availability": "requires-host-permissions",
       "hosts": [
         "codex-local",
+        "codex-cloud",
         "claude-code-local",
         "workbuddy-local",
         "chatgpt-work"

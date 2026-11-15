@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Draft Cloud host adaptation: explicitly register `codex-cloud` as a separate script-capable host with the existing gates and no equivalence claim to `codex-local`; no live source attempt.
 - Draft WeChat Adopt-first: reject unmodified online CLI at reviewed revisions, add fixed opt-in original parser dependency/byte pins, existing transport/strict parity, explicit native implementation selection and offline regression; default Adapt retained, no external execution or live retry.
 - Governance: owner-endorsed open capability strategy across all assets, Adopt/Adapt/Distill/Build evidence-based selection, stable contracts and explicit version/rollback gates; ADR-0019, architecture SVG/mermaid, WeChat first implementation selection record; no runtime, frozen assets, external execution or release change.
 - Draft Adapt: use pinned MIT agent-wechat-reader offline extraction in WeChat HTTP-200 path; preserve copyright, existing network policy and v0.1.0 record; strict text/visibility adaptations, baseline comparison and access-check tests. No upstream live execution or RKP-001 retry; actual source still blocked.

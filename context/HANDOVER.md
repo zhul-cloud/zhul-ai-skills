@@ -236,3 +236,12 @@ Remote intake head `716bbc108d0986e13567b452955af93ab2881bf4`. [Adoption compari
 
 ## WeChat Adapter · Adopt-first Implementation（Draft）
 基线 PR #22 head 1333d5e2a83e4e3d3440b025845a1964ae755993 CI #1419 success。分支 feat/wechat-adopt-first，[实施及验收指引](../workflows/knowledge_value_chain/wechat-adopt-first.md)。复核固定上游 Reader/PDF 在线入口：未发现符合现有访问边界的完整直接调用模式，拒绝默认网络 CLI。新增显式候选固定入口，引用外部本地经审查的原始 Reader 精确 bytes（Git blob + SHA256），调用 ArticleParser + 既有文本 writer；以现有严格解析做候选一致性门禁；现有 transport/record/bridge/default 及冻结不变。有界单请求、失败停止，不自动切换。属于工具级 Adapt / 组件 Adopt，非完整在线 Adopt；仅合成测试与真实拒绝进程，不声称实际原始 Reader 字节已执行。CI 以实际头记录为准，独立安全、真实宿主/来源验收待做。RKP-001 R4 HTTP302 access-check 是最后真实记录，未重试。下一步可信宿主在独立审查后先验证精确原始工具离线，再另一个获准可访问链接试验，记录实际内容/覆盖和后续门禁。不建服务/MCP，不正式发布。
+
+## 2026-11-15 Codex Cloud 接管验证
+本次实际执行环境由 Cloud runtime 确认：`provider=cloud`、`observed_phase=running`、`connectivity=connected`、网络策略 `unrestricted/enforced`；Python 3.12.14、Bash 5.2.37、Git 2.52.0、GitHub HTTPS 读取可用。指定分支 `feat/wechat-adopt-first` HEAD `f6569798f0fb481b5f7fdeaa8257c8be3fe2925d`，PR #23，最近两项 Validate CI 成功。
+
+固定上游 `agent-wechat-reader` revision `0d5b167239f135934dced0411b0fb887d35bf9be` 已重新获取并核对：Reader blob `883e63e36cdc9ccfc64042cbec9b96f8d0d1476b`、SHA256 `0f5375568d7547972387b502b548cd41f202e7924288e182c3c195af8c8ce979`；MIT LICENSE blob `02b639587478e6b0f0edf3ebd374eddee59d182d`、SHA256 `82131c87d6e6b8e06cded9101ea62c4ed8116395c5b82f358fc13592405be66`。精确源码 `python3 -I ... --self-test` 通过；合成 HTML 候选 ArticleParser 对照及入口保护由 111 项 workflow 回归覆盖。上游仅标准库，未安装依赖、未执行其网络入口。
+
+Cloud 与原有 `codex-local` 不同，未冒充。最小适配已登记独立 `codex-cloud` host ID、脚本 route、manifest、文档和测试；仍是 Draft，flags 只是声明，不是权限证明。独立审查确认固定字节可离线验证；候选仍执行受限 ZHUL transport，Reader `main/fetch_once/urllib` 不调用。Cloud unrestricted 网络不构成独立安全/egress 审批，transport 使用直接 numeric-IP TLS、不使用继承代理。
+
+本次未重试 RKP-001 的 HTTP 302 access-check 链接，也未执行任何真实采集。真实采集前仍需独立安全/egress 审查、另一个明确获准且普通可访问的微信公众号链接、来源权限/权利确认，以及以 `codex-cloud` 记录实际调用和覆盖；在此之前不读取、蒸馏、注册或发布任何来源正文。

@@ -23,7 +23,7 @@ class HostCapabilityTests(unittest.TestCase):
         for host in policy.POLICY:
             self.assertEqual(self.choose(host,browser="confirmed")["route"],"browser")
         self.assertEqual(self.choose("chatgpt-work",browser="confirmed",**self.script)["route"],"browser")
-        for host in ("codex-local","claude-code-local","workbuddy-local"):
+        for host in ("codex-local","codex-cloud","claude-code-local","workbuddy-local"):
             self.assertEqual(self.choose(host,browser="confirmed",**self.script)["route"],"script")
         self.assertEqual(self.choose("chatgpt-chat",**self.script)["route"],"stop")
     def test_unknown_and_missing_capabilities(self):
@@ -31,7 +31,7 @@ class HostCapabilityTests(unittest.TestCase):
             self.assertEqual(self.choose(host)["status"],"needs-input")
         self.assertEqual(self.choose("fake",**self.script)["status"],"blocked")
         for name in self.script:
-            self.assertEqual(self.choose("codex-local",**{**self.script,name:"unknown"})["route"],"stop")
+            self.assertEqual(self.choose("codex-cloud",**{**self.script,name:"unknown"})["route"],"stop")
     def test_denial_never_switches(self):
         for field in ("browser","shell","python","checkout","network","egress","source_permission"):
             self.assertEqual(self.choose("workbuddy-local",**{**self.script,"browser":"confirmed",field:"denied"})["route"],"stop")
