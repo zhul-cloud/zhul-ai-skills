@@ -84,3 +84,6 @@ CI #1050（受测 head a08edb7f）180/180 单元测试，新增打包测试3/3�
 
 ## README 总体架构补全研发基础设施
 按负责人指出的遗漏，将原有横向 Evolution/Meta 与评估工程明确纳入首页双体系总图：Intelligence Runtime（业务运行）与 Skill Engineering（研发进化），共享知识、配置、契约、注册、宿主分发和工程治理。SVG、README Mermaid 和 docs/architecture.md 展示口径同步；不改变原有架构、依赖、冻结资产、发布与验证门禁。实际 GitHub 渲染和本轮 CI 待确认。
+
+## 目标架构与分期蓝图（负责人要求纳入未来规划）
+[Target Architecture](../docs/target-architecture.md) 及首页目标 SVG 已提交，Phase 4 企业知识、Phase 5 独立系统集成（zhul-erp 优先候选、只读优先）、Phase 6 企业智能应用为规划；保留当前架构图、原 Phase 2/3 验证与冻结门禁。仅核对 zhul-cloud/zhul-erp main README，接口/部署/数据模型未知，无跨仓库写入、真实数据或新基础设施。具体技术及实施待另行评审批准。实际渲染和最新 CI 待核对。
