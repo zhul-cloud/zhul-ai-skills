@@ -1,28 +1,19 @@
-# ZHUL Knowledge Source Registry v0.1
+# ZHUL Knowledge Source Registry · Source navigation v0.2 (Draft)
 
-状态：Draft · Phase 4-K01 · 2026-11-15
+R04 · 2026-11-15. Complementary source index, not a second asset/domain catalog. [Knowledge Catalog](catalog.md) is the asset/domain authority, [Enterprise Knowledge Foundation](../docs/enterprise-knowledge-standard.md) governs records and state, and [canonical template](../templates/knowledge-asset-template.md) is the entry format. No independent review is asserted here.
 
-本登记表记录知识条目的来源、版本和使用边界。未登记来源只能作为待研究线索，不能直接蒸馏为知识或执行规则。
+## Source record and safe indexing
+Record stable source ID, domain, source type, title, fixed commit/path/blob or private source ID/digest in authorized environment, real access date and coverage, identity/author, permission and license, actual steward, scope and limitations, observation/inference, related asset. Unknown remains unknown. Do not upload raw private data, private path or credentials. Source review/permission is not asset approval or effects. The four distinct axes are build, content review, independent effects, authorization. No rolling HEAD as a fixed reference.
 
-## Source record fields
+## Internal source navigation (fixed snapshot)
+Snapshot commit 55fa3c2d329ec3f82e3615ae338b2d2f4334559a. Entry or directory paths are navigation at that commit; not actual runtime load or original-source fingerprints. Actual adoption must pin individual file blobs. Listed internal governance/reference use does not authorize outside publication. Independent review and effect not-run or unknown; actual steward unknown.
+| Source ID | Navigation | Scope |
+|---|---|---|
+| internal-knowledge-standard-001 | [Knowledge Standard](../docs/knowledge-standard.md) | project standard |
+| internal-target-architecture-001 | [Target Architecture](../docs/target-architecture.md) | target design |
+| internal-sales-knowledge-001 | [Sales](sales/README.md) | Draft knowledge |
+| internal-fouwell-profile-001 | [Fouwell](../profiles/enterprise/fouwell/README.md) | candidate only; no production approval |
+| internal-product-domain-001 | [Product](product/README.md) | entry only |
+| internal-procurement-domain-001 | [Procurement](procurement/README.md) | entry only |
 
-每条来源至少记录：`source_id`、知识域、标题、来源类型、位置或 URL、固定版本/提交、访问日期、许可或授权范围、负责人、状态、观察、推断、限制和关联条目。
-
-## Registered sources
-
-| Source ID | Domain | Source | Revision | Authorization | Status |
-|---|---|---|---|---|---|
-| `internal-knowledge-standard-001` | Shared | `docs/knowledge-standard.md` | repository HEAD | ZHUL project governance | reviewed |
-| `internal-target-architecture-001` | Shared | `docs/target-architecture.md` | repository HEAD | ZHUL project governance | reviewed |
-| `internal-sales-knowledge-001` | Sales | `knowledge/sales/` | repository HEAD | ZHUL project asset | reviewed |
-| `internal-fouwell-profile-001` | Enterprise Profile | `profiles/enterprise/fouwell/` | repository HEAD | proposal only; not production approval | draft |
-| `internal-product-domain-001` | Product & Technical | `knowledge/product/` | repository HEAD | ZHUL draft domain | draft |
-| `internal-procurement-domain-001` | Procurement | `knowledge/procurement/` | repository HEAD | ZHUL draft domain | draft |
-
-## External and enterprise sources
-
-No external or private enterprise source is approved by this change. Real customer records, credentials, commercial bottom prices, live inventory, orders and financial data must remain in their authorized systems.
-
-## Review rule
-
-Before a source becomes `reviewed`, verify identity, revision, license or authorization, scope and known limitations. A source record does not make its content true; it makes the provenance and review state visible.
+For K03 derived candidates, follow [R03 ledger](phase4-k03-review.md) and the individual source records. Source identities, versions and licenses for private sources require authorized local review; processing authorization is not commercial reuse permission. Historical registry at baseline remains in Git. No new external source approvals.
