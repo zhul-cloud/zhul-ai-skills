@@ -87,3 +87,6 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 
 ## Phase 4 Integration & Acceptance — 启动
 [集成验收矩阵](phase4-integration-acceptance.md) / [ADR-0017](adr/0017-phase4-integration.md)：收敛 #8/#10–#15 到单一 main-target 候选；#9 保留历史但不引入重复实现。修复缺失的分类/许可/合成队列/输出边界与有限数值/UTF-8 XML 检查；补真实自有知识的本地提供文本入口及 [试验手册](../workflows/knowledge_value_chain/real-knowledge-pilot.md)。待实际候选/主分支 CI、审批和合并证据。A01–A07 真实来源、网络/安全、KE/KA/CF/KP、登记/发布独立开放，无正式发版或实际业务执行；先验收，不扩张基础设施。
+
+## K04.6–K04.7 — Native tools and host capability pilot (Draft)
+[Native tools](native-tool-integration.md) · [Host capability adapter](host-capability-adapter.md). Owner endorsed four platforms, ChatGPT Chat/Work as separate modes; reuse native scripts or browser without MCP or additional runtime. Candidate offline router, fixed tool invocation, manual browser learning/provenance and 30-session host pilot plan. Actual host and real source gates open; prioritize real trial over further infrastructure.
