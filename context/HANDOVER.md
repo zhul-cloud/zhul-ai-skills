@@ -39,3 +39,6 @@ Phase 2 — Business Validation，迁移时读取分支 `feat/business-validatio
 
 ## P3-03 更新
 [SAI-001 评估工程](../evals/sales-integration-001/README.md) 已预登记，53 案例、134 组合、402 正式会话；尚无行为结果。下一步运行 P3-01 完整静态检查及 SAI-001 探索/独立基线试验，记录宿主/模型/设置与盲评证据；未获证据不得推进 P3-04 正式集成。冻结 MVP 不变。
+
+## P3-03-T1 更新
+离线 SAI-001 runner 和 fixture tests 已提交；使用 [执行指南](../evals/sales-integration-001/README.md)。下一步可信 checkout 运行静态检查、单元测试、verify 和探索任务包；未执行实际宿主会话，P3-04 继续阻断。冻结基线不变。
