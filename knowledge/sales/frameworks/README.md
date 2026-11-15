@@ -7,4 +7,6 @@
 | 双轨跟进 | [跟进模型](follow-up-dual-track.md) | 关系与商业机会分离 |
 | 异议冰山 | [冰山模型](objection-iceberg.md) | 明示顾虑与待验证根因 |
 | 真人化沟通 | [HCQC](../../../docs/human-communication-standard.md) | 真实性、自然度、语义保真 |
+| 四维成交就绪 | [成交就绪模型](closing-readiness.md) | 证据支持的交易下一步 |
+
 模型是当前设计参考，不是心理诊断或已验证预测模型。
