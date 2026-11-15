@@ -2,6 +2,11 @@
 2026-11-15 · Proposed target extension. 负责人提出多格式知识采集、知识工程化与跨平台分享/知识变现目标；本文件细化拟议方案，不是功能上线或公开发布授权。扩展 [知识协作架构](knowledge-collaboration-architecture.md)，不改变 ADR-0010/0011/0012/0014、现有 Skill/应用或验证门禁。
 
 ## Architecture
+![Knowledge Value Chain · 知识价值链](assets/architecture/knowledge-value-chain.svg)
+
+<details>
+<summary>Mermaid source · 逻辑图源码</summary>
+
 ```mermaid
 flowchart TD
     S["Sources · 知识来源<br/>个人 Wiki / 企业 / 文章 / 图文 / 音视频"]
@@ -22,6 +27,8 @@ flowchart TD
     P -.-> F
     F -.-> E
 ```
+
+</details>
 此为目标逻辑图，不是自动流水线。复用现有 Skill Factory、知识规范、Input/Output 契约、Meta 研发和独立评估；Content Factory 为可选应用方向，不是新的运行依赖或已注册 Skill，不将个人创作变成企业授权。商业数据和商品档案归 ERP 等权威外部系统，仍排除商品资料批量迁移。
 
 ## Multi-format intake · 多格式输入
