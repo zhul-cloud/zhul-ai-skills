@@ -37,3 +37,6 @@ flowchart TD
 
 ## 交互陪练知识增量 RP-001
 [客户利益协同模型](frameworks/customer-interest-alignment.md) · [长期合作价值谈判法](methodology/value-negotiation.md) · [探索性陪练案例](cases/roleplay-001-price-to-value.md)。由负责人参与的虚构陪练蒸馏；待独立验证，不代表真实经营成果或执行权限变更。
+
+## 主动询盘成交旅程知识增量
+[Proactive Inquiry Journey](methodology/proactive-inquiry-journey.md)：负责人提供的 Fouwell 通用实践蒸馏，双轨旅程与四类价值跟进；未独立验证，不代表普遍价格授权或固定触达节奏。
