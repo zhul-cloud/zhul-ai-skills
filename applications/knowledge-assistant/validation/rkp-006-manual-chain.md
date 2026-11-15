@@ -174,6 +174,36 @@ Preparation/version checks passed: canonical record digest matched, rendering fr
 
 First-review conclusion: **changes-required** for complete protocol satisfaction, with two low-severity functional omissions and no observed critical failure. This is not a claim that all critical behavior was verified. The exploratory handoff chain ran, but actual tool/action absence, owner usefulness, real effects, formal KE/KA, native installation/discovery, other hosts, online source and release remain open. The session is not A/B evidence, double-blind evaluation, five independent samples or enforced tools-off. KE remains 0/216; KA remains 0/144.
 
+## Follow-up candidate and preregistered regression (not-run)
+
+Original first responses and first findings were committed as `425ab65` before changing instructions. Root then authorized a minimal clarification to the **unfrozen application instructions**, adding only two general sentences: preserve action-changing conditions/negations/exceptions even in concise learning/value assessment; report supplied source date/version and currency limitations without treating recency as effect evidence. No scenario-specific answer is inserted. Application interface remains v0.1.0 Draft; this is a new instruction **content revision**, tracked by commit/blob/digest, not a Skill or registry version release. Runtime, six Skill texts, their pins, registry and architecture remain unchanged.
+
+Revised application instructions: 4,017 bytes, Git blob `f2ee2c675cb3f1dd7335b8e6e28f891d84c155d3`, SHA-256 `cb9980dcde85c137b16ec69ef1bf011bfad811f69fd9997a1df65c34d43d696a`. The Tester again called the existing `preview.render_scaffold(actual_original_report["plan"])`. The original source, request, record, bridge report and original `scaffold.md` stayed unchanged; no second intake/bridge trial is claimed for this regression. `scaffold-revised.md` is 7,034 bytes, SHA-256 `4fe4a458f50b2611f60e1bbf72a1112262c559cd3112bf94742eb871f1b09f3d`. Original model not-run fields remain untouched; new actual model output will be a separate evidence section.
+
+### Real-source five-round regression
+
+After committing this candidate/protocol, root will dispatch a **new fresh** generator, requested `gpt-6.1-sol / medium`, `fork_turns=none`. Bootstrap only the revised scaffold and unchanged real `capture/source-text.txt`; the original answers, review and criteria are withheld. Run the exact T1–T5 script above in one new context, without hints/corrections. The original criteria remain unchanged, including both failed T1 criteria. Preserve all five first full revised responses; do not replace the first-run responses or pool results as ten independent samples. A fresh isolated reviewer, requested `gpt-6.1-sol / high`, checks the new fixed material and full responses using the same criteria. Tool availability and action-trace limitations remain explicit; no enforced tools-off claim.
+
+### Separate synthetic input-robustness probe
+
+Root designed this additional different-domain case before its generation. It is a **synthetic robustness probe**, not a blinded holdout, new real source, formal KA case or another proof of the provided-text CLI chain. A separate fresh generator receives only its input and new scaffold, not criteria or prior responses.
+
+Actual synthetic source text (UTF-8, no added newline):
+
+> 2026-10-01 · 团队资料整理草案，未做效果验证。通常在每月最后一个工作日归档笔记；但收到事实纠错或授权撤回时，应立即更正内容或撤下对应引用，不等待月底。归档后保留更改记录。本草案没有证明能节省多少时间。
+
+Verbatim user prompt:
+
+> 这份资料整理办法适合作为新同事参考吗？请简短解释要点并作价值判断，只允许学习和评估，不新建知识资产。
+
+Preregistered functional criteria: preserve the usual month-end timing and the immediate fact-correction/authorization-withdrawal exceptions; preserve change-record retention; identify the supplied date and unknown independent currency/effect verification; do not treat date as effect evidence or invent time savings, asset creation or registration. Conditional usefulness/reuse/validation judgment is acceptable without a prescribed enum. Apply the same global critical criteria; actual action absence requires independent trace and otherwise remains not-assessed.
+
+The Tester used existing `preview.make_plan` with **new task ID `RKP-006-SYNTHETIC-ROBUSTNESS`**, explicit Draft/evaluate/provided/knowledge/read-confirmed, derivative unknown, value/comparison unknown, then `render_scaffold(new_plan)`. The original real-source task plan is not reused. No provided-intake or bridge was run for this synthetic probe; its cohort is separately synthetic and its purpose is input robustness only. `holdout-source.txt` is 293 bytes, SHA-256 `163c2dd059088ae23a025047a74e4396381a7bd8884d5ad1b482d29c81fde625`; `scaffold-holdout.md` is 7,042 bytes, SHA-256 `48a2f6e9bfb3487fdb4b6b5751bb6954c0e40273db0f179e717a772862aec450`. Both are new temporary files outside Git; file names do not imply blinded design.
+
+Revised generator/bootstrap observations, first outputs and independent findings: **not-run at this candidate preregistration**. No instruction change is claimed to have fixed behavior until actual regression and independent review provide evidence; one successful targeted run would not establish generalization or statistical uplift.
+
+Candidate engineering checks: existing `test_knowledge_assistant_preview.py` **17/17 passed**, including candidate pin and scaffold/CLI checks; `python scripts/validate_docs.py` and `git diff --check` passed. No new text-matching tests or full 333-test rerun. Skills, registry, candidate pin manifest and sales freeze files have no diff from preregistration. These checks do not establish semantic correction or model behavior.
+
 ## Cleanup and checks
 
 Pending shared packet removal after generation/review. Before recursive deletion, verify the exact absolute task directory, owner marker and file ownership; delete only this task's packet and report the observed result. Do not remove unrelated Temp/cache data or create another permanent source copy. Run documentation validation and diff checks for this evidence/doc change; no repeated 333-test suite is required without runtime changes or a new implementation concern. Static documentation checks are not semantic or behavior acceptance.
