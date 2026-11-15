@@ -63,3 +63,6 @@ Draft PR #3 已建立；CI #982 / #986 均通过，最新受测代码 f0b57dd4 �
 
 ## PX-03 个性化配置设计
 [Personalization Specification v0.1.0](../applications/sales-assistant/personalization-spec.md) 已提交：三层逻辑输入、权限/事实/偏好冲突规则、Fouwell 四轮价值跟进与未批准节奏提案区分、十项 UX 验收候选。没有实际生产规则批准、加载器、持久化或注册变更。下一步 PX-04 输出与交互交付规范，然后汇总 Codex 接管包；冻结 MVP、SAI-001 及 P3-04 门禁保持。
+
+## PX-04 响应与交互交付设计
+[Response & Interaction Standard v0.1.0](../applications/sales-assistant/response-interaction-standard.md) 已提交。按意图/呈现深度选择最小交付；五维输出、主动话题、采购等待与四类价值跟进、HCQC 保真、十二组合成示例。仅设计，无正式 schema、运行时、注册或行为测试。PX-01–04 下一步整合 Codex 接管包；实际模型实验仍延后，P3-04/05 与发布门禁保持。
