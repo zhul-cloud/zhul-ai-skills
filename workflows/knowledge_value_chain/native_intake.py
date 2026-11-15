@@ -24,9 +24,10 @@ def tool():
     return expected
 
 def invoke(*, url, source_id, out, host, allow_draft=False, authorize_network=False,
-           confirm_public_scope=False, confirm_egress_review=False, runner=None):
+           confirm_public_scope=False, confirm_egress_review=False,
+           confirm_knowledge_non_sensitive=False, runner=None):
     """Host-supplied declarations are not authenticated grants; actual sandbox governs access."""
-    result = {"tool": TOOL_ID, "status": "blocked", "process_invoked": False,
+    result = {"tool": TOOL_ID, "status": "blocked", "invocation_attempted": False,
               "capture_validated": False, "plan": None, "reason": None,
               "model_execution": "not-run", "registration_executed": False, "published": False}
     def stop(reason, status="blocked"):
@@ -35,7 +36,8 @@ def invoke(*, url, source_id, out, host, allow_draft=False, authorize_network=Fa
     try:
         spec = tool()
         bridge.need(host == spec["host"] and allow_draft is True and authorize_network is True
-                    and confirm_public_scope is True and confirm_egress_review is True,
+                    and confirm_public_scope is True and confirm_egress_review is True
+                    and confirm_knowledge_non_sensitive is True,
                     "explicit Draft, host, source and reviewed-egress declarations required")
         bridge.need(isinstance(source_id,str) and bridge.intake.SOURCE_ID.fullmatch(source_id),
                     "invalid source ID")
@@ -50,7 +52,7 @@ def invoke(*, url, source_id, out, host, allow_draft=False, authorize_network=Fa
                 "--allow-host", domain, "--authorize-network", "--confirm-public-scope",
                 "--enable-wechat-article", "--out", str(out)]
         # Fixed executable and arguments; no arbitrary shell or model-generated command.
-        result["process_invoked"] = True
+        result["invocation_attempted"] = True
         child = (runner or subprocess.run)(argv, cwd=ROOT, shell=False, timeout=DEADLINE,
                                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                                            check=False)
@@ -81,7 +83,7 @@ def invoke(*, url, source_id, out, host, allow_draft=False, authorize_network=Fa
         return stop("deadline exceeded; do not consume incomplete output or retry", "execution-failed")
     except (ValueError,TypeError,KeyError,OSError,UnicodeError) as exc:
         return stop("rejected or invalid output: "+type(exc).__name__,
-                    "execution-failed" if result["process_invoked"] else "blocked")
+                    "execution-failed" if result["invocation_attempted"] else "blocked")
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -93,6 +95,7 @@ def main():
     p.add_argument("--authorize-network",action="store_true")
     p.add_argument("--confirm-public-scope",action="store_true")
     p.add_argument("--confirm-egress-review",action="store_true")
+    p.add_argument("--confirm-knowledge-non-sensitive",action="store_true")
     args = p.parse_args()
     result = invoke(**vars(args))
     print(json.dumps(result,ensure_ascii=False,allow_nan=False))
