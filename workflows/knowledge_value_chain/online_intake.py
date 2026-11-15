@@ -147,8 +147,99 @@ def parse(media,data):
     require(text,"no readable text")
     return text
 
+
+WECHAT_HOST = "mp.weixin.qq.com"
+WECHAT_PATH = re.compile(r"/s/[A-Za-z0-9_-]{1,128}\Z")
+WECHAT_COVERAGE = "WeChat article container text only; not rendered or independently verified"
+
+class WeChatText(HTMLParser):
+    """Conservative text-only extraction from a single well-formed article container."""
+    void = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+    excluded = frozenset("script style template noscript iframe object svg canvas form button select textarea video audio mpvoice mpvideo".split())
+    blocks = frozenset("p div section article h1 h2 h3 h4 h5 h6 li blockquote pre tr br hr".split())
+    deny = ("环境异常", "请完成验证", "访问过于频繁", "该内容已被发布者删除",
+            "此内容因违规无法查看", "security verification", "captcha")
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root_count = 0
+        self.stack = []
+        self.outside_skip = []
+        self.parts = []
+        self.outside = []
+        self.bad = False
+
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        if not self.stack:
+            if self.outside_skip:
+                if tag in self.excluded and tag not in self.void:
+                    self.outside_skip.append(tag)
+                return
+            if tag in self.excluded:
+                self.outside_skip.append(tag)
+                return
+            if attr.get("id") == "js_content":
+                if tag not in {"div", "section", "article"}:
+                    self.bad = True
+                    return
+                self.root_count += 1
+                self.stack.append((tag, False))
+            return
+        if attr.get("id") == "js_content":
+            self.bad = True
+        suppressed = self.stack[-1][1] or tag in self.excluded or "hidden" in attr
+        if tag in self.blocks and not suppressed:
+            self.parts.append("\n")
+        if tag not in self.void:
+            self.stack.append((tag, suppressed))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in self.void:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        if tag in self.void:
+            return
+        if self.stack:
+            if self.stack[-1][0] != tag:
+                self.bad = True
+                return
+            _, suppressed = self.stack.pop()
+            if tag in self.blocks and not suppressed:
+                self.parts.append("\n")
+        elif self.outside_skip and self.outside_skip[-1] == tag:
+            self.outside_skip.pop()
+
+    def handle_data(self, data):
+        if self.stack:
+            if not self.stack[-1][1]:
+                self.parts.append(data)
+        elif not self.outside_skip:
+            self.outside.append(data)
+
+    def result(self):
+        outside = " ".join(self.outside).casefold()
+        require(not any(marker in outside for marker in self.deny),
+                "platform verification/deletion page")
+        require(self.root_count == 1 and not self.stack and not self.bad,
+                "missing, duplicate or malformed article container")
+        text = "\n".join(line for line in (" ".join(line.split()) for line in "".join(self.parts).splitlines()) if line)
+        require(bool(text), "article container contains no text")
+        return text
+
+def parse_wechat(media, data):
+    require(media == "text/html" and isinstance(data, bytes) and len(data) <= MAX_BYTES,
+            "bounded HTML response required")
+    p = WeChatText()
+    p.feed(data.decode("utf-8-sig"))
+    p.close()
+    return p.result()
+
+
 def collect(source_id,url,*,allowed_hosts,network_authorized=False,public_scope_confirmed=False,
-            transport=None):
+            transport=None, enable_wechat=False):
     """Trusted host call. Authorization arguments are supplied by host, never by source text."""
     require(isinstance(source_id,str) and SOURCE_ID.fullmatch(source_id),"invalid source ID")
     require(network_authorized is True and public_scope_confirmed is True,
@@ -162,15 +253,16 @@ def collect(source_id,url,*,allowed_hosts,network_authorized=False,public_scope_
           "license":"unknown","author":None,"title":None,
           "read_scope":"public-candidate","derive_authorized":False,
           "publication_draft_authorized":False,"commercial_draft_authorized":False}
-    if route!="public-web":
+    if route!="public-web" and not (route=="wechat" and enable_wechat is True
+            and host==WECHAT_HOST and WECHAT_PATH.fullmatch(path)):
         return {**base,"reason":"platform-specific access unverified; use authorized supplied text/media"},None
     try:
         media,data=(transport or https_transport)(host,path)
-        text=parse(media,data)
+        text=parse_wechat(media,data) if route=="wechat" else parse(media,data)
     except (IntakeError,OSError,UnicodeError,http.client.HTTPException,ValueError) as exc:
         # No sensitive locator or response body in error message.
         return {**base,"reason":"transport or extraction blocked: "+type(exc).__name__},None
-    return {**base,"status":"partial","coverage":"supplied HTTPS response text only; not verified article/main content",
+    return {**base,"status":"partial","coverage":WECHAT_COVERAGE if route=="wechat" else "supplied HTTPS response text only; not verified article/main content",
             "source_sha256":sha(data),"text_sha256":sha(text.encode("utf-8")),
             "reason":None},text
 
@@ -181,13 +273,14 @@ def main():
     p.add_argument("--allow-host",action="append",required=True)
     p.add_argument("--authorize-network",action="store_true")
     p.add_argument("--confirm-public-scope",action="store_true")
+    p.add_argument("--enable-wechat-article",action="store_true",help="opt in only after platform scope and egress review")
     p.add_argument("--out",type=Path,required=True)
     args=p.parse_args()
     try:
         root = Path(__file__).resolve().parents[2]
         require(not args.out.resolve().is_relative_to(root) and not args.out.exists() and not args.out.is_symlink(), "new output outside engineering repository required")
         record,text=collect(args.source_id,args.url,allowed_hosts=set(args.allow_host),
-            network_authorized=args.authorize_network,public_scope_confirmed=args.confirm_public_scope)
+            network_authorized=args.authorize_network,public_scope_confirmed=args.confirm_public_scope,enable_wechat=args.enable_wechat_article)
         args.out.mkdir(mode=0o700,parents=False,exist_ok=False)
         with (args.out/"source-record.json").open("x",encoding="utf-8") as f:
             f.write(json.dumps(record,ensure_ascii=False,indent=2)+"\n")
