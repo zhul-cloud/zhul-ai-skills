@@ -71,3 +71,6 @@ flowchart TD
 
 ## PX-04 响应与交互交付设计
 [Response & Interaction Standard](response-interaction-standard.md)：按意图及呈现深度交付，主动沟通与四类价值跟进、保真复核及十二个合成示例。候选体验规范，非运行契约或已验证行为。
+
+## PX-05 Codex 工程接管
+[Codex Engineering Handover](codex-handover.md)：产品候选、冻结资源、工程证据、C01–C08 执行顺序及阻断条件。仅接管设计，未授权付费模型、集成、合并或发布。
