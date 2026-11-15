@@ -16,3 +16,6 @@ flowchart TD
 历史文献和旧仓库迁移证据见 Research Hub，不冒充开源软件来源。状态以注册表为准，draft 不等于 verified。新增或变更技能同步登记、测试、README、CHANGELOG；依赖无环且遵守分层。组合不是依赖 DAG；版本不匹配或缺少许可时阻断。当前静态校验与 planner 各有范围，不表示所有注册表字段均得到语义验证。
 
 [applications.json](applications.json) 独立注册应用名称、别名、版本、工作流与契约；[应用规范](../docs/application-standard.md)。不将应用混入技能依赖图。
+
+## 开放能力来源与实现选择
+沿用现有 skills/upstream/applications/compositions 与模块清单记录实际版本、来源及选择证据。遵循 [开放能力复用策略](../docs/open-capability-strategy.md)，候选不得冒充已注册/已安装能力；不新增运行时注册表或改变现有 schema、pin 与冻结资源。首例 [WeChat 实现选择](../workflows/knowledge_value_chain/wechat-implementation-selection.md) 是候选记录，非自动路由。
