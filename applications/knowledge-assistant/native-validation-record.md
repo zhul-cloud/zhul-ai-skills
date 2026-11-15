@@ -1,6 +1,6 @@
 # RKP-001 · Codex Native Validation Record
 
-2026-11-15 · Preflight only; actual source acquisition not attempted.
+2026-11-15 · Preflight followed by one actual native Adapter attempt; blocked, no body acquired.
 
 ## Revision and host evidence
 
@@ -26,6 +26,18 @@ Owner selected Knowledge Assistant and Native Draft, supplied a source and reque
 Actual offline planner invoked with source permission unknown and observed shell/Python/checkout confirmed: route `stop`, status `blocked`, reason `explicit Draft and non-sensitive scope required` (non-sensitive confirmation deliberately unset). No live wrapper or WeChat request attempted; no retry or alternate browser/search route used. No source response/body or capture record exists from this run. Unknown author/title/license remain unknown.
 
 ## Acceptance status and next action
+
+### Actual attempt following owner scope confirmation
+
+Owner explicitly confirmed lawful public/non-sensitive local reading and local Draft evaluation, analysis, distillation and review. The owner requested that this scope not be repeatedly reconfirmed for provided materials. This does not create third-party publication/commercial rights or authorize registration. Independent security review evidence remains absent; the previous developer transport review and host execution approval supported this owner-authorized exploratory attempt, not independent security certification. The confirmation flags reflect that exploratory review and permission, not an independent audit.
+
+Execution checkout: `2015651` (documentation-only addition to tested code at `395179c`). Actual native shell invoked offline planner and the existing `native_intake.py` once under approved execution permissions. Planner returned `script / planned`. Native wrapper returned exit 2, `blocked`, `invocation_attempted=true`, `capture_validated=true`, `model_execution=not-run`, registration/publication false. A real child process was launched using the fixed tool manifest; this does not prove an HTTP response was obtained.
+
+Private source record observation: 2026-11-15T11:14:31.309366+00:00; adapter `wechat`, coverage `not-read`, reason `transport or extraction blocked: IntakeError`. Source/text SHA256 null, title/author unknown, license unknown; no `source-text.txt` exists. Exact URL and record remain outside Git. This diagnostic deliberately merges several failure causes; HTTP status, platform challenge, DNS policy rejection and parser rejection cannot be distinguished from this evidence. Do not label the result a verified platform ban, parser defect or successful network response.
+
+No retry, browser/search substitution, login, identity switch, upstream installation or other source request was used. No source was available for Knowledge Assistant learning or downstream knowledge engineering. No code defect was reproduced, so no speculative runtime change was made. A new task with owner-provided lawful article text or saved HTML can supply content with distinct provenance; it must not be relabeled as successful Adapter capture.
+
+The table below retains the original preflight snapshot. Updated live outcome: actual Host route and Native wrapper invocation observed; blocked record integrity validated; WeChat extraction, source learning and downstream Draft processing remain incomplete. The 30-session cross-host pilot and independent model/security gates are not closed by this single exploratory attempt.
 
 | Target | Current evidence |
 |---|---|

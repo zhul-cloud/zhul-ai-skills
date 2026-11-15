@@ -62,3 +62,5 @@ flowchart TD
 [Host capability contract and architecture](../../docs/host-capability-adapter.md) · [cross-host pilot instructions](host-pilot-instructions.md). ChatGPT Chat/Work, Codex, Claude Code, WorkBuddy use a shared route policy and existing knowledge skills. Browser observation is manual learning, not an adapter record. No automatic install, any live host trial or new Skill pin.
 
 [RKP-001 Codex 原生预检记录](native-validation-record.md)：真实指令加载与离线回归已核对；来源权限和独立安全/网络审查仍待确认，实际在线执行未尝试。
+
+RKP-001 更新：已执行一次 Codex 原生 Adapter 调用，返回阻断记录、未获得正文；详见上述记录。真实正文解析与学习验收仍开放。

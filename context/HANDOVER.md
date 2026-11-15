@@ -199,3 +199,7 @@ PR #19 head 1413dafd4694fbe34c9f9ac8eb9c0c86796290fd CI #1361 succeeded (status 
 ## K04.7 RKP-001 Codex 接管预检
 
 基于 PR #20 精确头 `395179cae223ffb41c37257447d959354cceb827`，已实际读取 Collector 并核对六项候选 pin；38 Skill 静态校验、文档检查、100 项 workflows 测试通过。实际 offline planner 在未确认非敏感范围时按门禁停止。来源公开/非敏感与用途确认、独立 egress/security 审查仍缺，未请求微信正文，不把 mocked 测试当真实采集。见 [非敏感预检记录](../applications/knowledge-assistant/native-validation-record.md)。用户选择 Native Draft 并要求 Adapter 实跑；确认条件满足后继续一次脚本尝试，遇限制停止，不以搜索替代。
+
+## RKP-001 实际 Native 单次尝试（2026-11-15）
+
+负责人确认公开非敏感、本地阅读与 Draft 评估/分析/蒸馏/审核范围，并要求不重复确认同类资料。基于 `2015651`（代码仍为 `395179c`）实际运行 Host planner → native wrapper → WeChat Adapter 子进程一次，结果 blocked/not-read；capture_validated=true 仅表示阻断记录结构有效，不代表正文采集。无 source-text，原因只有通用 IntakeError，无法区分网络校验/响应/解析原因；无重试、浏览器替代或限制绕过。仅开发者 egress 检查和宿主执行批准，独立安全审查仍未完成。见 [实际执行记录](../applications/knowledge-assistant/native-validation-record.md)。后续可在新任务中使用获授权正文/HTML，保持提供文本与 HTTP 来源区别；不虚构后续知识工程。
