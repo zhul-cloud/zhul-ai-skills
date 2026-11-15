@@ -12,3 +12,5 @@ Discovery 识别知识缺口；Research 查内部并记录外部来源、固定�
 共享跨领域认知位于 [Worldview](../knowledge/worldview/README.md)，按 [版本化引用标准](worldview-reference-standard.md) 管理；不替代领域知识或执行规则。
 
 Phase 4-K01 的 [企业知识基础规范（Draft）](enterprise-knowledge-standard.md) 补充跨域目录、维护、授权与手工固定引用；保留本规范分类与权威边界，不新增运行时依赖。
+
+[知识协作架构 v1.0](knowledge-collaboration-architecture.md) 补充外部、个人及企业知识源经过受控蒸馏进入知识资产的协作模式，商品档案归 ERP，不改变原分类与验证门禁。

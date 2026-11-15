@@ -6,3 +6,6 @@
 [评分政策提案](customer-scoring-policy-proposal.md) · [合成验收算例](customer-scoring-policy-cases.md)。继承权重，新增证据锚点、风险及审批门禁、校准方案。现有 v0.1 配置与应用冻结基线保持不变。
 
 [销售跟进节奏提案](sales-follow-up-policy-proposal.md) — 未批准，1-2-4-7 口径待核实，不自动启用。
+
+## 销售业务 SOP 权威源（负责人确认）
+[五套 Fouwell SOP v1.0 权威记录](sales-sop-authority.md)：负责人明确以五份详细 Excel 为唯一销售 SOP 权威源，简图仅供展示，历史版本不再并列使用。采用详细阶段编号；Excel 内部编号与 Gate 差异仍待澄清；不等同于批准其他商务政策、自动执行或模型验收。原始文件保留授权环境，Git 仅记录指纹、非敏感索引与冲突。

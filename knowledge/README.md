@@ -10,3 +10,12 @@
 
 ## Phase 4-K01 · 企业知识基础
 [知识资产目录](catalog.md) · [基础规范](../docs/enterprise-knowledge-standard.md) · [条目模板](../templates/knowledge-asset-template.md) · [K01 交付记录](phase4-k01.md)。十个逻辑知识域登记现有入口和待建缺口，三项既有知识固定版本引用；不等于十个知识库已经建成。企业事实仍在各自权威系统，实际企业政策仍需审批。候选文档工程，独立验收待完成。
+
+## Phase 4-K02 · 企业与销售知识库
+[交付记录](phase4-k02.md) · [销售全旅程地图](sales/lifecycle-map.md) · [企业知识源盘点](sales/enterprise-source-inventory.md)。Fouwell 五份详细 Excel 已确认为销售 SOP 唯一权威源，其他企业资料与权限仍需核实；不复制原始资料，不激活企业政策。
+
+## Knowledge Collaboration · 知识协作
+[知识协作架构](../docs/knowledge-collaboration-architecture.md)：个人/企业/外部知识源，经筛选、去重、蒸馏和评审形成版本化知识；Skill 按需引用并独立验证；商品档案及实时业务事实由未来授权 ERP 接口提供。[K03 知识发现计划](phase4-k03-plan.md) 未执行；不进行自动同步或原件入库。
+
+## Knowledge Value Chain（规划）
+[多格式输入与知识价值链](../docs/knowledge-value-chain.md)：受控采集、知识工程、版本化资产、智能能力及可选原创内容产品；个人/企业/公开范围分离，发布和商业使用须独立授权。当前无自动采集、平台发布或商品档案迁移。

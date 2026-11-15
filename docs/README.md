@@ -45,3 +45,7 @@
 [研发协作规范 · Codex-first](rd-collaboration-standard.md) — 负责人认可的统一研发工作台、角色分工、独立评审与上下文治理。
 
 [企业知识体系基础规范](enterprise-knowledge-standard.md) · [知识资产目录](../knowledge/catalog.md) — Phase 4-K01，文档型基础工程候选。
+
+[知识协作架构 v1.0](knowledge-collaboration-architecture.md) · [K03 本地知识发现计划](../knowledge/phase4-k03-plan.md) — 个人/企业知识源、知识工程、Skills 与 ERP 的协作边界。
+
+[知识价值链 · Knowledge Value Chain](knowledge-value-chain.md) — Proposed，多格式知识获取、蒸馏、能力与原创内容输出；[ADR-0015](adr/0015-knowledge-value-chain.md)。

@@ -106,3 +106,21 @@ C02 可行性结论：现有 `evals/sales_integration.py` 明确是离线 manual
 
 ## Phase 4-K01 企业知识体系基础工程（负责人授权）
 基于 main 0331eafcb7c8e549636f290bc8f913fc5f2527a5，在 feat/phase4-k01-knowledge-foundation 开发 [基础规范](../docs/enterprise-knowledge-standard.md)、[资产目录](../knowledge/catalog.md)、[条目模板](../templates/knowledge-asset-template.md) 与 [K01 记录](../knowledge/phase4-k01.md)。十个逻辑知识域索引、三项既有知识固定引用；无新业务知识造填、企业政策批准、RAG、自动加载或生产接口。K01 范围由本轮最小实施定义，K02/K03 为候选建议；保持 C01/C02 接管结论、SAI-001 0/134、0/402 和 P3-04 门禁，实际分支/PR/CI 以 GitHub 为准，独立验收仍待审查。
+
+## Phase 4-K02 企业与销售知识库（负责人要求继续）
+K01 PR #5 固定头 a95b00bc 的 CI #1137 成功（非内容/业务验收），合并尚未确认。K02 在 K01 之上独立分支 feat/phase4-k02-sales-knowledge 交付 [销售全旅程地图](../knowledge/sales/lifecycle-map.md)、[来源盘点](../knowledge/sales/enterprise-source-inventory.md)、[记录](../knowledge/phase4-k02.md)。九个业务场景、十项企业资产类别；不移植未经确认或授权的企业原始 SOP、私有资料和业务政策。下一步确认当前权威版本/许可、维护人及脱敏范围；K03 产品技术知识来源为候选建议。CI、独立审查与真实效果分别记录；原 Phase 2/3 门禁不变。
+
+## K02 · Fouwell 销售 SOP 权威版本确认
+负责人明确指定五份 Fouwell SOP v1.0 与客户生命周期简图为销售业务依据。实际读取五份工作簿共75表、35详细 Stage；[权威记录](../profiles/enterprise/fouwell/sales-sop-authority.md) 登记六项文件 SHA256、阶段/结果/交接及内部差异（详细阶段总览和 Checklist 暂作索引，非擅自修正原件）。其他历史 SOP 不再并列为权威；原件、私有链接和原始案例不入 Git。J01–J09 仍为通用场景，企业阶段不覆盖通用 Skill。未确认细节、其他商务政策和运行授权另行确认；不触发自动操作，冻结与验证门禁不变。更新在 K02 PR #6，状态以 GitHub 为准。
+
+## K02 · Fouwell SOP 权威优先级最终确认
+负责人明确“按详细Excel为准”。五份 v1.0 详细 Excel 是唯一销售 SOP 权威源，简洁总图仅用于展示，不得覆盖阶段、Gate 或触发规则；详细35 Stage 作为业务导航，工作簿内部冲突待负责人澄清。重新核对六项 SHA256 一致、五份阶段总览35项名称。详见 [权威记录](../profiles/enterprise/fouwell/sales-sop-authority.md)。不改变原件、冻结、运行或审批门禁；PR #6 尚待合并。
+
+## 知识协作架构与 K03 调整（负责人认可）
+[Knowledge Collaboration Architecture v1.0](../docs/knowledge-collaboration-architecture.md) / [ADR-0014](../docs/adr/0014-knowledge-collaboration.md) 固化个人/企业/外部知识源 → 知识工程 → 版本化知识 → Skills → 应用及复核反馈；ERP 商品档案与业务事实独立。K03 调整为 [知识发现与蒸馏](../knowledge/phase4-k03-plan.md)，本地 Wiki 只读盘点，跳过商品资料，本地路径由负责人私下提供 Codex，不写入 Git；先审计与候选评审，后授权迁移。未读取 Wiki、未产生审计结果、未导入原件、未连接 ERP 或修改冻结；K01/K02 仍按 PR #5/#6 实际状态，原验证门禁不变。
+
+## 知识价值链扩展（负责人提出目标，方案待评审）
+[Knowledge Value Chain](../docs/knowledge-value-chain.md) / [ADR-0015](../docs/adr/0015-knowledge-value-chain.md)：公众号、小红书、抖音、文章、文档、图片、音视频等多格式来源，经过知识工程与权利/证据核验形成版本化资产，供 Skill/企业应用及可选原创内容产品复用。K03 本地知识审计未执行，K04 多格式采集、K05 内容创作、K06 知识产品与反馈为本轮候选编号。个人资料/企业专属/公开批准分别管理，原件不入 Git，商品档案归 ERP；无实际平台接入、账号访问、发布、收入、自动采集或新 Skill/运行设施。更新位于 K02 PR #6，其他冻结与评估门禁不变。
+
+## 知识架构图补全（2026-11-15）
+按负责人反馈，补齐 docs/assets/architecture/knowledge-collaboration-architecture.svg 与 knowledge-value-chain.svg，嵌入首页 Knowledge 段及对应架构文档并保留 Mermaid 逻辑源。与现有双语架构图样式一致；知识协作及价值链仍为逻辑/目标视图，未新增功能或依赖。PR #6 仍在 K01 PR #5 之上，合并和最新 CI 以实际 GitHub 状态为准；实际页面渲染需单独检查。

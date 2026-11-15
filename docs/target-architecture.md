@@ -56,3 +56,9 @@ Phase 4 的文档知识盘点可并行作为低成本准备，不替代 Phase 2/
 
 ## K01 启动记录
 负责人已授权 [Phase 4-K01](../knowledge/phase4-k01.md) 的文档型基础工作；现有 [十域目录](../knowledge/catalog.md) 与 [基础规范](enterprise-knowledge-standard.md) 为长期知识蓝图的初始可维护入口。Phase 4–6 其余范围仍按证据与授权推进，非全部批准建设。
+
+## 知识协作架构与 K03 调整（负责人认可）
+[Knowledge Collaboration Architecture](knowledge-collaboration-architecture.md) 补充个人/企业/外部知识源 → 知识工程 → 版本化资产 → Skill → 应用及授权反馈的逻辑闭环；ERP 独立承担商品档案与业务数据。K03 改为 [知识发现与蒸馏](../knowledge/phase4-k03-plan.md)，本轮跳过商品资料；不预建产品档案库，不声称实际 ERP 接通。通用技术方法按需要另行评估。原 Phase 2/3 与 Phase 5 门禁不变。
+
+## 知识价值链扩展（Proposed）
+[Knowledge Value Chain](knowledge-value-chain.md) 在既有知识协作上明确多格式来源适配，以及独立复用知识的两条价值路径：企业智能能力与可选原创知识产品（公众号、小红书、抖音等候选渠道）。后者是规划应用，不是企业智能 OS 的强制依赖；个人资料、企业政策、公开内容和 ERP 商品档案权威边界不变。K04–K06 候选分期以人工审查和独立验证为门禁，不默认采集、发布或变现。

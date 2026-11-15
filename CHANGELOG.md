@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Documentation: add bilingual vector diagrams for Knowledge Collaboration and Knowledge Value Chain, embed in the root README and corresponding architecture documents, preserve Mermaid source. No runtime or architecture decision change.
+- Architecture proposal: multi-format knowledge intake and optional original content / knowledge products lane (ADR-0015); K04–K06 proposed; source provenance, permission and publishing gates, ERP product master excluded. No actual ingestion, posting, new runtime or skill changes.
+- Architecture: owner-endorsed Knowledge Collaboration Architecture and ADR-0014; source-to-knowledge-to-Skill curation loop, ERP product master boundary, K03 local discovery plan. No local audit, automatic ingestion, external connection or runtime change.
+- Knowledge: owner confirmed detailed Fouwell v1.0 Excel workbooks are the sole authoritative sales SOP source; simplified diagram is presentation-only. Internal workbook discrepancies stay open; six fingerprints and 35 stage names rechecked.
+- Knowledge: owner designated Fouwell five v1.0 customer lifecycle SOP workbooks and diagram as authoritative enterprise sales sources; record source digests, detailed 35-stage navigation and unresolved source discrepancies. No originals, sensitive examples, policy activation, runtime or frozen changes.
+- Knowledge: Phase 4-K02 sales lifecycle navigation and enterprise source intake; draft knowledge references only, private source versions and approvals pending. No new runtime, policy, profile or frozen changes.
 - Knowledge: Phase 4-K01 document-first foundation, enterprise knowledge standard, ten-domain catalog, three pinned existing knowledge samples, reusable asset template and acceptance record; no new runtime, retrieval system, policy approval or frozen asset change.
 - Governance: owner-endorsed Codex-first R&D collaboration standard, role-based responsibilities, independent evaluation and Context as Code; update AGENTS, project navigation and main takeover references. No execution or release gate changes.
 - Documentation: target architecture blueprint with enterprise knowledge gaps, optional ZHUL ERP integration and evidence-gated Phase 4–6; current architecture and validation scope unchanged. No connector, production data access, new skill or release.
