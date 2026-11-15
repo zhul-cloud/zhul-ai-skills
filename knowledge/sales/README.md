@@ -34,3 +34,6 @@ flowchart TD
 
 ## 销售教练知识增量
 [销售教练方法论](methodology/sales-coaching.md) · [六维行为成长模型](frameworks/sales-coaching-loop.md) · [陪练指南](../../skills/domain/sales-coaching/references/coaching-playbook.md) · [教学案例](cases/coaching-cases-001.md)。Draft，独立评估未执行。
+
+## 交互陪练知识增量 RP-001
+[客户利益协同模型](frameworks/customer-interest-alignment.md) · [长期合作价值谈判法](methodology/value-negotiation.md) · [探索性陪练案例](cases/roleplay-001-price-to-value.md)。由负责人参与的虚构陪练蒸馏；待独立验证，不代表真实经营成果或执行权限变更。
