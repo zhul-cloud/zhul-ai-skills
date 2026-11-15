@@ -1,5 +1,5 @@
 # 烛龙知识助手 | ZHUL Knowledge Assistant
-ID knowledge-assistant · v0.1.0 Draft · manual-pilot candidate, not registered, host execution not-run. Unified entry for learning, knowledge value judgment, evidence-based distillation, review and registration proposals. [Product](product-spec.md) · [Workflow](workflow-spec.md) · [Manual instructions](mvp-instructions.md) · [Pilot](manual-pilot.md) · [KA-001](../../evals/knowledge-assistant-001/README.md).
+ID knowledge-assistant · v0.1.0 Draft · unregistered manual-pilot candidate. Exploratory supplied-text manual sessions have run; native installation/discovery and formal host acceptance remain unverified. Unified entry for learning, knowledge value judgment, evidence-based distillation, review and registration proposals. [Product](product-spec.md) · [Workflow](workflow-spec.md) · [Manual instructions](mvp-instructions.md) · [Pilot](manual-pilot.md) · [KA-001](../../evals/knowledge-assistant-001/README.md).
 
 ## 应用架构
 
@@ -59,12 +59,12 @@ flowchart TD
 
 Explicit `evaluate` now plans only value and limitations within confirmed read scope, with derivative scope unknown or denied. All later derivative/review/registration routes retain their existing gates; no skill pin or actual execution changes. This authorized contract refinement replaces the earlier conservative assessment gate; see [ADR-0021](../../docs/adr/0021-read-scoped-value-evaluation.md) and [manual commands](manual-pilot.md).
 
+[RKP-006 manual-chain evidence](validation/rkp-006-manual-chain.md) connects an actual provided-text record and bridge plan to a generated application/Evaluator scaffold, fresh five-round answers and isolated review. The original five-round review found two low functional omissions. Candidate `940b415` ran a new five-round session and separate synthetic probe: waiting exceptions and date/version passed, but current-applicability disclosure still had one low failure. A second general clarification at `51d2de1` received one fresh targeted T1 response; continued independent review passed its visible-text criteria, limited to ready-for-owner-review. T2–T5 and the synthetic probe were not rerun at this final revision; no final-version full-protocol pass or third five-round run is claimed. Actual absence of tool/write/network actions is not independently established; owner usefulness, formal KE/KA and business effects remain open. Deterministic bridge reports retain `model_execution=not-run`; manual model responses are separate evidence.
+
 ## K04.6 Native host pilot (separate Draft)
-[Native tool integration](../../docs/native-tool-integration.md) · [Codex pilot instructions](native-pilot-instructions.md). The original manual MVP and pins are unchanged. Host must explicitly select this separate opt-in candidate, validate scope and permissions, then invoke the fixed WeChat adapter via native Python. No MCP, no automatic model or registry dispatch. Actual host trial remains not-run.
+[Native tool integration](../../docs/native-tool-integration.md) · [Codex pilot instructions](native-pilot-instructions.md). The six candidate Skill pins are unchanged. Host must explicitly select this separate opt-in candidate, validate scope and permissions, then invoke the fixed WeChat adapter via native Python. No MCP, no automatic model or registry dispatch. RKP-001 native attempts occurred and stopped without source text; successful live learning and formal host acceptance remain open.
 
 ## Four-platform native capability extension (Draft)
-[Host capability contract and architecture](../../docs/host-capability-adapter.md) · [cross-host pilot instructions](host-pilot-instructions.md). ChatGPT Chat/Work, Codex, Claude Code, WorkBuddy use a shared route policy and existing knowledge skills. Browser observation is manual learning, not an adapter record. No automatic install, any live host trial or new Skill pin.
+[Host capability contract and architecture](../../docs/host-capability-adapter.md) · [cross-host pilot instructions](host-pilot-instructions.md). ChatGPT Chat/Work, Codex, Claude Code, WorkBuddy use a shared route policy and existing knowledge skills. Browser observation is manual learning, not an adapter record. No automatic installation or new Skill pin; individual exploratory attempts do not close the cross-host pilot.
 
-[RKP-001 Codex 原生预检记录](native-validation-record.md)：真实指令加载与离线回归已核对；来源权限和独立安全/网络审查仍待确认，实际在线执行未尝试。
-
-RKP-001 更新：已执行一次 Codex 原生 Adapter 调用，返回阻断记录、未获得正文；详见上述记录。真实正文解析与学习验收仍开放。
+[RKP-001 原生验证记录](native-validation-record.md)：原生调用实际发生，最后 R4 为 HTTP 302 access-check、未读取正文，当前暂停。离线独立代码安全复核不等于真实 egress、来源权利或成功正文学习验收；不自动重试。

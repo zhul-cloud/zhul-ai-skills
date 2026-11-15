@@ -1,5 +1,5 @@
 # Phase 4 · Owner Real Knowledge Pilot
-Draft runbook for Codex/local trusted single-operator workspace. Not executed with actual knowledge. Main integration, source review, real model/host costs and independent approvals are separate gates. No automatic model or source invocation. 
+Draft runbook for Codex/local trusted single-operator workspace. Existing owner-practice R&D text has been used in exploratory learning/value assessment, including the [RKP-006 manual chain](../../applications/knowledge-assistant/validation/rkp-006-manual-chain.md); the original review found two low functional omissions, the 940b415 five-round regression retained one current-applicability failure, and a single 51d2de1 T1 passed continued independent visible-text review; T2–T5/synthetic were not rerun for that final revision. This is not customer-effect or full pipeline acceptance. Main integration, source rights, formal model/host behavior, actual costs and owner approval remain separate gates. No automatic model or source invocation.
 ## 0. Engineering smoke test
 From approved checkout of the integration revision (or main after verified merge), keep worktree unchanged; record git rev-parse HEAD and git status. Use Python 3.10+ and new private output dirs outside repo (examples under /tmp).
 ```bash
