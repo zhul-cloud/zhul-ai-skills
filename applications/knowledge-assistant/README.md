@@ -54,3 +54,6 @@ flowchart TD
 蓝色应用/交付，紫色计划，青色六项注册 Draft，琥珀色人为门禁，灰色候选边界。虚线均为概念或手工交接，不是自动执行。参考 [preview.py](preview.py) 仅选择下一步及可选固定文本 scaffold；不读取来源、不调用任何网络/模型、不写文件、不登记知识，未接入 launch/invoke 或新 registry 项。真实线上验证 K04.5、K05 内容助手、许可及独立验收另行处理。
 ## K04.5 integration candidate
 [Capture-to-knowledge bridge](../../workflows/knowledge_value_chain/online-integration.md) checks actual extracted text against a source record and proposes one step, optionally maps private human editorial draft. It does not change manual activation, automatically fetch or invoke the app/model, or grant registration permission. Real online trial remains open.
+
+## K04.6 Native host pilot (separate Draft)
+[Native tool integration](../../docs/native-tool-integration.md) · [Codex pilot instructions](native-pilot-instructions.md). The original manual MVP and pins are unchanged. Host must explicitly select this separate opt-in candidate, validate scope and permissions, then invoke the fixed WeChat adapter via native Python. No MCP, no automatic model or registry dispatch. Actual host trial remains not-run.
