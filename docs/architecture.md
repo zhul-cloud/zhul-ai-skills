@@ -15,6 +15,9 @@ Application（用户入口）；Orchestration（Invocation、Workflow、Runtime�
 ## 长期目标架构（规划）
 [Target Architecture & Delivery Blueprint](target-architecture.md) 将企业知识体系、可选业务系统集成与跨部门应用纳入目标视图，Phase 4–6 为候选分期；现有运行、研发体系及边界不变。ERP 独立拥有业务主数据和交易执行权限，知识及企业政策保持分离。当前不建设新自动检索设施或生产连接器，不默认加载企业配置；具体实现须经独立需求证据和评审。
 
+## Knowledge Collaboration · 知识协作（逻辑视图）
+[知识协作架构 v1.0](knowledge-collaboration-architecture.md) 与 [ADR-0014](adr/0014-knowledge-collaboration.md) 明确个人、企业、外部知识来源经研发工程筛选蒸馏后形成版本化参考资产；Skill 独立执行与验证，ERP 独立承载商品档案/业务事实。非生产调用链，不新增自动同步、检索或运行时依赖。
+
 ## 九大工程原则
 | 原则 | 设计约束 | 验收 |
 |---|---|---|
