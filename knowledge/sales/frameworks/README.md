@@ -9,4 +9,6 @@
 | 真人化沟通 | [HCQC](../../../docs/human-communication-standard.md) | 真实性、自然度、语义保真 |
 | 四维成交就绪 | [成交就绪模型](closing-readiness.md) | 证据支持的交易下一步 |
 
+| 四维客户价值匹配 | [客户价值匹配模型](customer-value-match.md) | 开发机会与联系边界 |
+
 模型是当前设计参考，不是心理诊断或已验证预测模型。
