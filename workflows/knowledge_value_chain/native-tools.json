@@ -22,7 +22,11 @@
         "claude-code-local",
         "workbuddy-local",
         "chatgpt-work"
-      ]
+      ],
+      "implementation_candidates": {
+        "zhul-adapt": "workflows/knowledge_value_chain/online_intake.py",
+        "upstream-tool-candidate": "workflows/knowledge_value_chain/wechat_adopt_tool.py"
+      }
     }
   ]
 }
