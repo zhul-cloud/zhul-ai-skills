@@ -1,10 +1,10 @@
 # ZHUL Skills 能力全景
 面向人的导航；执行规则以 SKILL.md 为准，版本和状态以注册表为准。
-当前 32 个 Draft：Core 12、Domain 11、Meta 9；Enterprise 尚无注册技能。
+当前 38 个 Draft：Core 12、Domain 17、Meta 9；Enterprise 尚无注册技能。
 ## 总体架构
 ```mermaid
 flowchart TD
- E["Enterprise 企业专属：政策、SOP、配置"] --> D["Domain 业务：销售、采购、营销、管理"]
+ E["Enterprise 企业专属：政策、SOP、配置"] --> D["Domain 业务：销售、知识工程、采购、营销、管理"]
  D --> C["Core 思维：认识、分析、战略、实践"]
  E --> C
  M["Meta 研发工厂"] -.->|研发服务| C
@@ -32,3 +32,5 @@ flowchart TD
 [烛龙客户开发](domain/customer-development/README.md) — 客户画像、价值匹配、开发与增长，Draft。
 
 [烛龙销售教练](domain/sales-coaching/README.md) — 行为复盘、陪练与复训，Draft。
+
+[知识工程六项 Draft](domain/README.md) · [KE-001](../evals/knowledge-engineering-001/README.md)，非运行时已绑定能力。
