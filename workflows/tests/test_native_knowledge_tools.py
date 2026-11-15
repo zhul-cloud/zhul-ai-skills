@@ -90,6 +90,24 @@ class NativeToolTests(unittest.TestCase):
                 self.assertFalse(r["invocation_attempted"])
         self.assertFalse(self.out.exists())
 
+    def test_candidate_explicit_selection_no_retry(self):
+        script = Path(self.tmp.name) / "reader.py"
+        script.write_text("# synthetic fixture, never executed")
+        calls = []
+        def runner(argv, **kwargs):
+            calls.append(argv)
+            self.assertEqual(argv[:3], [sys.executable, "-I", str(native.ROOT/native.CANDIDATE)])
+            self.assertEqual(argv[3:7], ["--upstream-script", str(script), "--confirm-implementation-review", URL])
+            return SimpleNamespace(returncode=2)
+        args = {**self.args, "implementation":"upstream-tool-candidate", "upstream_script":script}
+        denied = native.invoke(**args,runner=runner)
+        self.assertFalse(denied["invocation_attempted"])
+        self.assertEqual(calls,[])
+        result = native.invoke(**args,confirm_implementation_review=True,runner=runner)
+        self.assertEqual(result["implementation"],"upstream-tool-candidate")
+        self.assertEqual(result["status"],"execution-failed")
+        self.assertEqual(len(calls),1)
+
     def test_cli_offline_denial(self):
         r=subprocess.run([sys.executable,str(HERE/"native_intake.py"),URL,"--source-id","TEST-01",
                           "--out",str(self.out),"--host","codex-local"],capture_output=True,text=True,timeout=10)
