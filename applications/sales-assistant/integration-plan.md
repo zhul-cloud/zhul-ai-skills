@@ -73,3 +73,6 @@ Draft PR #3 created; CI #982 passed 176 tests; gate fix and regression CI #986 p
 
 ## 并行设计 PX-04
 [响应与交互交付规范](response-interaction-standard.md) 已编写，五类可选交付维度、最小输出选择、主动询盘及四类跟进、十二项合成交互示例。PX-01–04 设计工作已形成草稿链；下一步汇总 Codex 接管清单与证据门禁，不继续扩展未经验证的能力。冻结资产、评估协议及 P3-04 阻断保持。
+
+## 并行设计 PX-05 / 当前接管入口
+[Codex Engineering Handover](codex-handover.md) 已形成，PX-01–04 设计资产与负责人实践蒸馏可追溯。设计快照 237d1352 的 CI #1034 成功；合并检查 MVP/SAI 冻结路径 18/18 blob 一致。后续从 C01/C02（可信 checkout、执行器可行性与授权）开始；不提前执行付费模型或正式集成。SAI 实际合规探索 0/134、正式 0/402；P3-04/05/06 门禁不变。此段及冻结清单优先于上文早期草案状态，不修改历史记录。
