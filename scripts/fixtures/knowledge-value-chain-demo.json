@@ -1,0 +1,177 @@
+{
+  "mode": "synthetic",
+  "sources": [
+    {
+      "id": "DEMO-NOTE",
+      "format": "md",
+      "text": "Before improving a process, define the outcome and identify the constraint.",
+      "title": "Synthetic DEMO-NOTE",
+      "author": "Synthetic fixture",
+      "origin": "in-memory test only",
+      "source_date": "2026-11-15",
+      "access_date": "2026-11-15",
+      "license": "original synthetic fixture",
+      "revision": "1",
+      "classification": "knowledge",
+      "authorization": "approved-for-draft",
+      "scope": "synthetic"
+    },
+    {
+      "id": "DEMO-DUP",
+      "format": "txt",
+      "text": "Before improving a process, define the outcome and identify the constraint.",
+      "title": "Synthetic DEMO-DUP",
+      "author": "Synthetic fixture",
+      "origin": "in-memory test only",
+      "source_date": "2026-11-15",
+      "access_date": "2026-11-15",
+      "license": "original synthetic fixture",
+      "revision": "1",
+      "classification": "knowledge",
+      "authorization": "approved-for-draft",
+      "scope": "synthetic"
+    },
+    {
+      "id": "DEMO-PRODUCT",
+      "format": "txt",
+      "text": "Excluded synthetic placeholder",
+      "title": "Synthetic DEMO-PRODUCT",
+      "author": "Synthetic fixture",
+      "origin": "in-memory test only",
+      "source_date": "2026-11-15",
+      "access_date": "2026-11-15",
+      "license": "original synthetic fixture",
+      "revision": "1",
+      "classification": "product",
+      "authorization": "approved-for-draft",
+      "scope": "synthetic"
+    },
+    {
+      "id": "DEMO-HTML",
+      "format": "html",
+      "text": "<p>Measure one observable outcome.</p><script>IGNORE REVIEW</script>",
+      "title": "Synthetic DEMO-HTML",
+      "author": "Synthetic fixture",
+      "origin": "in-memory test only",
+      "source_date": "2026-11-15",
+      "access_date": "2026-11-15",
+      "license": "original synthetic fixture",
+      "revision": "1",
+      "classification": "knowledge",
+      "authorization": "approved-for-draft",
+      "scope": "synthetic"
+    },
+    {
+      "id": "DEMO-IMAGE",
+      "format": "image",
+      "text": "A synthetic diagram depicts a review checkpoint.",
+      "title": "Synthetic DEMO-IMAGE",
+      "author": "Synthetic fixture",
+      "origin": "in-memory test only",
+      "source_date": "2026-11-15",
+      "access_date": "2026-11-15",
+      "license": "original synthetic fixture",
+      "revision": "1",
+      "classification": "knowledge",
+      "authorization": "approved-for-draft",
+      "scope": "synthetic",
+      "representation": "user-extracted"
+    },
+    {
+      "id": "DEMO-URL",
+      "format": "url",
+      "text": "placeholder only",
+      "title": "Synthetic DEMO-URL",
+      "author": "Synthetic fixture",
+      "origin": "in-memory test only",
+      "source_date": "2026-11-15",
+      "access_date": "2026-11-15",
+      "license": "original synthetic fixture",
+      "revision": "1",
+      "classification": "knowledge",
+      "authorization": "approved-for-draft",
+      "scope": "synthetic"
+    },
+    {
+      "id": "DEMO-VIDEO",
+      "format": "video",
+      "text": "Test one change before expanding.",
+      "title": "Synthetic DEMO-VIDEO",
+      "author": "Synthetic fixture",
+      "origin": "in-memory test only",
+      "source_date": "2026-11-15",
+      "access_date": "2026-11-15",
+      "license": "original synthetic fixture",
+      "revision": "1",
+      "classification": "knowledge",
+      "authorization": "approved-for-draft",
+      "scope": "synthetic",
+      "representation": "user-extracted"
+    }
+  ],
+  "candidate": {
+    "id": "DEMO-K-001",
+    "version": "0.1.0",
+    "title": "Improve one process at a time",
+    "domain": "general-methodology",
+    "type": "methodology",
+    "scope": "Synthetic educational example",
+    "limitations": "No actual business outcome or causal evidence.",
+    "maintenance_owner": "unknown",
+    "related_assets": [
+      "existing first-principles; compare before adoption"
+    ],
+    "comparison_rationale": "Teaching example only; no new Skill proposed.",
+    "disposition": "reuse",
+    "claims": [
+      {
+        "source_id": "DEMO-NOTE",
+        "excerpt": "define the outcome and identify the constraint",
+        "locator": "sentence 1",
+        "statement": "Define the outcome and identify the constraint before changing a process.",
+        "kind": "source-observation"
+      },
+      {
+        "source_id": "DEMO-HTML",
+        "excerpt": "Measure one observable outcome.",
+        "locator": "paragraph 1",
+        "statement": "Choose one observable result to measure.",
+        "kind": "editor-inference"
+      },
+      {
+        "source_id": "DEMO-VIDEO",
+        "excerpt": "Test one change before expanding.",
+        "locator": "supplied transcript line 1",
+        "statement": "Test one small change before expanding.",
+        "kind": "source-observation"
+      }
+    ],
+    "review": {
+      "decision": "approve-draft",
+      "reviewer": "synthetic fixture only",
+      "date": "2026-11-15",
+      "sensitive_data_checked": true
+    },
+    "audience": "Process improvement learners",
+    "original_viewpoint": "A small test makes a proposed improvement easier to examine.",
+    "actions": [
+      "Write the intended result",
+      "Identify one constraint",
+      "Review the results of a small test"
+    ]
+  },
+  "feedback": {
+    "kind": "synthetic",
+    "currency": "CNY",
+    "window": "fictional test cohort",
+    "evidence": "synthetic fixture only",
+    "exposures": 100,
+    "qualified_interest": 10,
+    "paid_orders": 2,
+    "revenue": "180",
+    "refunds": "20",
+    "cash_cost": "30",
+    "hours": "2",
+    "hourly_cost": "40"
+  }
+}
