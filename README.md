@@ -449,3 +449,5 @@ ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力�
 [烛龙知识产品设计规范 v1.0](docs/knowledge-product-design-standard.md) · [设计与验收模板](templates/knowledge-product-design-template.md)（Draft，统一产品品牌/内容/载体/验收；现有 K06 契约保持）。
 
 [烛龙互联网原生视觉规范 v1.0](docs/internet-visual-design-standard.md)（Draft） · [宿主能力集成图](docs/assets/architecture/host-capability-integration.svg) · [原生知识工具集成图](docs/assets/architecture/native-knowledge-tool-integration.svg) · [开放能力实现图](docs/assets/architecture/open-capability-implementation.svg)。现有根 README 的 12 张图保持路径；首轮 15 张 SVG 样式迁移，非新增架构或功能。全仓目录扫描、实际渲染与独立评审待补。
+
+[Phase 4 工程收敛候选及验收记录](docs/phase4-consolidation.md)：统一 main-target Draft，已核前置 CI 与冻结资产；正式评审、视觉验收和合并仍开放。
