@@ -10,3 +10,5 @@ Discovery 识别知识缺口；Research 查内部并记录外部来源、固定�
 知识是参考，不覆盖宿主权限、安全、已确认企业政策和事实；不能声称未加载的知识已生效。更新需要评审及可追溯 Git 记录；冻结资产不因新增知识而改动，候选另行比较验证。无自动知识检索、向量数据库、网络同步或业务数据库引入。首个领域 [Sales](../knowledge/sales/README.md)。
 
 共享跨领域认知位于 [Worldview](../knowledge/worldview/README.md)，按 [版本化引用标准](worldview-reference-standard.md) 管理；不替代领域知识或执行规则。
+
+Phase 4-K01 的 [企业知识基础规范（Draft）](enterprise-knowledge-standard.md) 补充跨域目录、维护、授权与手工固定引用；保留本规范分类与权威边界，不新增运行时依赖。
