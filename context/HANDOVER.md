@@ -118,3 +118,6 @@ K01 PR #5 固定头 a95b00bc 的 CI #1137 成功（非内容/业务验收），�
 
 ## 知识协作架构与 K03 调整（负责人认可）
 [Knowledge Collaboration Architecture v1.0](../docs/knowledge-collaboration-architecture.md) / [ADR-0014](../docs/adr/0014-knowledge-collaboration.md) 固化个人/企业/外部知识源 → 知识工程 → 版本化知识 → Skills → 应用及复核反馈；ERP 商品档案与业务事实独立。K03 调整为 [知识发现与蒸馏](../knowledge/phase4-k03-plan.md)，本地 Wiki 只读盘点，跳过商品资料，本地路径由负责人私下提供 Codex，不写入 Git；先审计与候选评审，后授权迁移。未读取 Wiki、未产生审计结果、未导入原件、未连接 ERP 或修改冻结；K01/K02 仍按 PR #5/#6 实际状态，原验证门禁不变。
+
+## 知识价值链扩展（负责人提出目标，方案待评审）
+[Knowledge Value Chain](../docs/knowledge-value-chain.md) / [ADR-0015](../docs/adr/0015-knowledge-value-chain.md)：公众号、小红书、抖音、文章、文档、图片、音视频等多格式来源，经过知识工程与权利/证据核验形成版本化资产，供 Skill/企业应用及可选原创内容产品复用。K03 本地知识审计未执行，K04 多格式采集、K05 内容创作、K06 知识产品与反馈为本轮候选编号。个人资料/企业专属/公开批准分别管理，原件不入 Git，商品档案归 ERP；无实际平台接入、账号访问、发布、收入、自动采集或新 Skill/运行设施。更新位于 K02 PR #6，其他冻结与评估门禁不变。
