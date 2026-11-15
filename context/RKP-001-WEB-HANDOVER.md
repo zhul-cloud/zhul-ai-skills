@@ -32,3 +32,6 @@ Owner confirms provided material is lawful public/non-sensitive for local readin
 6. Only after actual content and scope exist, continue local knowledge engineering with explicit loaded Skills; source truth, derivative rights, self-review versus independent review, registration and release remain separate.
 
 Existing diagrams and Mermaid sources are versioned under docs; no architecture changed in these diagnostics. Any subsequent application/integration design must preserve diagram delivery rules. No MCP, new Agent Runtime, paid API, automatic external publishing/transaction or formal knowledge registration. Owner has paused implementation here for web continuation; do not describe adoption, source access or K04.7 acceptance as completed.
+
+## Web continuation update
+Intake head `716bbc108d0986e13567b452955af93ab2881bf4`. Implemented offline Adapt candidate described in [comparison](../research/analyses/wechat-adopt-comparison-001.md); code/licensing, integration, and synthetic regression submitted on this branch. No upstream network/CLI defaults, redirect, retry, metadata schema change or permission relaxation. No new RKP-001 live request; latest R4 still blocked. Review exact PR CI, independent security and separately authorized accessible public article before any live claim. No merge or release authorized.
