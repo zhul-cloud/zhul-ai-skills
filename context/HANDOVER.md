@@ -171,3 +171,6 @@ K01 PR #5 固定头 a95b00bc 的 CI #1137 成功（非内容/业务验收），�
 
 ## K04.4 · ZHUL Knowledge Assistant（手工宿主候选）
 PR #12 head 615a51bd21110540a468a44cd0b5d9c141d86151 CI #1302 成功，六项 Draft 为固定引用（非正式冻结），KE-001 仍 0/216。分支 feat/knowledge-assistant-mvp；[产品与手工试用](../applications/knowledge-assistant/README.md)、[单步参考路由](../applications/knowledge-assistant/preview.py)、[KA-001](../evals/knowledge-assistant-001/README.md) 16 合成场景 0/144 正式会话。preview 使用本地操作者声明、只输出下一步计划或 scaffold，不核实真实权限/评审，不实际读取来源、联网、调用 Skill/模型、写文件、登记或发布。未接 launch/invoke/registry；真实宿主未验收。下一 K04.5 获准公开来源、实际解析证据、失败恢复、独立安全和输入桥接验证；K03 源级、冻结、真实模型/成本、权限、正式发布门禁与 #9/#10 离线收敛问题不变。依赖 PR #12，实际 CI 与 PR 状态以 GitHub 为准。
+
+## K04.5 · 在线知识工程集成（Draft）
+PR #13 head fb1aabc136cfc37d895bc6a3b6b63e27586dfd7d CI #1305 成功。分支 feat/online-knowledge-integration；[在线集成](../workflows/knowledge_value_chain/online-integration.md)、[bridge.py](../workflows/knowledge_value_chain/bridge.py)、请求模板和模拟采集/路由/证据私有草稿/CLI 测试。使用已存在 URL 捕获记录与实际文本、明确操作者单独权限声明，摘要一致不等于原始响应、来源、许可或真实性获独立认证；反馈 pending，未实际模型、Skill、登记、发布或营收。不自动联网、重试或写知识库。真实指定 URL 和独立安全环境未就绪，真实试验 not-run、K04.5 整体开放；下一 K05 隔离内容工厂候选可继续，保留全部真实验证门禁、K03、KE-001/KA-001 和冻结。依赖 #13，#8/#9/#10/#11/#12/#13 尚未整合，#9/#10 收敛待审。CI 与实际 PR 以 GitHub 为准。

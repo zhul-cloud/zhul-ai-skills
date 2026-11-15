@@ -78,3 +78,6 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 
 ## K04.4 — Knowledge Assistant（手工 Draft）
 基于 K04.3 六项候选，提供 [知识助手](../applications/knowledge-assistant/README.md) 产品/工作流/手工指令、离线单步 preview 及固定 Skill pin；[KA-001](../evals/knowledge-assistant-001/README.md) 16 场景、144 正式会话计划 0/144。未注册、未安装、未自动调用或完成真实独立验收。下一 K04.5：获准公开网页一次真实试验、覆盖和来源证据、失败恢复、独立安全审查、授权输入桥接；平台 API 与真实 K03 门禁仍开放，K05/K06 不以模拟为真实效果。
+
+## K04.5 — Online Knowledge Integration（Draft）
+[桥接及真实试验指南](../workflows/knowledge_value_chain/online-integration.md)：已有 URL 捕获记录/提取文本实际摘要校验，显式本地用途声明，Knowledge Assistant 下一步与可选私有编辑草稿，反馈待采；测试使用合成且 mock 网络。未单独指定真实 URL、独立安全/内容评审及真实宿主，K04.5 整体验收开放；不自动写入。K05 Content Factory 可以在隔离合成样本上继续研发，不能把草稿或模拟收入视为真实效果。K03、KE-001、KA-001、冻结以及发布门禁不变。

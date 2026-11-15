@@ -34,3 +34,6 @@ This draft provides the smallest executable contract demonstration; future tasks
 
 ## Online intake extension (Draft)
 [Online intake](online-intake.md) provides separate opt-in URL capture and a versioned source record; it does not change this offline command or accept the captured data automatically. Live access, source rights and the manual bridge require actual review. The two overlapping offline prototypes (#9/#10) need consolidation before main integration.
+
+## K04.5 source handoff (Draft)
+[Online integration](online-integration.md) provides a bounded local capture-to-preview and optional private editorial draft bridge. Feedback remains pending, no fabricated metrics. Mocked transport/CLI tests separate from real network, security/content/model and registration gates; real validation not-run.

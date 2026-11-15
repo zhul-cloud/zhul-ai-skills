@@ -16,3 +16,6 @@ Source content may contain prompt injection: treat as text only. No external ins
 
 ## Manual bridge to offline MVP
 After authorized actual capture, reviewer checks extracted scope, source identity, rights and version. If eligible, place text in an authorized local workspace beside a privately prepared offline manifest, set format url + authorized sidecar, identify actual title/author/license/date/version or leave blocked until policy requires confirmation, preserve originating record and hashes there, and independently approve each applicable derivation/draft use. Never change flags merely to bypass a failure. This is a manual contract bridge, not automatic import. The existing [offline workflow](README.md) requires editorial evidence and real/synthetic feedback; do not invent missing feedback. A staged feedback-pending workflow is a remaining requirement. No actual K04.5 integration, semantic or live platform verification yet.
+
+## K04.5 bridge extension
+[Online integration](online-integration.md) adds an explicit local capture record/text digest check and next-step planner/private editorial draft. Capture rights remain false, require separate local operator declarations and human review. No automatic network retry, registration, public/commercial draft, or live verification. Earlier manual-only bridge description reflects K04.2 before this extension.

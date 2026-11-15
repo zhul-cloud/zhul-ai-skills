@@ -3,3 +3,5 @@
 
 ## Knowledge Value Chain · Draft offline MVP
 [Knowledge value chain workflow](knowledge_value_chain/README.md) demonstrates K04–K06 using synthetic evidence, deterministic editorial drafts and a simulated product/feedback calculation. No production registration, external action, real-source acceptance or release.
+
+[K04.5 online integration](knowledge_value_chain/online-integration.md) · offline capture-to-plan/private draft, real network and independent security/semantics not-run.

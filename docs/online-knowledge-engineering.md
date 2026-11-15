@@ -84,3 +84,6 @@ flowchart TD
 
 ## K04.4 手工应用候选
 [ZHUL Knowledge Assistant](../applications/knowledge-assistant/README.md) 定义八种目标模式及停止/无关、逐回合最小 Skill 选择、范围和版本门禁。离线 reference planner 提议下一步并可输出固定候选 Skill 文本 scaffold，既不访问源也不调用模型/工具；没有实际权限验证、入库或公开内容执行。应用未注册；[KA-001](../evals/knowledge-assistant-001/README.md) 独立评估 not-run；真实 K04.5 另行完成。
+
+## K04.5 集成工程候选
+[在线集成](../workflows/knowledge_value_chain/online-integration.md) 补齐 URL 来源 record/文本摘要与可信操作者单独声明的桥接；复用 reference preview 和离线证据映射，学习/采集/评估/分析为计划，蒸馏为人工编辑私有草稿，反馈 pending；不自动生成公开内容或入库。模拟传输及 CLI 工程测试与真实网络、安全与内容评审分开；真实 URL、独立评审与宿主/模型仍未执行，K04.5 整体开放。下一 K05 为隔离内容工厂候选，不解除真实源门禁。
