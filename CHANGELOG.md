@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Domain: deal-closing v0.1.0 Draft, pinned upstream study, evidence-based commitment and readiness gates, HCQC, 18 planned cases; closing methodology, model, playbook and five teaching cases. No automated transaction or frozen asset change.
 - Knowledge: shared Worldview v1.0.0, six modules, user concept mapping, decision principles, versioned reference protocol, ADR 0012 and 12 planned WV-001 cases; no new skill, runtime binding or frozen asset change.
 - Knowledge: document-only sales knowledge base v0.1.0, philosophy, methodology, framework and playbook index, five synthetic teaching cases, ADR 0011 and lifecycle knowledge gate. No runtime or frozen asset changes; behavior not verified.
 - Domain: objection-handling v0.1.0 Draft, pinned upstream study, evidence-based objection resolution, HCQC and 16 planned cases; no automated concession, credit approval or integration.
