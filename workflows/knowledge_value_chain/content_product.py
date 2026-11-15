@@ -200,6 +200,7 @@ def main():
     parser.add_argument("--confirm-local-read",action="store_true")
     args=parser.parse_args()
     try:
+        p.check_output(args.out)
         need(args.confirm_local_read,"explicit local read confirmation required")
         payload=bridge.json_load(bridge.read_local(args.input.parent,args.input.name,p.MAX_BYTES))
         result=run(args.stage,payload)

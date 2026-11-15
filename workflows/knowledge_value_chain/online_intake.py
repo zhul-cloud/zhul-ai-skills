@@ -184,6 +184,8 @@ def main():
     p.add_argument("--out",type=Path,required=True)
     args=p.parse_args()
     try:
+        root = Path(__file__).resolve().parents[2]
+        require(not args.out.resolve().is_relative_to(root) and not args.out.exists() and not args.out.is_symlink(), "new output outside engineering repository required")
         record,text=collect(args.source_id,args.url,allowed_hosts=set(args.allow_host),
             network_authorized=args.authorize_network,public_scope_confirmed=args.confirm_public_scope)
         args.out.mkdir(mode=0o700,parents=False,exist_ok=False)

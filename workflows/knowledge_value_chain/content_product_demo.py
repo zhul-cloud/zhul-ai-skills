@@ -9,12 +9,14 @@ def scope(sha,use):
             "owner":"owner-reported","rights":True,"non_sensitive":True,
             "review_ref":"SYN-REVIEW","owner_ref":"SYN-OWNER"}
 
-def demo():
+def demo(provided=False):
     b=cp.bridge
     fixture=json.loads((Path(__file__).parent/"fixtures/manifest.json").read_text(encoding="utf-8"))
     record,t=b.intake.collect("SYN-01","https://example.com/test",allowed_hosts={"example.com"},
         network_authorized=True,public_scope_confirmed=True,
         transport=lambda h,path:("text/html","<p>先写出最关键的可验证假设。</p><p>小规模试验后再决定是否扩大投入。</p>".encode()))
+    if provided:
+        record=b.provided_record("SYN-01",t.encode())
     request={"app":"knowledge-assistant","allow_draft":True,"intent":"distill","task_id":"SYN-TASK",
         "cohort":"synthetic","record_sha256":b.canonical_digest(record),"text_sha256":record["text_sha256"],
         "category":"knowledge","read_authorized":True,"derive_authorized":True,"value":"advance",
@@ -47,8 +49,9 @@ def demo():
             "observation":obs,"pending":cp.assess(prod),"feedback":cp.assess(prod,obs)}
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("--out",type=Path,required=True);args=ap.parse_args()
-    result=demo()
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("--out",type=Path,required=True);ap.add_argument("--provided",action="store_true");args=ap.parse_args()
+    cp.p.check_output(args.out)
+    result=demo(provided=args.provided)
     args.out.mkdir(mode=0o700,parents=False,exist_ok=False)
     (args.out/"report.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     for channel in cp.CHANNELS:

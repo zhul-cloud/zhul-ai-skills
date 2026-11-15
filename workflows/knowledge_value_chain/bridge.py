@@ -1,6 +1,6 @@
 """K04.5: offline, explicit capture-to-plan/draft handoff; never fetches or publishes."""
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 import importlib.util
 import json
 from pathlib import Path
@@ -56,23 +56,29 @@ def json_load(data):
 
 def validate_record(record):
     need(isinstance(record,dict) and set(record)==RECORD_KEYS,"unexpected source record fields")
-    need(record["schema_version"]=="0.1.0" and record["source_type"]=="url","unsupported capture version")
+    supplied = record["source_type"]=="provided-text"
+    need((supplied and record["schema_version"]=="0.1.1") or (record["source_type"]=="url" and record["schema_version"]=="0.1.0"),"unsupported capture version")
     need(isinstance(record["source_id"],str) and intake.SOURCE_ID.fullmatch(record["source_id"]),"invalid source ID")
     need(isinstance(record["locator"],str),"missing locator")
     try:
-        host = urlsplit(record["locator"]).hostname
-        normalized_host, _ = intake.normalize(record["locator"], {host})
+        if supplied:
+            need(record["locator"]=="provided:"+record["source_id"] and record["adapter"]=="provided-text","invalid supplied record")
+        else:
+            host = urlsplit(record["locator"]).hostname
+            normalized_host, _ = intake.normalize(record["locator"], {host})
+            need(record["adapter"]==intake.platform(normalized_host),"adapter mismatch")
         dt = datetime.fromisoformat(record["observed_at"])
     except (ValueError,TypeError,AttributeError) as exc:
         raise BridgeError("invalid capture locator or time") from exc
     need(dt.tzinfo is not None and dt.utcoffset() is not None,"capture time needs offset")
-    need(record["adapter"]==intake.platform(normalized_host),"adapter mismatch")
     need(record["license"]=="unknown" and record["author"] is None and record["title"] is None,
          "capture metadata cannot grant identity or rights")
-    need(record["read_scope"]=="public-candidate","unexpected capture scope")
+    need(record["read_scope"]==("provided-candidate" if supplied else "public-candidate"),"unexpected capture scope")
     need(all(record[k] is False for k in ("derive_authorized","publication_draft_authorized","commercial_draft_authorized")),
          "capture cannot grant downstream permission")
-    if record["status"]=="blocked":
+    if supplied:
+        need(record["status"]=="partial" and record["coverage"]=="user-supplied UTF-8 text only; original medium not independently inspected" and is_hash(record["text_sha256"]) and record["source_sha256"]==record["text_sha256"] and record["reason"] is None,"invalid supplied text record")
+    elif record["status"]=="blocked":
         need(record["coverage"]=="not-read" and nonempty(record["reason"]) and record["source_sha256"] is None
              and record["text_sha256"] is None,"invalid blocked capture")
     elif record["status"]=="partial":
@@ -98,15 +104,20 @@ def validate_request(record, request):
         need(isinstance(identity,dict) and set(identity)=={"title","author","license","source_version"},"invalid identity declaration")
         need(all(nonempty(v) and v.strip().lower() not in ("unknown","unverified","未核实","未知") for v in identity.values()),
              "source identity/license/version still unknown")
+    if request["identity"] is not None:
+        license_value=request["identity"]["license"].strip().lower()
+        need(license_value not in pipeline.UNRESOLVED_LICENSES,"unresolved license")
+        need((license_value=="synthetic-original") == (request["cohort"]=="synthetic"),"synthetic license and cohort mismatch")
     need(request["editorial"] is None or isinstance(request["editorial"],dict),"invalid editorial input")
 
 def bridge(record, text_bytes, request):
     validate_record(record)
     validate_request(record,request)
     result={"schema_version":"0.1.0","cohort":request["cohort"],"task_id":request["task_id"],
-            "source":{"id":record["source_id"],"adapter":record["adapter"],"status":record["status"],
+            "source":{"id":record["source_id"],"source_type":record["source_type"],"adapter":record["adapter"],"status":record["status"],
                       "coverage":record["coverage"],"record_sha256":request["record_sha256"],
-                      "response_sha256_reported":record["source_sha256"],"text_sha256":record["text_sha256"],
+                      "response_sha256_reported":record["source_sha256"] if record["source_type"]=="url" else None,
+                      "supplied_payload_sha256":record["source_sha256"] if record["source_type"]=="provided-text" else None,"text_sha256":record["text_sha256"],
                       "original_response_reverified":False},
             "integrity":"record-reference-matched","status":"blocked","plan":None,"knowledge_draft":None,
             "feedback":{"status":"pending","actual_monetization_verified":False},
@@ -130,7 +141,7 @@ def bridge(record, text_bytes, request):
     # Never derive permission from capture. Operator declarations are unverified, explicitly scoped,
     # only eligible for a private draft, not authorization for publication, registration or use.
     plan=preview.make_plan(app=request["app"],allow_draft=True,intent=request["intent"],
-        task_id=request["task_id"],source_status="partial",category="knowledge",read_scope="confirmed",
+        task_id=request["task_id"],source_status="provided" if record["source_type"]=="provided-text" else "partial",category="knowledge",read_scope="confirmed",
         derive_scope="confirmed" if request["derive_authorized"] else "unknown",
         value=request["value"],comparison=request["comparison"])
     result.update(status=plan["status"],plan=plan,reason=plan["reason"])
@@ -154,6 +165,18 @@ def bridge(record, text_bytes, request):
         knowledge_draft=asset, source_identity_reported=identity)
     return result
 
+def provided_record(source_id, data):
+    """Record exact supplied UTF-8 bytes; no assertion about original document or network."""
+    need(isinstance(source_id,str) and intake.SOURCE_ID.fullmatch(source_id),"invalid source ID")
+    need(isinstance(data,bytes) and len(data)<=intake.MAX_BYTES and bool(data.decode("utf-8").strip()),"bounded UTF-8 text required")
+    h=intake.sha(data)
+    return {"schema_version":"0.1.1","source_id":source_id,"source_type":"provided-text",
+       "adapter":"provided-text","locator":"provided:"+source_id,"observed_at":datetime.now(timezone.utc).isoformat(),
+       "status":"partial","coverage":"user-supplied UTF-8 text only; original medium not independently inspected",
+       "source_sha256":h,"text_sha256":h,"license":"unknown","author":None,"title":None,
+       "read_scope":"provided-candidate","derive_authorized":False,"publication_draft_authorized":False,
+       "commercial_draft_authorized":False,"reason":None}
+
 def read_local(root,name,limit):
     need(root.is_dir() and not root.is_symlink(),"approved local directory required")
     f=root/name
@@ -172,6 +195,7 @@ def main():
     parser.add_argument("--out",type=Path,required=True)
     args=parser.parse_args()
     try:
+        pipeline.check_output(args.out)
         need(args.confirm_local_read,"explicit local read confirmation required")
         request=json_load(read_local(args.request.parent,args.request.name,pipeline.MAX_BYTES))
         record=json_load(read_local(args.capture,"source-record.json",MAX_RECORD))

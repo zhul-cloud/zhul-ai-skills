@@ -13,6 +13,8 @@ from xml.etree import ElementTree as ET
 MAX_BYTES = 2_000_000
 MAX_XML = 8_000_000
 SUPPORTED = {"txt", "md", "html", "srt", "vtt", "docx", "pptx", "xlsx"}
+KNOWLEDGE_CATEGORIES = {"knowledge", "philosophy", "methodology", "framework", "playbook", "case"}
+UNRESOLVED_LICENSES = {"unknown", "restricted", "unverified", "未核实", "未知", "待核"}
 SIDECAR = {"url", "pdf", "image", "audio", "video"}
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
 
@@ -87,8 +89,9 @@ def office(data, fmt):
         parts = []
         for name in chosen:
             raw = z.read(name)
-            need(b"<!DOCTYPE" not in raw.upper() and b"<!ENTITY" not in raw.upper(), "unsafe XML")
-            node = ET.fromstring(raw)
+            xml = raw.decode("utf-8-sig")
+            need("<!DOCTYPE" not in xml.upper() and "<!ENTITY" not in xml.upper() and "\x00" not in xml, "unsafe XML")
+            node = ET.fromstring(xml)
             # Spreadsheet text only: no formula results, numbers, embedded images or cell mapping.
             parts.extend(t.text for t in node.iter() if t.tag.split("}")[-1] == "t" and t.text)
         return "\n".join(parts)
@@ -110,8 +113,8 @@ def intake(root, source):
     sid = identifier(source.get("id"), "source id")
     record = {"id": sid, "format": source.get("format"), "status": "blocked"}
     # Explicit deny-by-default scope. Exclusions happen before opening source bytes.
-    if source.get("category") in {"product", "customer", "supplier", "transaction", "credential"}:
-        return {**record, "status": "excluded", "reason": "ERP or sensitive business facts"}, None
+    if source.get("category") not in KNOWLEDGE_CATEGORIES:
+        return {**record, "status": "excluded", "reason": "non-knowledge or unknown classification"}, None
     if source.get("sensitivity") != "non-sensitive" or source.get("read_authorized") is not True:
         return {**record, "reason": "read scope or sensitivity not cleared"}, None
     try:
@@ -121,7 +124,7 @@ def intake(root, source):
         string(source.get("author"), "source author")
         string(source.get("origin_ref"), "source origin reference")
         string(source.get("version"), "source version")
-        string(source.get("license"), "source license")
+        need(string(source.get("license"), "source license").lower() not in UNRESOLVED_LICENSES, "unresolved license")
         string(source.get("observed_date"), "source observed date")
         if fmt in SIDECAR:
             need(source.get("sidecar_authorized") is True, "authorized extracted text required")
@@ -192,7 +195,7 @@ def decimal(value, name):
     try:
         need(not isinstance(value, bool), "invalid metric")
         d = Decimal(str(value))
-        need(d.is_finite() and d >= 0, "invalid metric " + name)
+        need(d.is_finite() and 0 <= d <= Decimal("1000000000000") and d.as_tuple().exponent >= -6, "invalid or out-of-range metric " + name)
         return d
     except (InvalidOperation, ValueError):
         raise GateError("invalid metric " + name) from None
@@ -222,8 +225,7 @@ def run(manifest, root):
     need(isinstance(src,list) and bool(src), "sources required")
     ids = [identifier(s.get("id"), "source id") for s in src]
     need(len(ids) == len(set(ids)), "duplicate source ID")
-    if mode == "synthetic":
-        need(all(s.get("synthetic") is True for s in src), "mixed source cohort")
+    need(all(s.get("synthetic") is (mode == "synthetic") for s in src), "mixed or undeclared source cohort")
     records, texts = [], {}
     for s in src:
         record, text = intake(root,s)
@@ -244,12 +246,19 @@ def run(manifest, root):
             "published":False,"external_actions":False,"release_authorized":False,"independent_review":"not-run",
             "real_source_acceptance":"not-run","commercial_validation":"not-run"}
 
+def check_output(out):
+    repo = Path(__file__).resolve().parents[2]
+    need(not out.resolve().is_relative_to(repo), "output must be outside engineering repository")
+    need(not out.exists() and not out.is_symlink(), "output already exists")
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest",type=Path)
     parser.add_argument("--out",type=Path,required=True)
     args=parser.parse_args()
     try:
+        check_output(args.out)
         path=args.manifest.resolve()
         need(path.stat().st_size <= MAX_BYTES,"manifest too large")
         manifest=json.loads(path.read_text(encoding="utf-8"))
@@ -261,7 +270,7 @@ def main():
             (args.out/(name+".md")).write_text(body+"\n",encoding="utf-8")
         print("Offline draft pipeline completed; no actual monetization or release verified.")
     except (GateError,KeyError,TypeError,ValueError,OSError) as e:
-        print("Blocked: "+str(e),file=sys.stderr)
+        print("Blocked: "+type(e).__name__,file=sys.stderr)
         return 2
     return 0
 
