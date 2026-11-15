@@ -1,10 +1,10 @@
 # Procurement & Supply Chain Knowledge
 
-状态：Draft · Phase 4-K01 建域 · 未验证、未自动加载
+状态：planned（仅入口，无领域知识正文）· 未评审、未验证、未自动加载
 
 ## Overview
 
-维护采购寻源、供应商评价、价格谈判、质量、交付和异常处置的方法与证据索引。
+拟维护采购寻源、供应商评价、价格谈判、质量、交付和异常处置的方法与证据索引。
 
 ## Initial scope
 
@@ -23,6 +23,6 @@
 
 ## References
 
-- [Domain Map](../domain-map.md)
+- [Knowledge Catalog](../catalog.md)
 - [Source Registry](../source-registry.md)
 - [Knowledge Asset Standard](../../docs/knowledge-standard.md)
