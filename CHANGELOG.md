@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Documentation: add bilingual vector diagrams for Knowledge Collaboration and Knowledge Value Chain, embed in the root README and corresponding architecture documents, preserve Mermaid source. No runtime or architecture decision change.
 - Architecture proposal: multi-format knowledge intake and optional original content / knowledge products lane (ADR-0015); K04–K06 proposed; source provenance, permission and publishing gates, ERP product master excluded. No actual ingestion, posting, new runtime or skill changes.
 - Architecture: owner-endorsed Knowledge Collaboration Architecture and ADR-0014; source-to-knowledge-to-Skill curation loop, ERP product master boundary, K03 local discovery plan. No local audit, automatic ingestion, external connection or runtime change.
 - Knowledge: owner confirmed detailed Fouwell v1.0 Excel workbooks are the sole authoritative sales SOP source; simplified diagram is presentation-only. Internal workbook discrepancies stay open; six fingerprints and 35 stage names rechecked.
