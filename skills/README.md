@@ -3,6 +3,7 @@
 当前 38 个 Draft：Core 12、Domain 17、Meta 9；Enterprise 尚无注册技能。
 ## 总体架构
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  E["Enterprise 企业专属：政策、SOP、配置"] --> D["Domain 业务：销售、知识工程、采购、营销、管理"]
  D --> C["Core 思维：认识、分析、战略、实践"]
