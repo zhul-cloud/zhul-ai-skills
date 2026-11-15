@@ -48,3 +48,5 @@ flowchart TD
 
 ## 对客表达质量（后续候选）
 [Human Communication Standard v1.0](../../docs/human-communication-standard.md) 为新增/修订对客能力共同规范；[HCQC-001](../../evals/human-communication-001/README.md) 先对照冻结 MVP 与追加规范的候选，不改冻结执行指令，不声称已集成或生效。
+
+[销售知识库](../../knowledge/sales/README.md) v0.1.0 — 人类培训与未来候选参考，不属于冻结MVP执行资产，尚未集成。
