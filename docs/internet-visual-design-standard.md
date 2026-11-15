@@ -48,3 +48,6 @@
 
 ## 4. 知识产品
 后续内部知识海报、PDF、工具模板采用本品牌方向；不同载体按任务选择版式，保留内容证据、权利、版本、实际用户体验、独立评审及正式发布边界。旧暖白铜金作为历史视觉版本保留，不默默改旧产品文件；本次不重生产品、不提交真实来源或衍生原型。无需新运行服务/渲染器。
+
+## 5. Visual acceptance inventory
+PR #26 first style migration head bb0447f8 CI #1486 success. Added [read-only tracked visual audit](../scripts/audit_visual_assets.py) to existing Validate CI. It enumerates Git-tracked README.md, common Markdown/HTML image references, inline Mermaid indicators and architecture SVG XML/ID references; reports remaining legacy/other assets and incomplete reference forms. It is a static check, not a full Markdown parser, renderer or independent reviewer. The latest CI log is the inventory evidence; no claim of full coverage until read. Actual rendering and contrast checks remain separate.
