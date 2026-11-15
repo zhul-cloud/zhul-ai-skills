@@ -20,3 +20,5 @@
 | [0013 销售助手有界能力编排](0013-sales-assistant-orchestration.md) | Proposed（待评审与验证） |
 
 | [0014 知识协作架构与权威源边界](0014-knowledge-collaboration.md) | 负责人认可，待 PR 评审 |
+
+| [0015 多格式知识采集与价值链](0015-knowledge-value-chain.md) | Proposed（详细方案待评审） |
