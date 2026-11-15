@@ -73,3 +73,6 @@ Discovery（盘点与缺口） → Selection（价值、可信度、复用性和
 
 ## 6. 知识价值链扩展（Proposed）
 [Knowledge Value Chain](knowledge-value-chain.md) 将多格式知识输入与可选原创内容创作、知识产品及分享/变现方向纳入目标蓝图，保留个人、企业内部与获准公开的独立权限边界。沿用现有知识工程、Skill Factory 与输入输出契约；不新增已实现运行层。商品档案仍归 ERP。K03 初步本地审计已提交，整体验收未通过，K04–K06 为候选，详见 [ADR-0015](adr/0015-knowledge-value-chain.md)。
+
+## 在线来源扩展
+[Online Knowledge Engineering](online-knowledge-engineering.md) · Skill 按能力、Adapter 按来源、Application 按业务目标编排。先用受控 URL 契约与通用网页读取候选验证，其他格式与平台能力按证据扩展，不自动同步个人 Wiki 或接通 ERP。
