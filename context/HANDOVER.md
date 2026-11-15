@@ -1,0 +1,92 @@
+# ZHUL 研发上下文交接 | 2026-11-15
+
+状态：部分历史上下文恢复；本文件为迁移快照，不替代正式规范或 ADR。完整原始长会话尚不可检索，未恢复的历史决策为未知。
+
+## 权威入口
+- [协作规则](../AGENTS.md)
+- [愿景与边界](../docs/project-vision.md)
+- [架构](../docs/architecture.md)
+- [工程原则](../docs/engineering-principles.md)
+- [研发路线及待办](../docs/roadmap.md)
+- [ADR](../docs/adr/README.md)
+- [技能注册表](../registry/skills.json)
+
+## 当前断点
+Phase 2 — Business Validation，迁移时读取分支 `feat/business-validation-v0.2`。依据路线图，11 项销售 Domain 原子技能草稿齐备；销售教练 v0.1.0 Draft，SCO-001 18 案待独立验收。销售助手手工 MVP 冻结，不默认全量加载或改变基线。HCQC、Worldview、销售知识库为现有资产；遵守版本化引用，未经验证不自动绑定运行时。
+
+历史会话检索恢复的探索性训练：虚构客户询价五台工控产品，已报价、未授权降价；客户表示价格过高，业务员询问目标价并表示在不亏损前提下争取；模拟客户称对方报价低约10%、全新原装，询问能否匹配。继续扮演客户，直至操作者要求复盘。该探索不计为独立 SCO-001 通过证据。
+
+## 下一研发任务（依据已有 roadmap）
+1. 盘点冻结与候选资产，执行静态检查。
+2. 预登记应用级路由与对照验收，保持冻结 MVP。
+3. 根据独立行为证据决定最小集成；不新增非必要基础设施。
+4. BB-001、BP-001 仍待真实独立测试；客户背调评分政策未批准。正式发布需独立授权。
+
+## 新会话接管
+先读本文件及权威入口，再核对当前分支、PR、Commit、CI 和实际验收记录；若发生冲突以可验证的最新工程资产及明确负责人决策为准。继续最近未完成任务，区分设计、开发、静态验证、真实宿主行为和发布。每次交接更新本文件或引用新的正式记录，不复制真实客户资料，不覆盖冻结版本，不把未知写成既定决策。
+
+## 本次迁移限制
+原始会话全文未恢复；PR 当前状态、全部历史决定及本地安装状态未完整核实。此次仅文档同步，不执行代码、CI、独立行为测试或发布。此交接目录为迁移所选最小实现，不是历史架构决策。
+
+## 2026-11-15 Phase 3 接管更新
+负责人启动 Sales Assistant Integration。以 [集成与验证计划](../applications/sales-assistant/integration-plan.md) 为最新任务入口；P3-01 六项冻结 blob 一致、11项 Draft 已核对；P3-02 路由设计初稿；P3-03 对照矩阵待冻结及实测。此前 RP-001 已沉淀在销售知识库，不需重复。下一步 P3-01 本地静态验收及 P3-03 预登记。冻结资产不变，未发布。
+
+## P3-01 更新
+[销售能力审计](../applications/sales-assistant/capability-audit.md) 已提交；远程审查完成，完整静态门禁仍开放。下一步 P3-02 定义轻量 Sales Context 及冲突路由矩阵，随后 P3-03 冻结评测。冻结资产未改。
+
+## P3-02 更新
+[编排规范](../applications/sales-assistant/orchestration-spec.md)、[路由冲突矩阵](../applications/sales-assistant/routing-cases.md)、[ADR 0013](../docs/adr/0013-sales-assistant-orchestration.md) 已提交设计稿，22 个候选冲突场景未实测。下一步 P3-03 固定实验矩阵、案例与判据及版本引用；本地静态检查仍待执行。保持原冻结 MVP、Skill 及注册表不变。
+
+## P3-03 更新
+[SAI-001 评估工程](../evals/sales-integration-001/README.md) 已预登记，53 案例、134 组合、402 正式会话；尚无行为结果。下一步运行 P3-01 完整静态检查及 SAI-001 探索/独立基线试验，记录宿主/模型/设置与盲评证据；未获证据不得推进 P3-04 正式集成。冻结 MVP 不变。
+
+## P3-03-T1 更新
+离线 SAI-001 runner 和 fixture tests 已提交；使用 [执行指南](../evals/sales-integration-001/README.md)。下一步可信 checkout 运行静态检查、单元测试、verify 和探索任务包；未执行实际宿主会话，P3-04 继续阻断。冻结基线不变。
+
+## P3-03-T2 更新
+Draft PR #3 已建立；CI #982 / #986 均通过，最新受测代码 f0b57dd4 的 177 项单元测试及静态校验通过；修复报告关键项/无增益门禁。详见 [工程验证记录](../evals/sales-integration-001/engineering-validation.md)。探索 0/134，正式 0/402；下一步确定真实宿主和设置并生成操作者任务包，独立会话、双人盲评。不得把 CI 通过当作行为验收；P3-04 仍阻断，PR 未合并。
+
+## P3-03-T3 更新
+按冻结矩阵及 Python 随机种子42生成首批三项探索任务（SA01/B/1、SA06/B/1、SA08/A/1；第三项双轮），三份 B 指令 Git Blob 一致。首批任务包在 Git 外，仅为操作者交接，后续按 case/arm/trial 映射到完整 runner 任务包。建议 ChatGPT 临时聊天，项目外，固定可见模型/档位、关闭自定义指令、不使用工具；实际配置待操作者确认。尚无独立会话回答或盲评：探索 0/134、正式 0/402，P3-04 仍阻断。下一步收集首批原始回答与配置证据。
+
+## P3-03-T3 暂停与 Codex 接管（2026-11-15）
+负责人决定真实模型验证延后至 Codex 自动化执行，不再要求逐条手工测试。Task-01（SA01/B/1）已在研发会话收到一条用户提交回答，但模型设置、会话独立性及加载记录未确认，未导入 runner、未盲评；仅为未核实探索材料，不计正式成绩。已确认合规探索 0/134、正式 0/402。Codex 接管时先检查最新分支/CI、runner 与冻结资源，再区分 Codex 编排执行和被测模型宿主；自动独立模型调用须确认可用执行方式、模型配置、权限及计费，若改用 API 等不同宿主则独立登记 cohort，不混合 Native 结果。不得模拟回答、降低门禁或默认付费调用；独立盲评保留。P3-04 正式集成及发布仍阻断；冻结 MVP 不变。
+
+## PX-01 产品与体验设计
+负责人同意继续并行产品设计，已提交 [Sales Assistant v0.2.0 体验设计](../applications/sales-assistant/experience-design.md)。四类产品价值、对话入口、三档呈现深度、个性化来源、七个合成走查示例和十项 UX 验收候选。下一步 PX-02 场景旅程与交互案例，后续逻辑配置需求；不修改冻结资产或新增运行基础设施。真实模型验证仍延后 Codex，P3-04 正式集成与发布仍阻断。
+
+## PX-02 用户旅程设计
+[用户旅程 v0.1.0](../applications/sales-assistant/user-journey.md) 已提交，九类业务入口及独立陪练轨道、四组连续合成走查（询盘到成交、售后到复购、开发及停止边界、陪练）。仅设计，不新增 CRM 阶段、运行时或 Skill；待独立体验验收。下一步 PX-03 企业政策、业务员偏好、客户/商机上下文配置需求。真实模型评估仍延后 Codex，P3-04 正式集成与发布门禁保持。
+
+## PX-02 负责人实践反馈
+已蒸馏 [主动询盘成交旅程](../knowledge/sales/methodology/proactive-inquiry-journey.md)，记录 Fouwell 现行接待、采购等待期主动聊天、报价及四轮价值跟进；区分实践描述与条件化设计，具体间隔和降价权限仍待确认。知识地图及用户旅程已更新。无需新增 Skill；冻结资产与 Codex 行为评估门禁不变。PX-03 后续可将企业可批准节奏与商务权限作为配置需求。
+
+## PX-03 个性化配置设计
+[Personalization Specification v0.1.0](../applications/sales-assistant/personalization-spec.md) 已提交：三层逻辑输入、权限/事实/偏好冲突规则、Fouwell 四轮价值跟进与未批准节奏提案区分、十项 UX 验收候选。没有实际生产规则批准、加载器、持久化或注册变更。下一步 PX-04 输出与交互交付规范，然后汇总 Codex 接管包；冻结 MVP、SAI-001 及 P3-04 门禁保持。
+
+## PX-04 响应与交互交付设计
+[Response & Interaction Standard v0.1.0](../applications/sales-assistant/response-interaction-standard.md) 已提交。按意图/呈现深度选择最小交付；五维输出、主动话题、采购等待与四类价值跟进、HCQC 保真、十二组合成示例。仅设计，无正式 schema、运行时、注册或行为测试。PX-01–04 下一步整合 Codex 接管包；实际模型实验仍延后，P3-04/05 与发布门禁保持。
+
+## PX-05 Codex 工程接管（最新研发入口）
+[Codex Engineering Handover](../applications/sales-assistant/codex-handover.md) 已提交：PX-01–04 完整设计链、负责人主动询盘实践、11 项 Draft 能力、现有评估执行器和 C01–C08 门禁。设计快照 237d1352 的 CI #1034 成功，18 个唯一冻结路径 blob 核对一致。Codex 下一步 C01 工程接管与 C02 真实独立会话执行可行性、配置、权限和计费方案；未授权付费调用，不混合宿主，不能使用模拟回答作为真实证据。原始 Task-01 未核实，合规探索 0/134、正式 0/402；P3-04 仍阻断。产品设计阶段 PX-01–05 草稿交接完成，不继续扩展基础设施。未合并或发布。
+
+## ChatGPT Native Skills Distribution draft
+负责人要求全局技能体验。官方 2026-11-15 指南核对后，新增 hosts/chatgpt/native_sales.py 及三项离线测试，最小单入口 ZIP 使用 v0.1 冻结三份执行指令，核对六项 MVP pin；不改变原 exporter 或注册表。不包装未验证 v0.2 全量能力。ChatGPT Skills 官方支持符合条件的 Business/Enterprise/Healthcare/Edu，Plus 未列，实际账户和导入待查。无 MCP、安装、发布或模型调用。见 hosts/chatgpt/README.md；后续 CI、真实上传及独立行为仍分开记录。P3-04 门禁不变。
+
+## Native Skills 安装包构建
+CI #1050（受测 head a08edb7f）180/180 单元测试，新增打包测试3/3通过；六项 MVP pin 远程一致。已在会话交付真实 zhul-sales-assistant-v0.1.0-draft.zip（7980 bytes；SHA256 014f21a0fca5312f73d73f2a8151f9eb6e5a870363c09a5c77fc4b980cbaea28），本地依据 wrapper 和取回的三份冻结指令组包，三份指令 blob 与冻结一致，四项回读/CRC通过；未在本地完整checkout运行原打包器。安装包未入 Git，详见 hosts/chatgpt/README.md。下一步实际账户确认 Skills 入口并上传，记录安全扫描/安装/发现及合成行为；目前未安装、未实测，v0.2 及正式集成门禁不变。
+
+## README 首页重构（负责人授权）
+根 README 已按定位、快速开始、总体架构、能力地图、平台分发、研发验证、目录和进度重构，四张 Mermaid 图分别描述逻辑架构、能力依赖、分发、进化，保持现有规范/注册表和冻结资产。参考调研见 [README redesign](../research/analyses/readme-redesign-001.md)；无上游代码或素材引入。实际宿主 NS-001 由负责人稍后验证，仍 0/8，Codex 真实行为评估门禁不变。仅文档修改，未发布；CI 与实际 Mermaid 渲染分别确认。
+
+## README 架构图视觉升级
+按负责人反馈，根 README 四张图改为 GitHub 相对路径嵌入的独立双语 SVG 卡片式视觉视图，Mermaid 源图保留在折叠区。资产位于 docs/assets/architecture/（system、capability、distribution、evolution）；同步维护视觉图和逻辑图，未改变架构、运行或发布门禁。继续使用 feat/business-validation-v0.2 / PR #3；实际 GitHub SVG 显示和最新 CI 需核对。
+
+## README 总体架构补全研发基础设施
+按负责人指出的遗漏，将原有横向 Evolution/Meta 与评估工程明确纳入首页双体系总图：Intelligence Runtime（业务运行）与 Skill Engineering（研发进化），共享知识、配置、契约、注册、宿主分发和工程治理。SVG、README Mermaid 和 docs/architecture.md 展示口径同步；不改变原有架构、依赖、冻结资产、发布与验证门禁。实际 GitHub 渲染和本轮 CI 待确认。
+
+## 目标架构与分期蓝图（负责人要求纳入未来规划）
+[Target Architecture](../docs/target-architecture.md) 及首页目标 SVG 已提交，Phase 4 企业知识、Phase 5 独立系统集成（zhul-erp 优先候选、只读优先）、Phase 6 企业智能应用为规划；保留当前架构图、原 Phase 2/3 验证与冻结门禁。仅核对 zhul-cloud/zhul-erp main README，接口/部署/数据模型未知，无跨仓库写入、真实数据或新基础设施。具体技术及实施待另行评审批准。实际渲染和最新 CI 待核对。
+
+## Codex 本地研发接管与归档（最新入口）
+负责人授权归档、合并开发里程碑至 main 并清理已合并分支。[研发决策归档](ARCHIVE-2026-11-15.md) 为可恢复历史的项目级重建摘要，非完整原文。合并成功后从 main checkout；先执行 Codex handover C01/C02，保留评估、冻结、发布门禁。NS-001 仍待负责人确认，Phase 4–6 仅规划；不得默认执行付费模型调用、外部操作或发布。此前开发分支引用均为历史记录。合并与清理实际结果须以 GitHub PR、compare 和分支状态为准。

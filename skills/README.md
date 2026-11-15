@@ -1,6 +1,6 @@
 # ZHUL Skills 能力全景
 面向人的导航；执行规则以 SKILL.md 为准，版本和状态以注册表为准。
-当前 23 个 Draft：Core 12、Domain 2、Meta 9；Enterprise 尚无注册技能。
+当前 32 个 Draft：Core 12、Domain 11、Meta 9；Enterprise 尚无注册技能。
 ## 总体架构
 ```mermaid
 flowchart TD
@@ -22,3 +22,13 @@ flowchart TD
 ## 使用原则
 简单任务直接完成，一个技能足够则不组合；组合最多三步，明确上下文、授权和停止条件。当前 Runtime 仅编译 Core 计划，不执行模型或自动安装。Draft 仅供显式试验。
 [架构](../docs/architecture.md) · [运行协议](../docs/skill-runtime-protocol.md) · [组合协议](../docs/skill-composition-protocol.md) · [技能注册表](../registry/skills.json) · [组合注册表](../registry/compositions.json)
+
+[烛龙销售跟进](domain/sales-follow-up/README.md) — 时机、价值、节奏、反馈；Draft。
+
+[烛龙异议处理](domain/objection-handling/README.md) — 明确顾虑、证据与授权解决路径，Draft。
+
+[烛龙成交推进](domain/deal-closing/README.md) — 成交信号、就绪门槛、承诺和交接，Draft。
+
+[烛龙客户开发](domain/customer-development/README.md) — 客户画像、价值匹配、开发与增长，Draft。
+
+[烛龙销售教练](domain/sales-coaching/README.md) — 行为复盘、陪练与复训，Draft。

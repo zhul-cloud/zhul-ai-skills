@@ -1,6 +1,29 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Documentation: target architecture blueprint with enterprise knowledge gaps, optional ZHUL ERP integration and evidence-gated Phase 4–6; current architecture and validation scope unchanged. No connector, production data access, new skill or release.
+- Documentation: restore research, Meta skill factory, evaluation and release/evolution infrastructure to the system architecture; dual runtime/engineering views share existing infrastructure. No new component, dependency or runtime change.
+- Documentation: four bilingual, self-contained SVG architecture views on the root README, retaining Mermaid source in expandable sections; no architecture or runtime change.
+- Documentation: rebuild root README as project homepage, verified registry counts, quickstart, logical architecture/dependency/distribution/evolution diagrams and current evidence-gated roadmap; reference review recorded in research/analyses/readme-redesign-001.md. No architecture or runtime change.
+- Sales Assistant Phase 3: bounded orchestration proposal, SAI-001 preregistration (53 cases, 134 cells), offline multi-arm manual evaluation adapter and fixture tests. Static/behavior execution pending; frozen MVP unchanged.
+- Knowledge: RP-001 exploratory interactive roleplay, customer interest alignment and long-term value negotiation v1.0, sales philosophy v1.1; explicitly separate simulated feedback, approval gaps and actual business evidence. No skill or frozen runtime changes.
+- Domain: sales-coaching v0.1.0 Draft, pinned upstream research, evidence-based behavior review and roleplay, HCQC, 18 planned cases; methodology, six-dimensional model, playbook and five teaching cases. All eleven planned sales domain drafts registered; no employment assessment, automated operations or frozen asset changes.
+- Domain: customer-development v0.1.0 Draft, pinned upstream study, new/dormant/existing account development and four-dimensional value match, HCQC, 18 planned cases; methodology, model, playbook and five teaching cases. No automated outreach or frozen asset change.
+- Domain: deal-closing v0.1.0 Draft, pinned upstream study, evidence-based commitment and readiness gates, HCQC, 18 planned cases; closing methodology, model, playbook and five teaching cases. No automated transaction or frozen asset change.
+- Knowledge: shared Worldview v1.0.0, six modules, user concept mapping, decision principles, versioned reference protocol, ADR 0012 and 12 planned WV-001 cases; no new skill, runtime binding or frozen asset change.
+- Knowledge: document-only sales knowledge base v0.1.0, philosophy, methodology, framework and playbook index, five synthetic teaching cases, ADR 0011 and lifecycle knowledge gate. No runtime or frozen asset changes; behavior not verified.
+- Domain: objection-handling v0.1.0 Draft, pinned upstream study, evidence-based objection resolution, HCQC and 16 planned cases; no automated concession, credit approval or integration.
+- Domain: sales-follow-up v0.1.0 Draft, pinned upstream research, feedback-dependent cadence, relationship maintenance, HCQC and 14 planned SF-001 cases; Fouwell cadence proposal inactive; frozen MVP unchanged.
+- Quality governance: Human Communication Standard v1.0, HCQC-001 16 synthetic cases and independent comparison plan; applies to new/revised customer-facing candidates, frozen runtime assets unchanged.
+- Domain: sales-discovery v0.1.0 Draft candidate, evidence-based need discovery and minimal validation, 10 planned cases; no integration or model run.
+- Domain: sales-conversation v0.2.0 Draft extends relationship value, five themes/seven purposes, opt-in public topic discovery and natural transitions; 12 new SC-002 cases; no auto-contact or live tests.
+- Domain: sales-conversation v0.1.0 Draft candidate, targeted upstream research, four conversation themes, one-goal and hold/stop gates, ten SC-001 planned cases. Frozen MVP unchanged; no behavior claim.
+- Sales Assistant D2: pinned selected materials and MIT licenses from three upstream projects, independent manual-host orchestration instructions, Claude Code pilot guide and frozen assets. No new atomic skill, automated registration, paid API or observed behavior.
+- Sales Assistant: approved product initiative, design-only architecture and workflow, Sales Conversation Loop and four conversation themes; SA-001 14 synthetic cases and controlled business-value pilot plan. No registry/runtime/host changes or observed results.
+- Domain: independently distilled customer-message-analysis and business-english-reply v0.1.0 Draft; 16 synthetic planned behavior cases, pinned legacy research and naming; optional manual handoff, no new application registration or host validation.
+- Phase 2 policy design: proposed Fouwell customer scoring v0.2 evidence anchors, approval/risk/route gates, calibration and 13 synthetic acceptance scenarios; no active profile, validator, skill or host package changes. Baseline sessions deferred to local Claude Code.
+- BB-001 baseline: exact manual task packet and session/criterion recording template; independent execution remains not-run.
+- Phase 2: BB-001 ten synthetic business cases, common and scenario-specific quality criteria, frozen baseline and defect observations; independent business evaluation not-run. No real customer data or skill changes.
 - Fix GitHub homepage README precedence by moving CI governance to .github/ENGINEERING.md; update navigation and add regression guard.
 - Strategy: enterprise intelligence operating system vision, mission, project scope and roadmap; separate ERP/CRM data ownership; ADR-0010 and updated global architecture. No runtime/skill changes or release.
 - BP-001: frozen four-host draft baseline, eight synthetic cases, independent grading and manual session record; host execution not-run.

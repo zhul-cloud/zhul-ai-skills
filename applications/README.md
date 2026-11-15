@@ -13,15 +13,16 @@ flowchart TD
  subgraph AP["Business Applications · 业务应用"]
  direction LR
  A1["烛龙客户背调<br/>Draft · 已注册"]:::skill
- A2["烛龙客户解读<br/>Planned"]:::planned
+ A2["烛龙销售助手<br/>Manual pilot · not registered"]:::planned
  A3["烛龙客户开发<br/>Planned"]:::planned
- A4["烛龙英文回复<br/>Planned"]:::planned
+ A4["沟通模式 · 客户解读 / 英文回复<br/>Draft skills, not apps"]:::planned
  A5["烛龙销售成交<br/>Planned"]:::planned
  A6["烛龙智能询价<br/>Planned"]:::planned
  A7["烛龙经营复盘<br/>Planned"]:::planned
  end
  R --> A1
- R -.-> A2 & A3 & A4 & A5 & A6 & A7
+ R -.-> A2 & A3 & A5 & A6 & A7
+ A2 -.-> A4
  W["Workflow Engine<br/>人工交接 MVP"]:::workflow
  P["Invocation Plan<br/>版本/摘要与人工确认"]:::gate
  A1 --> P --> W
@@ -40,13 +41,12 @@ flowchart TD
 | 规划名称 | 工程 ID | 状态 |
 |---|---|---|
 | 烛龙客户背调 | customer-due-diligence | draft |
-| 烛龙客户解读 | customer-interpreter | planned |
+| [烛龙销售助手](sales-assistant/README.md) | sales-assistant | manual-pilot Draft（未注册） |
 | 烛龙客户开发 | customer-development | planned |
-| 烛龙英文回复 | english-reply | planned |
 | 烛龙销售成交 | deal-closer | planned |
 | 烛龙智能询价 | procurement-inquiry | planned |
 | 烛龙经营复盘 | business-review | planned |
-只有首个应用已注册，规划名称不产生可调用入口。
+只有首个应用已注册，规划名称不产生可调用入口。客户解读与英文回复作为销售助手的两个模式及独立 Domain Skills，不再预设为两个单独应用。
 
 ## 应用调用协议
 [Application Invocation Protocol](../docs/application-invocation-protocol.md) · [调用程序](invoke.py)。支持精确名称、调用/使用前缀，命令与业务资料独立。默认发现仅展示 verified/released；Draft 试验显式 opt-in。计划与实际 dispatch 分离；调用成功仅表示本地工作流启动。

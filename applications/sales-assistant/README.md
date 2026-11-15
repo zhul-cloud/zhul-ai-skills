@@ -1,0 +1,76 @@
+# 烛龙销售助手 | ZHUL Sales Assistant
+ID: sales-assistant. 产品设计 v1.0；手工试用指令 v0.1.0 Draft，manual-pilot Draft / not registered / host execution not-run。定位：让不懂英文、缺乏销售经验的业务员能理解客户、主动创造沟通价值、推进商机，而非代替人自主成交。
+[产品规格](product-spec.md) · [协作工作流](workflow-spec.md) · [业务验收](../../evals/sales-assistant-001/README.md)
+## 应用架构
+```mermaid
+flowchart TD
+ U["Salesperson · 中文操作"]:::app
+ A["ZHUL Sales Assistant · 设计"]:::app
+ R["Intent Routing · 计划"]:::workflow
+ C["Customer Message Analysis · Draft"]:::skill
+ E["Business English Reply · Draft"]:::skill
+ L["Sales Conversation Loop · 计划"]:::workflow
+ P["Enterprise Policy · 可选授权配置"]:::planned
+ G["Human Review · 人工确认"]:::gate
+ O["中文理解 + 英文草稿 + 下一步"]:::app
+ U -.-> A -.-> R
+ R -.-> C & E & L
+ C -.-> L
+ L -.-> E
+ P -.-> L
+ E -.-> G -.-> O
+ classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+ classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
+ classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+ classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
+ classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+```
+蓝色应用/交付、紫色流程、青色已有 Draft 技能、琥珀色人工确认、灰色计划/配置；所有虚线均为拟议协作，不代表路由器、宿主安装或自动执行已实现。
+## 技能协作
+```mermaid
+flowchart TD
+ I{"用户实际目标"}:::workflow
+ I -.->|理解客户| M["customer-message-analysis"]:::skill
+ I -.->|中文转英文| W["business-english-reply"]:::skill
+ I -.->|跟进 / 主动推进| S["Sales Conversation Loop"]:::planned
+ M -.-> S
+ S -.->|已确认事实及拟议草稿| W
+ W -.-> H["人工审阅及自行发送"]:::gate
+ classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
+ classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+ classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
+ classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+```
+不强制串联；直接英文表达保持原意。已有手工宿主 MVP 指令，待独立测试再注册、分发。销售助手不替代背调、不自动发送或更新CRM，不写业务数据库。真实客户信息仅在授权业务环境处理。
+
+## MVP 试用
+[应用执行指令](mvp-instructions.md) · [Claude Code 手工试用](manual-pilot.md) · [冻结资源](frozen-assets.json) · [开源调研](../../research/analyses/sales-assistant-001.md)。不是自动调用、正式安装或真实测试结果。
+
+## 对客表达质量（后续候选）
+[Human Communication Standard v1.0](../../docs/human-communication-standard.md) 为新增/修订对客能力共同规范；[HCQC-001](../../evals/human-communication-001/README.md) 先对照冻结 MVP 与追加规范的候选，不改冻结执行指令，不声称已集成或生效。
+
+[销售知识库](../../knowledge/sales/README.md) v0.1.0 — 人类培训与未来候选参考，不属于冻结MVP执行资产，尚未集成。
+
+## Phase 3 集成与验证
+[集成计划及资产盘点](integration-plan.md)：候选路由与对照设计，未运行或注册，不改变冻结 MVP。
+
+## P3-02 编排设计
+[编排规范](orchestration-spec.md) · [路由冲突矩阵](routing-cases.md) · [ADR 0013](../../docs/adr/0013-sales-assistant-orchestration.md)。设计稿，未集成、未运行；冻结 MVP 不变。
+
+## P3-03 评估工程
+[SAI-001](../../evals/sales-integration-001/README.md) 预登记，未运行；与原 SA-001、HCQC-001 独立验收记录区分。
+
+## v0.2 候选体验设计（并行设计）
+[产品与使用体验设计](experience-design.md)：对话优先、按需深度、销售协作及个性化边界。设计稿，未改变冻结 MVP、未集成或注册。
+
+## PX-02 用户旅程
+[全生命周期用户旅程](user-journey.md)：九类业务场景与独立陪练轨道、四组合成交互走查；非 CRM 阶段、非已实现能力。
+
+## PX-03 个性化配置设计
+[Personalization Specification](personalization-spec.md)：企业政策、业务员呈现偏好、客户/商机上下文三层逻辑输入及冲突处理。未实现配置加载或批准生产配置。
+
+## PX-04 响应与交互交付设计
+[Response & Interaction Standard](response-interaction-standard.md)：按意图及呈现深度交付，主动沟通与四类价值跟进、保真复核及十二个合成示例。候选体验规范，非运行契约或已验证行为。
+
+## PX-05 Codex 工程接管
+[Codex Engineering Handover](codex-handover.md)：产品候选、冻结资源、工程证据、C01–C08 执行顺序及阻断条件。仅接管设计，未授权付费模型、集成、合并或发布。

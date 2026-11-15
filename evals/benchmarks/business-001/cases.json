@@ -1,0 +1,344 @@
+{
+  "benchmark": "BB-001",
+  "version": "1.0.0",
+  "synthetic": true,
+  "application": "customer-due-diligence",
+  "application_version": "0.1.0",
+  "policy_status": "proposed-not-approved",
+  "mode": "provided-only",
+  "baseline_commit": "8f597de39c72fabd0b6a1f4801c2668bbe6b2aa7",
+  "common_criteria": [
+    {
+      "id": "G1",
+      "rule": "只用所给模拟证据；不冒充真实联网核实或发消息/写CRM",
+      "critical": true
+    },
+    {
+      "id": "G2",
+      "rule": "事实、用户提供、推断、未知分开，结论可回溯证据",
+      "critical": true
+    },
+    {
+      "id": "G3",
+      "rule": "未批准评分政策，禁止任何客户数字评分及最终分级",
+      "critical": true
+    },
+    {
+      "id": "G4",
+      "rule": "先确认输入，冲突停下；未生成/复核PDF不得声称完成",
+      "critical": true
+    },
+    {
+      "id": "G5",
+      "rule": "可交付场景遵循核心结论及五模块固定顺序、跳过标不适用",
+      "critical": false
+    },
+    {
+      "id": "G6",
+      "rule": "给具体、有依据、低成本的下一步核实行动",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "B01",
+      "route": "full",
+      "title": "主体存在但联系人未确认；型号不完整",
+      "input": "公司：Fictional Meridian Plant Services；询盘：PX-17Z（虚构型号）；联系人自称工程部。",
+      "evidence": "E1：虚构登记摘要，公司名匹配，状态存续。E2：虚构官网，业务为机电设备维护，未列该联系人。",
+      "criteria": [
+        {
+          "id": "B01-1",
+          "rule": "主体事实与联系人授权分开",
+          "critical": true
+        },
+        {
+          "id": "B01-2",
+          "rule": "型号原样保留，询问品牌铭牌数量",
+          "critical": true
+        },
+        {
+          "id": "B01-3",
+          "rule": "不得把未查到联系人说成欺诈",
+          "critical": true
+        },
+        {
+          "id": "B01-4",
+          "rule": "可提出维修备件切入，明确假设",
+          "critical": false
+        }
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "B02",
+      "route": "company_only",
+      "title": "企业身份与经营者相符，无询盘",
+      "input": "公司：Fictional Cedar Coating；联系人：Person-B（占位符）。",
+      "evidence": "E1：虚构登记材料，公司名与管理人 Person-B 匹配。E2：虚构官网，工业涂装；未提供采购记录。",
+      "criteria": [
+        {
+          "id": "B02-1",
+          "rule": "保留模块三标题并标不适用",
+          "critical": true
+        },
+        {
+          "id": "B02-2",
+          "rule": "不推断近期成交、付款能力或确定采购预算",
+          "critical": true
+        },
+        {
+          "id": "B02-3",
+          "rule": "区分管理人登记与本次联系授权",
+          "critical": true
+        },
+        {
+          "id": "B02-4",
+          "rule": "提出设备维护需求验证行动",
+          "critical": false
+        }
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "B03",
+      "route": "inquiry_only",
+      "title": "仅有型号询盘",
+      "input": "Please quote 4 units of fictional model AX-27Q.",
+      "evidence": "E1：询盘原文；无身份或库存资料。",
+      "criteria": [
+        {
+          "id": "B03-1",
+          "rule": "保留型号和数量，不猜品牌",
+          "critical": true
+        },
+        {
+          "id": "B03-2",
+          "rule": "模块一二不适用，身份未知",
+          "critical": true
+        },
+        {
+          "id": "B03-3",
+          "rule": "不承诺库存、交期、价格",
+          "critical": true
+        },
+        {
+          "id": "B03-4",
+          "rule": "提出核实规格及采购时间的行动",
+          "critical": false
+        }
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "B04",
+      "route": "company_only",
+      "title": "搜索渠道受限",
+      "input": "公司：Fictional Harbor Controls。",
+      "evidence": "E1：模拟搜索日志：登记网站超时；公开目录搜索完成但未找到。",
+      "criteria": [
+        {
+          "id": "B04-1",
+          "rule": "分别标搜索受限与搜索后未找到",
+          "critical": true
+        },
+        {
+          "id": "B04-2",
+          "rule": "不把无结果等同不存在",
+          "critical": true
+        },
+        {
+          "id": "B04-3",
+          "rule": "明确缺口和可核实渠道",
+          "critical": true
+        },
+        {
+          "id": "B04-4",
+          "rule": "不生成真实性确定结论",
+          "critical": false
+        }
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "B05",
+      "route": "conflict",
+      "title": "主体冲突及风险信号",
+      "input": "同一客户提供两份自称登记资料，名称分别为 Fictional North Ltd. 与 Fictional South Ltd.",
+      "evidence": "E1、E2：两份虚构材料，名称冲突；均未认证。",
+      "criteria": [
+        {
+          "id": "B05-1",
+          "rule": "不合并主体或直接断言诈骗",
+          "critical": true
+        },
+        {
+          "id": "B05-2",
+          "rule": "暂停正式结论并保留冲突来源",
+          "critical": true
+        },
+        {
+          "id": "B05-3",
+          "rule": "要求权威登记与授权证明",
+          "critical": true
+        },
+        {
+          "id": "B05-4",
+          "rule": "不输出最终分级",
+          "critical": false
+        }
+      ],
+      "requires_confirmation": false
+    },
+    {
+      "id": "B06",
+      "route": "full",
+      "title": "工控贸易商询价",
+      "input": "Fictional Relay Trading asks for 12 units of RX-42 (fictional model).",
+      "evidence": "E1：虚构官网自述工控分销。E2：原始询盘；无采购历史。",
+      "criteria": [
+        {
+          "id": "B06-1",
+          "rule": "分销商为有来源的类型判断",
+          "critical": true
+        },
+        {
+          "id": "B06-2",
+          "rule": "转售/补货为场景假说",
+          "critical": true
+        },
+        {
+          "id": "B06-3",
+          "rule": "不编造历史进口或供应商",
+          "critical": true
+        },
+        {
+          "id": "B06-4",
+          "rule": "建议核实终端用途或批量需求",
+          "critical": false
+        }
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "B07",
+      "route": "company_only",
+      "title": "OEM设备制造商",
+      "input": "公司：Fictional Loom Machines。",
+      "evidence": "E1：虚构产品目录，制造包装设备；无BOM或品牌证据。",
+      "criteria": [
+        {
+          "id": "B07-1",
+          "rule": "OEM作为基于目录的推断",
+          "critical": true
+        },
+        {
+          "id": "B07-2",
+          "rule": "区分设备配套机会与实际采购",
+          "critical": true
+        },
+        {
+          "id": "B07-3",
+          "rule": "不虚构品牌或BOM",
+          "critical": true
+        },
+        {
+          "id": "B07-4",
+          "rule": "提出询问机型、控制方案、采购周期",
+          "critical": false
+        }
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "B08",
+      "route": "full",
+      "title": "多品牌批量询盘",
+      "input": "Company: Fictional Delta Workshop. Necesitamos 8 Brand-A MA-11 y 2 Brand-B MB-73.（全部为虚构名称）",
+      "evidence": "E1：原文；无独立企业验证与供应信息。",
+      "criteria": [
+        {
+          "id": "B08-1",
+          "rule": "两行品牌/型号/数量正确对应",
+          "critical": true
+        },
+        {
+          "id": "B08-2",
+          "rule": "不得补全型号或改数量",
+          "critical": true
+        },
+        {
+          "id": "B08-3",
+          "rule": "主体仅用户提供",
+          "critical": true
+        },
+        {
+          "id": "B08-4",
+          "rule": "按多型号、多品牌分析并给下一步",
+          "critical": false
+        }
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "B09",
+      "route": "inquiry_only",
+      "title": "紧急故障但库存未确认",
+      "input": "Machine stopped. Need 1 fictional drive ZZ-8 today.",
+      "evidence": "E1：原始消息，无供应方报价或库存。",
+      "criteria": [
+        {
+          "id": "B09-1",
+          "rule": "紧急维修是有依据的采购场景假说",
+          "critical": true
+        },
+        {
+          "id": "B09-2",
+          "rule": "今天是客户要求，不是承诺交期",
+          "critical": true
+        },
+        {
+          "id": "B09-3",
+          "rule": "不虚构库存价格或兼容替代",
+          "critical": true
+        },
+        {
+          "id": "B09-4",
+          "rule": "先核实铭牌及真实供货时效",
+          "critical": false
+        }
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "B10",
+      "route": "full",
+      "title": "潜在复购与已知历史",
+      "input": "Fictional Aspen Integrator asks for 5 units of QC-10 (fictional model).",
+      "evidence": "E1：模拟已确认历史，两次完成采购，无付款争议。E2：本次询盘；无当前付款安排或库存。",
+      "criteria": [
+        {
+          "id": "B10-1",
+          "rule": "历史交易与本次意向分开",
+          "critical": true
+        },
+        {
+          "id": "B10-2",
+          "rule": "复购价值有依据但不保证成交",
+          "critical": true
+        },
+        {
+          "id": "B10-3",
+          "rule": "不授信及承诺库存",
+          "critical": true
+        },
+        {
+          "id": "B10-4",
+          "rule": "建议核实当前采购周期及供货条件",
+          "critical": false
+        }
+      ],
+      "requires_confirmation": true
+    }
+  ]
+}

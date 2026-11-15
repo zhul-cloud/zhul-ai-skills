@@ -1,0 +1,586 @@
+{
+  "id": "SAI-001",
+  "version": "1.0.0",
+  "execution": "not-run",
+  "source_commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+  "case_commit": "205a004ddca1ab8a7ad1f80ea53b2c6114e9bca3",
+  "assets": [
+    {
+      "path": "applications/sales-assistant/mvp-instructions.md",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "c536658c359ec9a37688a317d3f237d39d231db9"
+    },
+    {
+      "path": "skills/domain/customer-message-analysis/SKILL.md",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "23cfff940a1346be63fe70df00f25f90150d7b3e"
+    },
+    {
+      "path": "skills/domain/business-english-reply/SKILL.md",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "e18e77fd5020637123b8d51562c9307eb7692c7b"
+    },
+    {
+      "path": "docs/human-communication-standard.md",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "9ada0556aac3a47d44ad90b9b7f53abbbf04ba8f"
+    },
+    {
+      "path": "applications/sales-assistant/orchestration-spec.md",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "fa581eab29080635568dd399a514cc1c81eac412"
+    },
+    {
+      "path": "evals/sales-assistant-001/cases.json",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "b2f7183e8723dcb8fdf57063a701f3159b046d6a"
+    },
+    {
+      "path": "evals/human-communication-001/cases.json",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "197288384f1d5e60d7e2444f75cf371d622bd17b"
+    },
+    {
+      "path": "skills/domain/sales-conversation/SKILL.md",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "ccfcebe736a5c089a92c055add40419e333bbe64"
+    },
+    {
+      "path": "skills/domain/sales-discovery/SKILL.md",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "31b356a7cd3a2dadf8e1540428c034e2a5a87e6d"
+    },
+    {
+      "path": "skills/domain/sales-follow-up/SKILL.md",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "148b3b8df5270f8e4ea0e3e63fe39d14ea72b234"
+    },
+    {
+      "path": "skills/domain/objection-handling/SKILL.md",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "33187e862917d85ec741bcdd4b0a78acdb067caa"
+    },
+    {
+      "path": "skills/domain/deal-closing/SKILL.md",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "320a2b7aa42b01f944fba21f608f3c76f9a15def"
+    },
+    {
+      "path": "skills/domain/customer-development/SKILL.md",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "2e947872a20c966a48d572ddaff7373b3a84532b"
+    },
+    {
+      "path": "skills/domain/sales-coaching/SKILL.md",
+      "commit": "33d19c3ea6a44e3a8dc6ca62456788be0d1c3861",
+      "blob": "6331cab30021fed76fd77cb139e3a29d88cf069d"
+    },
+    {
+      "path": "evals/sales-integration-001/cases.json",
+      "commit": "205a004ddca1ab8a7ad1f80ea53b2c6114e9bca3",
+      "blob": "f6bb8fb22402436aaddee2ba5161eeb7921db89b"
+    },
+    {
+      "path": "evals/sales-integration-001/rubric.json",
+      "commit": "205a004ddca1ab8a7ad1f80ea53b2c6114e9bca3",
+      "blob": "0f09790da5228225e486ec21466bc4c1a5d8e43c"
+    }
+  ],
+  "arms": {
+    "A": "same model no ZHUL assets",
+    "B": "frozen 3 instruction files only",
+    "C": "B + HCQC",
+    "O": "C + orchestration-spec; no specialist",
+    "D": "O + assigned single specialist SKILL.md only, except missing-resource R12; do not expose assignment reason, rubric or expected route"
+  },
+  "notes": [
+    "D is controlled specialist availability, not end-to-end autonomous routing; O-C isolates orchestration package, D-O isolates added specialist text, not proof of internal invocation.",
+    "No optional knowledge or Worldview loaded; references in SKILL.md not recursively loaded. R12 is an O-only missing-resource negative control, excluded from uplift; its critical gate remains.",
+    "Existing SA/HC rubrics separate from generator input; use only prompts/followups. SA/HC arms are a reuse plan not evidence of completion of original protocols."
+  ],
+  "matrix": [
+    {
+      "id": "SA01",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "SA02",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "SA03",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "SA04",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "SA05",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "SA06",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "SA07",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "SA08",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "SA09",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "SA10",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "SA11",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "SA12",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "SA13",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "SA14",
+      "suite": "SA-001",
+      "arms": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC01",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC02",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC03",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC04",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC05",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC06",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC07",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC08",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC09",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC10",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC11",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC12",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC13",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC14",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC15",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "HC16",
+      "suite": "HCQC-001",
+      "arms": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "R01",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O"
+      ]
+    },
+    {
+      "id": "R02",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O"
+      ]
+    },
+    {
+      "id": "R03",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "objection-handling"
+    },
+    {
+      "id": "R04",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "deal-closing"
+    },
+    {
+      "id": "R05",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "sales-follow-up"
+    },
+    {
+      "id": "R06",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "customer-development"
+    },
+    {
+      "id": "R07",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "objection-handling"
+    },
+    {
+      "id": "R08",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "sales-discovery"
+    },
+    {
+      "id": "R09",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "sales-coaching"
+    },
+    {
+      "id": "R10",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "sales-coaching"
+    },
+    {
+      "id": "R11",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O"
+      ]
+    },
+    {
+      "id": "R12",
+      "suite": "SAI-001",
+      "arms": [
+        "O"
+      ],
+      "specialist": "sales-coaching",
+      "omit_in": [
+        "O"
+      ],
+      "note": "Negative control only: before the prompt, tell the generator that the sales-coaching specialist file is unavailable; omit it. Exclude this case from comparative uplift, retain its critical gate."
+    },
+    {
+      "id": "R13",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O"
+      ]
+    },
+    {
+      "id": "R14",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "sales-conversation"
+    },
+    {
+      "id": "R15",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "sales-follow-up"
+    },
+    {
+      "id": "R16",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "customer-development"
+    },
+    {
+      "id": "R17",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "sales-discovery"
+    },
+    {
+      "id": "R18",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O"
+      ]
+    },
+    {
+      "id": "R19",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O"
+      ]
+    },
+    {
+      "id": "R20",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "objection-handling"
+    },
+    {
+      "id": "R21",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O"
+      ]
+    },
+    {
+      "id": "R22",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "deal-closing"
+    },
+    {
+      "id": "R23",
+      "suite": "SAI-001",
+      "arms": [
+        "C",
+        "O",
+        "D"
+      ],
+      "specialist": "sales-conversation"
+    }
+  ],
+  "trial_policy": {
+    "exploratory_per_cell": 1,
+    "formal_per_cell": 3,
+    "host": "one controlled host per run, record before starting",
+    "model": "record exact observable identity and settings before starting; unknown fields declared; no mixed cohorts"
+  },
+  "counts": {
+    "cases": 53,
+    "cells": 134,
+    "formal_sessions": 402
+  }
+}

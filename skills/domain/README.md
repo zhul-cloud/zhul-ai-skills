@@ -1,5 +1,5 @@
 # Domain Skills | 通用业务能力
-仅销售方向两项已注册 Draft，其余为规划。
+销售方向十一项已注册 Draft，其余为规划。
 ```mermaid
 flowchart TD
  D["Domain Skills"] --> S["销售：初版"]
@@ -8,7 +8,16 @@ flowchart TD
  D --> O["经营管理：规划"]
  S --> R["客户背调"]
  S --> Q["客户价值判断"]
- S -.-> N["沟通 / 谈判 / 跟进 / 复盘：候选"]
+ S --> A["客户解读"]
+ S --> E["英文回复"]
+ S --> T["主动销售沟通"]
+ S --> X["需求挖掘"]
+ S --> F["销售跟进"]
+ S --> B["异议处理"]
+ S --> J["成交推进"]
+ S --> V["客户开发"]
+ S --> L["销售教练"]
+ S -.-> N["其他销售专项：候选"]
 ```
 ## 客户背调协作
 ```mermaid
@@ -26,8 +35,36 @@ flowchart TD
 |---|---|
 | [customer-research](customer-research/README.md) | 主体、行业、贸易记录、证据 |
 | [customer-qualification](customer-qualification/README.md) | 采购背景、支付证据、意向、供应、跟进决策 |
+| [customer-message-analysis](customer-message-analysis/README.md) | 来信翻译、证据化意图解读、回复策略、中文草稿 |
+| [business-english-reply](business-english-reply/README.md) | 已确认意图的商务英文表达 |
 Core 方法参考：调查研究采集事实、批判性思维核验、苏格拉底式提问识别缺口、矛盾分析识别卡点、第一性原理分析需求、科学决策选择行动。非自动调用或程序依赖。
 [迁移记录](../../research/analyses/customer-research-001.md) · [工作流](../../docs/customer-research-workflow.md) · [拟议企业配置](../../profiles/enterprise/fouwell/customer-research-v0.1.json)。手工交接，PDF 尚未适配，无自动 CRM 写入及真实客户验证。
 
 ## 标准输出
 [客户背调报告契约](../../outputs/customer-due-diligence/README.md) 定义完整字段、模板与校验；有参考 Markdown/PDF 渲染器，尚未接入自动技能执行或完成实际报告验收。
+
+## 沟通能力协作（概念、手工交接）
+```mermaid
+flowchart TD
+ U{用户目标} -->|理解客户| A[客户解读]
+ U -->|已有回复意图| E[英文回复]
+ A -.->|可选：确认草稿与交易条件| E
+ A --> C[中文草稿与策略]
+ E --> R[可复制英文草稿]
+```
+两项独立 Domain Skill，无程序依赖；虚线为可选人工交接，不表示自动调用。品牌显示名仅文档使用。无实际外发或应用注册。[迁移记录](../../research/analyses/customer-communication-001.md)
+
+## 主动销售沟通（候选）
+[sales-conversation](sales-conversation/README.md) — 五维话题、七类目的、关系建设、机会发现及下一行动；不承担翻译或多日跟进节奏。可选手工交接客户解读与英文回复，尚未接入销售助手冻结 MVP。
+
+[Sales Discovery](sales-discovery/README.md) — 明确需求、关键缺口及关联机会验证；与销售沟通互补，独立 Draft，未接入冻结 MVP。
+
+[Sales Follow-up](sales-follow-up/README.md) — 跨轮次时机、价值、节奏、暂停与激活，HCQC；未集成冻结 MVP。
+
+[Objection Handling](objection-handling/README.md) — 明确异议的核实、解决路径和HCQC；未集成冻结 MVP。
+
+[Deal Closing](deal-closing/README.md) — 真实成交信号、四维就绪、授权交接及HCQC；未集成冻结 MVP。
+
+[Customer Development](customer-development/README.md) — 新客开发、沉睡激活、老客增长与四维价值匹配；未集成冻结 MVP。
+
+[Sales Coaching](sales-coaching/README.md) — 学习型复盘、合成陪练、复训与行为证据；未集成冻结 MVP。

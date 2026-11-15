@@ -202,6 +202,78 @@
       "path": "skills/domain/customer-qualification/SKILL.md",
       "status": "draft",
       "dependencies": []
+    },
+    {
+      "name": "customer-message-analysis",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/customer-message-analysis/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "business-english-reply",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/business-english-reply/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "sales-conversation",
+      "version": "0.2.0",
+      "layer": "domain",
+      "path": "skills/domain/sales-conversation/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "sales-discovery",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/sales-discovery/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "sales-follow-up",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/sales-follow-up/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "objection-handling",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/objection-handling/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "deal-closing",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/deal-closing/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "customer-development",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/customer-development/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "sales-coaching",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/sales-coaching/SKILL.md",
+      "status": "draft",
+      "dependencies": []
     }
   ]
 }

@@ -28,3 +28,5 @@ python3 distribution/manager.py update --bundle /tmp/zhul-codex-new --project /p
 python3 distribution/manager.py rollback --host codex --project /path/to/project --bundle-id OLD_BUNDLE_ID --confirm --allow-draft
 ```
 Claude Code 使用 claude-code 目标包和 host；ChatGPT 仍走手工 Project 部署；[WorkBuddy](../hosts/workbuddy/README.md) 走 ZIP 上传，manager 不负责其客户端安装或更新。已安装文件校验不等于宿主发现、模型执行成功。未签名、没有正式发布/自动更新/并发控制。禁止覆盖用户自建技能；未知或被修改的目录停止。异常中断时检查备份，不盲目重试。
+
+ChatGPT native instruction-only pilot: [native sales packer](../hosts/chatgpt/README.md) is a separate manual upload route for eligible accounts, not manager installation or plugin release. Existing project export remains unchanged.

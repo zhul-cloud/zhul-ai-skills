@@ -31,3 +31,13 @@
 [跨平台评估协议](cross-platform-evaluation.md)
 
 [Distribution Protocol](distribution-protocol.md)
+
+[烛龙销售助手产品与能力架构（设计）](../applications/sales-assistant/product-spec.md) · [工作流设计](../applications/sales-assistant/workflow-spec.md)
+
+[Human Communication Standard · 真人化沟通质量](human-communication-standard.md) · [HCQC-001 专项验收](../evals/human-communication-001/README.md)
+
+[知识资产规范](knowledge-standard.md) · [知识中心](../knowledge/README.md)
+
+[共享认知底座](../knowledge/worldview/README.md) · [版本化引用标准](worldview-reference-standard.md) · [WV-001](../evals/worldview-001/README.md)
+
+[长期目标架构与分期交付蓝图](target-architecture.md) — Proposed；企业知识、ZHUL ERP 可选集成和智能应用扩展。
