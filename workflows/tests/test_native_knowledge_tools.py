@@ -23,7 +23,7 @@ class NativeToolTests(unittest.TestCase):
         self.out = Path(self.tmp.name)/"capture"
         self.args = dict(url=URL, source_id="TEST-01", out=self.out, host="codex-local",
                          allow_draft=True, authorize_network=True, confirm_public_scope=True,
-                         confirm_egress_review=True, confirm_knowledge_non_sensitive=True)
+                         confirm_egress_review=True, confirm_knowledge_non_sensitive=True, confirm_native_capabilities=True)
 
     def run_fake(self, mode="partial"):
         def fake(argv, **kwargs):
@@ -55,6 +55,14 @@ class NativeToolTests(unittest.TestCase):
         self.assertFalse(r["published"])
         self.assertNotIn("Example",json.dumps(r))
 
+    def test_other_script_hosts(self):
+        for host in ('claude-code-local','workbuddy-local','chatgpt-work'):
+            with self.subTest(host=host):
+                self.args['host']=host
+                self.out = Path(self.tmp.name)/host
+                self.args['out']=self.out
+                self.assertEqual(self.run_fake()['status'],'partial')
+
     def test_blocked_capture(self):
         r=self.run_fake("blocked")
         self.assertEqual(r["status"],"blocked")
@@ -73,7 +81,7 @@ class NativeToolTests(unittest.TestCase):
 
     def test_no_process_without_scope_or_host(self):
         for change in ({"host":"chatgpt"},{"allow_draft":False},{"authorize_network":False},
-                       {"confirm_public_scope":False},{"confirm_egress_review":False},{"confirm_knowledge_non_sensitive":False},
+                       {"confirm_public_scope":False},{"confirm_egress_review":False},{"confirm_knowledge_non_sensitive":False},{"confirm_native_capabilities":False},
                        {"url":"https://example.com/s/a"},{"url":URL+"?x=1"},
                        {"out":native.ROOT/"no-native-output"}):
             with self.subTest(change=change):
