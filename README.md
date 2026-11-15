@@ -432,3 +432,6 @@ ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力�
 [分阶段运行指南](workflows/knowledge_value_chain/content-products-feedback.md) · [CF/KP 评估](evals/content-products-001/README.md)。可编辑清单、试验假设/阈值、待验证反馈与净收益计算；合成不代表真实变现。
 
 [Phase 4 集成验收](docs/phase4-integration-acceptance.md) · [真实知识试验操作手册](workflows/knowledge_value_chain/real-knowledge-pilot.md) · [ADR-0017](docs/adr/0017-phase4-integration.md)。本地自有笔记/摘录可用专门入口进入同一桥接；不代表在线来源试验或正式发布已验收。
+
+### Native Knowledge Tool Integration · 原生知识工具集成（Draft）
+[集成架构图与运行契约](docs/native-tool-integration.md) · [Codex 试验指引](applications/knowledge-assistant/native-pilot-instructions.md)。仅知识采集 WeChat 候选，复用 AI 宿主原生执行；不建设 MCP Server，尚未通过真实宿主与网络验收。
