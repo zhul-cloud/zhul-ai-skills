@@ -9,3 +9,11 @@
 
 ## 销售业务 SOP 权威源（负责人确认）
 [五套 Fouwell SOP v1.0 权威记录](sales-sop-authority.md)：负责人明确以五份详细 Excel 为唯一销售 SOP 权威源，简图仅供展示，历史版本不再并列使用。采用详细阶段编号；Excel 内部编号与 Gate 差异仍待澄清；不等同于批准其他商务政策、自动执行或模型验收。原始文件保留授权环境，Git 仅记录指纹、非敏感索引与冲突。
+
+## 企业 Profile 候选（A1）
+
+[Company Profile Candidate v0.1.0](company-profile-candidate.md)：负责人授权复核 A1 资料后的非敏感 Draft；未批准、未自动加载。具体产品主数据仍归 ERP。
+
+## 营销策略候选（V2 主版本）
+
+[Marketing Strategy Candidate v2.0.0](marketing-strategy-candidate.md)：以 Fouwell 营销解决方案 V2 为主来源，供企业 Profile 和 K04 内容工厂研究；未验证、未自动执行、未发布。

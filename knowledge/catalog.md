@@ -33,3 +33,7 @@
 
 ## Fouwell 权威源（负责人确认）
 K-ENTERPRISE-002 · [Fouwell 销售 SOP 权威记录 v1.0](../profiles/enterprise/fouwell/sales-sop-authority.md)：五份详细 Excel 为唯一销售 SOP 权威源，简图仅供展示，非敏感阶段索引 available-draft，内容差异待核实，独立效果 not-run。此源确认不批准其他企业政策或实际加载；原件保留授权环境。
+
+## K03 话术候选
+
+K-SALES-PHRASE-001 · [销售沟通合成示例 001](sales/playbooks/phrase-examples-001.md) · v0.1.0 · available-draft / unreviewed / not-run；开发者 HCQC 自查已记录。五类原创合成示例来自场景级研究，不复制课程原文、不修改冻结资产。
