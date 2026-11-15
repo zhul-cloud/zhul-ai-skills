@@ -70,3 +70,6 @@ Draft PR #3 created; CI #982 passed 176 tests; gate fix and regression CI #986 p
 
 ## 并行设计 PX-03
 [个性化配置需求](personalization-spec.md) 已编写，企业/业务员/客户商机三层边界、权限与适用性冲突、Fouwell 实践映射及十项体验验收候选。未批准生产政策、未实现加载或持久化；真实行为及 P3-04 门禁不变。下一候选设计 PX-04 输出与交互交付规范。
+
+## 并行设计 PX-04
+[响应与交互交付规范](response-interaction-standard.md) 已编写，五类可选交付维度、最小输出选择、主动询盘及四类跟进、十二项合成交互示例。PX-01–04 设计工作已形成草稿链；下一步汇总 Codex 接管清单与证据门禁，不继续扩展未经验证的能力。冻结资产、评估协议及 P3-04 阻断保持。
