@@ -9,3 +9,7 @@ Status: scoped plan, not-run. 2026-11-15. Owner endorsed collaboration model and
 6. Before any migration, have owner approve candidate scope and sensitive-data/license review. Then distill authorized safe increments via small reviewed PRs, versioned references and appropriate independent validation. No release or ERP execution. Real business facts remain outside engineering Git.
 ## Acceptance
 Audit: reconcile counts to eligible files, report unsupported/partial files, separate skip reasons, confirm original folder unchanged as far as verifiable. Candidate map: each item uses actual source evidence and compares existing knowledge; no claims about unread files. Report exclusions and unresolved conflicts. Separate knowledge review, model effect and deployment evidence. No audit results until local execution.
+
+## 接管进度更正
+
+已完成初步统计和候选编辑，未完成全面审计或负责人验收。后续执行以 [剩余任务交接](phase4-k03-handover.md) 为准；不把脚本读取、主题匹配和开发者自查当作独立内容评审。

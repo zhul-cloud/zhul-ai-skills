@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Handover: record K03 remaining audit, provenance, semantic review, governance reconciliation and owner acceptance tasks for ChatGPT web continuation; clarify preliminary evidence and preserve release gates.
 - Knowledge: Phase 4-K03 read-only personal Wiki audit with reconciled aggregate inventory, exclusions, candidate classification, duplicate/conflict findings and owner-review gates; no source migration or sensitive content committed.
 - Knowledge: Fouwell A1 company profile candidate distilled from authorized overview, agency-certificate index and brand-material notes; sensitive identifiers, credentials, raw assets and product master data excluded; draft only.
 - Knowledge: Fouwell marketing strategy candidate v2.0.0 distilled with V2 as primary source and V1/related plans as comparison; channel strategy and content workflow only, no product master, unverified metrics, automatic publishing or K04 implementation.
