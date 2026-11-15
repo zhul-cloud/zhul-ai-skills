@@ -15,11 +15,13 @@
 [交付记录](phase4-k02.md) · [销售全旅程地图](sales/lifecycle-map.md) · [企业知识源盘点](sales/enterprise-source-inventory.md)。Fouwell 五份详细 Excel 已确认为销售 SOP 唯一权威源，其他企业资料与权限仍需核实；不复制原始资料，不激活企业政策。
 
 ## Knowledge Collaboration · 知识协作
-[知识协作架构](../docs/knowledge-collaboration-architecture.md)：个人/企业/外部知识源，经筛选、去重、蒸馏和评审形成版本化知识；Skill 按需引用并独立验证；商品档案及实时业务事实由未来授权 ERP 接口提供。[K03 知识发现计划](phase4-k03-plan.md) 未执行；不进行自动同步或原件入库。
+[知识协作架构](../docs/knowledge-collaboration-architecture.md)：个人/企业/外部知识源，经筛选、去重、蒸馏和评审形成版本化知识；Skill 按需引用并独立验证；商品档案及实时业务事实由未来授权 ERP 接口提供。[K03 知识发现计划](phase4-k03-plan.md) 已有初步审计，尚未整体验收；不进行自动同步或原件入库。
 
 ## Knowledge Value Chain（规划）
 [多格式输入与知识价值链](../docs/knowledge-value-chain.md)：受控采集、知识工程、版本化资产、智能能力及可选原创内容产品；个人/企业/公开范围分离，发布和商业使用须独立授权。当前无自动采集、平台发布或商品档案迁移。
 
-[Phase 4-K03 本地知识库审计](phase4-k03-audit.md)：只读盘点与候选筛选已完成；未迁移原文，待负责人评审。
+[Phase 4-K03 本地知识库审计](phase4-k03-audit.md)：初步脚本统计与候选编辑已交付；覆盖未对账、未迁移原文、待独立评审与负责人验收。
 
 [K03 未执行任务与网页端交接](phase4-k03-handover.md)：K03 尚未整体验收，按此清单继续。
+
+[K03-R01–R08 接管审计](phase4-k03-review.md) · [来源索引](source-registry.md)：统一以 [资产目录](catalog.md)、基础规范和正式模板为权威入口；保留未完成来源核查、独立评审与发布门禁。
