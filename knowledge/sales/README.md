@@ -23,3 +23,5 @@ flowchart TD
  E -.-> M
 ```
 图为知识关系和候选复用路径，不是已实现的自动检索或技能编排。人可按图学习；AI 只有实际加载文件才可声称参考。企业批准政策与业务事实独立，冻结MVP不变。
+
+[共享认知底座](../worldview/README.md) 提供跨领域设计参考；[商业本质](../worldview/business-essence.md) 与 [人性洞察](../worldview/human-nature.md) 可供培训和后续候选显式引用，不改变执行规则。
