@@ -42,3 +42,6 @@ Phase 2 — Business Validation，迁移时读取分支 `feat/business-validatio
 
 ## P3-03-T1 更新
 离线 SAI-001 runner 和 fixture tests 已提交；使用 [执行指南](../evals/sales-integration-001/README.md)。下一步可信 checkout 运行静态检查、单元测试、verify 和探索任务包；未执行实际宿主会话，P3-04 继续阻断。冻结基线不变。
+
+## P3-03-T2 更新
+Draft PR #3 已建立；CI #982 / #986 均通过，最新受测代码 f0b57dd4 的 177 项单元测试及静态校验通过；修复报告关键项/无增益门禁。详见 [工程验证记录](../evals/sales-integration-001/engineering-validation.md)。探索 0/134，正式 0/402；下一步确定真实宿主和设置并生成操作者任务包，独立会话、双人盲评。不得把 CI 通过当作行为验收；P3-04 仍阻断，PR 未合并。
