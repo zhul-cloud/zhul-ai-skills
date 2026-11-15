@@ -12,4 +12,6 @@
 
 [客户开发场景](../../../skills/domain/customer-development/references/development-playbook.md) — 新客、沉睡激活与老客增长。
 
-未来教练指南随候选研究及验收补充；本索引不代表存在自动执行能力。
+[销售教练场景](../../../skills/domain/sales-coaching/references/coaching-playbook.md) — 沟通复盘、陪练与复训。
+
+未来专项指南随候选研究及验收补充；本索引不代表存在自动执行能力。
