@@ -72,3 +72,6 @@ Draft PR #3 已建立；CI #982 / #986 均通过，最新受测代码 f0b57dd4 �
 
 ## ChatGPT Native Skills Distribution draft
 负责人要求全局技能体验。官方 2026-11-15 指南核对后，新增 hosts/chatgpt/native_sales.py 及三项离线测试，最小单入口 ZIP 使用 v0.1 冻结三份执行指令，核对六项 MVP pin；不改变原 exporter 或注册表。不包装未验证 v0.2 全量能力。ChatGPT Skills 官方支持符合条件的 Business/Enterprise/Healthcare/Edu，Plus 未列，实际账户和导入待查。无 MCP、安装、发布或模型调用。见 hosts/chatgpt/README.md；后续 CI、真实上传及独立行为仍分开记录。P3-04 门禁不变。
+
+## Native Skills 安装包构建
+CI #1050（受测 head a08edb7f）180/180 单元测试，新增打包测试3/3通过；六项 MVP pin 远程一致。已在会话交付真实 zhul-sales-assistant-v0.1.0-draft.zip（7980 bytes；SHA256 014f21a0fca5312f73d73f2a8151f9eb6e5a870363c09a5c77fc4b980cbaea28），本地依据 wrapper 和取回的三份冻结指令组包，三份指令 blob 与冻结一致，四项回读/CRC通过；未在本地完整checkout运行原打包器。安装包未入 Git，详见 hosts/chatgpt/README.md。下一步实际账户确认 Skills 入口并上传，记录安全扫描/安装/发现及合成行为；目前未安装、未实测，v0.2 及正式集成门禁不变。
