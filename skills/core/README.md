@@ -2,6 +2,7 @@
 12 个独立技能，全部 Draft。能力地图不是强制执行链。
 ## 1. 核心思维架构
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  Z["ZHUL Thinking Skills"]
  Z --> A["认识与求真"]
@@ -38,6 +39,7 @@ flowchart TD
 | [自我纠偏](self-correction/README.md) | 反馈后修正什么？ | 修正记录 | 预测与结果不符 | correct-judgment |
 ## 3. 思维技能协作关系
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  A["澄清问题 / 调查研究"] --> B["批判性思维：证据检验"]
  B --> C["根因 / 系统 / 矛盾分析"]
@@ -50,6 +52,7 @@ flowchart TD
 这是概念互补图，不是固定依赖或自动调用链。仅选必要技能。
 ## 4. 已注册组合
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  subgraph T["thinking-decision"]
  S["苏格拉底式提问"] --> F["第一性原理"]

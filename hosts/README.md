@@ -1,6 +1,7 @@
 # Hosts | 平台适配中心
 GitHub 为业务资产唯一可信源。[ChatGPT](chatgpt/README.md) · [Claude Code](claude-code/README.md) · [Codex](codex/README.md) · [WorkBuddy](workbuddy/README.md)。统一 [导出入口](universal.py)；均为 Draft 手工部署，未实际安装。
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  C["ChatGPT<br/>Project"]:::app
  L["Claude Code<br/>.claude/skills"]:::app
@@ -18,10 +19,10 @@ flowchart TD
  O["Input / Output Contracts · Profiles"]:::infra
  A -.-> W
  A --> S --> O
- classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
- classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
- classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
- classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
+ classDef app fill:#EAF0FF,stroke:#2455D6,color:#17233E
+ classDef workflow fill:#F1ECFF,stroke:#6941C6,color:#17233E
+ classDef skill fill:#E8F8F5,stroke:#087D79,color:#17233E
+ classDef infra fill:#F0F3FA,stroke:#64748B,color:#17233E
 ```
 实线为导出或逻辑引用，虚线为需匹配 checkout、依赖及授权的本地人工交接，不表示自动执行。
 ## Unified export
@@ -36,3 +37,6 @@ python3 hosts/universal.py verify --bundle /tmp/zhul-codex
 
 ## Managed native deployment
 [Distribution Manager](../distribution/README.md) 支持 Claude Code/Codex 本地显式安装、更新、回滚及文件校验；不是自动更新或宿主验证。ChatGPT 与 WorkBuddy 仍手工部署；WorkBuddy 使用 [ZIP 打包工具](workbuddy/README.md)。
+
+## Native knowledge capability routing (separate Draft)
+[Four-platform host capability adapter](../docs/host-capability-adapter.md) · [cross-host pilot](../applications/knowledge-assistant/host-pilot-instructions.md). Complements existing distribution, not a new exporter or install claim. Actual permission, shell/Python, checkout/network or native browser observations are required. No MCP or automatic fallback after denial.

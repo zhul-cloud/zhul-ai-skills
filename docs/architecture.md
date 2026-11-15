@@ -54,3 +54,6 @@ skills/core、skills/meta、skills/domain、skills/enterprise；docs 存规范�
 
 ## Evolution boundary
 按 [路线图](roadmap.md) 冻结基础设施扩展，优先 BP-001 与 Business Benchmark 001；探索与独立评估分开，发布遵守现有门禁。ERP 项目不在本仓库维护。
+
+## Open capability implementation · 能力定义与实现解耦（研发治理）
+[开放能力复用策略及架构图](open-capability-strategy.md) / [ADR-0019](adr/0019-open-capability-strategy.md)。稳定能力契约与可选实现分离；Adopt/Adapt/Distill/Build 由现有 Registry、模块清单、固定版本和评审显式绑定，不新建通用注册中心、动态执行引擎或 MCP。当前只是逻辑规范与首个实践记录，不代表运行时替换功能已实现。

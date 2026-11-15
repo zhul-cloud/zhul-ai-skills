@@ -41,7 +41,7 @@ flowchart TD
 | Adapter | v0.1 候选实际范围 | 后续门禁 |
 |---|---|---|
 | Public Web | 显式授权、单个允许的 HTTPS 域名、直接文本/HTML 读取；只标 partial；不跟随重定向 | 独立安全评审、用户选定合法 URL 真机试验 |
-| WeChat / Xiaohongshu / Douyin | 路由识别与 blocked 回退，没有平台 API 或内容抓取 | 按平台分别核实合法访问、权限、现行条款和接口；无能力则用户提供文本、截图或字幕 |
+| WeChat / Xiaohongshu / Douyin | WeChat 短文章链接显式启用的文本候选；默认及其他平台仍 blocked，无平台 API | 按平台分别核实合法访问、权限、现行条款和接口；无能力则用户提供文本、截图或字幕 |
 | Document | 复用离线 TXT/MD/HTML/Office 文本节点/字幕能力 | 独立格式验证、PDF 与复杂版式覆盖 |
 | Multimedia | 复用获准文本侧车；无真实图片识别、OCR、转写、视频分析 | 选择已具备能力的宿主或正式获准适配器，验证覆盖 |
 | Local Wiki | 本地只读候选，复用 K03 审计与源登记 | 真实 K03 R01–R08 门禁不变 |
@@ -97,3 +97,9 @@ flowchart TD
 
 ## Integration supplement
 [Owner pilot](../workflows/knowledge_value_chain/real-knowledge-pilot.md) adds explicit supplied UTF-8 record v0.1.1 over the same bridge; URL v0.1.0 unchanged. Not actual platform access or full-medium verification. [Acceptance](phase4-integration-acceptance.md) separates engineering from real source/security/model/business.
+
+## K04.6 平台适配补充（Draft）
+负责人认可公众号优先研发。复用现有 Adapter 层及 URL 记录 v0.1.0；[研究](../research/analyses/platform-source-adapters-001.md)、[显式启用及验收](../workflows/knowledge_value_chain/online-intake.md)。仅 mp.weixin.qq.com 的短文章链接，在可信宿主另行确认实际条款、来源与隔离网络安全后才获准读取；无自动重试、绕过验证、媒体下载或新的依赖。正文容器提取只是 partial，标题/作者仍未知，bridge 允许该受限覆盖；不新增 Skill、不变更逻辑架构或冻结资产。真实样本、独立安全评审以及所有 A-gates 仍待验证。小红书、抖音依次研究，不提前开启。
+
+## K04.6 原生工具调用（独立 Draft）
+[Native Tool Integration](native-tool-integration.md) / [ADR-0018](adr/0018-native-knowledge-tools.md) 复用现有 Adapter 和 bridge 校验，依赖可信宿主 Python/Shell；仅 WeChat 短链接，固定工具清单及 30 秒子进程截止时间。不新增 MCP、独立 Agent Runtime 或 Skill，真实来源及实际宿主验证开放。原手工应用不变。

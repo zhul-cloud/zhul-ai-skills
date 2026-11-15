@@ -87,3 +87,15 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 
 ## Phase 4 Integration & Acceptance — 启动
 [集成验收矩阵](phase4-integration-acceptance.md) / [ADR-0017](adr/0017-phase4-integration.md)：收敛 #8/#10–#15 到单一 main-target 候选；#9 保留历史但不引入重复实现。修复缺失的分类/许可/合成队列/输出边界与有限数值/UTF-8 XML 检查；补真实自有知识的本地提供文本入口及 [试验手册](../workflows/knowledge_value_chain/real-knowledge-pilot.md)。待实际候选/主分支 CI、审批和合并证据。A01–A07 真实来源、网络/安全、KE/KA/CF/KP、登记/发布独立开放，无正式发版或实际业务执行；先验收，不扩张基础设施。
+
+## K04.6–K04.7 — Native tools and host capability pilot (Draft)
+[Native tools](native-tool-integration.md) · [Host capability adapter](host-capability-adapter.md). Owner endorsed four platforms, ChatGPT Chat/Work as separate modes; reuse native scripts or browser without MCP or additional runtime. Candidate offline router, fixed tool invocation, manual browser learning/provenance and 30-session host pilot plan. Actual host and real source gates open; prioritize real trial over further infrastructure.
+
+## Cross-cutting R&D governance · Open Capability Strategy
+负责人认可 [开放复用策略](open-capability-strategy.md)，不作为新增基础设施阶段；全资产适用，先评估成熟开源再选择，实现与能力契约解耦，切换按既有评估/发布门禁。RKP-001 [首个 WeChat 选择记录](../workflows/knowledge_value_chain/wechat-implementation-selection.md) 仍需实际工具级安全/许可/可访问来源验证。维持 Phase 4 真实验收优先级与 Phase 2/3 冻结。
+
+## K06 · One Knowledge, Multiple Products (Draft direction)
+[Multi-format product strategy](knowledge-product-format-strategy.md): owner endorsed PDF, images, templates, audio/video, AI and combinations according to user needs. Pause WeChat live verification; prioritize image-based RKP-002 internal experience. Actual manual prototypes exist outside Git; formal source rights, independent reviews and commercial acceptance remain open. No new infrastructure or frozen changes.
+
+## K06 · Knowledge Product Design Standard v1.0 (Draft)
+Owner approved creation of [design standard](knowledge-product-design-standard.md) and [acceptance template](../templates/knowledge-product-design-template.md). RKP-002/003 manual image/PDF prototype series inform initial visual defaults, content structure and G1–G7 checks; no independent business validation, unverified source/derived content or artifacts in Git. Next prioritize actual internal user feedback and rights/independent review, not new infrastructure. Existing K06 CLI/checklist and Phase 4/frozen gates unchanged.

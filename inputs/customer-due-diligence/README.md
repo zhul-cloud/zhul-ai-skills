@@ -2,6 +2,7 @@
 首个业务输入契约。场景最低条件沿用旧客户背调：仅公司、仅询盘或两者都有。
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  I["结构化候选 JSON"] --> V["清洗 + Schema + 语义校验"]
  V --> G{"输入条件"}

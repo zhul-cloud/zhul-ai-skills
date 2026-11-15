@@ -1,6 +1,7 @@
 # Distribution Manager | 分发管理中心
 v0.1.0 Draft. [协议](../docs/distribution-protocol.md) · [统一打包](../hosts/README.md) · [测试](tests/README.md).
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  R["GitHub · 可信源码"]:::infra --> P["Universal Host Adapter<br/>Package / Verify"]:::app
  P --> G["显式确认 / Draft opt-in"]:::gate
@@ -10,11 +11,11 @@ flowchart TD
  M --> B["Managed Backup<br/>历史包摘要"]:::infra
  P -.-> H["ChatGPT Project<br/>手工部署"]:::infra
  P -.-> T["WorkBuddy<br/>ZIP 手工上传"]:::infra
- classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
- classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
- classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
- classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
- classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
+ classDef app fill:#EAF0FF,stroke:#2455D6,color:#17233E
+ classDef workflow fill:#F1ECFF,stroke:#6941C6,color:#17233E
+ classDef skill fill:#E8F8F5,stroke:#087D79,color:#17233E
+ classDef infra fill:#F0F3FA,stroke:#64748B,color:#17233E
+ classDef gate fill:#FFF3D9,stroke:#975711,color:#17233E
 ```
 仅可信包、本地项目级目录、单操作者；实线为本地文件流程，虚线为手工部署。先确认真实项目路径，关闭宿主会话，勿将备份目录提交 Git。以下以 Codex 为例（/path/to/project 替换为现有目录）：
 ```sh

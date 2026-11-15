@@ -17,3 +17,6 @@
 ## Definition of Done
 变更范围和验收条件明确；实现与适用文档同步；自动检查和必要人工检查完成；外部来源及重大设计决策可追溯；未验证项明确列出。草稿开发完成不等于 verified 或发布。不得以文档或 CI 替代实际模型评估、宿主验证与发布授权。
 参见 [文档规范](documentation-standard.md) 和 [ADR-0001](adr/0001-nine-engineering-principles.md)。
+
+## 开放能力复用策略（九大原则的实施方式）
+负责人认可 Open Source First、Reuse First、Contract First、Replaceable by Design、Evidence-Driven Evolution。先评估 Adopt/Adapt/Distill/Build，不增加或替代九大强制原则；适用于 Skill、Knowledge、Tool、Adapter、Workflow、Application 及其他研发资产。复用现有注册表与契约，固定实现版本、许可、安全、独立验证及回滚，不自动替换冻结资产。权威规则见 [开放能力复用策略](open-capability-strategy.md) 和 [开源治理](open-source-policy.md)。

@@ -1,6 +1,7 @@
 # Enterprise Skills | 企业能力
 暂无注册 Enterprise Skill。Fouwell 是首个实践场景。
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  C["Core 通用思维"] --> D["Domain 通用业务"]
  E["Enterprise 企业政策和配置"] --> R["企业化输出"]

@@ -186,3 +186,88 @@ PR #13 head fb1aabc136cfc37d895bc6a3b6b63e27586dfd7d CI #1305 成功。分支 fe
 
 ## Phase 4 Integration & Acceptance · 最新候选
 负责人启动集成验收。main 55fa3c2d；#8–#15 旧头 CI 均通过；选择 #8/#10–#15 ancestry（d3897a14），不引入 #9 重复代码，保留其历史并采纳边界修复，见 [ADR-0017](../docs/adr/0017-phase4-integration.md)。分支 integration/phase4-acceptance， [验收矩阵](../docs/phase4-integration-acceptance.md)、[真实知识试验手册](../workflows/knowledge_value_chain/real-knowledge-pilot.md)；提供文本 v0.1.1 入口同 bridge，明确不是 HTTP，原 URL v0.1.0 保持。输出必须在仓库外，分类/许可/合成队列与数值和 XML 范围收紧；双入口合成演示及 CLI 测试。当前是集成候选，CI/审批/main 合并以实际记录为准；不能关闭 K03、真实 K04.5、KE 0/216、KA 0/144、CF 0/60、KP not-run、正式发布门禁。真实源和个人材料留本地；不调用付费模型、外部发布或交易。下一步以真实授权自有知识小样试验，独立审查及负责人决定。
+
+## K04.6 · WeChat first (candidate)
+Owner approved staged platform adapter research after RKP-001 ordinary web access failure. [Pinned research](../research/analyses/platform-source-adapters-001.md) and [runbook](../workflows/knowledge_value_chain/online-intake.md). PR #18 branch research/platform-source-adapters, existing main f096943fadcedda5922941b042623f512cfafee5 (PR #16 merged; #17 separate handover draft). Implemented opt-in short WeChat link text parser using existing HTTPS, no retry/bypass or upstream imports; bridge exact partial coverage and digests; synthetic regression added. No actual adapter network execution, full upstream security review or source rights; source link/text not committed. CI/merge status separately verify. Next verify exact candidate CI, independent egress/access terms and single authorized real article in trusted checkout; if blocked, authorized supplied text fallback. No paid model, publication or registration. A01–A07 and frozen assets remain unchanged; Xiaohongshu/Douyin not implemented.
+
+## K04.6 Native Tool Integration (owner-approved direction, Draft)
+Base PR #18 head 00b165015c0fe151ab800db3c5f13c29de76af66 CI #1344 succeeded (87 workflow tests, 6 WeChat). RKP-001 ordinary web inaccessible; actual adapter not-run. Branch feat/native-knowledge-tools stacked on #18; [native contract](../docs/native-tool-integration.md), [ADR-0018](../docs/adr/0018-native-knowledge-tools.md), [Codex pilot](../applications/knowledge-assistant/native-pilot-instructions.md). Fixed manifest + native Python subprocess wrapper, 30-second deadline, explicit declarations, digest validation and learning plan only; no MCP/independent runtime, no Skill or frozen changes. Actual independent security, source permission, upstream execution comparison and live Codex trial remain open. Verify final PR CI and preserve #17/#18 handover changes when reviewing merge. Next use exact trusted checkout and actual approved host/egress, run once with RKP-001 supplied link; record private evidence and stop on access failure. No raw source, paid API, registration, publication or business execution. A01–A07 and Phase 2/3 gates unchanged.
+
+## K04.7 · Host Capability Adapter (owner-endorsed Draft)
+PR #19 head 1413dafd4694fbe34c9f9ac8eb9c0c86796290fd CI #1361 succeeded (status checked; no new log count claim). Branch feat/host-capability-adapter stacked on #19, which depends on #18. [Four-platform contract](../docs/host-capability-adapter.md) and [pilot instructions](../applications/knowledge-assistant/host-pilot-instructions.md) cover ChatGPT Chat/Work, Codex, Claude Code and WorkBuddy. Offline route policy, fixed WeChat script host extension and confirmed native capability gate; browser is manual observation only, no new bridge record. Actual client/host/model/egress/source trial and independent security not-run (pilot 0/30); no upstream tool execution comparison, real link success, MCP, service, Skill, publication or commercial verification. Next verify final CI and SVG rendering, reconcile stacked PRs and #17 handover before review/merge, then run the actual authorized RKP-001 pilot in an eligible host. No raw links/text in Git; existing A01–A07, KA/KE/CF/KP and Phase2/3 freezes unchanged.
+
+## K04.7 RKP-001 Codex 接管预检
+
+基于 PR #20 精确头 `395179cae223ffb41c37257447d959354cceb827`，已实际读取 Collector 并核对六项候选 pin；38 Skill 静态校验、文档检查、100 项 workflows 测试通过。实际 offline planner 在未确认非敏感范围时按门禁停止。来源公开/非敏感与用途确认、独立 egress/security 审查仍缺，未请求微信正文，不把 mocked 测试当真实采集。见 [非敏感预检记录](../applications/knowledge-assistant/native-validation-record.md)。用户选择 Native Draft 并要求 Adapter 实跑；确认条件满足后继续一次脚本尝试，遇限制停止，不以搜索替代。
+
+## RKP-001 实际 Native 单次尝试（2026-11-15）
+
+负责人确认公开非敏感、本地阅读与 Draft 评估/分析/蒸馏/审核范围，并要求不重复确认同类资料。基于 `2015651`（代码仍为 `395179c`）实际运行 Host planner → native wrapper → WeChat Adapter 子进程一次，结果 blocked/not-read；capture_validated=true 仅表示阻断记录结构有效，不代表正文采集。无 source-text，原因只有通用 IntakeError，无法区分网络校验/响应/解析原因；无重试、浏览器替代或限制绕过。仅开发者 egress 检查和宿主执行批准，独立安全审查仍未完成。见 [实际执行记录](../applications/knowledge-assistant/native-validation-record.md)。后续可在新任务中使用获授权正文/HTML，保持提供文本与 HTTP 来源区别；不虚构后续知识工程。
+
+## RKP-001 失败原因排查
+
+旧记录只保存 IntakeError 且无原始响应，不能追溯具体触发检查。本次只做 DNS 诊断，授权执行环境返回公网地址；不证明失败当时的解析或 HTTP 结果。确定发现可观测性缺陷：多类拒绝压成异常类型。已为 existing reason 字符串补固定安全分类码与脱敏回归，101 workflows 测试通过；未更改权限、网络行为、schema 或重试政策。无文章 HTTP 重试，真实来源依然 not-read；后续记录见 Native validation record。
+
+## RKP-001-R2 明确授权重试
+
+负责人重新提供链接并明确授权重试。使用 `49a251b` 实际单次调用 native wrapper，返回 `http-non-200`，确定失败在 HTTP 非200响应检查、尚未进入正文提取；未记录具体状态码，不能断定重定向或封禁。无正文、无进一步请求或浏览器切换，后续知识工程仍未执行。详细非敏感证据见 Native validation record。
+
+## RKP-001-R3 · HTTP 302 已定位
+
+负责人要求“先修复再重试”。新增安全数字 HTTP 状态记录，102 workflows 测试通过；本次单次实跑返回 `http-status-302`，在重定向拒绝处停止，未进入正文解析。未读取 Location/错误正文，不能判断目标为正常跳转或验证页；未跟随、无追加请求。来源仍 not-read，未执行后续知识工程。修复与实跑证据见 Native validation record。
+
+## RKP-001-R4 · 访问检查目标，采集停止
+
+负责人要求继续定位目标；一次有界响应头诊断返回 HTTP302 + redirect-access-check（目标路径匹配访问验证/登录类标记）。仅分类未跟随，不能声称看过验证页具体内容。103项workflow测试通过，保证不保存目标/查询私有值、不读错误正文、不跟随。正文未获取，停止在线采集；后续只能在新的获授权提供文本/HTML任务中按真实来源继续，不绕过访问检查。
+
+## 开源优先纠偏：WeChat 可执行复用比较
+
+负责人要求解决技术问题、避免重复造轮子。新增 [固定版本复用比较](../research/analyses/wechat-adopt-comparison-001.md)：完整审阅 agent-wechat-reader v1.0.1 单文件及 MIT，实际离线 self-test 通过，合成正文/元数据解析通过；未执行上游在线抓取。建议 Adapt 为隔离候选 backend，保留版权、去除验证后切换身份/重试，补输出映射与网络边界。PDF候选只完成局部代码审查，未运行。上游能力宣称不等于本链接已实测，RKP-001 验证跳转仍阻断；禁止将手工正文作为产品最终方案或将适配建议称已实现。
+
+## 最新断点：负责人转交 ChatGPT 网页端
+
+本轮保存提交，后续实施由网页端接手。见 [RKP-001 网页端交接](RKP-001-WEB-HANDOVER.md)，包含真实失败证据、开源候选审查、实际测试与未实现任务。继续使用远程 feat/rkp001-native-validation 最新头，不误用 main；未合并、未实际采用上游或完成正文验收。
+
+## RKP-001 Web continuation · upstream Adapt candidate
+Remote intake head `716bbc108d0986e13567b452955af93ab2881bf4`. [Adoption comparison](../research/analyses/wechat-adopt-comparison-001.md) records pinned MIT reader adaptation; only pure extraction adopted, writer/container materially modified, old parser offline comparison only. Existing network, stop-on-302 and host/source gates unchanged; metadata observations not promoted to v0.1.0 record. Three regression methods added, exact PR CI separately verify. No RKP-001 retry or actual body in this session; R4 access-check remains latest live evidence. Independent security and normal authorized accessible-source validation remain next; do not bypass or use fallback as product success. No new architecture, frozen assets, paid API, publication or formal release; private source remains outside Git.
+
+## Open Capability Strategy · 负责人认可（规范候选）
+基线 PR #21 head `2691bd3d2c87e7d1a43e66b24f223c2b32cd7d99` CI #1399 success（状态已核，未核日志计数）。分支 docs/open-capability-strategy；[策略](../docs/open-capability-strategy.md)、[ADR-0019](../docs/adr/0019-open-capability-strategy.md)、[WeChat 首例](../workflows/knowledge_value_chain/wechat-implementation-selection.md)。替代原优先独立蒸馏偏好：先不做/内部复用，优先评估 Adopt → Adapt → Distill → Build；全资产适用，契约稳定、显式固定实现、许可安全、对照评估/回滚/审批。九大原则、冻结/正式发布门禁保持。此轮仅规范及选择记录，不改实现/注册表 schema/Skill pin，不建服务或 MCP，无实际外部调用或 RKP-001 重试；R4 HTTP 302 access-check 仍阻断。下一步复核 CI/视觉、评审治理 PR 与依赖分支；优先验证可合规直接采用的固定 Reader 工具入口与独立安全、另一个获准可访问来源。若不能符合现有网络限制保留 Adapt，不绕过或把候选称为 active。真实验收及发布继续开放。
+
+## WeChat Adapter · Adopt-first Implementation（Draft）
+基线 PR #22 head 1333d5e2a83e4e3d3440b025845a1964ae755993 CI #1419 success。分支 feat/wechat-adopt-first，[实施及验收指引](../workflows/knowledge_value_chain/wechat-adopt-first.md)。复核固定上游 Reader/PDF 在线入口：未发现符合现有访问边界的完整直接调用模式，拒绝默认网络 CLI。新增显式候选固定入口，引用外部本地经审查的原始 Reader 精确 bytes（Git blob + SHA256），调用 ArticleParser + 既有文本 writer；以现有严格解析做候选一致性门禁；现有 transport/record/bridge/default 及冻结不变。有界单请求、失败停止，不自动切换。属于工具级 Adapt / 组件 Adopt，非完整在线 Adopt；仅合成测试与真实拒绝进程，不声称实际原始 Reader 字节已执行。CI 以实际头记录为准，独立安全、真实宿主/来源验收待做。RKP-001 R4 HTTP302 access-check 是最后真实记录，未重试。下一步可信宿主在独立审查后先验证精确原始工具离线，再另一个获准可访问链接试验，记录实际内容/覆盖和后续门禁。不建服务/MCP，不正式发布。
+
+## 2026-11-15 Codex Cloud 接管验证
+本次实际执行环境由 Cloud runtime 确认：`provider=cloud`、`observed_phase=running`、`connectivity=connected`、网络策略 `unrestricted/enforced`；Python 3.12.14、Bash 5.2.37、Git 2.52.0、GitHub HTTPS 读取可用。指定分支 `feat/wechat-adopt-first` HEAD `f6569798f0fb481b5f7fdeaa8257c8be3fe2925d`，PR #23，最近两项 Validate CI 成功。
+
+固定上游 `agent-wechat-reader` revision `0d5b167239f135934dced0411b0fb887d35bf9be` 已重新获取并核对：Reader blob `883e63e36cdc9ccfc64042cbec9b96f8d0d1476b`、SHA256 `0f5375568d7547972387b502b548cd41f202e7924288e182c3c195af8c8ce979`；MIT LICENSE blob `02b639587478e6b0f0edf3ebd374eddee59d182d`、SHA256 `82131c87d6e6b8e06cded9101ea62c4ed8116395c5b82f358fc13592405be66`。精确源码 `python3 -I ... --self-test` 通过；合成 HTML 候选 ArticleParser 对照及入口保护由 111 项 workflow 回归覆盖。上游仅标准库，未安装依赖、未执行其网络入口。
+
+Cloud 与原有 `codex-local` 不同，未冒充。最小适配已登记独立 `codex-cloud` host ID、脚本 route、manifest、文档和测试；仍是 Draft，flags 只是声明，不是权限证明。独立审查确认固定字节可离线验证；候选仍执行受限 ZHUL transport，Reader `main/fetch_once/urllib` 不调用。Cloud unrestricted 网络不构成独立安全/egress 审批，transport 使用直接 numeric-IP TLS、不使用继承代理。
+
+本次未重试 RKP-001 的 HTTP 302 access-check 链接，也未执行任何真实采集。真实采集前仍需独立安全/egress 审查、另一个明确获准且普通可访问的微信公众号链接、来源权限/权利确认，以及以 `codex-cloud` 记录实际调用和覆盖；在此之前不读取、蒸馏、注册或发布任何来源正文。
+
+## RKP-002 · Image Knowledge Validation / Multi-format product direction
+Owner paused RKP-001 live validation and approved image/PDF internal prototypes. [Format strategy and non-sensitive pilot summary](../docs/knowledge-product-format-strategy.md). Actual manual ChatGPT visual reading and two artifacts (image model and five-page PDF) delivered in chat; no raw/derived source or artifact bytes in Git due to unresolved rights. No formal skill installation, independent review, catalog registration, bridge/CF/KP CLI execution, public or commercial approval or actual feedback. Next gather owner internal experience; verify source rights, independent quality and approved use before broader test. Base PR #23 head 396cc04bec045b5e038cd03c30f01449672436e7. No automatic RKP-001 retry; frozen and release gates unchanged.
+
+## K06 · Knowledge Product Design Standard v1.0（Draft）
+基线 PR #24 head 64d725969aa6ca36d3bf8780df3099c9dd269b83 CI #1448 success（状态已核，未核日志）。负责人认可建立统一规范；分支 docs/knowledge-product-design-standard。[设计规范](../docs/knowledge-product-design-standard.md) 与 [设计验收模板](../templates/knowledge-product-design-template.md)。RKP-003 真实图片手工识别、现有资产比较、内部原创设计及一张海报/五页 PDF 在会话完成；RKP-002/003 非自动运行或独立验证，权利/实际效果未核。未在本轮重新打开旧产品文件；仅用前轮记录和可见设计语言提炼规范，精确色值、尺寸、命名、G1–G7 为初始设计建议，不是已实证标准。只沉淀工程规则和非敏感摘要，不提交图片、原文或手册。无 Skill、运行时代码、schema、冻结资产、发布门禁修改；不重启 RKP-001。下一步使用固定原型记录实际内部用户任务及反馈，补授权/独立审核，负责人决定修订/继续/停止。真实 K05/K06 CLI、CF/KP 与市场变现仍开放。精确 PR CI 另查。
+
+## 全项目互联网视觉升级 · 首轮 Draft
+接管 PR #25 head 5db02f6c8cd3e3a078da9f4c701d9d3f078cb40b，已知 CI #1461 success。负责人认可蓝紫互联网风格并要求统一 README 图像。分支 docs/internet-visual-upgrade，[规范及迁移清单](../docs/internet-visual-design-standard.md)。实际替换根 README 12 张 SVG 及追加三张已知架构图（15 张），路径不变；原文字/title/desc、viewBox、path d、marker 与虚线签名保持。属于矢量样式重绘，不是架构拓扑变化。因连接器未提供完整目录树，未证明覆盖所有子 README、SVG、其他图片或 Mermaid；待完整 checkout 全仓扫描、真实 GitHub/手机渲染、对比度及独立评审。新版参考 PNG 不作为工程资产，未提交知识原图/产品。无功能、Skill pin、冻结、发布门禁变更。不恢复 RKP-001；RKP-004 仍待正式权利/产品和独立验收。新 PR CI 另查。完成视觉剩余后再收敛 Draft PR。
+
+## Visual Upgrade Acceptance · inventory step
+PR #26 initial head bb0447f8, CI #1486 success. Added tracked README/SVG inventory script and existing CI step so complete checkout can expose missing references, legacy/other imagery, inline Mermaid and SVG parse/id defects. New CI and inventory results not yet observed at writing; visual render/contrast and independent review remain open. Continue from docs/internet-visual-upgrade; do not merge before review. No runtime/frozen/release changes.
+
+## PR #17 历史接管记录（归并保留，不覆盖后续状态）
+以下原始交接段落属于 2026-11-15 PR #17 的历史证据，不能覆盖更新的 RKP 和工程状态。
+
+## Phase 4 Draft 集成完成 / 真实知识与应用价值验收接管（2026-11-15）
+当前会话恢复上一轮结论并通过 GitHub 核实：PR #16 closed/merged，merge commit `f096943fadcedda5922941b042623f512cfafee5`；与接管时 main compare identical（0 ahead/behind）。#8/#10–#15 经 #16 集成，#9 为未合并的历史替代方案，见 ADR-0017；不重复合并。PR head `7e99f1bdd17b204f618671b4e9e3f696419e5874`，Actions #1324 (run 43703185823) 成功，validate job 的静态、单元测试和三个合成 demo 步骤成功。本次未重新执行测试；历史会话报告 38 Draft Skills、18/18 冻结资产、6/6 知识 Skill pins、12 张 SVG、81/81 workflow tests、9/9 集成测试，计数及 blob/渲染未在本次逐项重验。
+
+下一任务：照 [真实知识试验手册](../workflows/knowledge_value_chain/real-knowledge-pilot.md) 及 [集成验收矩阵](../docs/phase4-integration-acceptance.md)，在可信本地 checkout 首先由负责人选择一份非敏感自有笔记或明确许可文本，确认来源、实际覆盖和用途；先 learn（只读），依实际增量、单独衍生授权与独立评审决定是否进入私有知识候选，然后按实际审批进入内容草稿、产品假设、反馈。真实在线 URL 须单独批准来源及安全/egress。未经许可不从 Wiki 批量迁移，不写入真实源/客户/交易数据，不调用付费模型、自动登记、发布或交易。A01–A07 保持开放或阻断；KE-001 0/216、KA-001 0/144、CF-001 0/60、KP-001 not-run；Phase 2/3 门禁及冻结资产保持。首个真实来源、各用途许可、试验宿主及独立评审证据尚未提供。完整原始历史会话未恢复，不补造历史决策。此次为文档接管同步，未改变代码、架构、冻结资产或发布状态；提交独立 PR，待评审。
+
+## Phase 4 Engineering Consolidation · 当前接管
+统一候选分支 integration/phase4-consolidation，基线 PR #26 head 5c33364009e45c275a73be71ae836444e87f6928；main f096943fadcedda5922941b042623f512cfafee5。#18–#26 为连续依赖链，保留 #17 唯一新增历史交接段落，未改变历史门禁。[集成记录](../docs/phase4-consolidation.md)。CI #1495 实际成功，111 workflow tests，104 README/15 SVG/12 unique images/24 README Mermaid/0 static errors。24 个固定资源 Git blob 逐项一致、三份 manifest 与 main 相同、38 skills 全 Draft，registry blob 不变。当前候选新提交 CI 待核；未合并 main、未关闭旧 PR、未独立评审或实际渲染。后续按记录补验证及授权，不恢复暂停的 RKP-001，不新增运行设施。
+
+## Engineering Final Acceptance · Mermaid presentation increment
+PR #27 initial head 8a6d6074 CI #1502 success; updated 24 README files containing previously inventoried inline Mermaid blocks, preserving graph logic and existing SVGs. Remote diff at 0a07c2db contains 24 README paths only. New CI, actual render, independent review and owner authorization for main merge are pending; no frozen changes, release, real source retry or commercial claims. Continue from latest integration/phase4-consolidation; verify exact head before review.

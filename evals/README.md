@@ -39,6 +39,7 @@ For the fixed phone packet use `python3 evals/native.py phone --out /tmp/fp-phon
 
 ## 评估体系全景
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  D[冻结数据集与技能版本] --> A[API Eval]
  D --> N[Native Eval]

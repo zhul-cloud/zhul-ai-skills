@@ -1,6 +1,7 @@
 # Customer Due Diligence Report v1.0.0 (draft)
 兼容旧版烛龙客户背调的中文可读报告；保留置顶合并摘要及五模块。数据与展示分离，不改动原子技能，不自动执行搜索或调用。
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  A[客户背调事实] --> C[结构化报告]
  B[客户价值判断] --> C

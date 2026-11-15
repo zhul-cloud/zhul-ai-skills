@@ -44,3 +44,6 @@ Discovery（问题定义） → Research（研究与第一性原理） → Desig
 
 ## 6. Self-evolution · 烛龙研发烛龙
 让烛龙的 Meta Skills 辅助研究、创建、测试、评审、发布准备与进化烛龙；以真实业务反馈和独立证据改进能力，同时坚持 Human-in-the-loop。当前九项 Meta Skills 均为 Draft，不声称已组成自治 Agent 集群。可在明确选择、实际载入、Draft 许可和适用门禁下使用现有 Meta Skills；不得默认为已自动加载。此策略不新增基础设施或绕开 Phase 2/3 真实验证，Phase 4–6 仍为长期候选。当前接管从 [Codex Handover C01/C02](../applications/sales-assistant/codex-handover.md) 开始。
+
+## 7. Open capability reuse · 开放复用
+研发 Discovery/Research 阶段先评估不做、内部复用及成熟开源能力，随后选择 Adopt/Adapt/Distill/Build。遵守 [开放能力复用策略](open-capability-strategy.md) 和 [开源治理](open-source-policy.md)，选择理由、固定版本、实际维护成本、契约兼容、许可安全、独立对照、回滚及负责人授权可追溯。所有研发角色适用；不自动引入运行时服务或重新开启冻结资产。

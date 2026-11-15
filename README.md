@@ -90,6 +90,7 @@ python3 -m unittest discover -s evals/tests -v
 <summary>Mermaid source · 逻辑图源码</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
     H["Experience & Hosts · 用户与 AI 宿主<br/>ChatGPT / Codex / Claude Code / WorkBuddy"]:::infra
     subgraph R["A · Intelligence Runtime | 智能能力运行"]
@@ -129,12 +130,12 @@ flowchart TD
     Q --- G
     X["External Systems · ERP / CRM / OA<br/>独立业务系统 · 可选集成未实现"]:::planned
     X -.-> A
-    classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
-    classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
-    classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+    classDef app fill:#EAF0FF,stroke:#2455D6,color:#17233E
+    classDef workflow fill:#F1ECFF,stroke:#6941C6,color:#17233E
+    classDef skill fill:#E8F8F5,stroke:#087D79,color:#17233E
+    classDef gov fill:#FFF3D9,stroke:#975711,color:#17233E
+    classDef infra fill:#F0F3FA,stroke:#64748B,color:#17233E
+    classDef planned fill:#F6F8FF,stroke:#64748B,color:#475569,stroke-dasharray:5 4
 ```
 
 </details>
@@ -163,6 +164,7 @@ flowchart TD
 <summary>Mermaid source · 逻辑图源码</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
     E["Enterprise · 企业技能<br/>企业专属能力（规划）"]:::planned
     D["Domain · 领域技能<br/>销售 / 未来其他业务领域"]:::skill
@@ -177,10 +179,10 @@ flowchart TD
     M -.->|研发服务| C
     K -.->|按需参考| D
     P -.->|经授权政策| E
-    classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
-    classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+    classDef skill fill:#E8F8F5,stroke:#087D79,color:#17233E
+    classDef gov fill:#FFF3D9,stroke:#975711,color:#17233E
+    classDef infra fill:#F0F3FA,stroke:#64748B,color:#17233E
+    classDef planned fill:#F6F8FF,stroke:#64748B,color:#475569,stroke-dasharray:5 4
 ```
 
 </details>
@@ -246,6 +248,7 @@ flowchart TD
 <summary>Mermaid source · 逻辑图源码</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
     R["GitHub · 可信工程源码"]:::infra
     P["Host Adapter · 导出 / 打包 / 校验"]:::app
@@ -260,9 +263,9 @@ flowchart TD
     D -.-> G
     L -.-> G
     W -.-> G
-    classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
-    classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef app fill:#EAF0FF,stroke:#2455D6,color:#17233E
+    classDef infra fill:#F0F3FA,stroke:#64748B,color:#17233E
+    classDef gov fill:#FFF3D9,stroke:#975711,color:#17233E
 ```
 
 </details>
@@ -301,6 +304,7 @@ Codex + 本地 Git 为主要研发工作台，覆盖产品、架构、研究、�
 <summary>Mermaid source · 逻辑图源码</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
     A["真实业务问题 / 反馈"]:::infra
     B["Research · 研究与证据"]:::gov
@@ -313,10 +317,10 @@ flowchart TD
     F -->|通过且获授权| G
     F -->|不通过| C
     G -->|真实使用反馈| A
-    classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
+    classDef app fill:#EAF0FF,stroke:#2455D6,color:#17233E
+    classDef skill fill:#E8F8F5,stroke:#087D79,color:#17233E
+    classDef gov fill:#FFF3D9,stroke:#975711,color:#17233E
+    classDef infra fill:#F0F3FA,stroke:#64748B,color:#17233E
 ```
 
 </details>
@@ -432,3 +436,22 @@ ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力�
 [分阶段运行指南](workflows/knowledge_value_chain/content-products-feedback.md) · [CF/KP 评估](evals/content-products-001/README.md)。可编辑清单、试验假设/阈值、待验证反馈与净收益计算；合成不代表真实变现。
 
 [Phase 4 集成验收](docs/phase4-integration-acceptance.md) · [真实知识试验操作手册](workflows/knowledge_value_chain/real-knowledge-pilot.md) · [ADR-0017](docs/adr/0017-phase4-integration.md)。本地自有笔记/摘录可用专门入口进入同一桥接；不代表在线来源试验或正式发布已验收。
+
+### Native Knowledge Tool Integration · 原生知识工具集成（Draft）
+[集成架构图与运行契约](docs/native-tool-integration.md) · [Codex 试验指引](applications/knowledge-assistant/native-pilot-instructions.md)。仅知识采集 WeChat 候选，复用 AI 宿主原生执行；不建设 MCP Server，尚未通过真实宿主与网络验收。
+
+### Host Capability Integration · 四平台宿主能力适配（Draft）
+[宿主能力架构与契约](docs/host-capability-adapter.md) · [四平台试验指引](applications/knowledge-assistant/host-pilot-instructions.md)。ChatGPT Chat/Work、Codex、Claude Code、WorkBuddy 原生能力按实际授权选择；尚未实测，不建设 MCP Server。
+
+### Open Capability Strategy · 开放能力复用
+[开放复用策略与能力实现架构图](docs/open-capability-strategy.md) · [ADR-0019](docs/adr/0019-open-capability-strategy.md) · [WeChat 首个实践](workflows/knowledge_value_chain/wechat-implementation-selection.md)。开源、复用、契约优先；实现可替换、证据驱动进化；负责人认可方向，规范待评审，不代表自动切换或外部能力已验证。
+
+[WeChat Adopt-first 工具级复用候选](workflows/knowledge_value_chain/wechat-adopt-first.md)（Draft）：固定实现选择、原始上游解析接口、现有安全传输与一致性门禁；未验证真实来源。不改变默认实现。
+
+[多形态知识产品策略 · One Knowledge, Multiple Products](docs/knowledge-product-format-strategy.md)（Draft，内部原型验证；未改变 K06 工程契约）。
+
+[烛龙知识产品设计规范 v1.0](docs/knowledge-product-design-standard.md) · [设计与验收模板](templates/knowledge-product-design-template.md)（Draft，统一产品品牌/内容/载体/验收；现有 K06 契约保持）。
+
+[烛龙互联网原生视觉规范 v1.0](docs/internet-visual-design-standard.md)（Draft） · [宿主能力集成图](docs/assets/architecture/host-capability-integration.svg) · [原生知识工具集成图](docs/assets/architecture/native-knowledge-tool-integration.svg) · [开放能力实现图](docs/assets/architecture/open-capability-implementation.svg)。现有根 README 的 12 张图保持路径；首轮 15 张 SVG 样式迁移，非新增架构或功能。全仓目录扫描、实际渲染与独立评审待补。
+
+[Phase 4 工程收敛候选及验收记录](docs/phase4-consolidation.md)：统一 main-target Draft，已核前置 CI 与冻结资产；正式评审、视觉验收和合并仍开放。

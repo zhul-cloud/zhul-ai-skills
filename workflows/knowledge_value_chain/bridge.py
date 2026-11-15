@@ -82,7 +82,9 @@ def validate_record(record):
         need(record["coverage"]=="not-read" and nonempty(record["reason"]) and record["source_sha256"] is None
              and record["text_sha256"] is None,"invalid blocked capture")
     elif record["status"]=="partial":
-        need(record["adapter"]=="public-web" and record["coverage"]=="supplied HTTPS response text only; not verified article/main content"
+        need(((record["adapter"]=="public-web" and record["coverage"]=="supplied HTTPS response text only; not verified article/main content")
+              or (record["adapter"]=="wechat" and record["coverage"]==intake.WECHAT_COVERAGE
+                  and normalized_host==intake.WECHAT_HOST and intake.WECHAT_PATH.fullmatch(urlsplit(record["locator"]).path)))
              and is_hash(record["source_sha256"]) and is_hash(record["text_sha256"]) and record["reason"] is None,
              "invalid partial capture")
     else:
