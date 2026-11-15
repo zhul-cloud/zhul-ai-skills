@@ -12,3 +12,5 @@
 [Sales Discovery 001](sales-discovery-001.md) — 固定来源全文研究与独立候选。
 
 [Sales Follow-up 001](sales-follow-up-001.md) — 固定开源及旧版材料、独立蒸馏。
+
+[Objection Handling 001](objection-handling-001.md) — 开源异议处理及价格谈判的独立蒸馏。
