@@ -35,3 +35,5 @@
 [烛龙销售助手产品与能力架构（设计）](../applications/sales-assistant/product-spec.md) · [工作流设计](../applications/sales-assistant/workflow-spec.md)
 
 [Human Communication Standard · 真人化沟通质量](human-communication-standard.md) · [HCQC-001 专项验收](../evals/human-communication-001/README.md)
+
+[知识资产规范](knowledge-standard.md) · [知识中心](../knowledge/README.md)
