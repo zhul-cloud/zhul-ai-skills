@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Online knowledge engineering: owner-endorsed architecture/ADR-0016, bilingual SVG, K04.1 URL source contract and K04.2 opt-in HTTPS text adapter with blocked platform routing and offline mock tests. Six capability roles and applications remain candidates; no live platform, model, production or publication validation.
 - Draft engineering: K04–K06 offline knowledge value chain synthetic pilot, bounded multi-format text/sidecar intake, editorial evidence mapping, deterministic channel drafts, checklist product and simulated feedback math; add fixture tests and CI command. K03 source acceptance, independent model/content evaluation, publication and commercial proof remain open.
 - Knowledge audit: K03 R01–R08 web takeover supplement, repository governance convergence, source/coverage and phrase count corrections, 16-method semantic comparison, five-example developer HCQC review, company/marketing evidence gates and K04–K06 naming corrections. Overall K03 remains open; no independent review, local source access, approval, frozen or runtime change.
 - Handover: record K03 remaining audit, provenance, semantic review, governance reconciliation and owner acceptance tasks for ChatGPT web continuation; clarify preliminary evidence and preserve release gates.
