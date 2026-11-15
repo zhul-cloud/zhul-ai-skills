@@ -31,3 +31,6 @@ Main before integration: 55fa3c2d329ec3f82e3615ae338b2d2f4334559a. Latest stacke
 I-gates allow reviewing an engineering baseline for main; A-gates remain separate. No release, paid model API, scraping, account access, real source/publication/transaction, knowledge registration or changing freezes. Actual CI, approval, merged status and independent review must be reported separately; this record is not a claim of independent self-review. Existing Phase2/3 SAI/BP/NS unchanged.
 ## Owner pilot
 Use [real knowledge pilot](../workflows/knowledge_value_chain/real-knowledge-pilot.md) in a trusted local checkout. Start with one non-sensitive self-authored note, no bulk Wiki transfer. No need for revenue or account connection until ready for a separately approved actual demand experiment. Use isolated independent review and exact scope; do not invent required approval or observation. If missing, stop at last valid private output.
+
+## Subsequent consolidation
+See [Phase 4 engineering consolidation](phase4-consolidation.md) for post-#16 branches, exact evidence and open gates. Original thresholds and historical records are unchanged.
