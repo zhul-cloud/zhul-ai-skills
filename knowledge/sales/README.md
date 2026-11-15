@@ -40,3 +40,6 @@ flowchart TD
 
 ## 主动询盘成交旅程知识增量
 [Proactive Inquiry Journey](methodology/proactive-inquiry-journey.md)：负责人提供的 Fouwell 通用实践蒸馏，双轨旅程与四类价值跟进；未独立验证，不代表普遍价格授权或固定触达节奏。
+
+## Phase 4-K02 · 企业与销售知识建设
+[销售全旅程知识地图](lifecycle-map.md) · [企业知识源盘点](enterprise-source-inventory.md)。九个场景的通用知识导航与十类企业知识采集要求，非已批准 SOP；以现有 Git 资产为源，独立内容审查和效果验证待执行。
