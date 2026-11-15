@@ -57,3 +57,6 @@ flowchart TD
 
 ## K04.6 Native host pilot (separate Draft)
 [Native tool integration](../../docs/native-tool-integration.md) · [Codex pilot instructions](native-pilot-instructions.md). The original manual MVP and pins are unchanged. Host must explicitly select this separate opt-in candidate, validate scope and permissions, then invoke the fixed WeChat adapter via native Python. No MCP, no automatic model or registry dispatch. Actual host trial remains not-run.
+
+## Four-platform native capability extension (Draft)
+[Host capability contract and architecture](../../docs/host-capability-adapter.md) · [cross-host pilot instructions](host-pilot-instructions.md). ChatGPT Chat/Work, Codex, Claude Code, WorkBuddy use a shared route policy and existing knowledge skills. Browser observation is manual learning, not an adapter record. No automatic install, any live host trial or new Skill pin.
