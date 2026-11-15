@@ -34,3 +34,5 @@ D3 更新：sales-conversation v0.2.0 Draft，五维主题与七类目的，SC-0
 D3 并行候选：[sales-discovery](../skills/domain/sales-discovery/README.md) v0.1.0 Draft，SD-001 十案未执行。专项研究完成选定来源全文检查；不视为实测增益或集成授权。
 
 共享质量规范：[Human Communication Standard v1.0](human-communication-standard.md) 已获负责人认可，HCQC-001 16 个合成场景待执行；现有冻结MVP和技能版本不变，后续新/修订对客能力依规范验收，候选验证后集成。
+
+D3 候选：[sales-follow-up](../skills/domain/sales-follow-up/README.md) v0.1.0 Draft，SF-001 14案 + HCQC 独立评审尚未执行；企业节奏独立提案，未启用；冻结MVP不变。
