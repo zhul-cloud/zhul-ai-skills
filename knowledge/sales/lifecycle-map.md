@@ -35,3 +35,5 @@ flowchart LR
 
 ## 企业实践引用（Fouwell）
 [负责人确认的 Fouwell 五套 SOP v1.0](../../profiles/enterprise/fouwell/sales-sop-authority.md) 是企业业务权威源；本通用 J01–J09 场景不是企业 Stage，不覆盖 D/S/F/A/G 阶段编号及实际 Gate。SOP 内部差异需负责人澄清，候选运行映射和实测另行评审。保持通用 Skill 与企业流程独立。
+
+权威优先级更新：负责人确认五份详细 Excel 为准，简洁总图仅供展示；企业详细 D/S/F/A/G 阶段编号优先于简图。通用 J 场景与企业阶段仍保持区分。
