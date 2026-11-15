@@ -30,3 +30,6 @@
 | K-SALES-003 | framework / v0.1.0 | [全旅程知识地图](sales/lifecycle-map.md)，available-draft / unreviewed / not-run；来源固定于条目，无企业授权含义 |
 | K-ENTERPRISE-001 | source-inventory / snapshot | [企业知识源盘点](sales/enterprise-source-inventory.md)，available-draft / unreviewed / not-run；批准与负责人 unknown，只记录资产类别 |
 各条目的实际引用对象与加载情况尚未建立；候选采用者须固定本次条目实际版本和摘要。非企业现行制度。
+
+## Fouwell 权威源（负责人确认）
+K-ENTERPRISE-002 · [Fouwell 销售 SOP 权威记录 v1.0](../profiles/enterprise/fouwell/sales-sop-authority.md)：五套工作簿及简图的来源权威已确认，非敏感阶段索引 available-draft，内容差异待核实，独立效果 not-run。此源确认不批准其他企业政策或实际加载；原件保留授权环境。
