@@ -56,3 +56,6 @@ flowchart TD
 
 ## P3-02 编排设计
 [编排规范](orchestration-spec.md) · [路由冲突矩阵](routing-cases.md) · [ADR 0013](../../docs/adr/0013-sales-assistant-orchestration.md)。设计稿，未集成、未运行；冻结 MVP 不变。
+
+## P3-03 评估工程
+[SAI-001](../../evals/sales-integration-001/README.md) 预登记，未运行；与原 SA-001、HCQC-001 独立验收记录区分。
