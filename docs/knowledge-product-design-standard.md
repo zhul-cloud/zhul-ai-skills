@@ -1,5 +1,5 @@
 # ZHUL Knowledge Product Design Standard v1.0 · 烛龙知识产品设计规范
-2026-11-15 · Draft，负责人批准制定规范，待 PR 评审；不是正式品牌商标、发布或销售授权。
+2026-11-16 · Draft，负责人批准制定规范，已随 PR #27 归并；不代表独立产品验收、正式品牌商标、发布或销售授权。
 [多形态策略](knowledge-product-format-strategy.md) · [知识资产规范](knowledge-standard.md) · [K05/K06](../workflows/knowledge_value_chain/content-products-feedback.md) · [产品设计与验收模板](../templates/knowledge-product-design-template.md)
 
 ## 1. 产品定位与设计原则

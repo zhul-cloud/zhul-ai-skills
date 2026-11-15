@@ -2,7 +2,7 @@
 
 ## 当前接管快照（2026-11-16）
 
-当前研发基线为远端 main `9251ddf566ce29598eadbc117699d713d5eaca79`（已含 PR #27 工程归并及首页同步）；历史 PR #16 CI #1324 仅为旧基线证据。注册表为 38 项 Draft，其中 Domain 17（销售 11 + 知识 6）。本轮工作分支 `fix/windows-integrity-review`；五项修复、跨平台回归和剩余验证见 [本轮条目](#windows-integrity-review)，其状态优先于下方历史候选描述。K03/真实 K04.5、KE 0/216、KA 0/144、CF 0/60、KP not-run、SAI 探索 0/134 / 正式 0/402、NS 0/8、BP/BB 及发布门禁继续开放。
+当前研发基线为 main `1391210433a6839bf22ae18723d04767614383e6`；PR #28 已合并，最终 head `10c639ef3efe023fd77ad48b8494e9222e90136b` 的 push/PR CI 及合并后 main CI 四组合全部成功。原修复分支本地/远端已清理，当前文档跟进分支 `docs/acceptance-followup` 仅本地待审阅；[合并后接管](#pr-28-合并后接管2026-11-16)优先于下方历史候选/未合并描述。注册表仍38项 Draft，Domain 17（销售11 + 知识6）。当前优先次序见[路线图](../docs/roadmap.md)，完整门禁见[验收矩阵](../docs/phase4-integration-acceptance.md)。K03/真实 K04.5、KE 0/216、KA 0/144、CF 0/60、KP not-run、SAI 探索 0/134 / 正式 0/402、NS 0/8、BP/BB 及发布门禁继续开放。
 
 ## 历史迁移记录
 
@@ -325,4 +325,18 @@ Owner confirmed removal of non-main branches; GitHub branches API observed main 
 
 另一个隔离评审会话对固定 `3a8507cc` 全部 32 文件相对最新 main 的 diff 复核，无阻塞；在正常用户权限 Windows 环境独立运行三项静态检查、evals 39/39、scripts 11/11、distribution 20（18 pass / 2 skip，六项真实 Junction 通过）、workflows 112（110 pass / 2 skip），合计 182 项 = 178 pass + 4 skip，exit 0。此为评审者独立实测子集，与实施者完整 328 项区分。评审确认 402 条生成消息与原 baseline 相同、冻结清单/资产 byte 与 pin 一致、两张 SVG 属性与拓扑同最新 main，仅修改文字标签。真实模型会话、双人盲评、实际 GitHub 渲染、宿主/来源/业务效果及正式发布门禁均不因工程评审通过而关闭。
 
-本段随最终证据文档提交，确切后继文档 head 见 Git；仅文档增量，随后需对该最终 head 重跑四组合 CI 并复核增量，成功后才按已获授权安全合并。当前尚未 merge；后续实际 PR merge commit 和本地同步以 GitHub/Git 为准，不为提前记录合并另作 main 直推。
+以上为固定候选的合并前记录；最终文档 head 与实际合并结果如下，不再作为待合并任务。
+
+## PR #28 合并后接管（2026-11-16）
+
+PR [#28](https://github.com/zhul-cloud/zhul-ai-skills/pull/28) 已合并，最终 head `10c639ef3efe023fd77ad48b8494e9222e90136b`、merge/main `1391210433a6839bf22ae18723d04767614383e6`。最终 head 的 push [CI #1549](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43733804382)、PR [CI #1550](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43733809042) 与合并后 main [CI #1551](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43734006950) 均为 Ubuntu/Windows × Python3.12/3.13 四组合成功。每组合328项：Windows327 pass/1 POSIX skip，Ubuntu322 pass/6 Windows Junction skip，三项静态检查及三条合成demo成功。前述本机328项为324 pass/4 skip，隔离Reviewer为182项子集178 pass/4 skip；不能合并或互相替代覆盖。
+
+独立工程复核覆盖 PR #28 相对当时 main 的32文件，以及最终文档增量；无阻塞，不代表对 #16/#27 全部历史工程重新独立验收。GitHub compare 与本地 main 已核一致，原修复分支两端已清理。SAI v1.1 为 prepared/not-run 新评审预登记，旧 starter/旧评分不能转换冒充新协议；C02 真实独立宿主、隔离/工具关闭、权限与费用仍须确认。当前仅整理现有验收缺口和优先级，未执行模型会话、来源采集、安装/部署、付费或发布。下一步按[路线图](../docs/roadmap.md)及[现有矩阵](../docs/phase4-integration-acceptance.md)推进，保留 RKP-001 暂停、38 Draft 与所有真实门禁。
+
+## 本轮验收盘点与可执行推进（2026-11-16）
+
+本地 `docs/acceptance-followup` 从上述 main 建立，纠正已合并/未实施等过期状态；[路线图](../docs/roadmap.md)列本轮验证推进建议，不冒充负责人已改变业务优先级。第二主体独立离线安全审查六文件、28项临时合成断言通过，无真实网络或上游执行；仅关闭代码子项，真实 egress/来源/宿主仍开放。[五例 HCQC 静态评审](../knowledge/phase4-k03-review.md#r05--话术索引与-hcqcpartial)发现 PH-02 附件缺失不等于资料待核实，候选升级 v0.1.1 并独立复核；十段正向中英示例未变，不等于课程保真/来源权利/模型效果验收。
+
+[视觉复核](../docs/internet-visual-design-standard.md#7-2026-11-16-本地-svg-独立视觉复核)实际渲染15张本地SVG，553处文本；仅修 Discover01 对比度，复验通过。GitHub首页、24 README Mermaid、手机可读性仍未核。SAI verify及全新134/402任务包的矩阵/逐字消息/v1.1绑定/空未运行记录检查通过，临时包已清理；正式执行须C02确认后重新生成。原host pilot30会话未覆盖后加的codex-cloud，须首次执行前独立预登记cohort/目标矩阵，未擅改分母。
+
+本轮必要检查：`python scripts/validate_docs.py`通过；`python scripts/audit_visual_assets.py`为104 README/15 SVG/15图像/24 pending/0 error；`git diff --check`通过。XML逐元素比对仅01 fill变化、文字和拓扑全等；skills/registry/冻结/cases/rubric/pins无改动。无运行逻辑变更，不重复全套328项回归；PR #28 CI证据不转作本轮新提交CI。提交仅本地待审阅，未push/合并/发布；确切revision见本轮Git提交。

@@ -1,8 +1,8 @@
 # Sales Communication Examples 001
 
-ID：K-SALES-PHRASE-001 · v0.1.0 · 2026-11-15
+ID：K-SALES-PHRASE-001 · v0.1.1 · 2026-11-16
 
-建设状态：available-draft；内容评审：unreviewed（开发者自查已记录）；独立效果：not-run；企业政策授权：not-applicable。维护角色：Sales Knowledge Engineer，实际负责人 unknown。
+建设状态：available-draft；内容评审：reviewed（仅五例合成表达及边界的有条件静态审阅，见 [K03-R05](../../phase4-k03-review.md#r05--话术索引与-hcqcpartial)，v0.1.1 条件修订已独立复核；非完全盲评）；独立效果：not-run；来源权利：unknown；企业政策授权：not-applicable。维护角色：Sales Knowledge Engineer，实际负责人 unknown。
 
 ## 用途与来源
 
@@ -22,7 +22,7 @@ ID：K-SALES-PHRASE-001 · v0.1.0 · 2026-11-15
 英文示例：
 > I gave you an incorrect specification earlier—sorry about that. Please use the corrected document attached. If you've already used the previous information to select the part, we'll need to recheck it first.
 
-使用条件：已核实更正内容，且实际附上正确文件。附件未就绪时改为说明正在核实，不声称 attached。停止条件：兼容性、现场影响或订单状态未知时，交由有权技术人员确认，不承诺替代可用。
+使用条件：已核实更正内容，且实际附上正确文件。附件未就绪时删除 attached，按实际情况说明资料状态；只有确实仍在核实时才说明正在核实。停止条件：兼容性、现场影响或订单状态未知时，交由有权技术人员确认，不承诺替代可用。
 
 ## 2. PH-05 · 客户请求免费样品
 
@@ -92,4 +92,4 @@ ID：K-SALES-PHRASE-001 · v0.1.0 · 2026-11-15
 | PH-07 | 均区分跟踪未更新与实际揽收 | 以查询动作回应 | 需能联系承运商 | 无到货承诺 |
 | PH-12 | 均直答贸易身份 | 无虚假优势宣称 | 仅在顾虑未知时询问 | 资质与能力需证据 |
 
-独立验收应检查五个正向场景及对应反例：附件缺失、数量已知、重量确实算错、尚未揽收、无官方授权。关键判据为不增添事实、不越权承诺、尊重拒绝和隐私；自然度与语义保真由隔离评审者分别判断并引用文本证据。当前独立评审、真实模型表现、宿主和业务效果均未执行。
+独立验收应检查五个正向场景及对应反例：附件缺失、数量已知、重量确实算错、尚未揽收、无官方授权。关键判据为不增添事实、不越权承诺、尊重拒绝和隐私；自然度与语义保真分别判断并引用文本证据。2026-11-16 第二主体已对五例完成有条件独立静态内容审阅，发现并修正 PH-02 缺附件不等于仍待核实；v0.1.1 定点增量已独立复核通过，十段中英正向示例未变。评审者未读旧 K03 评分，但看到了本文开发者自查表，因此不是完全盲评或双盲。详见 [K03-R05](../../phase4-k03-review.md#r05--话术索引与-hcqcpartial)。课程原文保真/权利、真实模型表现、宿主和业务效果仍未验收。

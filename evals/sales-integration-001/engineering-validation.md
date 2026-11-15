@@ -1,5 +1,8 @@
 # SAI-001 Engineering Validation | P3-03-T2
 2026-11-15. Engineering evidence, not model behavior or integration approval.
+
+## Current preparation recheck (2026-11-16)
+Current runner baseline is merged main `1391210433a6839bf22ae18723d04767614383e6`; the older PR #3/CI/checkout limitations below are historical. `python evals/sales_integration.py verify` passed (53 cases,134 cells,402 formal sessions). Fresh temporary v1.1 preparations produced134 exploratory and402 formal tasks using seed42 and explicit preparation-only host/model placeholders. Re-read manifests/tasks/responses verified frozen matrix coverage, exact generated first/followup messages, shared review protocol ID/version/SHA256 and empty not-run responses; temporary packets were deleted. This is packet integrity evidence, not a selected execution cohort, model call, import of actual responses or blind review. C02 and exploration0/134/formal0/402 remain open. Generate new packets after actual host/model/settings and isolation/tool restrictions are confirmed.
 ## Verified revision and CI
 - Draft [PR #3](https://github.com/zhul-cloud/zhul-ai-skills/pull/3), head 7221ba79cfeb01b1ac953add0146ce12f6d90604; CI checkout merge 1d1e889 into main base 8f597de39c72fabd0b6a1f4801c2668bbe6b2aa7.
 - [Validate skills #982](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43669992117), job 132677696692 completed success. Log: 32 registered skills static checks; required README and supported local links passed; 176 unit tests total across 10 suites (27 eval, 12 runtime, 8 scripts, 15 output, 46 input, 13 workflow, 21 applications, 6 ChatGPT host, 15 hosts, 13 distribution).

@@ -1,5 +1,5 @@
 # One Knowledge, Multiple Products · 多形态知识产品策略 v0.1.0
-状态：负责人认可产品方向，Draft 规范候选，待 PR 评审。2026-11-15。
+状态：负责人认可产品方向，Draft 规范已随 PR #27 归并，真实产品效果与权利仍待独立验收。2026-11-16。
 [现有 K05/K06 工作流](../workflows/knowledge_value_chain/content-products-feedback.md) · [开放能力复用策略](open-capability-strategy.md)。
 
 ## 原则

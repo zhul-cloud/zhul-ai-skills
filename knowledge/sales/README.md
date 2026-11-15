@@ -54,4 +54,4 @@ flowchart TD
 
 [话术复用映射](phrase-reuse-map.md)：与现有 Sales Skill/知识资产的 reuse、increment 和 policy gate 判断。
 
-[首批五类合成话术示例](playbooks/phrase-examples-001.md)：本轮 Draft 交付，含中英示例与适用边界。
+[首批五类合成话术示例](playbooks/phrase-examples-001.md) v0.1.1：Draft，含中英示例与适用边界；PH-02 区分附件缺失和仍待核实，避免凭附件状态增添事实。独立内容评审范围见 [K03-R05](../phase4-k03-review.md#r05--话术索引与-hcqcpartial)，模型效果及来源权利仍未验收。
