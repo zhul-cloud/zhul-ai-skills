@@ -443,3 +443,5 @@ ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力�
 [开放复用策略与能力实现架构图](docs/open-capability-strategy.md) · [ADR-0019](docs/adr/0019-open-capability-strategy.md) · [WeChat 首个实践](workflows/knowledge_value_chain/wechat-implementation-selection.md)。开源、复用、契约优先；实现可替换、证据驱动进化；负责人认可方向，规范待评审，不代表自动切换或外部能力已验证。
 
 [WeChat Adopt-first 工具级复用候选](workflows/knowledge_value_chain/wechat-adopt-first.md)（Draft）：固定实现选择、原始上游解析接口、现有安全传输与一致性门禁；未验证真实来源。不改变默认实现。
+
+[多形态知识产品策略 · One Knowledge, Multiple Products](docs/knowledge-product-format-strategy.md)（Draft，内部原型验证；未改变 K06 工程契约）。
