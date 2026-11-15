@@ -1,0 +1,25 @@
+# ZHUL Sales Knowledge Base | 烛龙销售知识库
+v0.1.0，负责人授权建设，内容为初始知识沉淀，未经过独立业务效果验证。
+## 知识地图
+| 资产类别 | 入口 | 职责 |
+|---|---|---|
+| Philosophy | [销售核心思想](philosophy/sales-philosophy.md) | 为什么做 |
+| Methodology | [主动销售方法论](methodology/proactive-sales.md) | 如何思考 |
+| Framework | [模型索引](frameworks/README.md) | 如何结构化判断 |
+| Playbook | [行动指南索引](playbooks/README.md) | 不同场景如何行动 |
+| Case Library | [合成案例库](cases/README.md) | 学习与复盘 |
+| Skill | [销售能力地图](../../skills/domain/README.md) | 执行规则，不复制到知识库 |
+## 协作关系
+```mermaid
+flowchart TD
+ P["Philosophy"] --> M["Methodology"]
+ M --> F["Framework"]
+ F --> B["Playbook"]
+ B --> C["Case Library"]
+ F -.-> S["Skill 执行规则"]
+ B -.-> S
+ S -.-> A["Sales Assistant 候选"]
+ C -.-> E["独立评估与反馈"]
+ E -.-> M
+```
+图为知识关系和候选复用路径，不是已实现的自动检索或技能编排。人可按图学习；AI 只有实际加载文件才可声称参考。企业批准政策与业务事实独立，冻结MVP不变。
