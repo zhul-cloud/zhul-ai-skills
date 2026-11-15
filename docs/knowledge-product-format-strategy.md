@@ -21,3 +21,6 @@ One Knowledge, Multiple Products：先定义受众问题、交付价值、使用
 
 ## RKP-002 内部体验记录（非敏感摘要）
 负责人暂停 RKP-001 微信真实验证，先以用户主动提供的图片测试 ChatGPT 原生视觉，人工读取固定 Collector/Evaluator/Analyzer 等技能指令，完成可见知识采集、暂定价值判断和部分既有资产语义比较；不代表自动安装或正式独立评测。来源权利尚未核实。基于通用问题的独立内部设计实验实际制作一张知识模型海报和一份五页 A4 PDF 手册（含独立合成案例及操作工作纸），PDF 已渲染并目视检查缩略页，无正式效果或市场验证。不保存原图、原文、作者标识、候选内容、生成文件或实际私有数据到 Git。来源许可、候选审核、正式登记、实际 K05/K06 CLI、独立评测、公开/商业批准和真实用户反馈均未完成。用户内部体验后按反馈决定修订还是停止；不自动恢复在线采集。图片是用户提供的来源，不是在线适配成功。
+
+## Design standard
+[Knowledge Product Design Standard v1.0](knowledge-product-design-standard.md) and [design/acceptance template](../templates/knowledge-product-design-template.md) operationalize format choice, consistent brand, evidence, format-specific tests and user feedback. RKP-003 repeated the manual image/PDF prototype path; source rights and independent review remain open. Neither prototype series nor source bytes enter Git. No runtime or schema change.
