@@ -30,3 +30,6 @@ Phase 2 — Business Validation，迁移时读取分支 `feat/business-validatio
 
 ## 2026-11-15 Phase 3 接管更新
 负责人启动 Sales Assistant Integration。以 [集成与验证计划](../applications/sales-assistant/integration-plan.md) 为最新任务入口；P3-01 六项冻结 blob 一致、11项 Draft 已核对；P3-02 路由设计初稿；P3-03 对照矩阵待冻结及实测。此前 RP-001 已沉淀在销售知识库，不需重复。下一步 P3-01 本地静态验收及 P3-03 预登记。冻结资产不变，未发布。
+
+## P3-01 更新
+[销售能力审计](../applications/sales-assistant/capability-audit.md) 已提交；远程审查完成，完整静态门禁仍开放。下一步 P3-02 定义轻量 Sales Context 及冲突路由矩阵，随后 P3-03 冻结评测。冻结资产未改。
