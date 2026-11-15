@@ -174,3 +174,6 @@ PR #12 head 615a51bd21110540a468a44cd0b5d9c141d86151 CI #1302 成功，六项 Dr
 
 ## K04.5 · 在线知识工程集成（Draft）
 PR #13 head fb1aabc136cfc37d895bc6a3b6b63e27586dfd7d CI #1305 成功。分支 feat/online-knowledge-integration；[在线集成](../workflows/knowledge_value_chain/online-integration.md)、[bridge.py](../workflows/knowledge_value_chain/bridge.py)、请求模板和模拟采集/路由/证据私有草稿/CLI 测试。使用已存在 URL 捕获记录与实际文本、明确操作者单独权限声明，摘要一致不等于原始响应、来源、许可或真实性获独立认证；反馈 pending，未实际模型、Skill、登记、发布或营收。不自动联网、重试或写知识库。真实指定 URL 和独立安全环境未就绪，真实试验 not-run、K04.5 整体开放；下一 K05 隔离内容工厂候选可继续，保留全部真实验证门禁、K03、KE-001/KA-001 和冻结。依赖 #13，#8/#9/#10/#11/#12/#13 尚未整合，#9/#10 收敛待审。CI 与实际 PR 以 GitHub 为准。
+
+## K04.4/K04.5 应用架构图补全
+负责人指出首页缺独立知识助手架构图。补齐 [SVG](../docs/assets/architecture/knowledge-assistant-architecture.svg)，嵌入根 README、知识助手 README，应用索引及在线工程架构导航同步；保留原 Mermaid 应用与技能协作图。仅图文补充，未改 Skill、冻结、注册、运行或验收门禁。基线 PR #13 CI #1305 / PR #14 CI #1309 成功（限旧受测头），本次更新在 PR #14，main 未合并；新 CI 与实际渲染另核。

@@ -58,3 +58,5 @@ flowchart TD
 [Application Invocation Protocol](../docs/application-invocation-protocol.md) · [调用程序](invoke.py)。支持精确名称、调用/使用前缀，命令与业务资料独立。默认发现仅展示 verified/released；Draft 试验显式 opt-in。计划与实际 dispatch 分离；调用成功仅表示本地工作流启动。
 
 [知识助手手工试用](knowledge-assistant/manual-pilot.md)：独立候选 reference planner，不属于现有注册/dispatch；无宿主安装或真实行为证据。
+
+[烛龙知识助手应用架构图](../docs/assets/architecture/knowledge-assistant-architecture.svg) · 手工 Draft、按需能力编排与独立审核门禁；详见 [应用入口](knowledge-assistant/README.md)。

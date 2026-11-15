@@ -2,6 +2,12 @@
 ID knowledge-assistant · v0.1.0 Draft · manual-pilot candidate, not registered, host execution not-run. Unified entry for learning, knowledge value judgment, evidence-based distillation, review and registration proposals. [Product](product-spec.md) · [Workflow](workflow-spec.md) · [Manual instructions](mvp-instructions.md) · [Pilot](manual-pilot.md) · [KA-001](../../evals/knowledge-assistant-001/README.md).
 
 ## 应用架构
+
+![ZHUL Knowledge Assistant Architecture · 烛龙知识助手应用架构](../../docs/assets/architecture/knowledge-assistant-architecture.svg)
+
+<details>
+<summary>Mermaid source · 应用架构逻辑图</summary>
+
 ```mermaid
 flowchart TD
  U["User · 链接 / 资料 / 笔记"]:::app
@@ -23,6 +29,9 @@ flowchart TD
  classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
  classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
 ```
+
+</details>
+
 ## 技能协作
 ```mermaid
 flowchart TD

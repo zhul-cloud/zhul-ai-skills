@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Documentation: add bilingual Knowledge Assistant application architecture SVG to root README and application README; retain Mermaid logic and skill collaboration source. No runtime, registry or gate changes.
 - Draft K04.5: bounded existing URL capture-to-plan/private editorial draft bridge, content/record digest checks, explicit scopes, failure recovery and pending feedback, mocked transport/CLI test candidates and live trial/security findings. No actual live network test, authenticated approval, Skill/model execution, registration or release.
 - Draft K04.4 Knowledge Assistant product, manual instructions and workflow, stateless one-step preview and six pinned Skill scaffolds, offline planner tests and KA-001 app evaluation plan. No registered dispatch, source/network/model calls, persisted knowledge, live host or publication.
 - Draft K04.3: six knowledge engineering Domain Skills (collector/evaluator/analyzer/distiller/reviewer/publisher), internal baseline comparison, 24 synthetic cases and KE-001 216-session independent evaluation plan; no actual runs, runtime binding, platform account access or publication.
