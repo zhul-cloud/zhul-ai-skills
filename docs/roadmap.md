@@ -38,3 +38,5 @@ D3 并行候选：[sales-discovery](../skills/domain/sales-discovery/README.md) 
 D3 候选：[sales-follow-up](../skills/domain/sales-follow-up/README.md) v0.1.0 Draft，SF-001 14案 + HCQC 独立评审尚未执行；企业节奏独立提案，未启用；冻结MVP不变。
 
 D3 候选：[objection-handling](../skills/domain/objection-handling/README.md) v0.1.0 Draft；OH-001 16案及HCQC独立评审未执行。无自动降价、授信、成交或外发，不改冻结MVP。
+
+知识沉淀：[Sales Knowledge Base](../knowledge/sales/README.md) v0.1.0 纯文档初版，负责人认可；[知识规范](knowledge-standard.md) 纳入后续领域技能研发。无新增运行基础设施，冻结MVP不变。下一原子候选 deal-closing 先研究。
