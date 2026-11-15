@@ -435,3 +435,6 @@ ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力�
 
 ### Native Knowledge Tool Integration · 原生知识工具集成（Draft）
 [集成架构图与运行契约](docs/native-tool-integration.md) · [Codex 试验指引](applications/knowledge-assistant/native-pilot-instructions.md)。仅知识采集 WeChat 候选，复用 AI 宿主原生执行；不建设 MCP Server，尚未通过真实宿主与网络验收。
+
+### Host Capability Integration · 四平台宿主能力适配（Draft）
+[宿主能力架构与契约](docs/host-capability-adapter.md) · [四平台试验指引](applications/knowledge-assistant/host-pilot-instructions.md)。ChatGPT Chat/Work、Codex、Claude Code、WorkBuddy 原生能力按实际授权选择；尚未实测，不建设 MCP Server。
