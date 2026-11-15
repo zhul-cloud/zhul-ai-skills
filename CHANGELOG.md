@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Domain: objection-handling v0.1.0 Draft, pinned upstream study, evidence-based objection resolution, HCQC and 16 planned cases; no automated concession, credit approval or integration.
 - Domain: sales-follow-up v0.1.0 Draft, pinned upstream research, feedback-dependent cadence, relationship maintenance, HCQC and 14 planned SF-001 cases; Fouwell cadence proposal inactive; frozen MVP unchanged.
 - Quality governance: Human Communication Standard v1.0, HCQC-001 16 synthetic cases and independent comparison plan; applies to new/revised customer-facing candidates, frozen runtime assets unchanged.
 - Domain: sales-discovery v0.1.0 Draft candidate, evidence-based need discovery and minimal validation, 10 planned cases; no integration or model run.
