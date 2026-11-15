@@ -2,7 +2,7 @@
 
 ## 当前接管快照（2026-11-16）
 
-当前研发基线为 main `1391210433a6839bf22ae18723d04767614383e6`；PR #28 已合并，最终 head `10c639ef3efe023fd77ad48b8494e9222e90136b` 的 push/PR CI 及合并后 main CI 四组合全部成功。原修复分支本地/远端已清理，当前文档跟进分支 `docs/acceptance-followup` 仅本地待审阅；[合并后接管](#pr-28-合并后接管2026-11-16)优先于下方历史候选/未合并描述。注册表仍38项 Draft，Domain 17（销售11 + 知识6）。当前优先次序见[路线图](../docs/roadmap.md)，完整门禁见[验收矩阵](../docs/phase4-integration-acceptance.md)。K03/真实 K04.5、KE 0/216、KA 0/144、CF 0/60、KP not-run、SAI 探索 0/134 / 正式 0/402、NS 0/8、BP/BB 及发布门禁继续开放。
+本轮起点为 main `1391210433a6839bf22ae18723d04767614383e6`；PR #28 已合并，最终 head `10c639ef3efe023fd77ad48b8494e9222e90136b` 的 push/PR CI 及合并后 main CI 四组合全部成功。原修复分支本地/远端已清理，本轮 `docs/acceptance-followup` 经 [PR #29](https://github.com/zhul-cloud/zhul-ai-skills/pull/29) 交付；本快照及末尾 PR #29 段为合并前固定候选记录，最终 main/合并 revision 以 PR 与 Git 为准。[PR #28 合并后接管](#pr-28-合并后接管2026-11-16)及末尾本轮记录优先于下方历史候选/未合并描述。注册表仍38项 Draft，Domain 17（销售11 + 知识6）。当前优先次序见[路线图](../docs/roadmap.md)，完整门禁见[验收矩阵](../docs/phase4-integration-acceptance.md)。K03/真实 K04.5、KE 0/216、KA 0/144、CF 0/60、KP not-run、SAI 探索 0/134 / 正式 0/402、NS 0/8、BP/BB 及发布门禁继续开放。
 
 ## 历史迁移记录
 
@@ -364,3 +364,13 @@ PR [#28](https://github.com/zhul-cloud/zhul-ai-skills/pull/28) 已合并，最�
 同一调用使用原4611 bytes主源（blob `853753e7c6ca51cf8de256457fa523aed4bea189`，text SHA-256仍 `66239ea967dbe317a4fac33d88ea1a9560e6266d73492978b31bf1d275a0185f`）实跑 provided_intake exit 0，再以 read true/derive false、value/comparison unknown、identity/editorial null：显式 evaluate exit 0 / planned / knowledge-evaluator；相同条件 distill exit 2 / needs-input / selected []。两者 integrity 均为 record-reference-and-text-matched、draft null、model not-run、权利核实/登记/发布/release false。新 intake 含新的 observed_at，canonical record SHA `826ee6dd38c4393e548fe54818a50310aaa538e35b41b24c2d65258a53ca5496` 与上轮不同，是同一源文本的新记录验证，不是重放同一 record。源 bytes 未变；临时 venv、capture、请求及报告在同一调用 finally 核对绝对路径归属后删除，实测 cleaned true，不保留原文副本或完整日志。
 
 下一步由负责人判断实际帮助；独立代码复核已完成至上述revision，无需更改 derive flag 跑通评价，不自动继续蒸馏。知识资产、真实来源权利、企业政策、真实模型/宿主、业务效果及发布门禁继续开放，BB-001/RKP-001 仍暂停；本地未 push/merge/发布。
+
+## PR #29 · 合并前固定候选证据（2026-11-16）
+
+负责人授权推送本轮修复与验证记录、创建 PR，经 CI 和独立评审后合并 main 并清理已合并分支。[PR #29](https://github.com/zhul-cloud/zhul-ai-skills/pull/29) 固定受测 head `d81a2313d9fce1da3e836c66830b738c2fa7ef72`，base `1391210433a6839bf22ae18723d04767614383e6`，6 提交、30 文件、314 行新增/44 行删除；已推送同名分支。本节为合并前记录，最终合并 revision 以 PR/Git 为准；前述“本地/未 push”等描述保留各次记录时的历史状态。
+
+该固定 head 的 PR [CI #1553](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43740797499) 四组合全部成功，已读取完整 job 日志：Ubuntu/Windows × Python 3.12/3.13，每组合 11 套共333测试；Windows 各332 pass/1 POSIX skip，Ubuntu 各327 pass/6 Windows Junction skip，三项静态检查和三条合成 demo 均成功。与前述本机329 pass/4 skip分开记录，不把 skip 计为通过。
+
+新隔离 Reviewer 对该 head 相对 base 的全部30文件、6提交独立复核，无阻断。实际 planner17/17、bridge22项为21 pass/1既有Windows skip，文档检查、视觉静态审计（104 README/15 SVG/15图像/24 pending/0 error）及 diff 检查通过；180,000组新旧差分仅150项符合预期的显式 evaluate 变化，其余相同。24项冻结/固定资源逐项匹配 manifest 与 base，skills/registry/schema/pins无变化；SVG XML仅Discover01 fill变化、文字拓扑相同，五例十段正向话术未变，六场景 pins及源hash吻合。此次独立复核未重跑333项全套、28项离线安全断言、实际SVG渲染或模型行为实验，不能替代对应原始证据或真实业务验收。
+
+该 Reviewer 仅提一项非阻断措辞精确化：K03静态评审中的“无模型调用”改为“未执行受测销售应用/Skill模型行为会话”，区分实际AI评审调用与受测业务行为。后继提交仅此措辞及本文件、CHANGELOG的交付证据文案；上述固定头 CI/完整差异复核不自动覆盖后继提交，后继文档增量须另行独立复验并检查其精确 head CI。本轮未新增知识资产、正式 KE/KA 成绩、来源权利批准或产品发布，BB-001/RKP-001暂停及既有门禁不变。
