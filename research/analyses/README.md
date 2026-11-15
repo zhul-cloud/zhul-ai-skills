@@ -14,3 +14,5 @@
 [Sales Follow-up 001](sales-follow-up-001.md) — 固定开源及旧版材料、独立蒸馏。
 
 [Objection Handling 001](objection-handling-001.md) — 开源异议处理及价格谈判的独立蒸馏。
+
+[Deal Closing 001](deal-closing-001.md) — 成交风险、方案与履约交接的独立蒸馏。
