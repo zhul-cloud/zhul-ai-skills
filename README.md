@@ -1,247 +1,286 @@
-# ZHUL AI Skills
+# ZHUL AI Skills · 烛龙
 
 **An Open, Modular and Evolvable Enterprise Intelligence Operating System.**
 
 一个开放、模块化、可持续进化的企业智能能力操作系统。
 
-## Vision · 愿景
-让每一家企业都能够构建、复用、编排、运行和持续进化自己的智能能力。
+**Build once. Reuse everywhere. Evolve continuously.**  
+一次研发，多场景复用，持续进化。
 
-## Mission · 使命
-将优秀的人类思维方法、专业知识与业务实践，转化为标准化、模块化、可复用、可验证、可持续进化的智能能力。
+[快速开始](#quickstart) · [总体架构](#architecture) · [能力地图](#capabilities) · [平台分发](#distribution) · [研发与验证](#engineering) · [路线图](docs/roadmap.md)
 
-## Scope · 项目边界
-ZHUL 提供智能能力，不建设 ERP、CRM、OA 或业务主数据系统。外部系统通过标准契约选择性集成；Fouwell 是首个企业实践场景，而非运行依赖。真实业务数据留在授权业务环境，GitHub 只管理工程资产及经授权脱敏或合成的测试案例。开放是项目方向，当前仓库公开及正式发布须另行授权。
+> 当前处于研发与业务验证阶段。仓库现为私有，开放是长期方向；Draft 资产仅供明确授权试验。安装包构建与 CI 通过不代表实际宿主或业务效果已验证。
 
-[项目愿景](docs/project-vision.md) · [研发路线](docs/roadmap.md)
+## Overview · 项目介绍
 
-Build once. Reuse everywhere. Evolve continuously.
+企业不缺少 AI 模型，缺少的是可以持续积累、复用和验证的专业智能能力。ZHUL 将思维方法、专业知识与业务经验沉淀为标准 Skill，再按业务目标组合成应用，并适配不同 AI 宿主。
 
-## 九大工程原则
+- **Vision · 愿景**：让每一家企业都能够构建、复用、编排、运行和持续进化自己的智能能力。
+- **Mission · 使命**：将优秀的人类思维方法、专业知识与业务实践，转化为标准化、模块化、可复用、可验证、可持续进化的智能能力。
 
-### 架构设计原则
+ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或财务主数据。ERP、CRM、OA 保持独立；Fouwell 是首个企业实践场景，不是通用运行依赖。
 
-- 模块化 Modular：单一职责、清晰边界。
-- 标准化 Standardized：统一接口、目录、质量门槛。
-- 可复用 Reusable：分离通用能力与企业知识。
-- 可组合 Composable：显式输入输出及依赖，避免循环依赖。
-- 可进化 Evolvable：版本管理、测试、反馈与持续迭代。
+[愿景与项目边界](docs/project-vision.md) · [应用中心](applications/README.md)
 
-### 知识工程原则
+## Quickstart
 
-- 自描述 Self-Describing：模块说明目的、使用及边界。
-- 自文档化 Self-Documenting：设计、代码、能力图同步演进。
-- 可验证 Verifiable：验收标准与实际证据。
-- 可追溯 Traceable：来源、决策、版本与变更可回溯。
+### 1. 体验烛龙销售助手（Draft）
 
-[工程原则](docs/engineering-principles.md) · [文档规范](docs/documentation-standard.md) · [ADR](docs/adr/README.md)
+无需调用 API 的人工宿主试验：在可信 checkout 中获取冻结 v0.1.0 的三份执行文件，将实际内容提供给支持文本指令的 AI 宿主。
 
-## ZHUL 全局架构
+| 文件 | 职责 |
+|---|---|
+| [mvp-instructions.md](applications/sales-assistant/mvp-instructions.md) | 应用级协作指令 |
+| [customer-message-analysis](skills/domain/customer-message-analysis/SKILL.md) | 客户解读 |
+| [business-english-reply](skills/domain/business-english-reply/SKILL.md) | 英文表达 |
+
+明确选择应用并同意 Draft 试验，随后使用虚构场景：
+
+```text
+启动烛龙销售助手，我同意 v0.1.0 Draft 试验。
+仅使用我提供的资料，不联网、不发送、不写业务系统。
+客户询价 AX-7（虚构），采购尚在核实价格。
+现在可以和客户聊什么？
+```
+
+助手提供建议和草稿；人负责核实与发送。缺少指令则不能声称已加载。以上为使用示例，非模型测试结果。
+
+[完整手工试用指南](applications/sales-assistant/manual-pilot.md) · [冻结清单](applications/sales-assistant/frozen-assets.json) · [ChatGPT 原生 ZIP 试验](hosts/chatgpt/README.md)
+
+### 2. 开发者本地检查
+
+从获授权的开发分支 checkout 根目录执行；核心校验使用 Python 3（CI 使用 Python 3.12），其他工作流测试按模块说明安装经审阅的依赖。
+
+```bash
+python3 scripts/validate.py
+python3 scripts/validate_docs.py
+python3 -m unittest discover -s evals/tests -v
+```
+
+这些命令不会证明模型能力或宿主安装。完整检查参见 [CI 与治理](.github/ENGINEERING.md)。
+
+## Architecture
+
+### 1. System Architecture · 总体架构
 
 ```mermaid
 flowchart TD
- U["Users · 企业用户"]:::infra
- E["External Systems · ERP / CRM / OA<br/>独立项目 · 可选集成"]:::planned
- A["Application Layer<br/>业务应用"]:::app
- W["Orchestration<br/>Invocation · Workflow · Runtime · Composition"]:::workflow
- S["Capability Layer<br/>Core · Domain · Enterprise"]:::skill
- H["Universal Host Adapter<br/>ChatGPT · Claude Code · Codex · WorkBuddy"]:::app
- U --> A --> W --> S
- E -.->|标准契约 · 外部集成待实现| A
- H --- A
- subgraph I["Infrastructure · 基础设施"]
- direction LR
- I1["Input / Output"]:::infra
- I2["Registry / Distribution"]:::infra
- end
- W --- I
- subgraph V["Evolution · 横向研发与进化"]
- direction LR
- M["Meta Skills"]:::gov
- R["Research / Evaluation"]:::gov
- F["Feedback / Regression"]:::gov
- M --- R --- F
- end
- S -.- V
- G["Engineering Governance<br/>九大工程原则 · ADR · Docs as Code · CI"]:::gov
- I --- G
- V --- G
- classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
- classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
- classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
- classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
- classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
- classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+    U["Users · 企业用户"]:::infra
+    H["Host Layer · AI 宿主<br/>ChatGPT / Codex / Claude Code / WorkBuddy"]:::infra
+    A["Application Layer · 业务应用<br/>客户背调 / 销售助手"]:::app
+    O["Orchestration Layer · 编排<br/>Invocation / Workflow / Runtime / Composition"]:::workflow
+    S["Capability Layer · 原子能力<br/>Core / Domain / Enterprise（规划）"]:::skill
+    K["Knowledge & Profiles · 参考资产<br/>方法论 / 知识模型 / 企业政策"]:::infra
+    I["Infrastructure · 工程支撑<br/>Input / Output / Registry / Distribution"]:::infra
+    E["External Systems · ERP / CRM / OA<br/>业务数据归外部系统"]:::planned
+
+    U --> H
+    H -.-> A
+    A --> O
+    O --> S
+    K -.->|显式授权引用| S
+    I --- O
+    E -.->|可选契约集成 · 未实现| A
+    classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
+    classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
+    classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
 ```
 
-这是逻辑架构与协作地图，不代表自动宿主执行已经实现。Meta Skills 属于横向研发能力，与业务运行分离；当前应用入口为本地精确名称解析，工作流采用人工交接。
+蓝色：应用；紫色：编排；青色：原子能力；灰色：宿主、参考和工程支撑。实线表达逻辑职责或参考实现关系，不是生产调用链；虚线表示需人工接入、授权引用或规划集成。Meta Skills 位于横向研发体系，不进入业务运行依赖。现有 Runtime 仅编译计划，工作流采用人工交接；没有通用自动模型运行器或生产外部系统接口。
 
-## 仓库模块导航
+### 2. Capability Architecture · 能力分层与知识分离
 
-| 模块 | 阅读入口 |
+```mermaid
+flowchart TD
+    E["Enterprise · 企业技能<br/>企业专属能力（规划）"]:::planned
+    D["Domain · 领域技能<br/>销售 / 未来其他业务领域"]:::skill
+    C["Core · 核心技能<br/>思考 / 分析 / 决策 / 实践"]:::skill
+    M["Meta · 技能研发工厂<br/>研究 / 创建 / 测试 / 评审 / 进化"]:::gov
+    K["Knowledge · 可复用知识"]:::infra
+    P["Profiles · 企业配置"]:::infra
+    E --> D
+    E --> C
+    D --> C
+    M -.->|研发服务| D
+    M -.->|研发服务| C
+    K -.->|按需参考| D
+    P -.->|经授权政策| E
+    classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
+    classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+```
+
+实线为允许的技能依赖方向，并非所有技能已经存在依赖；虚线为研发或显式参考关系。通用技能不硬编码企业政策，知识不替代执行规则，Meta 负责研发而非业务运行。
+
+[完整架构](docs/architecture.md) · [技能规范](docs/skill-specification.md) · [组合协议](docs/skill-composition-protocol.md) · [知识规范](docs/knowledge-standard.md)
+
+## Capabilities
+
+### Business Applications · 业务应用
+
+| 应用 | 业务目标 | 当前状态 |
+|---|---|---|
+| [烛龙客户背调](applications/customer-due-diligence/README.md) | 客户真实性、背景与跟进价值调查 | v0.1.0 Draft；已注册，本地人工工作流 |
+| [烛龙销售助手](applications/sales-assistant/README.md) | 客户解读、英文沟通、销售协作 | v0.1.0 冻结人工 MVP；未注册 |
+| [销售助手 v0.2.0](applications/sales-assistant/integration-plan.md) | 主动销售、专项协作、个性化、陪练 | 候选设计与评估准备；正式集成未通过门禁 |
+
+其他业务应用为规划方向，见 [应用目录](applications/README.md)。独立 Skill 与已注册应用不是同一概念。
+
+### Skill Library · 技能库
+
+截至 2026-11-15，注册表包含 **32 个 Draft Skills**，不表示已通过行为验收。
+
+| 层级 | 数量 | 代表能力与入口 |
+|---|---:|---|
+| [Core](skills/core/README.md) | 12 | 第一性原理、苏格拉底式提问、批判性思维、系统思维、战略思维等 |
+| [Domain](skills/domain/README.md) | 11 | 客户研究、资格判断、消息解读、英文回复、销售沟通、需求挖掘、跟进、异议处理、成交、客户开发、销售教练 |
+| [Meta](skills/meta/README.md) | 9 | 开源研究、分析、评估、蒸馏、技能创建、测试、评审、发布和进化 |
+| [Enterprise](skills/enterprise/README.md) | 0 | 企业专属能力扩展位置；配置另行管理 |
+
+[技能完整清单](skills/README.md) · [注册表](registry/skills.json) · [思维技能包](docs/thinking-skills-pack.md) · [方法论技能包](docs/mao-methodology-pack.md)
+
+### Knowledge · 知识资产
+
+| 资产 | 定位 |
 |---|---|
-| Applications | [业务应用中心](applications/README.md) |
-| Inputs | [输入中心](inputs/README.md) |
-| Skills | [能力地图](skills/README.md) |
-| Knowledge | [知识资产中心](knowledge/README.md) |
-| Docs | [技术规范](docs/README.md) |
-| Research | [研究证据](research/README.md) |
-| Evals | [评估实验](evals/README.md) |
-| Runtime | [路由与计划](runtime/README.md) |
-| Registry | [资产注册](registry/README.md) |
-| Profiles | [企业配置](profiles/README.md) |
-| Templates | [研发模板](templates/README.md) |
-| Scripts | [校验工具](scripts/README.md) |
-| GitHub | [CI 与治理](.github/ENGINEERING.md) |
+| [Worldview](knowledge/worldview/README.md) | 通用认知与决策设计参考 |
+| [Sales Knowledge Base](knowledge/sales/README.md) | 销售思想、方法论、分析模型、行动指南和合成案例 |
+| [Enterprise Profiles](profiles/README.md) | 企业身份、政策与参数，审批和版本独立 |
 
-## 导航
+知识默认不自动注入运行时。Fouwell 配置仍有待审批提案，不能据此承诺价格、评分或其他业务条件。
 
-- [Skills 能力总览（架构图、技能协作与业务地图）](skills/README.md)
+## Distribution
 
-- [架构设计](docs/architecture.md)
-- [开发规范](docs/skill-specification.md)
-- [开发指南](docs/development-guide.md)
-- [技能注册表](registry/skills.json)
-- [苏格拉底式提问](skills/core/socratic-questioning/SKILL.md)
+一次研发，通过宿主适配交付；不假定各平台拥有相同的能力。
 
-ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是 ZHUL 工程资产的唯一可信源。技能需在支持的平台按其规则安装；Git 提交不等于安装。
+```mermaid
+flowchart TD
+    R["GitHub · 可信工程源码"]:::infra
+    P["Host Adapter · 导出 / 打包 / 校验"]:::app
+    R --> P
+    P --> C["ChatGPT · Project 资源包"]:::infra
+    P --> N["ChatGPT · Native Skill ZIP"]:::infra
+    P --> D["Codex · 项目级 Skills"]:::infra
+    P --> L["Claude Code · 项目级 Skills"]:::infra
+    P --> W["WorkBuddy · ZIP"]:::infra
+    C -.-> G["人工确认 / 宿主验收"]:::gov
+    N -.-> G
+    D -.-> G
+    L -.-> G
+    W -.-> G
+    classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
+    classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
+```
 
-## Skill Factory (v0.2 development)
-- [生命周期](docs/skill-lifecycle.md)
-- [开源借鉴规范](docs/open-source-policy.md)
-- [Research Hub](research/README.md)
-- [Skill Creator (draft)](skills/meta/skill-creator/SKILL.md)
+实线表示仓库现有导出或打包路径（不同应用支持范围不同）；虚线表示需实际宿主确认。Codex / Claude Code 的本地管理工具仅负责受控项目目录文件部署。
 
-- [Skill Tester (draft)](skills/meta/skill-tester/SKILL.md)
-- [Skill Reviewer (draft)](skills/meta/skill-reviewer/SKILL.md)
-- [Evaluation Protocol](docs/evaluation-protocol.md)
-- [Creator 首轮走查](research/evaluations/skill-creator-review-001.md)
+| 平台 | 分发入口 | 当前边界 |
+|---|---|---|
+| [ChatGPT](hosts/chatgpt/README.md) | 客户背调 Project 包；销售助手 v0.1 Native ZIP | ZIP 已构建，原生安装与全局发现待验收；账户须具备 Skills 权限 |
+| [Codex](hosts/codex/README.md) | 客户背调项目级包 | 本地管理工具，宿主发现与执行待验收 |
+| [Claude Code](hosts/claude-code/README.md) | 客户背调项目级包 | 本地管理工具，宿主发现与执行待验收 |
+| [WorkBuddy](hosts/workbuddy/README.md) | 客户背调 ZIP | 手工上传，实际宿主待验收 |
 
-## Research Engine (draft)
-- [Research Protocol](docs/research-protocol.md)
-- [repo-researcher](skills/meta/repo-researcher/SKILL.md)
-- [repo-analyzer](skills/meta/repo-analyzer/SKILL.md)
-- [repo-evaluator](skills/meta/repo-evaluator/SKILL.md)
-- [skill-distiller](skills/meta/skill-distiller/SKILL.md)
-- [首轮研究流程桌面走查](research/evaluations/research-engine-walkthrough-001.md)
+从可信 checkout 创建 ChatGPT 销售助手 Draft 安装包（输出路径须不存在）：
 
-## Release & Evolution Engine (draft)
-- [Release & Evolution Protocol](docs/release-protocol.md)
-- [skill-publisher](skills/meta/skill-publisher/SKILL.md)
-- [skill-evolver](skills/meta/skill-evolver/SKILL.md)
-- [Factory 端到端验收计划（未执行）](research/evaluations/factory-end-to-end-plan.md)
+```bash
+python3 hosts/chatgpt/native_sales.py pack --out /tmp/zhul-sales-assistant.zip --allow-draft
+python3 hosts/chatgpt/native_sales.py verify --bundle /tmp/zhul-sales-assistant.zip
+```
 
-## First production pilot (FP-001)
-- [First Principles (draft)](skills/core/first-principles/SKILL.md)
-- [Research](research/analyses/first-principles-001.md)
-- [Distillation](research/distillations/first-principles-001.md)
-- [Test plan](skills/core/first-principles/tests/cases.md)
-- [Gate record](research/evaluations/first-principles-001.md)
+[平台适配](hosts/README.md) · [分发管理](distribution/README.md) · [原生宿主验收 NS-001](hosts/chatgpt/native-sales-acceptance.md)
 
-## Eval Engine (development)
-- [Runner, blind rubric and regression instructions](evals/README.md)
-- [FP-001 dataset](evals/datasets/first-principles.json)
-- [Offline engine tests](evals/tests/test_engine.py)
+## Engineering
 
-## Eval Lab (development)
-- [Experiment setup and safety](docs/eval-lab.md)
-- [Semantic candidate grader and calibration](evals/lab.py)
-- [Benchmark index](evals/benchmarks/README.md)
+### Skill Factory · 研发与进化
 
-## Native Eval (development)
-- [ChatGPT subscription experiment SOP](docs/native-eval-protocol.md)
-- [Task generator and response importer](evals/native.py)
-- [FP-001 phone pilot packet](evals/native-pilot/FP-001.md)
+```mermaid
+flowchart TD
+    A["真实业务问题 / 反馈"]:::infra
+    B["Research · 研究与证据"]:::gov
+    C["Distill & Design · 蒸馏与设计"]:::gov
+    D["Build · 实现 Skill / Application"]:::skill
+    E["Validate · 静态 / 独立行为 / 宿主"]:::gov
+    F{"Review · 证据与授权充分？"}:::gov
+    G["Release · 版本化分发"]:::app
+    A --> B --> C --> D --> E --> F
+    F -->|通过且获授权| G
+    F -->|不通过| C
+    G -->|真实使用反馈| A
+    classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
+```
 
-## Skill Runtime & Composition (draft)
-- [Runtime protocol](docs/skill-runtime-protocol.md)
-- [Composition protocol](docs/skill-composition-protocol.md)
-- [Reference planner](runtime/README.md)
-- [Composition registry](registry/compositions.json)
-- [CP-001 walkthrough](research/evaluations/composition-pilot-001.md)
+简化生命周期概念图，不代表自动研发流水线。研究先行、提炼不照搬、证据驱动；Meta Skills 协作仍需人工评审。完整阶段与门禁见 [生命周期](docs/skill-lifecycle.md) 和 [发布协议](docs/release-protocol.md)。
 
-## Thinking Skills Pack (draft)
-- [Capability map and selection guide](docs/thinking-skills-pack.md)
-- [Preliminary internal design record](research/analyses/thinking-pack-001.md)
+### 九大工程原则
 
-## Mao Methodology Skills Pack (draft)
-- [Pack guide](docs/mao-methodology-pack.md)
-- [Historical source review and adaptation](research/analyses/mao-methodology-001.md)
-- [Composition registry](registry/compositions.json)
+| Architecture · 架构 | Knowledge Engineering · 知识工程 |
+|---|---|
+| Modular 模块化 | Self-Describing 自描述 |
+| Standardized 标准化 | Self-Documenting 自文档化 |
+| Reusable 可复用 | Verifiable 可验证 |
+| Composable 可组合 | Traceable 可追溯 |
+| Evolvable 可进化 | |
 
-## Sales Skills Pack (draft)
-- [Customer research workflow](docs/customer-research-workflow.md)
-- [Legacy migration record](research/analyses/customer-research-001.md)
-- [Customer research](skills/domain/customer-research/SKILL.md)
-- [Customer qualification](skills/domain/customer-qualification/SKILL.md)
-- [Proposed Fouwell profile](profiles/enterprise/fouwell/customer-research-v0.1.json)
+[工程原则](docs/engineering-principles.md) · [开发指南](docs/development-guide.md) · [文档规范](docs/documentation-standard.md) · [ADR](docs/adr/README.md)
 
-## Output Contracts (draft)
-- [输出中心](outputs/README.md)
-- [输出契约标准](docs/output-contract-standard.md)
-- [客户背调报告](outputs/customer-due-diligence/README.md)
+### Evaluation · 评估与证据
 
-## Input Contracts (draft)
-- [输入契约标准](docs/input-contract-standard.md)
-- [客户背调输入契约及路由](inputs/customer-due-diligence/README.md)
+| 模块 | 职责 |
+|---|---|
+| [Eval Engine](evals/README.md) | 离线评估执行、评分、回归 |
+| [Eval Lab](docs/eval-lab.md) | 语义评审候选与校准 |
+| [Native Eval](docs/native-eval-protocol.md) | 独立宿主会话试验 |
+| [SAI-001](evals/sales-integration-001/README.md) | 销售助手多组对照预登记与离线执行工具 |
 
-## Workflow Engine (draft)
-- [业务工作流中心](workflows/README.md)
-- [客户背调工作流 MVP](workflows/customer-due-diligence/README.md)
-- [工作流协议](docs/workflow-engine-protocol.md)
+工程测试、实际模型行为、宿主安装、商业价值和正式发布是不同门禁。不将模拟数据、探索性结果或 CI 当作真实模型质量证明。
 
-## Business Applications (draft)
-- [应用命名与设计标准](docs/application-standard.md)
-- [烛龙客户背调](applications/customer-due-diligence/README.md)
+## Project Structure · 工程目录
 
-- [应用调用协议](docs/application-invocation-protocol.md)
+| 目录 | 职责 |
+|---|---|
+| [applications/](applications/README.md) | 应用入口与业务交付 |
+| [skills/](skills/README.md) | 原子能力及技能测试 |
+| [knowledge/](knowledge/README.md) | 认知、方法论与案例 |
+| [profiles/](profiles/README.md) | 企业配置提案与政策 |
+| [runtime/](runtime/README.md) · [workflows/](workflows/README.md) | 路由、计划与业务流程 |
+| [inputs/](inputs/README.md) · [outputs/](outputs/README.md) | 输入输出契约 |
+| [registry/](registry/README.md) | 版本、状态、依赖与组合注册 |
+| [hosts/](hosts/README.md) · [distribution/](distribution/README.md) | 宿主适配与分发 |
+| [research/](research/README.md) · [evals/](evals/README.md) | 研究、证据、评估与回归 |
+| [docs/](docs/README.md) · [templates/](templates/README.md) · [scripts/](scripts/README.md) | 规范、研发模板、校验工具 |
+| [.github/](.github/ENGINEERING.md) · [context/](context/HANDOVER.md) | CI、治理与研发交接 |
 
-## Host Adapters (draft)
-- [平台适配中心](hosts/README.md)
-- [ChatGPT 部署包](hosts/chatgpt/README.md)
+## Status & Roadmap · 研发状态
 
-- [Claude Code 适配](hosts/claude-code/README.md) · [Codex 适配](hosts/codex/README.md)
-- [统一导出与校验](hosts/README.md) · [跨平台评估协议](docs/cross-platform-evaluation.md)
+截至 2026-11-15（开发分支）：
 
-## Distribution Manager (draft)
-- [分发管理中心](distribution/README.md) · [分发协议](docs/distribution-protocol.md)
+| 工作阶段 | 进展 |
+|---|---|
+| Foundation | 基础工程与参考实现已建设，仍为开发状态 |
+| Business Validation | BB-001、BP-001 独立业务及宿主验证待执行 |
+| Sales Assistant v0.2.0 | 11 项销售 Domain Draft、PX-01–05 产品设计与交接已准备；未正式集成 |
+| SAI-001 | 53 个案例、134 个探索会话、402 个正式会话/宿主 cohort；合规实际完成 0/134、0/402 |
+| ChatGPT Native Skill | v0.1.0 ZIP 已构建；NS-001 宿主验收 0/8，等待操作者验证 |
+| Release | 未获得正式发布授权 |
 
-- [WorkBuddy 国内平台适配](hosts/workbuddy/README.md)
+已记录的工程证据：[CI #1050](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43676070303)（180 项单元测试通过，限定受测版本）；[SAI 工程验证](evals/sales-integration-001/engineering-validation.md)。
 
-## Business Pilot
-- [BP-001 四平台业务试验](evals/business-pilot-001/README.md) · [试验记录](research/evaluations/business-pilot-001.md)
+下一步优先真实模型与宿主验证，根据证据最小集成，而非继续扩展基础设施。具体研发任务见 [Roadmap](docs/roadmap.md)、[Codex Handover](applications/sales-assistant/codex-handover.md) 与 [HANDOVER](context/HANDOVER.md)。
 
-## Phase 2 — Business Validation (development)
-- [BB-001 业务质量基准](evals/benchmarks/business-001/README.md) · [问题与验证记录](research/evaluations/business-benchmark-001.md)。合成案例已准备，实际独立行为测试尚未执行。
+## Governance · 协作与安全
 
-### Customer Communication Skills (draft)
-- [烛龙客户解读](skills/domain/customer-message-analysis/README.md) · [烛龙英文回复](skills/domain/business-english-reply/README.md) · [迁移记录](research/analyses/customer-communication-001.md)。独立技能，非新增注册应用，宿主行为待验收。
+遵守 [AGENTS.md](AGENTS.md)、[开源借鉴规范](docs/open-source-policy.md)、[应用调用协议](docs/application-invocation-protocol.md) 与 [CHANGELOG](CHANGELOG.md)。Github 是工程资产的唯一可信源；真实客户资料、原始报告、敏感交易信息及凭据不得进入仓库。未经授权不公开仓库、不发布、不执行外部业务操作。许可证与公开分发须经独立审查。
 
-### Sales Assistant (manual pilot Draft)
-- [烛龙销售助手](applications/sales-assistant/README.md) · [产品与能力架构](applications/sales-assistant/product-spec.md) · [SA-001 验收](evals/sales-assistant-001/README.md)。已立项，手工 MVP 指令已编写，未注册或实测。
+README 表达项目定位、导航和逻辑架构；执行规则以 SKILL.md、正式规范、注册表及冻结清单为准。
 
-[手工试用](applications/sales-assistant/manual-pilot.md) · [开源调研](research/analyses/sales-assistant-001.md)。
+---
 
-[烛龙销售沟通 · Draft](skills/domain/sales-conversation/README.md) — 独立候选，未接入冻结销售助手；[专项调研](research/analyses/sales-conversation-001.md)。
-
-销售沟通 v0.2.0：[双轴沟通模型](skills/domain/sales-conversation/references/conversation-model.md) · [关系场景回归](skills/domain/sales-conversation/tests/relationship-cases.md)。
-
-[烛龙需求挖掘 · Draft](skills/domain/sales-discovery/README.md) · [专项调研](research/analyses/sales-discovery-001.md)。
-
-[Human Communication Standard v1.0](docs/human-communication-standard.md) · [HCQC-001](evals/human-communication-001/README.md) — 共享真人化沟通质量规范，候选验收未执行。
-
-[烛龙销售跟进 · Draft](skills/domain/sales-follow-up/README.md) · [调研](research/analyses/sales-follow-up-001.md)。
-
-[烛龙异议处理 · Draft](skills/domain/objection-handling/README.md) · [专项调研](research/analyses/objection-handling-001.md)。
-
-## Sales Knowledge Base
-[烛龙销售知识库](knowledge/sales/README.md) · [知识资产规范](docs/knowledge-standard.md)。文档知识与技能执行分离，未实现自动检索或业务验证。
-
-## ZHUL Worldview
-[共享认知底座 v1.0.0](knowledge/worldview/README.md) · [版本化引用标准](docs/worldview-reference-standard.md) · [WV-001](evals/worldview-001/README.md)。跨领域设计参考，未自动加载或绑定部署。
-
-[烛龙成交推进 · Draft](skills/domain/deal-closing/README.md) · [成交方法论](knowledge/sales/methodology/deal-closing.md) · [专项调研](research/analyses/deal-closing-001.md)。
-
-[烛龙客户开发 · Draft](skills/domain/customer-development/README.md) · [开发方法论](knowledge/sales/methodology/customer-development.md) · [专项调研](research/analyses/customer-development-001.md)。
-
-[烛龙销售教练 · Draft](skills/domain/sales-coaching/README.md) · [教练方法论](knowledge/sales/methodology/sales-coaching.md) · [专项调研](research/analyses/sales-coaching-001.md)。
+ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力。
