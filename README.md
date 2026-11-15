@@ -438,3 +438,6 @@ ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力�
 
 ### Host Capability Integration · 四平台宿主能力适配（Draft）
 [宿主能力架构与契约](docs/host-capability-adapter.md) · [四平台试验指引](applications/knowledge-assistant/host-pilot-instructions.md)。ChatGPT Chat/Work、Codex、Claude Code、WorkBuddy 原生能力按实际授权选择；尚未实测，不建设 MCP Server。
+
+### Open Capability Strategy · 开放能力复用
+[开放复用策略与能力实现架构图](docs/open-capability-strategy.md) · [ADR-0019](docs/adr/0019-open-capability-strategy.md) · [WeChat 首个实践](workflows/knowledge_value_chain/wechat-implementation-selection.md)。开源、复用、契约优先；实现可替换、证据驱动进化；负责人认可方向，规范待评审，不代表自动切换或外部能力已验证。
