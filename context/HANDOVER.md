@@ -112,3 +112,6 @@ K01 PR #5 固定头 a95b00bc 的 CI #1137 成功（非内容/业务验收），�
 
 ## K02 · Fouwell 销售 SOP 权威版本确认
 负责人明确指定五份 Fouwell SOP v1.0 与客户生命周期简图为销售业务依据。实际读取五份工作簿共75表、35详细 Stage；[权威记录](../profiles/enterprise/fouwell/sales-sop-authority.md) 登记六项文件 SHA256、阶段/结果/交接及内部差异（详细阶段总览和 Checklist 暂作索引，非擅自修正原件）。其他历史 SOP 不再并列为权威；原件、私有链接和原始案例不入 Git。J01–J09 仍为通用场景，企业阶段不覆盖通用 Skill。未确认细节、其他商务政策和运行授权另行确认；不触发自动操作，冻结与验证门禁不变。更新在 K02 PR #6，状态以 GitHub 为准。
+
+## K02 · Fouwell SOP 权威优先级最终确认
+负责人明确“按详细Excel为准”。五份 v1.0 详细 Excel 是唯一销售 SOP 权威源，简洁总图仅用于展示，不得覆盖阶段、Gate 或触发规则；详细35 Stage 作为业务导航，工作簿内部冲突待负责人澄清。重新核对六项 SHA256 一致、五份阶段总览35项名称。详见 [权威记录](../profiles/enterprise/fouwell/sales-sop-authority.md)。不改变原件、冻结、运行或审批门禁；PR #6 尚待合并。
