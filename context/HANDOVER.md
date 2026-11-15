@@ -93,3 +93,13 @@ CI #1050（受测 head a08edb7f）180/180 单元测试，新增打包测试3/3�
 
 ## 统一研发协作模式（负责人认可）
 [ZHUL R&D Collaboration Standard v1.0](../docs/rd-collaboration-standard.md)：Codex/local Git 为主要研发中心，完整覆盖产品、架构、技术决策、方法论、知识工程、Skill、实现、验证、评审；ChatGPT 可选作为产品体验和业务实践中心，GitHub 为可信工程源，ERP 仍独立。统一工具不等于同一评审会话，保留独立证据与人工决策；Meta Skills 仅经显式 Draft 试验辅助，不建设自治 Agent 集群。PR #3 已合并 main（c277297c2a0dabcbb21ebd008e99230116e2b672），合并前 CI #1109 成功、18/18 冻结路径一致；历史三个分支均无独有提交，删除操作未确认（连接器无删除分支能力）。以最新 main 和协作规范接管 C01/C02；本次协作规范按独立文档 PR 提交，实际合并状态以 GitHub 为准。真实模型及发布门禁不变。
+
+## C01/C02 Codex 接管复核（2026-11-15）
+
+以 `main` 为可信研发基线完成本地复核。实际分支为 `main`，HEAD 为 `3db2420fa3a05e61299b00ecb2cc93a945217949`，工作树干净；历史 PR #3 已合并，旧分支仅作为历史证据。
+
+C01 工程检查结果：`python3 scripts/validate.py` 通过（32 个注册技能静态检查）；`python3 scripts/validate_docs.py` 通过（README 与受支持本地链接）；`python3 -m unittest discover -s evals/tests -v` 通过（28/28）；`python3 evals/sales_integration.py verify` 通过（53 cases、134 cells、402 formal sessions 的冻结矩阵元数据）。`applications/sales-assistant/frozen-assets.json` 与 `evals/sales-integration-001/freeze.json` 未修改，仍为 `draft/manual-pilot`、`not-run`，冻结资源未变更。
+
+C02 可行性结论：现有 `evals/sales_integration.py` 明确是离线 manual-host adapter，只生成任务包、导入操作者回答和报告，不连接模型或网络；本次环境未发现可用的模型/API 凭证或已授权独立宿主配置。因此本次仅完成执行器与门禁可行性审计，未执行真实模型/宿主会话，探索仍为 0/134、正式仍为 0/402。要进入 C03，负责人仍需先批准独立宿主、可观察模型/版本与设置、会话隔离、工具关闭、认证方式及调用/成本上限；若改用 API，必须作为独立 cohort 预登记，不得与 Native 结果混用。
+
+本次接管没有修改冻结资产、注册表或运行时，也没有发布或合并候选集成。P3-04 及正式发布继续阻断；下一步是取得明确授权并完成独立宿主条件登记，然后再生成并执行探索任务包。
