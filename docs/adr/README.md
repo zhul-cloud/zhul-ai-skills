@@ -14,3 +14,5 @@
 | [0010 企业智能能力操作系统与业务系统边界](0010-project-positioning.md) | Accepted（开发分支，待 PR 合并） |
 
 | [0011 知识资产与智能执行分离](0011-knowledge-assets.md) | Accepted（开发分支，待 PR 合并） |
+
+| [0012 共享认知底座及版本化引用](0012-worldview-reference.md) | Accepted（开发分支，待 PR 合并） |
