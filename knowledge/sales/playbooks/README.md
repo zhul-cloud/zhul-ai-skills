@@ -10,4 +10,6 @@
 | 话术自然度 | [HCQC](../../../docs/human-communication-standard.md) |
 [成交推进场景](../../../skills/domain/deal-closing/references/closing-playbook.md) — PI、订单、付款和交接。
 
-未来客户开发和教练指南随候选研究及验收补充；本索引不代表存在自动执行能力。
+[客户开发场景](../../../skills/domain/customer-development/references/development-playbook.md) — 新客、沉睡激活与老客增长。
+
+未来教练指南随候选研究及验收补充；本索引不代表存在自动执行能力。
