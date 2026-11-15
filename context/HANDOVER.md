@@ -27,3 +27,6 @@ Phase 2 — Business Validation，迁移时读取分支 `feat/business-validatio
 
 ## 本次迁移限制
 原始会话全文未恢复；PR 当前状态、全部历史决定及本地安装状态未完整核实。此次仅文档同步，不执行代码、CI、独立行为测试或发布。此交接目录为迁移所选最小实现，不是历史架构决策。
+
+## 2026-11-15 Phase 3 接管更新
+负责人启动 Sales Assistant Integration。以 [集成与验证计划](../applications/sales-assistant/integration-plan.md) 为最新任务入口；P3-01 六项冻结 blob 一致、11项 Draft 已核对；P3-02 路由设计初稿；P3-03 对照矩阵待冻结及实测。此前 RP-001 已沉淀在销售知识库，不需重复。下一步 P3-01 本地静态验收及 P3-03 预登记。冻结资产不变，未发布。
