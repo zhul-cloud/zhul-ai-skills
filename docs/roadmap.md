@@ -36,3 +36,5 @@ D3 并行候选：[sales-discovery](../skills/domain/sales-discovery/README.md) 
 共享质量规范：[Human Communication Standard v1.0](human-communication-standard.md) 已获负责人认可，HCQC-001 16 个合成场景待执行；现有冻结MVP和技能版本不变，后续新/修订对客能力依规范验收，候选验证后集成。
 
 D3 候选：[sales-follow-up](../skills/domain/sales-follow-up/README.md) v0.1.0 Draft，SF-001 14案 + HCQC 独立评审尚未执行；企业节奏独立提案，未启用；冻结MVP不变。
+
+D3 候选：[objection-handling](../skills/domain/objection-handling/README.md) v0.1.0 Draft；OH-001 16案及HCQC独立评审未执行。无自动降价、授信、成交或外发，不改冻结MVP。
