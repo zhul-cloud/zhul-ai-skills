@@ -2,7 +2,7 @@
 
 本路线为项目方向与优先级，不是工期承诺、发布计划或已实现清单。基础设施范围暂冻结；只为实际业务验收发现的问题做必要修复。
 
-当前版本、真实行为计数、已验范围、门禁与本轮授权范围统一见[交接快照](../context/HANDOVER.md#当前状态)；逐版模型响应及复核仅维护于 [RKP-006 唯一证据](../applications/knowledge-assistant/validation/rkp-006-manual-chain.md)。
+下一步候选仅见[最小行为起步方案](behavior-acceptance-start-plan.md)，本轮不执行。当前版本、真实行为计数、已验范围、门禁与本轮授权范围统一见[交接快照](../context/HANDOVER.md#当前状态)；逐版模型响应及复核仅维护于 [RKP-006 唯一证据](../applications/knowledge-assistant/validation/rkp-006-manual-chain.md)。
 
 | 优先级 | 方向 | 推进条件与权威入口 |
 |---|---|---|

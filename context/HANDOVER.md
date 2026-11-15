@@ -6,7 +6,7 @@
 - **本轮 base/main**：[`d72cbdd68149f2ee90427680ecdc2f629e21cb15`](https://github.com/zhul-cloud/zhul-ai-skills/commit/d72cbdd68149f2ee90427680ecdc2f629e21cb15)。合并与 CI 状态查 [PR #30](https://github.com/zhul-cloud/zhul-ai-skills/pull/30) / [Git main](https://github.com/zhul-cloud/zhul-ai-skills/tree/main)，不用历史分支名接管。
 - **真实已验与缺口**：[RKP-006 唯一证据](../applications/knowledge-assistant/validation/rkp-006-manual-chain.md)记录 supplied-text/bridge/scaffold 手工模型链；最终指令此前仅单 T1 可见文本通过同模型隔离子代理持续复核，T2–T5/合成题未全量复跑。工具动作 not-assessed，实用性/用户验收未确认；工程/文本复核均不等于正式行为验收。
 - **门禁**：K03、真实 K04.5、各线正式行为、来源权利、真实宿主/业务效果及发布继续开放；BB-001/RKP-001 暂停。冻结资产与知识 pins 保持；无付费 API、新在线来源、真实业务或发布授权。
-- **本次范围/下一步**：精简交接和状态去重；固定当前指令全量复跑 RKP-006 原预登记题；只写 SAI/KE/KA 最小行为起步方案；补四条研发规则。旧“下轮真实验收待命”不启动，本轮只推送/建 PR，不合并。
+- **本次范围/下一步**：精简交接和状态去重；固定当前指令全量复跑 RKP-006 原预登记题；只写[最小行为起步方案](../docs/behavior-acceptance-start-plan.md)；补四条研发规则。旧“下轮真实验收待命”不启动，本轮只推送/建 PR，不合并。
 
 ## 规范与协议入口
 

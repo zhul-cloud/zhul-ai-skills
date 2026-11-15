@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Behavior start plan: propose a 12-session KA exploratory comparison with human-authoritative blind review, explicit host/tool limitations and zero incremental budget; preparation/execution require the stated owner decisions and are not started.
 - R&D rules: require complete preregistered retests after failed instruction/skill revisions, fresh unexposed reviewers and explicit reviewer types; lead reports with behavior counts and maintain each status fact once in concise documents.
 - Handover: keep one-screen current status, archive the full prior history with compatible anchors, and link repeated README/manual/runbook/roadmap/matrix results to authoritative status, evidence and evaluation protocols.
 - PR #30 delivery evidence: push RKP-006 candidate `74cc46b318e85aa71d247b7abf6e5bf9d6ceba78`; record four-job CI #1558, fresh independent review of all five commits/nine files and exact normal-user cleanup rechecks (all three named task paths returned PathNotFound). Subsequent documentation-only recheck/CI are separate; this pre-merge record does not claim final-version full-protocol behavior, owner usefulness acceptance, manual deletion of the early sandbox directory or release.
