@@ -63,6 +63,23 @@ python3 -m unittest discover -s evals/tests -v
 
 ## Architecture
 
+### Target Architecture · 长期目标蓝图
+
+![ZHUL 目标架构](docs/assets/architecture/target-architecture.svg)
+
+在保留现有智能能力运行与研发进化体系的基础上，规划企业知识库、企业系统集成和跨部门智能应用。浅色实框为现有资产或约束（仍待独立验收），琥珀虚框为规划能力；不代表已实现、已排期或获准接通生产系统。
+
+| 阶段 | 交付目标 |
+|---|---|
+| Phase 1–3（现有研发阶段） | 基础工程、业务验证与销售助手集成；保留既有独立验收门禁 |
+| Phase 4（规划） | 企业知识体系：销售、产品、采购、SOP、企业政策与经验的版本化知识资产 |
+| Phase 5（规划） | 企业系统集成：ZHUL ERP 优先候选，授权只读契约、合成测试及受控试点；写入另行审批 |
+| Phase 6（规划） | 企业智能应用：采购、营销、运营、经营分析，按实证价值逐步扩展 |
+
+[完整目标蓝图、知识缺口及分期门禁](docs/target-architecture.md) · [独立 ZHUL ERP 仓库](https://github.com/zhul-cloud/zhul-erp)
+
+现有架构与目标架构分别展示，以免混淆当前工程资产和规划功能。
+
 ### 1. System Architecture · 总体架构
 
 烛龙包含两大互补体系：**Intelligence Runtime（智能能力运行）**负责业务使用，**Skill Engineering（技能研发与进化）**负责能力供给、评估和维护。两者共享工程基础设施，通过受控研发交付和业务反馈形成闭环。
