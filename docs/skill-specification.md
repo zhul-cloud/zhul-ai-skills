@@ -27,3 +27,6 @@ Research First、Distill, Not Copy、Evidence Driven。遵从 Agent Skills 格�
 
 ## 对客沟通质量
 新增或修订的对客沟通技能须落实 [Human Communication Standard v1.0](human-communication-standard.md)，提供真实性、商业语义保真、渠道/关系适配和自然度验收；不改变已冻结版本，候选通过独立对照后再集成。
+
+## 知识沉淀
+新增或修订领域技能按 [知识资产规范](knowledge-standard.md) 沉淀/复用核心思想、方法、模型、指南与案例；记录知识增量或无需新增的理由，不重复维护行为规则。
