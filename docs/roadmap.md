@@ -44,3 +44,5 @@ D3 候选：[objection-handling](../skills/domain/objection-handling/README.md) 
 共享认知底座：[Worldview v1.0.0](../knowledge/worldview/README.md) 六模块及版本化引用，WV-001 十二案未执行；不绑定未知的三个智能体、不改冻结资产。下一原子候选仍为 deal-closing。
 
 D3 候选：[deal-closing](../skills/domain/deal-closing/README.md) v0.1.0 Draft，DC-001 18案、成交知识资产与 HCQC 待独立验收；无外部操作、Worldview 运行绑定或冻结MVP变更。下一原子候选 customer-development。
+
+D3 候选：[customer-development](../skills/domain/customer-development/README.md) v0.1.0 Draft，CD-001 18案、客户开发知识资产与 HCQC 待独立验收；无自动联系、监控、数据采集、Worldview 运行绑定或冻结MVP变更。下一原子候选 sales-coaching。
