@@ -211,3 +211,7 @@ PR #19 head 1413dafd4694fbe34c9f9ac8eb9c0c86796290fd CI #1361 succeeded (status 
 ## RKP-001-R2 明确授权重试
 
 负责人重新提供链接并明确授权重试。使用 `49a251b` 实际单次调用 native wrapper，返回 `http-non-200`，确定失败在 HTTP 非200响应检查、尚未进入正文提取；未记录具体状态码，不能断定重定向或封禁。无正文、无进一步请求或浏览器切换，后续知识工程仍未执行。详细非敏感证据见 Native validation record。
+
+## RKP-001-R3 · HTTP 302 已定位
+
+负责人要求“先修复再重试”。新增安全数字 HTTP 状态记录，102 workflows 测试通过；本次单次实跑返回 `http-status-302`，在重定向拒绝处停止，未进入正文解析。未读取 Location/错误正文，不能判断目标为正常跳转或验证页；未跟随、无追加请求。来源仍 not-read，未执行后续知识工程。修复与实跑证据见 Native validation record。

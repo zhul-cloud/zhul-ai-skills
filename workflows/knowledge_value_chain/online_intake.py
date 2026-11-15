@@ -28,6 +28,11 @@ PLATFORMS = {
 class IntakeError(ValueError):
     pass
 
+class HTTPStatusError(IntakeError):
+    def __init__(self, status):
+        self.status = status
+        super().__init__("non-200 response; no redirect or authentication retry")
+
 # Only our own fixed validation messages may become diagnostics; never expose
 # an arbitrary transport exception, URL, response body or credentials.
 BLOCK_CODES = {
@@ -46,7 +51,9 @@ BLOCK_CODES = {
 }
 
 def block_reason(exc):
-    if isinstance(exc, IntakeError):
+    if isinstance(exc, HTTPStatusError) and type(exc.status) is int and 100 <= exc.status <= 599:
+        code = "http-status-" + str(exc.status)
+    elif isinstance(exc, IntakeError):
         code = BLOCK_CODES.get(str(exc), "validation-rejected")
     elif isinstance(exc, ssl.SSLError):
         code = "tls-error"
@@ -135,7 +142,8 @@ def https_transport(host,path):
                                          "Connection":"close"})
         response = conn.getresponse()
         # No redirects, proxies, auth, cookies, JS or external resource loading.
-        require(response.status==200,"non-200 response; no redirect or authentication retry")
+        if response.status != 200:
+            raise HTTPStatusError(response.status)
         require(response.getheader("Content-Encoding","identity").lower()=="identity","compressed content blocked")
         ctype=response.getheader("Content-Type","")
         media=ctype.split(";",1)[0].strip().lower()

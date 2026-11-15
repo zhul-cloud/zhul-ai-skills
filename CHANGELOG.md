@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Fix: retain validated numeric HTTP error status without reading body or following redirects; 102 workflow regressions pass. Owner-authorized RKP-001-R3 observed HTTP 302, no article acquired.
 - Validation: explicit owner-authorized RKP-001-R2 diagnostic retry returned http-non-200 before body extraction; no further request, content capture or downstream result.
 - Fix: preserve safe allowlisted intake failure categories instead of IntakeError-only diagnostics; add redaction and parser failure regressions (101 workflow tests); no network retry or permission change.
 - Validation: actual owner-authorized RKP-001 Codex native invocation returned a valid blocked/not-read record with no body; preserve no-retry and provenance limits, no downstream knowledge result claimed.

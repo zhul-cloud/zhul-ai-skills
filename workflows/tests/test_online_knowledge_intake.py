@@ -60,6 +60,20 @@ class OnlineIntakeTests(unittest.TestCase):
         with patch.object(m,"public_addresses",return_value=[(socket.AF_INET,("93.184.216.34",443))]),patch.object(m,"PinnedHTTPS",return_value=conn):
             with self.assertRaises(m.IntakeError):m.https_transport("example.com","/")
             conn.request.assert_called_once();conn.close.assert_called_once()
+
+    def test_http_status_diagnostic_without_response_body(self):
+        for status in (301, 302, 403, 429, 503):
+            conn=Mock(); response=conn.getresponse.return_value; response.status=status
+            with self.subTest(status=status), patch.object(m,"public_addresses",return_value=[(socket.AF_INET,("93.184.216.34",443))]),patch.object(m,"PinnedHTTPS",return_value=conn):
+                rec,text=self.capture(transport=m.https_transport)
+                self.assertEqual(rec["reason"],"transport or extraction blocked: http-status-"+str(status))
+                self.assertEqual(rec["status"],"blocked")
+                self.assertIsNone(text)
+                self.assertIsNone(rec["source_sha256"])
+                conn.request.assert_called_once()
+                response.read.assert_not_called()
+                conn.close.assert_called_once()
+        self.assertNotIn("private",m.block_reason(m.HTTPStatusError("private")))
     def test_real_transport_bounded(self):
         conn=Mock();response=conn.getresponse.return_value;response.status=200
         response.getheader.side_effect=lambda k,default="": {"Content-Encoding":"identity","Content-Type":"text/plain"}.get(k,default)
