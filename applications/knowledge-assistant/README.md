@@ -60,3 +60,5 @@ flowchart TD
 
 ## Four-platform native capability extension (Draft)
 [Host capability contract and architecture](../../docs/host-capability-adapter.md) · [cross-host pilot instructions](host-pilot-instructions.md). ChatGPT Chat/Work, Codex, Claude Code, WorkBuddy use a shared route policy and existing knowledge skills. Browser observation is manual learning, not an adapter record. No automatic install, any live host trial or new Skill pin.
+
+[RKP-001 Codex 原生预检记录](native-validation-record.md)：真实指令加载与离线回归已核对；来源权限和独立安全/网络审查仍待确认，实际在线执行未尝试。

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Validation: record Codex RKP-001 instruction/pin checks and 100 offline workflow tests at 395179c; preserve unconfirmed source/egress gates and explicitly report no live acquisition.
 - Draft cross-host knowledge capability routing: ChatGPT Chat/Work, Codex, Claude Code, WorkBuddy; offline route checks, fixed WeChat wrapper host extension and capability confirmation, distinct manual browser provenance, synthetic tests, host pilot instructions and bilingual SVG. No MCP, new Skill, actual installation/host/network verification or release.
 - Draft native knowledge tool integration: one fixed WeChat tool manifest, bounded native Python invocation, capture integrity checks and learning plan, explicit host/scope/egress gates, synthetic process and offline CLI tests, independent Codex runbook, ADR-0018 and bilingual SVG. No MCP, new runtime, Skill pin or release; actual source/host and independent security not-run.
 - Draft K04.6: pinned MIT WeChat parser design research, opt-in exact short-link text-only adapter using existing bounded HTTPS, partial record and bridge validation, mock regression; defaults and other platforms blocked. No third-party executable import, actual source/host/security verification, new Skill, registry or release.

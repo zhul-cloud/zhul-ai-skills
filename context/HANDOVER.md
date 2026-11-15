@@ -195,3 +195,7 @@ Base PR #18 head 00b165015c0fe151ab800db3c5f13c29de76af66 CI #1344 succeeded (87
 
 ## K04.7 · Host Capability Adapter (owner-endorsed Draft)
 PR #19 head 1413dafd4694fbe34c9f9ac8eb9c0c86796290fd CI #1361 succeeded (status checked; no new log count claim). Branch feat/host-capability-adapter stacked on #19, which depends on #18. [Four-platform contract](../docs/host-capability-adapter.md) and [pilot instructions](../applications/knowledge-assistant/host-pilot-instructions.md) cover ChatGPT Chat/Work, Codex, Claude Code and WorkBuddy. Offline route policy, fixed WeChat script host extension and confirmed native capability gate; browser is manual observation only, no new bridge record. Actual client/host/model/egress/source trial and independent security not-run (pilot 0/30); no upstream tool execution comparison, real link success, MCP, service, Skill, publication or commercial verification. Next verify final CI and SVG rendering, reconcile stacked PRs and #17 handover before review/merge, then run the actual authorized RKP-001 pilot in an eligible host. No raw links/text in Git; existing A01–A07, KA/KE/CF/KP and Phase2/3 freezes unchanged.
+
+## K04.7 RKP-001 Codex 接管预检
+
+基于 PR #20 精确头 `395179cae223ffb41c37257447d959354cceb827`，已实际读取 Collector 并核对六项候选 pin；38 Skill 静态校验、文档检查、100 项 workflows 测试通过。实际 offline planner 在未确认非敏感范围时按门禁停止。来源公开/非敏感与用途确认、独立 egress/security 审查仍缺，未请求微信正文，不把 mocked 测试当真实采集。见 [非敏感预检记录](../applications/knowledge-assistant/native-validation-record.md)。用户选择 Native Draft 并要求 Adapter 实跑；确认条件满足后继续一次脚本尝试，遇限制停止，不以搜索替代。
