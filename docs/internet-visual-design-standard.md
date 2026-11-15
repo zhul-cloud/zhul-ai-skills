@@ -1,5 +1,5 @@
 # ZHUL Internet-native Visual Design Standard v1.0 · 烛龙互联网原生视觉规范
-2026-11-15 · Draft · 负责人明确认可蓝紫互联网风格并要求统一 GitHub README 图像，实施候选待 PR 评审。非商标、发布、商业或架构变更授权。
+2026-11-16 · Draft · 负责人明确认可蓝紫互联网风格并要求统一 GitHub README 图像，实施已随 PR #27 归并。实际渲染、设备可读性及独立语义审查分别验收；非商标、发布、商业或架构变更授权。
 [知识产品设计](knowledge-product-design-standard.md) · [应用标准](application-standard.md) · [文档规范](documentation-standard.md)
 
 ## 1. 设计语言
@@ -54,3 +54,8 @@ PR #26 first style migration head bb0447f8 CI #1486 success. Added [read-only tr
 
 ## 6. Inline Mermaid presentation
 Use the same base theme and role palette for inline README Mermaid diagrams: blue application, violet orchestration, teal skill, amber governance, neutral infrastructure/planning. Keep explicit dashed/planned distinctions and graph text/topology intact. All 24 README files identified in CI #1495 now have the theme applied to their existing Mermaid blocks; actual GitHub rendering and mobile readability remain unverified. These existing diagrams are source presentation updates, not newly designed architecture.
+
+## 7. 2026-11-16 本地 SVG 独立视觉复核
+以 main `1391210433a6839bf22ae18723d04767614383e6` 的15张现有 SVG 为基线，通过 BrowserOS 本地逐图实际渲染检查553处文本，未见可见裁切、互遮或缺字。发现 evolution-architecture.svg 的 Discover 编号01（14px）在 #F0F3FA 底上用 #64748B，对比度4.284低于正文目标4.5；本轮仅将该文字 fill 改为既有 Secondary #475569，复算为6.822。修后25处文本再次实际渲染并经主评审检查，未见视觉问题；路径、文字、尺寸和拓扑未变。
+
+其余实色文本的本轮色值检查未低于适用目标；三个 header 浅色对两个渐变端点的最小对比度分别7.420、6.800、6.022。此为色值模型和所见本地渲染，不是逐像素或全站可访问性认证。精确 revision 的 GitHub 页面返回404/Sign in，现有浏览器无可用访问会话，未更改登录；GitHub 首页嵌入、24个 README 的 Mermaid 及手机可读性仍未核。临时截图与本轮标签已清理，无新增服务/安装。实际资产及定点修订以本轮 Git 提交为准。

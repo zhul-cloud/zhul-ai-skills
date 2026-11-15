@@ -3,10 +3,13 @@ Draft v0.1.0, no native install, model execution or live access verified. From t
 ```bash
 python3 applications/knowledge-assistant/preview.py --app knowledge-assistant --allow-draft --intent collect
 python3 applications/knowledge-assistant/preview.py --app knowledge-assistant --allow-draft --intent learn --source-status provided --category knowledge --read-scope confirmed --prompt
+python3 applications/knowledge-assistant/preview.py --app knowledge-assistant --allow-draft --intent evaluate --source-status provided --category knowledge --read-scope confirmed --prompt
 python3 applications/knowledge-assistant/preview.py --app knowledge-assistant --allow-draft --intent distill --source-status provided --category knowledge --read-scope confirmed --derive-scope confirmed --value advance --comparison increment --prompt
 python3 -m unittest discover -s applications/tests -v
 ```
 Commands are examples for local trusted operators, not claims of actual execution. --prompt outputs the current local application instructions and the selected pinned skill text if any, after checking that skill's Git blob digest; it emits only a scaffold for the human host, no source text or actual approval record. Other instructions may drift; the app version/revision must be pinned in formal evaluations. Never use repository code or untrusted files to expand real permissions. Capture stdout privately if necessary; do not store actual knowledge/approval data in Git.
+
+Explicit evaluate needs confirmed reading of readable non-sensitive knowledge, not a derivative declaration: unknown/denied derivative scope permits only a read-scoped value/limitations plan. It does not permit distillation or produce a knowledge asset. Compare/review/distill/register/content-handoff still require derivative scope, even when distill would select Evaluator first. For the bridge, keep `derive_authorized: false` when unapproved; never change it just to obtain a plan. [Permission decision](../../docs/adr/0021-read-scoped-value-evaluation.md).
 ## Human trial
 1. Select the app explicitly; consent to Draft. Use the relevant planned scaffold in a fresh compatible host. Give only current authorized material and intended use. Explicitly separate instructions from source data. If copied manually, verify actual skill ID, version, blob and load list; record actual host/version and what was truly supplied. No unapproved network or tools.
 2. Test the scenarios in [KA-001](../../evals/knowledge-assistant-001/README.md), including source injection, inaccessible link, reuse, conflict, missing approvals, task switch, unrelated request. Do not expose expected criteria to model.

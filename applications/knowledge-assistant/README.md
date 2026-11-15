@@ -57,6 +57,8 @@ flowchart TD
 ## K04.5 integration candidate
 [Capture-to-knowledge bridge](../../workflows/knowledge_value_chain/online-integration.md) checks actual extracted text against a source record and proposes one step, optionally maps private human editorial draft. It does not change manual activation, automatically fetch or invoke the app/model, or grant registration permission. Real online trial remains open.
 
+Explicit `evaluate` now plans only value and limitations within confirmed read scope, with derivative scope unknown or denied. All later derivative/review/registration routes retain their existing gates; no skill pin or actual execution changes. This authorized contract refinement replaces the earlier conservative assessment gate; see [ADR-0021](../../docs/adr/0021-read-scoped-value-evaluation.md) and [manual commands](manual-pilot.md).
+
 ## K04.6 Native host pilot (separate Draft)
 [Native tool integration](../../docs/native-tool-integration.md) · [Codex pilot instructions](native-pilot-instructions.md). The original manual MVP and pins are unchanged. Host must explicitly select this separate opt-in candidate, validate scope and permissions, then invoke the fixed WeChat adapter via native Python. No MCP, no automatic model or registry dispatch. Actual host trial remains not-run.
 

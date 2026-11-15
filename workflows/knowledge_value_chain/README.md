@@ -38,6 +38,8 @@ This draft provides the smallest executable contract demonstration; future tasks
 ## K04.5 source handoff (Draft)
 [Online integration](online-integration.md) provides a bounded local capture-to-preview and optional private editorial draft bridge. Feedback remains pending, no fabricated metrics. Mocked transport/CLI tests separate from real network, security/content/model and registration gates; real validation not-run.
 
+Explicit value evaluation can plan within confirmed read scope without a derivative grant; it produces no knowledge draft. Compare/distill and all downstream gates remain unchanged. See [permission refinement](../../docs/adr/0021-read-scoped-value-evaluation.md); no change to the original synthetic pipeline.
+
 ## K05/K06 staged extension (Draft)
 [Content Products & Feedback](content-products-feedback.md) uses K04.5 bridge output, explicit editorial authoring and separate draft scopes, generates three Markdown drafts and checklist, then accepts pending or reported/fictional feedback. It resolves the all-steps-at-once limitation for this bridge path; original offline CLI unchanged. Independent content/model/business, real source and formal release gates remain open.
 

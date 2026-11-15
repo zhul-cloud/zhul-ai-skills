@@ -1,8 +1,11 @@
-# Phase 4 Engineering Consolidation · 工程收敛候选
-2026-11-15 · Draft · owner requested next engineering consolidation stage, not release or merge approval.
+# Phase 4 Engineering Consolidation · 工程收敛记录
+2026-11-16 · Offline Draft merged via PR #27; subsequent integrity fixes merged via PR #28. This is not real acceptance or release approval.
 [Original integration gates](phase4-integration-acceptance.md) · [Visual standard](internet-visual-design-standard.md) · [HANDOVER](../context/HANDOVER.md)
 
-## Exact baseline and disposition
+## Current disposition
+Current main is `1391210433a6839bf22ae18723d04767614383e6` (PR #28), with successful final PR/push and merged-main four-job CI; see [current handover](../context/HANDOVER.md#pr-28-合并后接管2026-11-16) and [integration gates](phase4-integration-acceptance.md). PR #28's 32-file implementation diff and final documentation increment received isolated engineering review. This does not establish independent review of the entire earlier #18–#27 consolidation. This round also completed a six-file offline security review and local actual rendering of 15 SVGs, with one contrast fix independently rechecked; exact scope is in the gate matrix. Remaining historical implementation/content review, GitHub embeds/README Mermaid/mobile, source/host/business and A01–A07 acceptance remain distinct outstanding scope. Original gate thresholds and frozen assets are unchanged.
+
+## Historical baseline and disposition (pre-#27 merge)
 Main observed f096943fadcedda5922941b042623f512cfafee5 (PR #16 merged earlier). Candidate starts at PR #26 head 5c33364009e45c275a73be71ae836444e87f6928: compare vs main 140 ahead, 0 behind, 69 changed files. All #17–#26 open Draft, not merged when checked; each stacked PR #19–#26 base SHA exactly equals preceding head. #18 from main; #17 separate main branch changing only HANDOVER (+5 lines). To avoid duplicate merges, keep entire #18–#26 ancestry and append exact #17 historical section (labelled historical) to current handover. Do not close or delete predecessors before integrated merge is observed and reviewed. #9 remains historical alternative, not imported.
 | PR | exact head | recorded prior CI | disposition |
 |---|---|---|---|
@@ -23,7 +26,7 @@ Earlier #17–#25 CI statuses from previous audit; #26 latest CI rechecked in th
 - Full tracked checkout visual audit reports 104 README.md, 15 architecture SVGs migrated, 12 unique local README images (14 occurrences), 24 README files with inline Mermaid, 0 static errors. No other image warnings in retrieved inventory lines. Parser coverage limited to supported forms. Actual renders/contrast/mobile/independent review not run; Mermaid visual normalization remains open. Do not change frozen resources to normalize visuals.
 - GitHub blob metadata: historical 18 unique sales MVP/SAI paths and 6 knowledge Skill pins individually matched manifests at #26 head, 24/24. Three manifests unchanged vs main; registry/skills.json same blob a942cbbdbe8f169eed64627016aed65455e850e2, 38 entries all draft. New integration commit must repeat checks or verify diff contains no frozen paths. This is remote blob verification, not local file execution.
 
-## Integration release checklist
+## Historical integration checklist (superseded merge state)
 | Gate | Current disposition |
 |---|---|
 | I01 ancestry/disposition | source ancestry verified; single main-target Draft candidate; merge approval/actual merge open |

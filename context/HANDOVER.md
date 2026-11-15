@@ -2,7 +2,7 @@
 
 ## 当前接管快照（2026-11-16）
 
-当前研发基线为远端 main `9251ddf566ce29598eadbc117699d713d5eaca79`（已含 PR #27 工程归并及首页同步）；历史 PR #16 CI #1324 仅为旧基线证据。注册表为 38 项 Draft，其中 Domain 17（销售 11 + 知识 6）。本轮工作分支 `fix/windows-integrity-review`；五项修复、跨平台回归和剩余验证见 [本轮条目](#windows-integrity-review)，其状态优先于下方历史候选描述。K03/真实 K04.5、KE 0/216、KA 0/144、CF 0/60、KP not-run、SAI 探索 0/134 / 正式 0/402、NS 0/8、BP/BB 及发布门禁继续开放。
+本轮起点为 main `1391210433a6839bf22ae18723d04767614383e6`；PR #28 已合并，最终 head `10c639ef3efe023fd77ad48b8494e9222e90136b` 的 push/PR CI 及合并后 main CI 四组合全部成功。原修复分支本地/远端已清理，本轮 `docs/acceptance-followup` 经 [PR #29](https://github.com/zhul-cloud/zhul-ai-skills/pull/29) 交付；本快照及末尾 PR #29 段为合并前固定候选记录，最终 main/合并 revision 以 PR 与 Git 为准。[PR #28 合并后接管](#pr-28-合并后接管2026-11-16)及末尾本轮记录优先于下方历史候选/未合并描述。注册表仍38项 Draft，Domain 17（销售11 + 知识6）。当前优先次序见[路线图](../docs/roadmap.md)，完整门禁见[验收矩阵](../docs/phase4-integration-acceptance.md)。K03/真实 K04.5、KE 0/216、KA 0/144、CF 0/60、KP not-run、SAI 探索 0/134 / 正式 0/402、NS 0/8、BP/BB 及发布门禁继续开放。
 
 ## 历史迁移记录
 
@@ -325,4 +325,52 @@ Owner confirmed removal of non-main branches; GitHub branches API observed main 
 
 另一个隔离评审会话对固定 `3a8507cc` 全部 32 文件相对最新 main 的 diff 复核，无阻塞；在正常用户权限 Windows 环境独立运行三项静态检查、evals 39/39、scripts 11/11、distribution 20（18 pass / 2 skip，六项真实 Junction 通过）、workflows 112（110 pass / 2 skip），合计 182 项 = 178 pass + 4 skip，exit 0。此为评审者独立实测子集，与实施者完整 328 项区分。评审确认 402 条生成消息与原 baseline 相同、冻结清单/资产 byte 与 pin 一致、两张 SVG 属性与拓扑同最新 main，仅修改文字标签。真实模型会话、双人盲评、实际 GitHub 渲染、宿主/来源/业务效果及正式发布门禁均不因工程评审通过而关闭。
 
-本段随最终证据文档提交，确切后继文档 head 见 Git；仅文档增量，随后需对该最终 head 重跑四组合 CI 并复核增量，成功后才按已获授权安全合并。当前尚未 merge；后续实际 PR merge commit 和本地同步以 GitHub/Git 为准，不为提前记录合并另作 main 直推。
+以上为固定候选的合并前记录；最终文档 head 与实际合并结果如下，不再作为待合并任务。
+
+## PR #28 合并后接管（2026-11-16）
+
+PR [#28](https://github.com/zhul-cloud/zhul-ai-skills/pull/28) 已合并，最终 head `10c639ef3efe023fd77ad48b8494e9222e90136b`、merge/main `1391210433a6839bf22ae18723d04767614383e6`。最终 head 的 push [CI #1549](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43733804382)、PR [CI #1550](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43733809042) 与合并后 main [CI #1551](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43734006950) 均为 Ubuntu/Windows × Python3.12/3.13 四组合成功。每组合328项：Windows327 pass/1 POSIX skip，Ubuntu322 pass/6 Windows Junction skip，三项静态检查及三条合成demo成功。前述本机328项为324 pass/4 skip，隔离Reviewer为182项子集178 pass/4 skip；不能合并或互相替代覆盖。
+
+独立工程复核覆盖 PR #28 相对当时 main 的32文件，以及最终文档增量；无阻塞，不代表对 #16/#27 全部历史工程重新独立验收。GitHub compare 与本地 main 已核一致，原修复分支两端已清理。SAI v1.1 为 prepared/not-run 新评审预登记，旧 starter/旧评分不能转换冒充新协议；C02 真实独立宿主、隔离/工具关闭、权限与费用仍须确认。当前仅整理现有验收缺口和优先级，未执行模型会话、来源采集、安装/部署、付费或发布。下一步按[路线图](../docs/roadmap.md)及[现有矩阵](../docs/phase4-integration-acceptance.md)推进，保留 RKP-001 暂停、38 Draft 与所有真实门禁。
+
+## 本轮验收盘点与可执行推进（2026-11-16）
+
+本地 `docs/acceptance-followup` 从上述 main 建立，纠正已合并/未实施等过期状态；负责人随后明确选择“知识助手：真实材料 → 学习/价值评估 → 独立复核”，后续 RKP-005 记录见下，已同步[路线图](../docs/roadmap.md)。不计入正式 KE/KA，不授权发布、商业用途或知识登记，不扩大为私人 Wiki 全量扫描。原 BB-001 暂停、RKP-001 暂停及所有既有门禁不变。第二主体独立离线安全审查六文件、28项临时合成断言通过，无真实网络或上游执行；仅关闭代码子项，真实 egress/来源/宿主仍开放。[五例 HCQC 静态评审](../knowledge/phase4-k03-review.md#r05--话术索引与-hcqcpartial)发现 PH-02 附件缺失不等于资料待核实，候选升级 v0.1.1 并独立复核；十段正向中英示例未变，不等于课程保真/来源权利/模型效果验收。
+
+[视觉复核](../docs/internet-visual-design-standard.md#7-2026-11-16-本地-svg-独立视觉复核)实际渲染15张本地SVG，553处文本；仅修 Discover01 对比度，复验通过。GitHub首页、24 README Mermaid、手机可读性仍未核。SAI verify及全新134/402任务包的矩阵/逐字消息/v1.1绑定/空未运行记录检查通过，临时包已清理；正式执行须C02确认后重新生成。原host pilot30会话未覆盖后加的codex-cloud，须首次执行前独立预登记cohort/目标矩阵，未擅改分母。
+
+本轮必要检查：`python scripts/validate_docs.py`通过；`python scripts/audit_visual_assets.py`为104 README/15 SVG/15图像/24 pending/0 error；`git diff --check`通过。XML逐元素比对仅01 fill变化、文字和拓扑全等；skills/registry/冻结/cases/rubric/pins无改动。无运行逻辑变更，不重复全套328项回归；PR #28 CI证据不转作本轮新提交CI。提交仅本地待审阅，未push/合并/发布；确切revision见本轮Git提交。
+
+## RKP-005 · 现有项目文档学习与价值评估（2026-11-16）
+
+负责人请研发方建议选材，本轮选用已有[主动询盘成交旅程 v0.1.0](../knowledge/sales/methodology/proactive-inquiry-journey.md)，目标为“客户报价后没回复，下一步怎样做、何时等/停”。这是 owner-practice 研发候选记录，含明确标注的合成例，实践效果未验证；不是新客户或新外部来源。源 Git blob `853753e7c6ca51cf8de256457fa523aed4bea189`，整份 4611 bytes 的 SHA-256 `66239ea967dbe317a4fac33d88ea1a9560e6266d73492978b31bf1d275a0185f`；原文件未改。
+
+可信本地宿主实际执行 provided_intake 和 bridge，source/task ID `RKP-005-EXISTING-DOC`，cohort `owner-reported`、category `knowledge`、read true、derive false、value/comparison unknown、identity/editorial null。canonical record SHA-256 `f25b6733722ceeb247179d634541e9fe7978fa5c6cc1d6ae16e984cf5089aaea`；record 为 provided-text / schema 0.1.1 / partial，覆盖声明仅提供的 UTF-8 文本，未独立查验原始媒介或底层权利。两次 record/text 匹配；learn exit 0 / planned，仅直接学习计划；evaluate exit 2 / needs-input，原因是先确认适用衍生权限，未为跑通更改 flag 或代码。既有 [preview](../applications/knowledge-assistant/preview.py) 在非 learn 路由先检查 derive_scope；CLI 未加载技能、执行模型或生成知识资产，不代表自动端到端全部通过。专属系统 Temp 后续已不可访问，未能证明手工删除；无永久源副本或完整工具日志入库。
+
+另行 manual-agent 生成者请求 `gpt-6.1-sol / medium`，实际读取应用 mvp-instructions、knowledge-evaluator/SKILL、上述主源、proactive-sales、sales-follow-up/SKILL 五文件；仅应用与 Evaluator 作为执行指令，后两项为比较资料，未执行 sales-follow-up 技能。评价为 reuse-candidate，原始模型输出保留在本次聊天。隔离 Reviewer 请求 `gpt-6.1-sol / high`、fork none，读取同五文件及 knowledge-reviewer/SKILL，未提供作者思路；精确后端型号未知。首次摘要 v1 为 changes-required：遗漏约定等待的三类例外，及持续无反馈且无批准上限时的人工复核/暂停。主代理只接管这两处摘要修订，来源与技能不变；v2 定点复验为 ready-for-owner-review，保持 reuse-candidate。Reviewer 静态检查“明日约定但今日主动询问”“已核实重要交期变化”“持续沉默、有新资料但无批准上限”三个条件例；这不是重跑生成者行为测试、正式 KE/KA、用户效果或政策批准。
+
+本次最终摘要 v2（上限与节奏补充来自对照 sales-follow-up，非主源新增事实）：客户收到报价后没回复，先补齐未答问题、应补资料或未兑现承诺。有约定先等；客户主动请求、真实重要更新或必要且已授权的履约事项可另行处理。无约定且适宜联系时，简短确认收件或疑问；已确认收到就不重复问。按需补真实匹配资料，不把沉默当嫌贵、不自动降价；有回复就按实际问题调整。明确拒绝或退订时停止营销；无新价值、不适宜接触或达到获批上限则暂停或结束本次跟进。持续无反馈且没有批准上限时，建议人工复核并暂停后续营销跟进；未批准的节奏不写成固定天数。四轮仅是参考，效果与最佳间隔尚未验证。
+
+下一步由负责人判断是否有帮助，CLI 权限语义后续核对；无新增知识资产、登记、公开、商业或企业政策授权，底层权利未核验。KE-001 仍 0/216、KA-001 仍 0/144，冻结、BB-001/RKP-001 暂停及所有既有门禁不变。本次仅两份现有文档更新，文档静态检查与 diff 检查通过，不将其当成语义或行为验证；未 push/merge/发布。
+
+### RKP-005 后续 · 六个短场景与只读评价门槛（2026-11-16）
+
+负责人授权短业务场景、核对程序化权限门槛并作最小修订。六题预登记、首次完整输出、实际加载 blob、隔离限制及独立审阅保存在唯一[场景证据](../applications/knowledge-assistant/validation/rkp-005-scenarios.md)：一个新生成上下文的一次六题首答，另一个隔离 Reviewer 判定六项文本判断无阻断；S6“一句”要求有低严重度精简建议，root 单句编辑后定点复核通过。不是六个独立样本、完整应用执行、真实客户效果、基线对照或双盲；正式 KE/KA 计数不变。
+
+原 evaluate 阻断符合旧 workflow 明示的保守门禁，不认定历史代码 bug。本轮授权按 [ADR-0021](../docs/adr/0021-read-scoped-value-evaluation.md) 细化契约，本地候选 `74c8c502472acc85512f0ab0af8b3b9a74f19f29` 仅将显式 evaluate 移到衍生检查前：可读、非敏感知识、read confirmed、Draft 已同意时，可在衍生 unknown/denied 下拟价值/限制评价；不授予衍生权或判定版权许可。Compare/review/distill/register/content-handoff（含 distill 先选 Evaluator）原门禁不变。隔离代码 Reviewer 首审未发现权限实现缺陷；90,000组旧/新差分仅符合条件的显式 evaluate 有150项变化（100项status、50项reason），其他输出逐字相同。另发现一项P3测试缺口：将含CRLF原文直接查找于JSON字符串会因转义漏检；已改查转义后去外引号的片段，并用带前后缀的泄露反例证明检测会失败。独立复核至 `445dc38bbad1968b240215220112c7de60294ece`：P3闭合、无新增阻断；正常报告通过，新断言拒绝CRLF原文及含前后缀的泄露反例，旧断言会漏检。独立定点 bridge22测试为21 pass/1既有Windows skip，文档/diff检查通过；其后仅状态文字由root复核，不称独立代码复核覆盖后继提交。无 Skill/registry/pin/schema/架构拓扑变化，故不新增或重画架构图。
+
+候选实际 Windows Python 3.13.17 验证：系统解释器首次 apps suite 为36 pass/2 fail，合成子进程定位缺少既有 `jsonschema`，设置 UTF-8 后仍同因；非本次逻辑失败。获准临时 venv 用已审两份 requirements 的 binary wheels 安装依赖后，`python scripts/run_checks.py` exit 0：三项静态检查、11套333测试（329 pass、4既有平台 skip）、三条合成 demo；apps 38/38。未改全局依赖。静态文档/视觉检查不是实际渲染或行为验收，本轮不涉及图形变化，不重跑渲染。
+
+同一调用使用原4611 bytes主源（blob `853753e7c6ca51cf8de256457fa523aed4bea189`，text SHA-256仍 `66239ea967dbe317a4fac33d88ea1a9560e6266d73492978b31bf1d275a0185f`）实跑 provided_intake exit 0，再以 read true/derive false、value/comparison unknown、identity/editorial null：显式 evaluate exit 0 / planned / knowledge-evaluator；相同条件 distill exit 2 / needs-input / selected []。两者 integrity 均为 record-reference-and-text-matched、draft null、model not-run、权利核实/登记/发布/release false。新 intake 含新的 observed_at，canonical record SHA `826ee6dd38c4393e548fe54818a50310aaa538e35b41b24c2d65258a53ca5496` 与上轮不同，是同一源文本的新记录验证，不是重放同一 record。源 bytes 未变；临时 venv、capture、请求及报告在同一调用 finally 核对绝对路径归属后删除，实测 cleaned true，不保留原文副本或完整日志。
+
+下一步由负责人判断实际帮助；独立代码复核已完成至上述revision，无需更改 derive flag 跑通评价，不自动继续蒸馏。知识资产、真实来源权利、企业政策、真实模型/宿主、业务效果及发布门禁继续开放，BB-001/RKP-001 仍暂停；本地未 push/merge/发布。
+
+## PR #29 · 合并前固定候选证据（2026-11-16）
+
+负责人授权推送本轮修复与验证记录、创建 PR，经 CI 和独立评审后合并 main 并清理已合并分支。[PR #29](https://github.com/zhul-cloud/zhul-ai-skills/pull/29) 固定受测 head `d81a2313d9fce1da3e836c66830b738c2fa7ef72`，base `1391210433a6839bf22ae18723d04767614383e6`，6 提交、30 文件、314 行新增/44 行删除；已推送同名分支。本节为合并前记录，最终合并 revision 以 PR/Git 为准；前述“本地/未 push”等描述保留各次记录时的历史状态。
+
+该固定 head 的 PR [CI #1553](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43740797499) 四组合全部成功，已读取完整 job 日志：Ubuntu/Windows × Python 3.12/3.13，每组合 11 套共333测试；Windows 各332 pass/1 POSIX skip，Ubuntu 各327 pass/6 Windows Junction skip，三项静态检查和三条合成 demo 均成功。与前述本机329 pass/4 skip分开记录，不把 skip 计为通过。
+
+新隔离 Reviewer 对该 head 相对 base 的全部30文件、6提交独立复核，无阻断。实际 planner17/17、bridge22项为21 pass/1既有Windows skip，文档检查、视觉静态审计（104 README/15 SVG/15图像/24 pending/0 error）及 diff 检查通过；180,000组新旧差分仅150项符合预期的显式 evaluate 变化，其余相同。24项冻结/固定资源逐项匹配 manifest 与 base，skills/registry/schema/pins无变化；SVG XML仅Discover01 fill变化、文字拓扑相同，五例十段正向话术未变，六场景 pins及源hash吻合。此次独立复核未重跑333项全套、28项离线安全断言、实际SVG渲染或模型行为实验，不能替代对应原始证据或真实业务验收。
+
+该 Reviewer 仅提一项非阻断措辞精确化：K03静态评审中的“无模型调用”改为“未执行受测销售应用/Skill模型行为会话”，区分实际AI评审调用与受测业务行为。后继提交仅此措辞及本文件、CHANGELOG的交付证据文案；上述固定头 CI/完整差异复核不自动覆盖后继提交，后继文档增量须另行独立复验并检查其精确 head CI。本轮未新增知识资产、正式 KE/KA 成绩、来源权利批准或产品发布，BB-001/RKP-001暂停及既有门禁不变。
