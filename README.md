@@ -76,7 +76,7 @@ python3 -m unittest discover -s evals/tests -v
 | Phase 5（规划） | 企业系统集成：ZHUL ERP 优先候选，授权只读契约、合成测试及受控试点；写入另行审批 |
 | Phase 6（规划） | 企业智能应用：采购、营销、运营、经营分析，按实证价值逐步扩展 |
 
-[完整目标蓝图、知识缺口及分期门禁](docs/target-architecture.md) · [独立 ZHUL ERP 仓库](https://github.com/zhul-cloud/zhul-erp)
+[完整目标蓝图、知识缺口及分期门禁](docs/target-architecture.md) · [Phase 4-K01 知识基础](knowledge/phase4-k01.md) · [独立 ZHUL ERP 仓库](https://github.com/zhul-cloud/zhul-erp)
 
 现有架构与目标架构分别展示，以免混淆当前工程资产和规划功能。
 
@@ -361,6 +361,7 @@ flowchart TD
 | Sales Assistant v0.2.0 | 11 项销售 Domain Draft、PX-01–05 产品设计与交接已准备；未正式集成 |
 | SAI-001 | 53 个案例、134 个探索会话、402 个正式会话/宿主 cohort；合规实际完成 0/134、0/402 |
 | ChatGPT Native Skill | v0.1.0 ZIP 已构建；NS-001 宿主验收 0/8，等待操作者验证 |
+| Phase 4-K01 | 文档型基础规范、十域目录及模板候选；独立验收待完成 |
 | Release | 未获得正式发布授权 |
 
 已记录的工程证据：[CI #1087](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43679033428)（上一轮双体系架构提交的静态及工程测试成功，限定受测版本）；[CI #1050](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43676070303)（180 项单元测试通过，限定受测版本）；[SAI 工程验证](evals/sales-integration-001/engineering-validation.md)。
