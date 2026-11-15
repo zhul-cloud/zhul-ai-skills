@@ -392,3 +392,6 @@ README 表达项目定位、导航和逻辑架构；执行规则以 SKILL.md、�
 ---
 
 ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力。
+
+### Knowledge Value Chain · Offline Draft Pilot
+[运行与验证指南](workflows/knowledge_value_chain/README.md) — K04–K06 合成端到端工程候选。多格式文本/侧车受控输入、人工编辑证据、三渠道草稿、知识产品及模拟反馈；不代表实际平台接入或变现，真实知识与独立评审门禁仍开放。
