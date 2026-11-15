@@ -53,3 +53,6 @@ flowchart TD
 
 ## Phase 3 集成与验证
 [集成计划及资产盘点](integration-plan.md)：候选路由与对照设计，未运行或注册，不改变冻结 MVP。
+
+## P3-02 编排设计
+[编排规范](orchestration-spec.md) · [路由冲突矩阵](routing-cases.md) · [ADR 0013](../../docs/adr/0013-sales-assistant-orchestration.md)。设计稿，未集成、未运行；冻结 MVP 不变。
