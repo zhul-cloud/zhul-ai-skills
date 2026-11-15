@@ -3,6 +3,7 @@
 ## 应用架构与技能协作
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  A["烛龙客户背调<br/>Customer Due Diligence"]:::app
  I["Input Adapter & Contract<br/>输入适配与标准化"]:::infra
@@ -33,11 +34,11 @@ flowchart TD
  O --> M & P & J
  V["Delivery Review<br/>人工内容与页面复核"]:::gate
  M & P & J --> V
- classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
- classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
- classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
- classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
- classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
+ classDef app fill:#EAF0FF,stroke:#2455D6,color:#17233E
+ classDef workflow fill:#F1ECFF,stroke:#6941C6,color:#17233E
+ classDef skill fill:#E8F8F5,stroke:#087D79,color:#17233E
+ classDef infra fill:#F0F3FA,stroke:#64748B,color:#17233E
+ classDef gate fill:#FFF3D9,stroke:#975711,color:#17233E
 ```
 
 青色为 Domain Skill（Draft），黄色为人工交接与复核门禁；虚线为人工技能交接关系，不表示自动调用。输入有冲突或不足时暂停；报告未生成为 PDF 或未复核时不宣称完整交付。
