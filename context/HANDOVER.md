@@ -106,3 +106,6 @@ C02 可行性结论：现有 `evals/sales_integration.py` 明确是离线 manual
 
 ## Phase 4-K01 企业知识体系基础工程（负责人授权）
 基于 main 0331eafcb7c8e549636f290bc8f913fc5f2527a5，在 feat/phase4-k01-knowledge-foundation 开发 [基础规范](../docs/enterprise-knowledge-standard.md)、[资产目录](../knowledge/catalog.md)、[条目模板](../templates/knowledge-asset-template.md) 与 [K01 记录](../knowledge/phase4-k01.md)。十个逻辑知识域索引、三项既有知识固定引用；无新业务知识造填、企业政策批准、RAG、自动加载或生产接口。K01 范围由本轮最小实施定义，K02/K03 为候选建议；保持 C01/C02 接管结论、SAI-001 0/134、0/402 和 P3-04 门禁，实际分支/PR/CI 以 GitHub 为准，独立验收仍待审查。
+
+## Phase 4-K02 企业与销售知识库（负责人要求继续）
+K01 PR #5 固定头 a95b00bc 的 CI #1137 成功（非内容/业务验收），合并尚未确认。K02 在 K01 之上独立分支 feat/phase4-k02-sales-knowledge 交付 [销售全旅程地图](../knowledge/sales/lifecycle-map.md)、[来源盘点](../knowledge/sales/enterprise-source-inventory.md)、[记录](../knowledge/phase4-k02.md)。九个业务场景、十项企业资产类别；不移植未经确认或授权的企业原始 SOP、私有资料和业务政策。下一步确认当前权威版本/许可、维护人及脱敏范围；K03 产品技术知识来源为候选建议。CI、独立审查与真实效果分别记录；原 Phase 2/3 门禁不变。
