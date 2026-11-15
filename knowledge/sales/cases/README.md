@@ -5,3 +5,5 @@
 [成交推进教学合成案例](closing-cases-001.md) 五案；[DC-001 独立验收](../../../skills/domain/deal-closing/tests/cases.md) 18案，未运行。
 
 [客户开发教学合成案例](development-cases-001.md) 五案；[CD-001 独立验收](../../../skills/domain/customer-development/tests/cases.md) 18案，未运行。
+
+[销售教练教学合成案例](coaching-cases-001.md) 五案；[SCO-001 独立验收](../../../skills/domain/sales-coaching/tests/cases.md) 18案，未运行。
