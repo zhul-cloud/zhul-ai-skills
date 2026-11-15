@@ -55,3 +55,6 @@
 
 ## P3-03-T1 Runner
 Offline manual-host adapter and fixture tests added under evals. See [SAI-001 usage](../../evals/sales-integration-001/README.md). Tool execution, CI and independent model results remain pending; no integration authorization.
+
+## P3-03-T2 engineering validation
+Draft PR #3 created; CI #982 passed 176 tests; gate fix and regression CI #986 passed 177 tests (5 SAI). [Engineering evidence](../../evals/sales-integration-001/engineering-validation.md). Remote static checks passed at tested code revision. Actual exploration 0/134, formal 0/402; next select controlled host/model/settings, generate operator packet and collect independent responses and blind grades. P3-04 remains blocked; no merge or release authorization.
