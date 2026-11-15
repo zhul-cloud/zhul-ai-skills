@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Handover: distinguish the fixed acceptance baseline from live main, link delivery/merge state to PR #31 and Git, and keep behavior-start work awaiting owner notice.
 - Acceptance matrix: link remaining K03/live-input/release status cells to the authoritative handover while retaining historical blocked attempts and completed offline security-review evidence.
 - RKP-006: append all six once-only first answers at the unchanged current revision and fresh unexposed same-model isolated review; visible-text functional criteria passed, actual action/background cessation remains not-assessed, formal counts and owner acceptance unchanged; exact temporary packet cleanup verified.
 - Behavior start plan: propose a 12-session KA exploratory comparison with human-authoritative blind review, explicit host/tool limitations and zero incremental budget; preparation/execution require the stated owner decisions and are not started.
