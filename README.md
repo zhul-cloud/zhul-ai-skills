@@ -63,6 +63,13 @@ python3 -m unittest discover -s evals/tests -v
 
 ### 1. System Architecture · 总体架构
 
+首页矢量图用于快速阅读；展开下方 Mermaid 源图可查看完整逻辑关系。两种视图均遵循现有架构，变更时同步维护。
+
+![System Architecture · 系统总体架构](docs/assets/architecture/system-architecture.svg)
+
+<details>
+<summary>Mermaid source · 逻辑图源码</summary>
+
 ```mermaid
 flowchart TD
     U["Users · 企业用户"]:::infra
@@ -88,9 +95,16 @@ flowchart TD
     classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
 ```
 
+</details>
+
 蓝色：应用；紫色：编排；青色：原子能力；灰色：宿主、参考和工程支撑。实线表达逻辑职责或参考实现关系，不是生产调用链；虚线表示需人工接入、授权引用或规划集成。Meta Skills 位于横向研发体系，不进入业务运行依赖。现有 Runtime 仅编译计划，工作流采用人工交接；没有通用自动模型运行器或生产外部系统接口。
 
 ### 2. Capability Architecture · 能力分层与知识分离
+
+![Capability Architecture · 技能与知识分层](docs/assets/architecture/capability-architecture.svg)
+
+<details>
+<summary>Mermaid source · 逻辑图源码</summary>
 
 ```mermaid
 flowchart TD
@@ -112,6 +126,8 @@ flowchart TD
     classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
     classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
 ```
+
+</details>
 
 实线为允许的技能依赖方向，并非所有技能已经存在依赖；虚线为研发或显式参考关系。通用技能不硬编码企业政策，知识不替代执行规则，Meta 负责研发而非业务运行。
 
@@ -156,6 +172,11 @@ flowchart TD
 
 一次研发，通过宿主适配交付；不假定各平台拥有相同的能力。
 
+![Distribution Architecture · 多平台适配与分发](docs/assets/architecture/distribution-architecture.svg)
+
+<details>
+<summary>Mermaid source · 逻辑图源码</summary>
+
 ```mermaid
 flowchart TD
     R["GitHub · 可信工程源码"]:::infra
@@ -175,6 +196,8 @@ flowchart TD
     classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
     classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
 ```
+
+</details>
 
 实线表示仓库现有导出或打包路径（不同应用支持范围不同）；虚线表示需实际宿主确认。Codex / Claude Code 的本地管理工具仅负责受控项目目录文件部署。
 
@@ -198,6 +221,11 @@ python3 hosts/chatgpt/native_sales.py verify --bundle /tmp/zhul-sales-assistant.
 
 ### Skill Factory · 研发与进化
 
+![Evolution Architecture · 研发与持续进化](docs/assets/architecture/evolution-architecture.svg)
+
+<details>
+<summary>Mermaid source · 逻辑图源码</summary>
+
 ```mermaid
 flowchart TD
     A["真实业务问题 / 反馈"]:::infra
@@ -216,6 +244,8 @@ flowchart TD
     classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
     classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
 ```
+
+</details>
 
 简化生命周期概念图，不代表自动研发流水线。研究先行、提炼不照搬、证据驱动；Meta Skills 协作仍需人工评审。完整阶段与门禁见 [生命周期](docs/skill-lifecycle.md) 和 [发布协议](docs/release-protocol.md)。
 
