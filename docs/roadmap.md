@@ -13,6 +13,10 @@
 | P2 | 扩展业务应用矩阵 | 首个应用验证后按业务价值选择 |
 | P2 | 外部系统标准接口 | 有明确需求后设计，保持独立于 ERP/CRM |
 
+## 当前工程快照
+
+Phase 4 离线 Draft 已由 PR #16 合并 main `f096943`（PR head `7e99f1b` / CI #1324 成功）；38 项注册技能全部为 Draft，Domain 为销售 11 + 知识工程 6。五项本地修复与跨平台回归见 [当前交接](../context/HANDOVER.md#windows-integrity-review)。下方分期按研发先后保留记录，早期候选/待实施表述以当前快照和末尾集成状态更新为准；真实来源、独立模型/宿主、安全、业务效果及正式发布均未完成。
+
 ## 当前行动
 先以脱敏或合成案例比较业务效果，独立审查来源证据和固定报告结构，评分政策批准前不得给数字评分。实际 PDF 与工作流验证独立记录。随后部署同一冻结版本到 ChatGPT、WorkBuddy、Claude Code、Codex，按 BP-001 计划获取观察证据。真实客户数据不进入仓库。未经明确授权不发布、不公开仓库、不改其他项目。
 [试验计划](../evals/business-pilot-001/README.md) · [发布协议](release-protocol.md)
@@ -52,7 +56,7 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 ## Phase 3 — Sales Assistant Integration
 负责人启动 [销售助手集成与验证工程](../applications/sales-assistant/integration-plan.md)。远程资产摘要已核对，路由及对照方案为计划稿；本地静态检查及独立行为测试未执行。按证据推进最小集成，Phase 2 未完成验收仍保留。
 
-## 长期蓝图（Phase 4–6，候选）
+## 分期蓝图（Phase 4 离线 Draft 已合并，Phase 5–6 候选）
 见 [Target Architecture & Delivery Blueprint](target-architecture.md)。Phase 4 企业知识（文档资产与授权引用优先）；Phase 5 独立 ERP/CRM/OA 集成（只读契约、确认接口与权限、合成验证、获批试点）；Phase 6 跨部门智能应用（按价值与风险排序）。保留 Phase 2/3 真实验证任务与冻结门禁；规划不是当期实施、工期承诺或发布授权。知识盘点可先做低成本准备，基础设施建设须有实际阻断证据。
 
 ## Phase 4-K01 — 企业知识体系基础工程
@@ -64,14 +68,14 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 ## Phase 4-K03 — Knowledge Discovery & Distillation（计划）
 负责人认可 [知识协作架构](knowledge-collaboration-architecture.md)，使用个人本地 Wiki 作为候选源、跳过商品资料（未来 ERP 对接）。此任务调整原 K03 产品资料盘点候选；[本地审计及蒸馏计划](../knowledge/phase4-k03-plan.md) 已有初步本地统计、派生候选和 PR #7 合并记录，整体验收开放；[R01–R08 接管补充](../knowledge/phase4-k03-review.md) 执行仓库可核查任务，源证据和独立评审未完成；不迁移原件、不增加运行设施。
 
-## Phase 4-K04–K06 — Knowledge Value Chain（候选）
-负责人提出多格式知识采集与内容输出/变现目标。依 [知识价值链](knowledge-value-chain.md) / [ADR-0015](adr/0015-knowledge-value-chain.md) 提议：K04 多格式输入与来源契约（先少量获准样本）；K05 原创内容工厂 MVP（文章、图文、口播稿，人工审核）；K06 知识产品及反馈验证。K03 仍先完成本地只读覆盖对账、来源核验及负责人评审，跳过商品资料。候选编号与范围待评审；均未实施，不默认获取平台内容、账号授权或实际发布，不影响 Phase 2/3 及 Phase 5 门禁。
+## Phase 4-K04–K06 — Knowledge Value Chain（初始候选，后续已合并离线 Draft）
+负责人提出多格式知识采集与内容输出/变现目标。依 [知识价值链](knowledge-value-chain.md) / [ADR-0015](adr/0015-knowledge-value-chain.md) 提议：K04 多格式输入与来源契约（先少量获准样本）；K05 原创内容工厂 MVP（文章、图文、口播稿，人工审核）；K06 知识产品及反馈验证。K03 仍先完成本地只读覆盖对账、来源核验及负责人评审，跳过商品资料。此为初始提案记录；K04–K06 后续手工/离线 Draft 已合并，真实效果未验收，不默认获取平台内容、账号授权或实际发布，不影响 Phase 2/3 及 Phase 5 门禁。
 
 ## K04–K06 隔离工程试验（负责人授权继续研发）
 在 K03 真实来源验收仍开放的前提下，交付 [离线知识价值链 MVP](../workflows/knowledge_value_chain/README.md) 的合成试验，K04 受控多格式输入、K05 编辑证据到三渠道草稿、K06 清单产品与模拟反馈计算。此为工程试验，不替代 K03 关闭条件，不代表 AI 蒸馏、真实内容/宿主、渠道发布或变现验证。受测版本与 CI 以 PR 记录为准；后续真实知识由负责人在授权环境验证。
 
 ## Phase 4-K04.1–K04.5 — Online Knowledge Engineering（启动）
-负责人认可 [在线架构](online-knowledge-engineering.md) 与 [ADR-0016](adr/0016-online-knowledge-engineering.md)。K04.1 初版 URL 来源契约；K04.2 opt-in 通用 HTTPS 文本读取候选，平台识别只回退，不读取受限内容；K04.3 六项知识能力研究、简报与独立对照；K04.4 Knowledge Assistant 手工宿主；K04.5 首个获准真实来源端到端验证。K04.3–K04.5 未实施；K05 AI 内容工厂与 K06 知识产品真实效果仍待独立验收。离线 #9/#10 并行实现重叠，本次采用 #10 候选基线，集成前差异评审。K03 真实源门禁未关闭，不自动发布、交易、调用付费模型或连接社媒账号。
+负责人认可 [在线架构](online-knowledge-engineering.md) 与 [ADR-0016](adr/0016-online-knowledge-engineering.md)。K04.1 初版 URL 来源契约；K04.2 opt-in 通用 HTTPS 文本读取候选，平台识别只回退，不读取受限内容；K04.3 六项知识能力研究、简报与独立对照；K04.4 Knowledge Assistant 手工宿主；K04.5 首个获准真实来源端到端验证。K04.3–K04.5 后续已具备六项 Draft 技能、手工应用与离线桥接，实际获准在线试验仍未执行；K05 AI 内容质量与 K06 知识产品真实效果仍待独立验收。离线 #9/#10 并行实现重叠，本次采用 #10 候选基线，集成前差异评审。K03 真实源门禁未关闭，不自动发布、交易、调用付费模型或连接社媒账号。
 
 ## K04.3 — Knowledge Engineering Skills（Draft 候选）
 [六职责设计对照](../research/analyses/knowledge-engineering-001.md)；六项 Domain v0.1.0 Draft、24 合成用例及 [KE-001](../evals/knowledge-engineering-001/README.md) 独立对照设计，0/216 实际正式会话。无硬依赖、新网络能力、自动绑定或正式发布。下一 K04.4 Knowledge Assistant 手工宿主候选，须明确 Draft、权限和实际加载，K04.5 真实获准在线验证另行审查。K03、冻结及真实模型门禁不变。
@@ -83,7 +87,7 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 [桥接及真实试验指南](../workflows/knowledge_value_chain/online-integration.md)：已有 URL 捕获记录/提取文本实际摘要校验，显式本地用途声明，Knowledge Assistant 下一步与可选私有编辑草稿，反馈待采；测试使用合成且 mock 网络。未单独指定真实 URL、独立安全/内容评审及真实宿主，K04.5 整体验收开放；不自动写入。K05 Content Factory 可以在隔离合成样本上继续研发，不能把草稿或模拟收入视为真实效果。K03、KE-001、KA-001、冻结以及发布门禁不变。
 
 ## K05 / K06 — Content Factory → Knowledge Products & Feedback（Draft）
-负责人明确连续推进两阶段。交付 [内容助手手工候选](../applications/content-assistant/README.md)（未注册）、[阶段契约、CLI 和合成贯通试验](../workflows/knowledge_value_chain/content-products-feedback.md)、双语应用/集成 SVG、[CF/KP 独立评估](../evals/content-products-001/README.md)。独立写作职责先在应用内部验证，不注册重复技能；K06 清单产品、实验门槛、待采反馈、证据关联、合成/报告未核计算与改进建议。真实模型/内容质量（CF 0/60）、真实知识权限、平台接入/发布、实际商业验证（KP not-run）仍开放；K03 K04.5 KE/KA 与销售冻结门禁不变，#9/#10 重叠整合尚待评审。合成工程通过不等于 Phase 4 整体验收。下一优先真实授权知识试验与独立评审，而非扩张基础设施。
+负责人明确连续推进两阶段。交付 [内容助手手工候选](../applications/content-assistant/README.md)（未注册）、[阶段契约、CLI 和合成贯通试验](../workflows/knowledge_value_chain/content-products-feedback.md)、双语应用/集成 SVG、[CF/KP 独立评估](../evals/content-products-001/README.md)。独立写作职责先在应用内部验证，不注册重复技能；K06 清单产品、实验门槛、待采反馈、证据关联、合成/报告未核计算与改进建议。真实模型/内容质量（CF 0/60）、真实知识权限、平台接入/发布、实际商业验证（KP not-run）仍开放；K03 K04.5 KE/KA 与销售冻结门禁不变，#9/#10 重叠已在 PR #16 按 ADR-0017 收敛，保留 #9 历史而不引入重复实现。合成工程通过不等于 Phase 4 整体验收。下一优先真实授权知识试验与独立评审，而非扩张基础设施。
 
-## Phase 4 Integration & Acceptance — 启动
-[集成验收矩阵](phase4-integration-acceptance.md) / [ADR-0017](adr/0017-phase4-integration.md)：收敛 #8/#10–#15 到单一 main-target 候选；#9 保留历史但不引入重复实现。修复缺失的分类/许可/合成队列/输出边界与有限数值/UTF-8 XML 检查；补真实自有知识的本地提供文本入口及 [试验手册](../workflows/knowledge_value_chain/real-knowledge-pilot.md)。待实际候选/主分支 CI、审批和合并证据。A01–A07 真实来源、网络/安全、KE/KA/CF/KP、登记/发布独立开放，无正式发版或实际业务执行；先验收，不扩张基础设施。
+## Phase 4 Integration & Acceptance — 工程 Draft 已合并，真实验收开放
+[集成验收矩阵](phase4-integration-acceptance.md) / [ADR-0017](adr/0017-phase4-integration.md)：收敛 #8/#10–#15 到单一 main-target 候选；#9 保留历史但不引入重复实现。修复缺失的分类/许可/合成队列/输出边界与有限数值/UTF-8 XML 检查；补真实自有知识的本地提供文本入口及 [试验手册](../workflows/knowledge_value_chain/real-knowledge-pilot.md)。[PR #16](https://github.com/zhul-cloud/zhul-ai-skills/pull/16) 已合并至 main `f096943`，PR head `7e99f1b` 的 [CI #1324](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43703185823) 成功；本轮后续修复与 Windows 回归独立记录在 [当前交接](../context/HANDOVER.md#windows-integrity-review)。A01–A07 真实来源、网络/安全、KE/KA/CF/KP、登记/发布独立开放，无正式发版或实际业务执行；先验收，不扩张基础设施。

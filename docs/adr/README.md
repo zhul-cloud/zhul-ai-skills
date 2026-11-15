@@ -26,3 +26,5 @@
 | [0016 在线知识工程架构](0016-online-knowledge-engineering.md) | 负责人认可方向，工程候选待评审 |
 
 | [0017 Phase 4 集成基线](0017-phase4-integration.md) | Proposed（集成评审，不代表发布批准） |
+
+| [0018 评估证据关联与 HCQC 评审完整性](0018-evaluation-review-integrity.md) | Authorized repair candidate（待独立审查，无行为/发布验收） |

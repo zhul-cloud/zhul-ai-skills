@@ -1,6 +1,7 @@
 import copy
 import importlib.util
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -71,7 +72,11 @@ class PipelineTests(unittest.TestCase):
             s["sidecar_authorized"]=False;self.assertEqual(kvc.intake(root,s)[0]["status"],"blocked")
     def test_symlink(self):
         with tempfile.TemporaryDirectory() as d:
-            root=Path(d); (root/"link").symlink_to(FIX/"synthetic.md")
+            root=Path(d)
+            try:(root/"link").symlink_to(FIX/"synthetic.md")
+            except OSError as exc:
+                if os.name=="nt" and exc.winerror==1314:self.skipTest("Windows symlink privilege unavailable")
+                raise
             s=copy.deepcopy(self.m["sources"][0]);s["file"]="link"
             self.assertEqual(kvc.intake(root,s)[0]["status"],"blocked")
     def test_invalid_archive(self):

@@ -1,6 +1,8 @@
 import importlib.util
 import json
+import sys
 import socket
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -23,6 +25,29 @@ class OnlineIntakeTests(unittest.TestCase):
         schema=json.loads((P/"source-record-schema.json").read_text())
         self.assertEqual(set(r),set(schema["required"]))
         self.assertFalse(r["derive_authorized"]);self.assertFalse(r["commercial_draft_authorized"])
+    def test_cli_multiline_utf8_bytes_bridge(self):
+        spec=importlib.util.spec_from_file_location("intake_bridge_test",P/"bridge.py")
+        bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/"capture"
+            expected="第一行：先验证假设。\n第二行：记录停止条件。".encode("utf-8")
+            argv=["online_intake.py","https://example.com/test","--source-id","SYN-LINES",
+                  "--allow-host","example.com","--authorize-network","--confirm-public-scope","--out",str(out)]
+            transport=Mock(return_value=("text/plain",expected))
+            with patch.object(sys,"argv",argv),patch.object(m,"https_transport",transport):
+                self.assertEqual(m.main(),0)
+            transport.assert_called_once_with("example.com","/test")
+            record=json.loads((out/"source-record.json").read_bytes())
+            raw=(out/"source-text.txt").read_bytes()
+            self.assertEqual(raw,expected)
+            self.assertEqual(m.sha(raw),record["text_sha256"])
+            request={"app":"knowledge-assistant","allow_draft":True,"intent":"learn","task_id":"SYN-LINES",
+                     "cohort":"synthetic","record_sha256":bridge.canonical_digest(record),"text_sha256":record["text_sha256"],
+                     "category":"knowledge","read_authorized":True,"derive_authorized":False,"value":"unknown",
+                     "comparison":"unknown","identity":None,"editorial":None}
+            result=bridge.bridge(record,raw,request)
+            self.assertEqual(result["status"],"planned")
+            self.assertEqual(result["integrity"],"record-reference-and-text-matched")
     def test_denied_network(self):
         tr=Mock()
         with self.assertRaises(m.IntakeError):self.capture(transport=tr,network_authorized=False)

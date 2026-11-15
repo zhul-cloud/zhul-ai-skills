@@ -1,0 +1,2 @@
+# Keep tracked text bytes stable for frozen Git blob verification on every host.
+* text=auto eol=lf

@@ -51,7 +51,7 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 ### 2. 开发者本地检查
 
-从获授权的开发分支 checkout 根目录执行；核心校验使用 Python 3（CI 使用 Python 3.12），其他工作流测试按模块说明安装经审阅的依赖。
+从获授权的开发分支 checkout 根目录执行；CI 覆盖 Ubuntu / Windows、Python 3.12 / 3.13。完整回归前按模块说明安装经审阅的依赖；仓库 `.gitattributes` 将文本固定为 LF，保持冻结字节跨平台一致。
 
 ```bash
 python3 scripts/validate.py
@@ -60,6 +60,8 @@ python3 -m unittest discover -s evals/tests -v
 ```
 
 这些命令不会证明模型能力或宿主安装。完整检查参见 [CI 与治理](.github/ENGINEERING.md)。
+
+装好依赖后使用 `python scripts/run_checks.py` 运行两项静态检查、11 套离线测试和三条合成 demo；输出仅存系统临时目录并自动清理。根目录 `unittest discover` 不能替代此入口。Windows 无符号链接权限时的 skip 与目录联接回归应单独报告。
 
 ## Architecture
 
@@ -72,7 +74,7 @@ python3 -m unittest discover -s evals/tests -v
 | 阶段 | 交付目标 |
 |---|---|
 | Phase 1–3（现有研发阶段） | 基础工程、业务验证与销售助手集成；保留既有独立验收门禁 |
-| Phase 4（规划） | 企业知识体系：销售、产品、采购、SOP、企业政策与经验的版本化知识资产 |
+| Phase 4（离线 Draft 已合并，真实验收开放） | 企业知识目录、六项知识技能与 K04–K06 手工/离线价值链；来源、模型、安全及商业效果另行验收 |
 | Phase 5（规划） | 企业系统集成：ZHUL ERP 优先候选，授权只读契约、合成测试及受控试点；写入另行审批 |
 | Phase 6（规划） | 企业智能应用：采购、营销、运营、经营分析，按实证价值逐步扩展 |
 
@@ -165,7 +167,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     E["Enterprise · 企业技能<br/>企业专属能力（规划）"]:::planned
-    D["Domain · 领域技能<br/>销售 / 未来其他业务领域"]:::skill
+    D["Domain · 领域技能<br/>销售 / 知识工程 / 未来其他领域"]:::skill
     C["Core · 核心技能<br/>思考 / 分析 / 决策 / 实践"]:::skill
     M["Meta · 技能研发工厂<br/>研究 / 创建 / 测试 / 评审 / 进化"]:::gov
     K["Knowledge · 可复用知识"]:::infra
@@ -199,7 +201,7 @@ flowchart TD
 | [烛龙销售助手](applications/sales-assistant/README.md) | 客户解读、英文沟通、销售协作 | v0.1.0 冻结人工 MVP；未注册 |
 | [销售助手 v0.2.0](applications/sales-assistant/integration-plan.md) | 主动销售、专项协作、个性化、陪练 | 候选设计与评估准备；正式集成未通过门禁 |
 
-其他业务应用为规划方向，见 [应用目录](applications/README.md)。独立 Skill 与已注册应用不是同一概念。
+[知识助手](applications/knowledge-assistant/README.md) 与 [内容助手](applications/content-assistant/README.md) 已有手工/离线 Draft，其他业务应用按价值规划，见 [应用目录](applications/README.md)。独立 Skill 与已注册应用不是同一概念。
 
 ### Skill Library · 技能库
 
@@ -208,7 +210,7 @@ flowchart TD
 | 层级 | 数量 | 代表能力与入口 |
 |---|---:|---|
 | [Core](skills/core/README.md) | 12 | 第一性原理、苏格拉底式提问、批判性思维、系统思维、战略思维等 |
-| [Domain](skills/domain/README.md) | 11 | 客户研究、资格判断、消息解读、英文回复、销售沟通、需求挖掘、跟进、异议处理、成交、客户开发、销售教练 |
+| [Domain](skills/domain/README.md) | 17 | 销售 11 项（客户研究、资格判断、消息解读、英文回复、沟通、需求、跟进、异议、成交、开发、教练）及知识工程 6 项（采集、评估、分析、蒸馏、评审、发布候选） |
 | [Meta](skills/meta/README.md) | 9 | 开源研究、分析、评估、蒸馏、技能创建、测试、评审、发布和进化 |
 | [Enterprise](skills/enterprise/README.md) | 0 | 企业专属能力扩展位置；配置另行管理 |
 
@@ -376,11 +378,13 @@ flowchart TD
 | Phase 4-K01 | 文档型基础规范、十域目录及模板候选；CI #1137 通过，独立验收待完成 |
 | Phase 4-K02 | 销售全旅程知识地图；五套详细 SOP Excel 权威源确认，其他企业授权待核 |
 | Phase 4-K03 | 初步审计与候选，真实来源及独立验收仍开放 |
-| Phase 4-K04–K06 | Draft 工程候选；合成集成测试与真实知识/模型/变现门禁分开 |
-| Phase 4 Integration & Acceptance | [集成验收矩阵](docs/phase4-integration-acceptance.md) · [真实知识试验](workflows/knowledge_value_chain/real-knowledge-pilot.md) |
+| Phase 4-K04–K06 | 离线 Draft 工程已随 PR #16 合并；合成集成测试与真实知识/模型/变现门禁分开 |
+| Phase 4 Integration & Acceptance | [PR #16](https://github.com/zhul-cloud/zhul-ai-skills/pull/16) 合并 `f096943`；[集成验收矩阵](docs/phase4-integration-acceptance.md) · [真实知识试验](workflows/knowledge_value_chain/real-knowledge-pilot.md)，真实门禁仍开放 |
 | Release | 未获得正式发布授权 |
 
 已记录的工程证据：[CI #1087](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43679033428)（上一轮双体系架构提交的静态及工程测试成功，限定受测版本）；[CI #1050](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43676070303)（180 项单元测试通过，限定受测版本）；[SAI 工程验证](evals/sales-integration-001/engineering-validation.md)。
+
+Phase 4 工程合并证据：[PR #16](https://github.com/zhul-cloud/zhul-ai-skills/pull/16)，PR head `7e99f1b` 的 [CI #1324](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43703185823) 成功，合并 commit `f096943`。这是已合并离线 Draft 的工程证据，真实门禁未通过。本轮五项修复与跨平台 CI 的结果另见 [当前交接](context/HANDOVER.md#windows-integrity-review)。
 
 下一步优先真实模型与宿主验证，根据证据最小集成，而非继续扩展基础设施。具体研发任务见 [Roadmap](docs/roadmap.md)、[Codex Handover](applications/sales-assistant/codex-handover.md) 与 [HANDOVER](context/HANDOVER.md)。
 
