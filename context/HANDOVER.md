@@ -268,3 +268,6 @@ PR #26 initial head bb0447f8, CI #1486 success. Added tracked README/SVG invento
 
 ## Phase 4 Engineering Consolidation · 当前接管
 统一候选分支 integration/phase4-consolidation，基线 PR #26 head 5c33364009e45c275a73be71ae836444e87f6928；main f096943fadcedda5922941b042623f512cfafee5。#18–#26 为连续依赖链，保留 #17 唯一新增历史交接段落，未改变历史门禁。[集成记录](../docs/phase4-consolidation.md)。CI #1495 实际成功，111 workflow tests，104 README/15 SVG/12 unique images/24 README Mermaid/0 static errors。24 个固定资源 Git blob 逐项一致、三份 manifest 与 main 相同、38 skills 全 Draft，registry blob 不变。当前候选新提交 CI 待核；未合并 main、未关闭旧 PR、未独立评审或实际渲染。后续按记录补验证及授权，不恢复暂停的 RKP-001，不新增运行设施。
+
+## Engineering Final Acceptance · Mermaid presentation increment
+PR #27 initial head 8a6d6074 CI #1502 success; updated 24 README files containing previously inventoried inline Mermaid blocks, preserving graph logic and existing SVGs. Remote diff at 0a07c2db contains 24 README paths only. New CI, actual render, independent review and owner authorization for main merge are pending; no frozen changes, release, real source retry or commercial claims. Continue from latest integration/phase4-consolidation; verify exact head before review.
