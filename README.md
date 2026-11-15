@@ -200,7 +200,6 @@ flowchart TD
 | [烛龙客户背调](applications/customer-due-diligence/README.md) | 客户真实性、背景与跟进价值调查 | v0.1.0 Draft；已注册，本地人工工作流 |
 | [烛龙销售助手](applications/sales-assistant/README.md) | 客户解读、英文沟通、销售协作 | v0.1.0 冻结人工 MVP；未注册 |
 | [销售助手 v0.2.0](applications/sales-assistant/integration-plan.md) | 主动销售、专项协作、个性化、陪练 | 候选设计与评估准备；正式集成未通过门禁 |
-
 | [烛龙知识助手](applications/knowledge-assistant/README.md) | 学习、知识价值判断、比较、蒸馏和登记提案 | 手工 Draft；未注册、独立行为验收待完成 |
 | [烛龙内容助手](applications/content-assistant/README.md) | 基于获准知识的内容创作与产品交接 | 手工 Draft；未注册，真实创作与商业验收待完成 |
 
