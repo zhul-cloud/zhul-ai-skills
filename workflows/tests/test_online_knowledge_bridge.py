@@ -177,7 +177,11 @@ class OnlineBridgeTests(unittest.TestCase):
             self.assertEqual(report["plan"]["actual_load"],"not-run")
             self.assertFalse(report["plan"]["external_actions"])
             self.assertFalse(report["plan"]["authorization_verified"])
-            self.assertNotIn(payload.decode("utf-8"),json.dumps(report,ensure_ascii=False))
+            encoded_payload=json.dumps(payload.decode("utf-8"),ensure_ascii=False)[1:-1]
+            self.assertNotIn(encoded_payload,json.dumps(report,ensure_ascii=False))
+            leaked_report={**report,"unexpected_source_echo":"prefix "+payload.decode("utf-8")+" suffix"}
+            with self.assertRaises(AssertionError):
+                self.assertNotIn(encoded_payload,json.dumps(leaked_report,ensure_ascii=False))
             self.assertEqual([f.name for f in dest.iterdir()],["bridge-report.json"])
             self.assertEqual(note.read_bytes(),payload)
             self.assertEqual((capture/"source-text.txt").read_bytes(),payload)

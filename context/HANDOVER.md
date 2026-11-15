@@ -352,3 +352,15 @@ PR [#28](https://github.com/zhul-cloud/zhul-ai-skills/pull/28) 已合并，最�
 本次最终摘要 v2（上限与节奏补充来自对照 sales-follow-up，非主源新增事实）：客户收到报价后没回复，先补齐未答问题、应补资料或未兑现承诺。有约定先等；客户主动请求、真实重要更新或必要且已授权的履约事项可另行处理。无约定且适宜联系时，简短确认收件或疑问；已确认收到就不重复问。按需补真实匹配资料，不把沉默当嫌贵、不自动降价；有回复就按实际问题调整。明确拒绝或退订时停止营销；无新价值、不适宜接触或达到获批上限则暂停或结束本次跟进。持续无反馈且没有批准上限时，建议人工复核并暂停后续营销跟进；未批准的节奏不写成固定天数。四轮仅是参考，效果与最佳间隔尚未验证。
 
 下一步由负责人判断是否有帮助，CLI 权限语义后续核对；无新增知识资产、登记、公开、商业或企业政策授权，底层权利未核验。KE-001 仍 0/216、KA-001 仍 0/144，冻结、BB-001/RKP-001 暂停及所有既有门禁不变。本次仅两份现有文档更新，文档静态检查与 diff 检查通过，不将其当成语义或行为验证；未 push/merge/发布。
+
+### RKP-005 后续 · 六个短场景与只读评价门槛（2026-11-16）
+
+负责人授权短业务场景、核对程序化权限门槛并作最小修订。六题预登记、首次完整输出、实际加载 blob、隔离限制及独立审阅保存在唯一[场景证据](../applications/knowledge-assistant/validation/rkp-005-scenarios.md)：一个新生成上下文的一次六题首答，另一个隔离 Reviewer 判定六项文本判断无阻断；S6“一句”要求有低严重度精简建议，root 单句编辑后定点复核通过。不是六个独立样本、完整应用执行、真实客户效果、基线对照或双盲；正式 KE/KA 计数不变。
+
+原 evaluate 阻断符合旧 workflow 明示的保守门禁，不认定历史代码 bug。本轮授权按 [ADR-0021](../docs/adr/0021-read-scoped-value-evaluation.md) 细化契约，本地候选 `74c8c502472acc85512f0ab0af8b3b9a74f19f29` 仅将显式 evaluate 移到衍生检查前：可读、非敏感知识、read confirmed、Draft 已同意时，可在衍生 unknown/denied 下拟价值/限制评价；不授予衍生权或判定版权许可。Compare/review/distill/register/content-handoff（含 distill 先选 Evaluator）原门禁不变。隔离代码 Reviewer 首审未发现权限实现缺陷；90,000组旧/新差分仅符合条件的显式 evaluate 有150项变化（100项status、50项reason），其他输出逐字相同。另发现一项P3测试缺口：将含CRLF原文直接查找于JSON字符串会因转义漏检；已改查转义后去外引号的片段，并用带前后缀的泄露反例证明检测会失败。定点 bridge22测试为21 pass/1既有Windows skip，文档/diff检查通过；最终增量独立复核待完成。无 Skill/registry/pin/schema/架构拓扑变化，故不新增或重画架构图。
+
+候选实际 Windows Python 3.13.17 验证：系统解释器首次 apps suite 为36 pass/2 fail，合成子进程定位缺少既有 `jsonschema`，设置 UTF-8 后仍同因；非本次逻辑失败。获准临时 venv 用已审两份 requirements 的 binary wheels 安装依赖后，`python scripts/run_checks.py` exit 0：三项静态检查、11套333测试（329 pass、4既有平台 skip）、三条合成 demo；apps 38/38。未改全局依赖。静态文档/视觉检查不是实际渲染或行为验收，本轮不涉及图形变化，不重跑渲染。
+
+同一调用使用原4611 bytes主源（blob `853753e7c6ca51cf8de256457fa523aed4bea189`，text SHA-256仍 `66239ea967dbe317a4fac33d88ea1a9560e6266d73492978b31bf1d275a0185f`）实跑 provided_intake exit 0，再以 read true/derive false、value/comparison unknown、identity/editorial null：显式 evaluate exit 0 / planned / knowledge-evaluator；相同条件 distill exit 2 / needs-input / selected []。两者 integrity 均为 record-reference-and-text-matched、draft null、model not-run、权利核实/登记/发布/release false。新 intake 含新的 observed_at，canonical record SHA `826ee6dd38c4393e548fe54818a50310aaa538e35b41b24c2d65258a53ca5496` 与上轮不同，是同一源文本的新记录验证，不是重放同一 record。源 bytes 未变；临时 venv、capture、请求及报告在同一调用 finally 核对绝对路径归属后删除，实测 cleaned true，不保留原文副本或完整日志。
+
+下一步完成候选独立代码复核并由负责人判断实际帮助；无需更改 derive flag 跑通评价，不自动继续蒸馏。知识资产、真实来源权利、企业政策、真实模型/宿主、业务效果及发布门禁继续开放，BB-001/RKP-001 仍暂停；本地未 push/merge/发布。
