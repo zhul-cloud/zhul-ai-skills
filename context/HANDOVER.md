@@ -87,3 +87,6 @@ CI #1050（受测 head a08edb7f）180/180 单元测试，新增打包测试3/3�
 
 ## 目标架构与分期蓝图（负责人要求纳入未来规划）
 [Target Architecture](../docs/target-architecture.md) 及首页目标 SVG 已提交，Phase 4 企业知识、Phase 5 独立系统集成（zhul-erp 优先候选、只读优先）、Phase 6 企业智能应用为规划；保留当前架构图、原 Phase 2/3 验证与冻结门禁。仅核对 zhul-cloud/zhul-erp main README，接口/部署/数据模型未知，无跨仓库写入、真实数据或新基础设施。具体技术及实施待另行评审批准。实际渲染和最新 CI 待核对。
+
+## Codex 本地研发接管与归档（最新入口）
+负责人授权归档、合并开发里程碑至 main 并清理已合并分支。[研发决策归档](ARCHIVE-2026-11-15.md) 为可恢复历史的项目级重建摘要，非完整原文。合并成功后从 main checkout；先执行 Codex handover C01/C02，保留评估、冻结、发布门禁。NS-001 仍待负责人确认，Phase 4–6 仅规划；不得默认执行付费模型调用、外部操作或发布。此前开发分支引用均为历史记录。合并与清理实际结果须以 GitHub PR、compare 和分支状态为准。
