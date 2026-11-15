@@ -25,3 +25,6 @@ flowchart TD
 图为知识关系和候选复用路径，不是已实现的自动检索或技能编排。人可按图学习；AI 只有实际加载文件才可声称参考。企业批准政策与业务事实独立，冻结MVP不变。
 
 [共享认知底座](../worldview/README.md) 提供跨领域设计参考；[商业本质](../worldview/business-essence.md) 与 [人性洞察](../worldview/human-nature.md) 可供培训和后续候选显式引用，不改变执行规则。
+
+## 成交推进知识增量
+[成交方法论](methodology/deal-closing.md) · [四维成交就绪模型](frameworks/closing-readiness.md) · [行动指南](../../skills/domain/deal-closing/references/closing-playbook.md) · [教学案例](cases/closing-cases-001.md)。Draft，独立评估未执行。
