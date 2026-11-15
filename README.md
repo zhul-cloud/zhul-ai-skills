@@ -298,7 +298,7 @@ flowchart TD
 
 [分阶段运行契约](workflows/knowledge_value_chain/content-products-feedback.md) · [CF/KP 评估](evals/content-products-001/README.md) · [多形态知识产品策略](docs/knowledge-product-format-strategy.md) · [知识产品设计规范](docs/knowledge-product-design-standard.md) · [互联网原生视觉规范](docs/internet-visual-design-standard.md)。One Knowledge, Multiple Products；按实际用户任务选择载体，不把清单和模拟反馈当作真实商业验证。
 
-上述十张知识工程视图为已入库的逻辑架构与 Draft 工程候选，不是全部自动运行的生产调用链。正式评估 KE-001 0/216、KA-001 0/144、CF-001 0/60；KP-001 实际商业试验未执行。来源许可、独立安全、行为及商业验收门禁不变。
+上述十张知识工程视图为已入库的逻辑架构与 Draft 工程候选，不是全部自动运行的生产调用链。正式行为计数与门禁统一见[当前交接](context/HANDOVER.md#当前状态)，评估条件见[验收矩阵](docs/phase4-integration-acceptance.md)。
 
 ## Distribution
 
@@ -430,27 +430,13 @@ flowchart TD
 
 ## Status & Roadmap · 研发状态
 
-截至 2026-11-15（已归并的开发里程碑，非正式版本）：
-
-| 工作阶段 | 进展 |
-|---|---|
-| Foundation | 基础工程与参考实现已建设，仍为开发状态 |
-| Business Validation | BB-001、BP-001 独立业务及宿主验证待执行 |
-| Sales Assistant v0.2.0 | 11 项销售 Domain Draft、PX-01–05 产品设计与交接已准备；未正式集成 |
-| SAI-001 | 53 个案例、134 个探索会话、402 个正式会话/宿主 cohort；合规实际完成 0/134、0/402 |
-| ChatGPT Native Skill | v0.1.0 ZIP 已构建；NS-001 宿主验收 0/8，等待操作者验证 |
-| Phase 4-K01 | 文档型基础规范、十域目录及模板候选；CI #1137 通过，独立验收待完成 |
-| Phase 4-K02 | 销售全旅程知识地图；五套详细 SOP Excel 权威源确认，其他企业授权待核 |
-| Phase 4-K03 | 初步审计与候选，真实来源及独立验收仍开放 |
-| Phase 4-K04–K06 | Draft 工程候选；合成集成测试与真实知识/模型/变现门禁分开 |
-| Phase 4 Integration & Acceptance | PR #27 已合并 main，历史已归档；合并前 CI #1542 通过，独立评审、实际渲染和真实业务验收仍开放。见 [集成记录](docs/phase4-consolidation.md) |
-| Release | 未获得正式发布授权 |
+当前 base/main、各线真实行为计数、已验范围、门禁与本轮下一步统一维护于[交接快照](context/HANDOVER.md#当前状态)；研发方向与验收条件分别见 [Roadmap](docs/roadmap.md) 和[验收矩阵](docs/phase4-integration-acceptance.md)。
 
 已记录的工程证据：[CI #1087](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43679033428)（上一轮双体系架构提交的静态及工程测试成功，限定受测版本）；[CI #1050](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43676070303)（180 项单元测试通过，限定受测版本）；[SAI 工程验证](evals/sales-integration-001/engineering-validation.md)。
 
 Phase 4 早期工程合并证据：[PR #16](https://github.com/zhul-cloud/zhul-ai-skills/pull/16)，PR head `7e99f1b` 的 [CI #1324](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43703185823) 成功，合并 commit `f096943`。这是已合并离线 Draft 的工程证据，真实门禁未通过。本轮五项修复与跨平台 CI 的结果另见 [当前交接](context/HANDOVER.md#windows-integrity-review)。
 
-下一步优先真实模型与宿主验证，根据证据最小集成，而非继续扩展基础设施。具体研发任务见 [Roadmap](docs/roadmap.md)、[Codex Handover](applications/sales-assistant/codex-handover.md) 与 [HANDOVER](context/HANDOVER.md)。
+执行范围以[当前交接](context/HANDOVER.md#当前状态)及明确授权为准；长期研发入口见 [Roadmap](docs/roadmap.md)、[Codex Handover](applications/sales-assistant/codex-handover.md) 与 [HANDOVER](context/HANDOVER.md)。
 
 ## Governance · 协作与安全
 
