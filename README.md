@@ -275,6 +275,12 @@ python3 hosts/chatgpt/native_sales.py verify --bundle /tmp/zhul-sales-assistant.
 
 ## Engineering
 
+### R&D Collaboration · 研发协作
+
+Codex + 本地 Git 为主要研发工作台，覆盖产品、架构、研究、知识、Skill 设计、实现、测试和评审；ChatGPT 用于可选产品体验与业务实践；GitHub 是可信工程资产源，负责人保留重大决策、成本权限及发布授权。按职责而非工具分工，独立评估不由开发会话自评替代。
+
+[研发协作规范](docs/rd-collaboration-standard.md) · [接管指南](context/HANDOVER.md)
+
 ### Skill Factory · 研发与进化
 
 ![Evolution Architecture · 研发与持续进化](docs/assets/architecture/evolution-architecture.svg)
@@ -346,7 +352,7 @@ flowchart TD
 
 ## Status & Roadmap · 研发状态
 
-截至 2026-11-15（开发分支）：
+截至 2026-11-15（已归并的开发里程碑，非正式版本）：
 
 | 工作阶段 | 进展 |
 |---|---|
