@@ -37,3 +37,5 @@
 [Human Communication Standard · 真人化沟通质量](human-communication-standard.md) · [HCQC-001 专项验收](../evals/human-communication-001/README.md)
 
 [知识资产规范](knowledge-standard.md) · [知识中心](../knowledge/README.md)
+
+[共享认知底座](../knowledge/worldview/README.md) · [版本化引用标准](worldview-reference-standard.md) · [WV-001](../evals/worldview-001/README.md)
