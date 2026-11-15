@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Knowledge: Phase 4-K02 sales lifecycle navigation and enterprise source intake; draft knowledge references only, private source versions and approvals pending. No new runtime, policy, profile or frozen changes.
 - Knowledge: Phase 4-K01 document-first foundation, enterprise knowledge standard, ten-domain catalog, three pinned existing knowledge samples, reusable asset template and acceptance record; no new runtime, retrieval system, policy approval or frozen asset change.
 - Governance: owner-endorsed Codex-first R&D collaboration standard, role-based responsibilities, independent evaluation and Context as Code; update AGENTS, project navigation and main takeover references. No execution or release gate changes.
 - Documentation: target architecture blueprint with enterprise knowledge gaps, optional ZHUL ERP integration and evidence-gated Phase 4–6; current architecture and validation scope unchanged. No connector, production data access, new skill or release.
