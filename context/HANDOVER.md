@@ -121,3 +121,6 @@ K01 PR #5 固定头 a95b00bc 的 CI #1137 成功（非内容/业务验收），�
 
 ## 知识价值链扩展（负责人提出目标，方案待评审）
 [Knowledge Value Chain](../docs/knowledge-value-chain.md) / [ADR-0015](../docs/adr/0015-knowledge-value-chain.md)：公众号、小红书、抖音、文章、文档、图片、音视频等多格式来源，经过知识工程与权利/证据核验形成版本化资产，供 Skill/企业应用及可选原创内容产品复用。K03 本地知识审计未执行，K04 多格式采集、K05 内容创作、K06 知识产品与反馈为本轮候选编号。个人资料/企业专属/公开批准分别管理，原件不入 Git，商品档案归 ERP；无实际平台接入、账号访问、发布、收入、自动采集或新 Skill/运行设施。更新位于 K02 PR #6，其他冻结与评估门禁不变。
+
+## 知识架构图补全（2026-11-15）
+按负责人反馈，补齐 docs/assets/architecture/knowledge-collaboration-architecture.svg 与 knowledge-value-chain.svg，嵌入首页 Knowledge 段及对应架构文档并保留 Mermaid 逻辑源。与现有双语架构图样式一致；知识协作及价值链仍为逻辑/目标视图，未新增功能或依赖。PR #6 仍在 K01 PR #5 之上，合并和最新 CI 以实际 GitHub 状态为准；实际页面渲染需单独检查。
