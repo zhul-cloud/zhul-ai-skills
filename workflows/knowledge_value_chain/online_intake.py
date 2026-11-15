@@ -73,6 +73,7 @@ BLOCK_CODES = {
     "platform verification/deletion page": "wechat-access-page",
     "missing, duplicate or malformed article container": "wechat-container",
     "article container contains no text": "wechat-empty",
+    "upstream candidate text comparison mismatch": "wechat-upstream-mismatch",
 }
 
 def block_reason(exc):
@@ -323,13 +324,15 @@ def parse_wechat(media, data):
 
 
 def collect(source_id,url,*,allowed_hosts,network_authorized=False,public_scope_confirmed=False,
-            transport=None, enable_wechat=False):
+            transport=None, enable_wechat=False, wechat_parser=None):
     """Trusted host call. Authorization arguments are supplied by host, never by source text."""
     require(isinstance(source_id,str) and SOURCE_ID.fullmatch(source_id),"invalid source ID")
     require(network_authorized is True and public_scope_confirmed is True,
             "explicit host network and public scope approval required")
     host,path=normalize(url,allowed_hosts)
     route=platform(host)
+    require(wechat_parser is None or (route=="wechat" and enable_wechat is True
+            and host==WECHAT_HOST and WECHAT_PATH.fullmatch(path)), "candidate requires short WeChat URL")
     now=datetime.now(timezone.utc).isoformat()
     base={"schema_version":SCHEMA_VERSION,"source_id":source_id,"source_type":"url",
           "adapter":route,"locator":url,"observed_at":now,"status":"blocked",
@@ -342,7 +345,7 @@ def collect(source_id,url,*,allowed_hosts,network_authorized=False,public_scope_
         return {**base,"reason":"platform-specific access unverified; use authorized supplied text/media"},None
     try:
         media,data=(transport or https_transport)(host,path)
-        text=parse_wechat(media,data) if route=="wechat" else parse(media,data)
+        text=(wechat_parser or parse_wechat)(media,data) if route=="wechat" else parse(media,data)
     except (IntakeError,OSError,UnicodeError,http.client.HTTPException,ValueError) as exc:
         # No sensitive locator or response body in error message.
         return {**base,"reason":block_reason(exc)},None
@@ -350,7 +353,7 @@ def collect(source_id,url,*,allowed_hosts,network_authorized=False,public_scope_
             "source_sha256":sha(data),"text_sha256":sha(text.encode("utf-8")),
             "reason":None},text
 
-def main():
+def main(argv=None, wechat_parser=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("url")
     p.add_argument("--source-id",required=True)
@@ -359,12 +362,13 @@ def main():
     p.add_argument("--confirm-public-scope",action="store_true")
     p.add_argument("--enable-wechat-article",action="store_true",help="opt in only after platform scope and egress review")
     p.add_argument("--out",type=Path,required=True)
-    args=p.parse_args()
+    args=p.parse_args(argv)
     try:
         root = Path(__file__).resolve().parents[2]
         require(not args.out.resolve().is_relative_to(root) and not args.out.exists() and not args.out.is_symlink(), "new output outside engineering repository required")
         record,text=collect(args.source_id,args.url,allowed_hosts=set(args.allow_host),
-            network_authorized=args.authorize_network,public_scope_confirmed=args.confirm_public_scope,enable_wechat=args.enable_wechat_article)
+            network_authorized=args.authorize_network,public_scope_confirmed=args.confirm_public_scope,enable_wechat=args.enable_wechat_article,
+            wechat_parser=wechat_parser)
         args.out.mkdir(mode=0o700,parents=False,exist_ok=False)
         with (args.out/"source-record.json").open("x",encoding="utf-8") as f:
             f.write(json.dumps(record,ensure_ascii=False,indent=2)+"\n")
