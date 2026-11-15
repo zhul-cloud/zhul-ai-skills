@@ -43,3 +43,5 @@ Topic/value analysis reuses knowledge-evaluator and existing decision/critical-t
 ## Workflow
 Explicit app selection + Draft consent → goal/audience and supplied fixed knowledge → scoped topic and evidence ledger → separate authored outputs with claim references → local pack contract check → independent editorial review + owner decision → separately authorized human publication or K06. Only the local pack formatting/checking code is deterministic. Scope assertions are not authenticated permission; no automatic publish, actual accounts, model call, graphic rendering, video generation, payment, customer data or new persistence. 
 [Manual AI host instructions](mvp-instructions.md) · [Workflow and CLI](../../workflows/knowledge_value_chain/content-products-feedback.md) · [CF-001 / KP-001 evaluation](../../evals/content-products-001/README.md).
+
+For handoff to K06 product design, use [product design standard](../../docs/knowledge-product-design-standard.md) after corresponding scope review. No product creation/publishing capability is implied by this link.
