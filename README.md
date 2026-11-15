@@ -239,3 +239,5 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是 ZH
 
 ## ZHUL Worldview
 [共享认知底座 v1.0.0](knowledge/worldview/README.md) · [版本化引用标准](docs/worldview-reference-standard.md) · [WV-001](evals/worldview-001/README.md)。跨领域设计参考，未自动加载或绑定部署。
+
+[烛龙成交推进 · Draft](skills/domain/deal-closing/README.md) · [成交方法论](knowledge/sales/methodology/deal-closing.md) · [专项调研](research/analyses/deal-closing-001.md)。
