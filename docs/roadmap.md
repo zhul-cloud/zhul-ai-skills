@@ -66,3 +66,6 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 
 ## Phase 4-K04–K06 — Knowledge Value Chain（候选）
 负责人提出多格式知识采集与内容输出/变现目标。依 [知识价值链](knowledge-value-chain.md) / [ADR-0015](adr/0015-knowledge-value-chain.md) 提议：K04 多格式输入与来源契约（先少量获准样本）；K05 原创内容工厂 MVP（文章、图文、口播稿，人工审核）；K06 知识产品及反馈验证。K03 仍先完成本地只读覆盖对账、来源核验及负责人评审，跳过商品资料。候选编号与范围待评审；均未实施，不默认获取平台内容、账号授权或实际发布，不影响 Phase 2/3 及 Phase 5 门禁。
+
+## K04–K06 隔离工程试验（负责人授权继续研发）
+在 K03 真实来源验收仍开放的前提下，交付 [离线知识价值链 MVP](../workflows/knowledge_value_chain/README.md) 的合成试验，K04 受控多格式输入、K05 编辑证据到三渠道草稿、K06 清单产品与模拟反馈计算。此为工程试验，不替代 K03 关闭条件，不代表 AI 蒸馏、真实内容/宿主、渠道发布或变现验证。受测版本与 CI 以 PR 记录为准；后续真实知识由负责人在授权环境验证。
