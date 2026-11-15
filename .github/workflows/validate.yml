@@ -29,3 +29,5 @@ jobs:
 
       - run: python3 -m unittest discover -s workflows/tests -v
       - run: python3 workflows/knowledge_value_chain/pipeline.py workflows/knowledge_value_chain/fixtures/manifest.json --out /tmp/zhul-kvc-synthetic
+
+      - run: python3 workflows/knowledge_value_chain/content_product_demo.py --out /tmp/zhul-k05-k06-demo

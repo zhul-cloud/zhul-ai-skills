@@ -5,3 +5,5 @@
 [Knowledge value chain workflow](knowledge_value_chain/README.md) demonstrates K04–K06 using synthetic evidence, deterministic editorial drafts and a simulated product/feedback calculation. No production registration, external action, real-source acceptance or release.
 
 [K04.5 online integration](knowledge_value_chain/online-integration.md) · offline capture-to-plan/private draft, real network and independent security/semantics not-run.
+
+[K05/K06 Content Products & Feedback](knowledge_value_chain/content-products-feedback.md) · [集成架构图](../docs/assets/architecture/knowledge-products-feedback-integration.svg) · 分阶段离线契约；真实反馈待验证。

@@ -72,3 +72,6 @@ flowchart TD
 
 ## 在线知识工程（负责人认可方向）
 [在线知识工程架构](online-knowledge-engineering.md) / [ADR-0016](adr/0016-online-knowledge-engineering.md) 细化 K04.1–K04.5。K04.1 URL 来源记录与 K04.2 通用 HTTPS 文本读取为工程候选；平台适配、六能力注册、知识助手、真机采集与入库仍待验证。K05/K06 延续原目标，禁止自动采集受限资料、公开发布或声称真实变现。
+
+## K05/K06 分阶段工程候选
+[K05 烛龙内容助手](../applications/content-assistant/README.md)、[K06 知识产品与反馈](../workflows/knowledge_value_chain/content-products-feedback.md)；已有 K04.5 私有候选摘要 → 独立用途声明 → 三渠道实际提供的编辑稿/可编辑包 → 清单产品/预定试验 → pending 或合成/真实报告未核反馈与改进候选。没有自动模型调用、平台发布/商业交易或知识自动变更。真实源、权限、独立效果及正式发布仍待核验；不重复建技能或运行服务。

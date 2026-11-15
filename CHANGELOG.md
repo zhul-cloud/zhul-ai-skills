@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- K05/K06 Draft: manual Content Assistant, independent editorial channel authoring contract, fixed version/scoped draft declarations, staged checklist product and experiment, pending or cohort-bound feedback and qualitative improvement candidates; synthetic mock capture-to-content-to-product demo and tests, bilingual application/integration SVG and independent acceptance plan. No real model, approval verification, publication, revenue or release.
 - Owner-required Docs as Code delivery rule: persist all project application/integration architecture diagrams as standalone SVG with editable source, module/root documentation and PR evidence; backfill K04.5 integration SVG. No runtime, registry, freeze or release changes.
 - Documentation: add bilingual Knowledge Assistant application architecture SVG to root README and application README; retain Mermaid logic and skill collaboration source. No runtime, registry or gate changes.
 - Draft K04.5: bounded existing URL capture-to-plan/private editorial draft bridge, content/record digest checks, explicit scopes, failure recovery and pending feedback, mocked transport/CLI test candidates and live trial/security findings. No actual live network test, authenticated approval, Skill/model execution, registration or release.

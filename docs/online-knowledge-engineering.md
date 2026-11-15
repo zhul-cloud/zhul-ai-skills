@@ -91,3 +91,6 @@ flowchart TD
 [Knowledge Assistant Application Architecture · 烛龙知识助手应用架构图](assets/architecture/knowledge-assistant-architecture.svg) 为 K04.4/K04.5 应用逻辑视图，补充分源、路由、草稿及人工门禁；非在线工程总体架构的替代，未新增功能。
 
 [Online Knowledge Integration Architecture · 在线知识集成架构图](assets/architecture/online-knowledge-integration.svg) · K04.5 桥接、单步计划、私有草稿、失败回退和独立评审边界；与 [权威集成文档](../workflows/knowledge_value_chain/online-integration.md) 一致，不表示真实联网验收。
+
+## K05/K06 下游候选
+[内容助手应用架构](assets/architecture/content-assistant-architecture.svg) · [知识产品与反馈集成架构](assets/architecture/knowledge-products-feedback-integration.svg) · [分阶段契约](../workflows/knowledge_value_chain/content-products-feedback.md)。复用 K04.5 bridge；真实知识权限及独立效果未验收，不自动执行平台或业务操作。

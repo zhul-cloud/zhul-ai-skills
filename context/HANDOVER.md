@@ -180,3 +180,6 @@ PR #13 head fb1aabc136cfc37d895bc6a3b6b63e27586dfd7d CI #1305 成功。分支 fe
 
 ## 架构图工程资产交付（负责人明确要求）
 后续研发输出的应用/集成架构图必须随同一 PR 沉淀为独立 SVG，保留 Mermaid/可编辑图源，模块文档和项目首页展示或导航，提交时提供实际仓库链接与检查状态；见 [文档规范](../docs/documentation-standard.md)、根 AGENTS、应用规范及研发协作规范。补齐 [K04.5 集成架构 SVG](../docs/assets/architecture/online-knowledge-integration.svg)，根 README 及权威集成文档同步嵌入。PR #14 旧头 8c295804 CI #1311 已通过；本次规范与图仅文档变更，最新 CI/渲染/合并以实际证据为准。未回溯全面历史图盘点，不改变冻结及独立验收门禁。
+
+## K05 / K06 · 内容创作工厂与知识产品反馈（Draft）
+负责人要求连续完成 K05、K06 研发。基线 PR #14 head 546e059dd3daad18adabad38f9858e4feb25c0ec，CI #1313 通过。分支 feat/content-products-feedback；[内容助手](../applications/content-assistant/README.md)、[分阶段契约与 demo](../workflows/knowledge_value_chain/content-products-feedback.md)、[CF/KP 验收](../evals/content-products-001/README.md)，两张独立 SVG 已嵌入首页/模块。复用 #10 pipeline 和 K04.5 bridge；#9 optional feedback 及单 cohort 设计参考，未合并或关闭。真实内容通过手工宿主协作，程序只绑定人为稿件/来源摘要与用途声明、生成 Markdown 包和清单产品、实验及反馈计算，权限/独立审查未验证；反馈缺失 pending，合成数据净收益40 CNY 非真实。真实 CF 0/60，KP 实际试验 not-run，K03/K04.5/KE/KA/SAI 与冻结、权限、发布门禁不变；未接通平台或调用模型。实际测试/CI 与合并看 PR。后续真实知识由负责人授权验证，未整体验收；#8–#14 与 #9/#10 整合待审。

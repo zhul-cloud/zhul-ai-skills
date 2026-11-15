@@ -43,3 +43,5 @@ K-SALES-PHRASE-001 · [销售沟通合成示例 001](sales/playbooks/phrase-exam
 
 ## K04.3 知识工程能力复用索引
 [在线工程架构](../docs/online-knowledge-engineering.md) / [K04.3 研发依据](../research/analyses/knowledge-engineering-001.md)：六项通用执行候选引用既有知识规范、企业基础规范、模板和来源契约；不复制规则或新增重复知识域。独立效果 not-run，实际加载 not-run，未批准真实来源或运行绑定。
+
+K05/K06 [内容价值链工作流](../workflows/knowledge_value_chain/content-products-feedback.md)：使用固定候选及单独用途声明，不新增知识域/原文；人工内容创作、产品和反馈候选的知识引用可追溯，不自动修改权威资产。
