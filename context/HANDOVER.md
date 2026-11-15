@@ -223,3 +223,7 @@ PR #19 head 1413dafd4694fbe34c9f9ac8eb9c0c86796290fd CI #1361 succeeded (status 
 ## 开源优先纠偏：WeChat 可执行复用比较
 
 负责人要求解决技术问题、避免重复造轮子。新增 [固定版本复用比较](../research/analyses/wechat-adopt-comparison-001.md)：完整审阅 agent-wechat-reader v1.0.1 单文件及 MIT，实际离线 self-test 通过，合成正文/元数据解析通过；未执行上游在线抓取。建议 Adapt 为隔离候选 backend，保留版权、去除验证后切换身份/重试，补输出映射与网络边界。PDF候选只完成局部代码审查，未运行。上游能力宣称不等于本链接已实测，RKP-001 验证跳转仍阻断；禁止将手工正文作为产品最终方案或将适配建议称已实现。
+
+## 最新断点：负责人转交 ChatGPT 网页端
+
+本轮保存提交，后续实施由网页端接手。见 [RKP-001 网页端交接](RKP-001-WEB-HANDOVER.md)，包含真实失败证据、开源候选审查、实际测试与未实现任务。继续使用远程 feat/rkp001-native-validation 最新头，不误用 main；未合并、未实际采用上游或完成正文验收。

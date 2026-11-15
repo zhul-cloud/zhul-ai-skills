@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Handover: save RKP-001 diagnostic and upstream-reuse continuation for ChatGPT web; implementation paused at owner request, source acquisition/adoption remain incomplete.
 - Research: compare pinned upstream WeChat executables with current backend, verify MIT and reader offline self-test, recommend narrowly adapted reuse; no upstream live request or adoption success claimed.
 - Diagnostics: classify redirect targets without persisting or following Location; 103 offline workflow tests pass. RKP-001-R4 observed an access-check redirect and acquisition stopped.
 - Fix: retain validated numeric HTTP error status without reading body or following redirects; 102 workflow regressions pass. Owner-authorized RKP-001-R3 observed HTTP 302, no article acquired.
