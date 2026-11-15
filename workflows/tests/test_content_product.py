@@ -28,6 +28,8 @@ class ContentProductTests(unittest.TestCase):
         self.assertTrue(r["feedback"]["thresholds_met"])
         self.assertFalse(r["feedback"]["actual_monetization_verified"])
         self.assertTrue(r["product"]["not_for_sale"])
+        self.assertIn("不可出售",c.product_markdown(r["product"]))
+        self.assertEqual(r["feedback"]["improvement_candidates"][0]["status"],"review-candidate")
         for channel in c.CHANNELS:
             self.assertIn("草稿",c.markdown(r["content_pack"],channel))
     def test_pending(self):
@@ -75,6 +77,9 @@ class ContentProductTests(unittest.TestCase):
         obs=self.r["observation"]
         for k,v in (("evidence_type","owner-reported"),("currency","USD"),("fees",-1),("gross_revenue","NaN"),("paid_orders",100)):
             with self.subTest(k=k),self.assertRaises(ValueError):c.assess(self.r["product"],{**obs,"metrics":{**obs["metrics"],k:v}})
+    def test_qualitative_gate(self):
+        obs=self.r["observation"]; signal={**obs["qualitative"][0],"evidence_ref":"UNKNOWN"}
+        with self.assertRaises(ValueError):c.assess(self.r["product"],{**obs,"qualitative":[signal]})
     def test_zero_observed_not_missing(self):
         obs=self.r["observation"]
         m={**obs["metrics"],"views":0,"interactions":0,"qualified_needs":0,"paid_orders":0,"gross_revenue":0,"refunds":0}
@@ -90,7 +95,7 @@ class ContentProductTests(unittest.TestCase):
             root=Path(tmp); out=root/"demo"
             cp=subprocess.run([sys.executable,str(P/"content_product_demo.py"),"--out",str(out)],capture_output=True)
             self.assertEqual(cp.returncode,0,cp.stderr)
-            self.assertTrue((out/"douyin.md").exists())
+            self.assertTrue((out/"douyin.md").exists());self.assertTrue((out/"checklist.md").exists())
             payload=root/"feedback.json";payload.write_text(json.dumps({"product":self.r["product"],"observation":None}))
             command=[sys.executable,str(P/"content_product.py"),"feedback","--input",str(payload),"--out",str(root/"pending")]
             self.assertEqual(subprocess.run(command,capture_output=True).returncode,2)

@@ -41,7 +41,8 @@ def demo():
                       "min_qualified":10,"min_paid":3,"min_net":0}}
     prod=cp.product(pack,pr)
     obs={"product_sha256":prod["product_sha256"],"experiment_id":"SYN-EXP","cohort_id":"SYN-COHORT",
-         "start":"2026-11-01","end":"2026-11-15","evidence_refs":["SYN-REACH","SYN-RECEIPTS"],"metrics":fixture["feedback"]}
+         "start":"2026-11-01","end":"2026-11-15","evidence_refs":["SYN-REACH","SYN-RECEIPTS"],"metrics":fixture["feedback"],
+         "qualitative":[{"kind":"usability","evidence_ref":"SYN-REACH","summary":"合成反馈：希望有填写示例","proposed_change":"评审是否增加一个合成例"}]}
     return {"bridge_report":br,"content_request":cr,"content_pack":pack,"product_request":pr,"product":prod,
             "observation":obs,"pending":cp.assess(prod),"feedback":cp.assess(prod,obs)}
 
@@ -52,6 +53,7 @@ def main():
     (args.out/"report.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     for channel in cp.CHANNELS:
         (args.out/(channel+".md")).write_text(cp.markdown(result["content_pack"],channel),encoding="utf-8")
+    (args.out/"checklist.md").write_text(cp.product_markdown(result["product"]),encoding="utf-8")
     assert result["feedback"]["calculation"]["net_after_time_cost"]=="40"
     assert result["pending"]["status"]=="pending"
     assert result["feedback"]["actual_monetization_verified"] is False

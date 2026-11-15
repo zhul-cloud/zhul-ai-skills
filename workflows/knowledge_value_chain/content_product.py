@@ -138,6 +138,16 @@ def product(pack, req):
          "scope_reported":req["scope"],"status":"product-draft","not_for_sale":True,"rights_verified":False,
          "release_authorized":False},"product_sha256")
 
+def product_markdown(prod):
+    check_seal(prod,"product_sha256")
+    chunks=["# "+prod["problem"],"【产品草稿｜不可出售】","目标用户："+prod["audience"],
+            "需求假设："+prod["demand_hypothesis"]]
+    for row in prod["items"]:
+        chunks.append("- [ ] "+row["action"]+"；完成标准："+row["done_when"]+"（知识证据 "+str(row["claim"])+"）")
+    chunks += ["适用边界："+prod["limitations"],"知识版本摘要："+prod["knowledge_sha256"],
+               "产品版本："+prod["product_id"]+" @ "+prod["version"],"真实需求、使用权和商业效果尚待验证。"]
+    return "\n\n".join(chunks)+"\n"
+
 def assess(prod, observation=None):
     check_seal(prod,"product_sha256")
     need(prod["status"]=="product-draft" and prod["not_for_sale"] is True,"draft product required")
@@ -145,12 +155,19 @@ def assess(prod, observation=None):
             "independent_reconciliation":"not-run","release_authorized":False}
     if observation is None:
         return {**result,"status":"pending","calculation":None,"recommendation":"collect-authorized-evidence"}
-    obs=obj(observation,"product_sha256 experiment_id cohort_id start end evidence_refs metrics","observation")
+    obs=obj(observation,"product_sha256 experiment_id cohort_id start end evidence_refs metrics qualitative","observation")
     e=prod["experiment"];need(obs["product_sha256"]==prod["product_sha256"],"product or experiment revision mismatch")
     need((obs["experiment_id"],obs["cohort_id"],obs["start"],obs["end"])==(e["id"],e["cohort_id"],e["start"],e["end"]),
          "experiment cohort/window mismatch")
     refs=obs["evidence_refs"];need(isinstance(refs,list) and len(refs)>=2 and len(set(refs))==len(refs),"distinct evidence references required")
     for ref in refs:ident(ref)
+    qualitative=obs["qualitative"]
+    need(isinstance(qualitative,list) and len(qualitative)<=50,"bounded qualitative feedback required")
+    signals=[]
+    for signal in qualitative:
+        obj(signal,"kind evidence_ref summary proposed_change","feedback signal")
+        need(signal["kind"] in ("need","usability","objection","refund","other") and signal["evidence_ref"] in refs,"unknown qualitative evidence")
+        signals.append({"kind":signal["kind"],"evidence_ref":signal["evidence_ref"],"summary":text(signal["summary"]),"proposed_change":text(signal["proposed_change"]),"status":"review-candidate"})
     m=obj(obs["metrics"],"evidence_type currency views interactions qualified_needs paid_orders gross_revenue refunds fees other_cost hours hourly_cost","metrics")
     need(m["currency"]==e["currency"],"currency mismatch")
     # The shared offline calculator validates nested cohort, integral counts and finite nonnegative amounts.
@@ -159,7 +176,7 @@ def assess(prod, observation=None):
         p.decimal(m["paid_orders"],"paid_orders")>=e["min_paid"] and
         p.Decimal(calc["net_after_time_cost"])>=p.decimal(e["min_net"],"min_net"))
     return {**result,"status":"synthetic-calculation" if prod["cohort"]=="synthetic" else "reported-unverified",
-            "calculation":calc,"thresholds_met":met,"evidence_refs":refs,
+            "calculation":calc,"thresholds_met":met,"evidence_refs":refs,"improvement_candidates":signals,
             "recommendation":"review-next-small-test" if met else "revise-or-stop",
             "pre_registration_verified":False}
 
@@ -191,6 +208,8 @@ def main():
         if args.stage=="content":
             for channel in CHANNELS:
                 (args.out/(channel+".md")).write_text(markdown(result,channel),encoding="utf-8")
+        if args.stage=="product":
+            (args.out/"checklist.md").write_text(product_markdown(result),encoding="utf-8")
         print("Local "+args.stage+" draft; no publication, independent approval or commercial verification.")
         return 0
     except (ValueError,TypeError,KeyError,OSError,ArithmeticError,AttributeError) as exc:
