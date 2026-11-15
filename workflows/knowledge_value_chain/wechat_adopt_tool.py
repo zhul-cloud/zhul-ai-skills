@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 UPSTREAM_BLOB = "883e63e36cdc9ccfc64042cbec9b96f8d0d1476b"
 UPSTREAM_REVISION = "0d5b167239f135934dced0411b0fb887d35bf9be"
+UPSTREAM_SHA256 = "0f5375568d7547972387b502b548cd41f202e7924288e182c3c195af8c8ce979"
 MAX_SCRIPT = 100_000
 
 def local_module(name, path):
@@ -38,7 +39,8 @@ def pinned_reader(path):
     with path.open("rb") as f:
         data = f.read(MAX_SCRIPT + 1)
     blob = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
-    if len(data) > MAX_SCRIPT or blob != UPSTREAM_BLOB:
+    if (len(data) > MAX_SCRIPT or blob != UPSTREAM_BLOB
+            or hashlib.sha256(data).hexdigest() != UPSTREAM_SHA256):
         raise intake.IntakeError("upstream candidate dependency mismatch")
     # This exact revision has imports, constants, definitions and guarded main only.
     # No arbitrary path or source is loaded without the immutable byte check.
@@ -77,7 +79,7 @@ def extractor(reader):
 def main():
     # Candidate-only preflight. No source request before immutable dependency
     # verification and explicit review declaration.
-    p = argparse.ArgumentParser(add_help=False)
+    p = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
     p.add_argument("--upstream-script", type=Path, required=True)
     p.add_argument("--confirm-implementation-review", action="store_true")
     args, rest = p.parse_known_args()
