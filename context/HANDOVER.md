@@ -335,7 +335,7 @@ PR [#28](https://github.com/zhul-cloud/zhul-ai-skills/pull/28) 已合并，最�
 
 ## 本轮验收盘点与可执行推进（2026-11-16）
 
-本地 `docs/acceptance-followup` 从上述 main 建立，纠正已合并/未实施等过期状态；[路线图](../docs/roadmap.md)列本轮验证推进建议，不冒充负责人已改变业务优先级。第二主体独立离线安全审查六文件、28项临时合成断言通过，无真实网络或上游执行；仅关闭代码子项，真实 egress/来源/宿主仍开放。[五例 HCQC 静态评审](../knowledge/phase4-k03-review.md#r05--话术索引与-hcqcpartial)发现 PH-02 附件缺失不等于资料待核实，候选升级 v0.1.1 并独立复核；十段正向中英示例未变，不等于课程保真/来源权利/模型效果验收。
+本地 `docs/acceptance-followup` 从上述 main 建立，纠正已合并/未实施等过期状态；负责人随后明确选择下一轮“知识助手：真实材料 → 学习/价值评估 → 独立复核”，已同步[路线图](../docs/roadmap.md)。首份材料路径与希望解决的问题尚待提供，未开始 source intake 或真实试验；不计入正式 KE/KA，不授权发布、商业用途或知识登记，不扩大为私人 Wiki 全量扫描。原 BB-001 暂停、RKP-001 暂停及所有既有门禁不变。第二主体独立离线安全审查六文件、28项临时合成断言通过，无真实网络或上游执行；仅关闭代码子项，真实 egress/来源/宿主仍开放。[五例 HCQC 静态评审](../knowledge/phase4-k03-review.md#r05--话术索引与-hcqcpartial)发现 PH-02 附件缺失不等于资料待核实，候选升级 v0.1.1 并独立复核；十段正向中英示例未变，不等于课程保真/来源权利/模型效果验收。
 
 [视觉复核](../docs/internet-visual-design-standard.md#7-2026-11-16-本地-svg-独立视觉复核)实际渲染15张本地SVG，553处文本；仅修 Discover01 对比度，复验通过。GitHub首页、24 README Mermaid、手机可读性仍未核。SAI verify及全新134/402任务包的矩阵/逐字消息/v1.1绑定/空未运行记录检查通过，临时包已清理；正式执行须C02确认后重新生成。原host pilot30会话未覆盖后加的codex-cloud，须首次执行前独立预登记cohort/目标矩阵，未擅改分母。
 
