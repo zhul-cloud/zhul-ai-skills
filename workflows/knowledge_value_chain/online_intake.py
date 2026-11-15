@@ -1,9 +1,10 @@
-"""K04.2: opt-in public HTTPS text adapter, no platform scraping or publication."""
+"""Opt-in bounded public HTTPS text adapter; no restriction bypass or publication."""
 from __future__ import annotations
 import argparse
 import hashlib
 import http.client
 import ipaddress
+import importlib.util
 import json
 import re
 import socket
@@ -295,13 +296,30 @@ class WeChatText(HTMLParser):
         require(bool(text), "article container contains no text")
         return text
 
-def parse_wechat(media, data):
+def parse_wechat_baseline(media, data):
+    """Prior parser retained for offline comparison only, never a live fallback."""
     require(media == "text/html" and isinstance(data, bytes) and len(data) <= MAX_BYTES,
             "bounded HTML response required")
     p = WeChatText()
     p.feed(data.decode("utf-8-sig"))
     p.close()
     return p.result()
+
+
+def parse_wechat(media, data):
+    """Use the pinned adapted upstream extraction only after bounded HTTP 200."""
+    require(media == "text/html" and isinstance(data, bytes) and len(data) <= MAX_BYTES,
+            "bounded HTML response required")
+    spec = importlib.util.spec_from_file_location("zhul_wechat_reader", Path(__file__).with_name("wechat_reader.py"))
+    reader = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reader)
+    try:
+        article = reader.parse_article(data.decode("utf-8-sig"))
+    except reader.ReaderError as exc:
+        raise IntakeError(str(exc)) from exc
+    # v0.1.0 has no observed metadata contract. Never promote upstream guesses
+    # or source statements to title, author, rights or verified facts.
+    return article["body"]
 
 
 def collect(source_id,url,*,allowed_hosts,network_authorized=False,public_scope_confirmed=False,
