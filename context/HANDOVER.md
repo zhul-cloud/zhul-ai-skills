@@ -66,3 +66,6 @@ Draft PR #3 已建立；CI #982 / #986 均通过，最新受测代码 f0b57dd4 �
 
 ## PX-04 响应与交互交付设计
 [Response & Interaction Standard v0.1.0](../applications/sales-assistant/response-interaction-standard.md) 已提交。按意图/呈现深度选择最小交付；五维输出、主动话题、采购等待与四类价值跟进、HCQC 保真、十二组合成示例。仅设计，无正式 schema、运行时、注册或行为测试。PX-01–04 下一步整合 Codex 接管包；实际模型实验仍延后，P3-04/05 与发布门禁保持。
+
+## PX-05 Codex 工程接管（最新研发入口）
+[Codex Engineering Handover](../applications/sales-assistant/codex-handover.md) 已提交：PX-01–04 完整设计链、负责人主动询盘实践、11 项 Draft 能力、现有评估执行器和 C01–C08 门禁。设计快照 237d1352 的 CI #1034 成功，18 个唯一冻结路径 blob 核对一致。Codex 下一步 C01 工程接管与 C02 真实独立会话执行可行性、配置、权限和计费方案；未授权付费调用，不混合宿主，不能使用模拟回答作为真实证据。原始 Task-01 未核实，合规探索 0/134、正式 0/402；P3-04 仍阻断。产品设计阶段 PX-01–05 草稿交接完成，不继续扩展基础设施。未合并或发布。
