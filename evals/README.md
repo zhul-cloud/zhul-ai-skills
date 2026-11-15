@@ -55,3 +55,6 @@ flowchart TD
 [数据集目录](datasets/README.md) · [手机实验包](native-pilot/README.md) · [基准库](benchmarks/README.md)。API 与订阅版结果不可直接混合；真实模型能力、宿主触发与发布门禁分离。此前两项订阅版用户提交结果尚未生成完整报告；没有实际 API 实验记录。
 
 [BP-001 四平台业务试验](business-pilot-001/README.md) — started/preparation; host execution not-run.
+
+## Sales Integration Eval
+[SAI-001 offline adapter](sales-integration-001/README.md) supports pinned multi-arm, multi-turn manual evaluation with blind double review. No live model/API runner or behavioral evidence yet.
