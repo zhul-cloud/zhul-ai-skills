@@ -40,3 +40,6 @@ This draft provides the smallest executable contract demonstration; future tasks
 
 ## K05/K06 staged extension (Draft)
 [Content Products & Feedback](content-products-feedback.md) uses K04.5 bridge output, explicit editorial authoring and separate draft scopes, generates three Markdown drafts and checklist, then accepts pending or reported/fictional feedback. It resolves the all-steps-at-once limitation for this bridge path; original offline CLI unchanged. Independent content/model/business, real source and formal release gates remain open.
+
+## Phase 4 integration
+[Owner real knowledge pilot](real-knowledge-pilot.md) provides the canonical staged local workflow for actual owner-authorized text when source and review gates permit. Keep the original offline synthetic command for regression, not a competing real pilot. [ADR-0017](../../docs/adr/0017-phase4-integration.md) prefers #10–#15 and retains #9 as unmerged alternative. All local workflow outputs must be new directories outside the repository. Known knowledge categories only (knowledge/philosophy/methodology/framework/playbook/case), unresolved license blocked, explicit synthetic boolean matches cohort, bounded amounts (<=10^12, <=6 fractional digits), UTF-8 Office XML only. Actual source rights and semantic effect still unverified.

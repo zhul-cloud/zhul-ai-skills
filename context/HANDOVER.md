@@ -183,3 +183,6 @@ PR #13 head fb1aabc136cfc37d895bc6a3b6b63e27586dfd7d CI #1305 成功。分支 fe
 
 ## K05 / K06 · 内容创作工厂与知识产品反馈（Draft）
 负责人要求连续完成 K05、K06 研发。基线 PR #14 head 546e059dd3daad18adabad38f9858e4feb25c0ec，CI #1313 通过。分支 feat/content-products-feedback；[内容助手](../applications/content-assistant/README.md)、[分阶段契约与 demo](../workflows/knowledge_value_chain/content-products-feedback.md)、[CF/KP 验收](../evals/content-products-001/README.md)，两张独立 SVG 已嵌入首页/模块。复用 #10 pipeline 和 K04.5 bridge；#9 optional feedback 及单 cohort 设计参考，未合并或关闭。真实内容通过手工宿主协作，程序只绑定人为稿件/来源摘要与用途声明、生成 Markdown 包和清单产品、实验及反馈计算，权限/独立审查未验证；反馈缺失 pending，合成数据净收益40 CNY 非真实。真实 CF 0/60，KP 实际试验 not-run，K03/K04.5/KE/KA/SAI 与冻结、权限、发布门禁不变；未接通平台或调用模型。实际测试/CI 与合并看 PR。后续真实知识由负责人授权验证，未整体验收；#8–#14 与 #9/#10 整合待审。
+
+## Phase 4 Integration & Acceptance · 最新候选
+负责人启动集成验收。main 55fa3c2d；#8–#15 旧头 CI 均通过；选择 #8/#10–#15 ancestry（d3897a14），不引入 #9 重复代码，保留其历史并采纳边界修复，见 [ADR-0017](../docs/adr/0017-phase4-integration.md)。分支 integration/phase4-acceptance， [验收矩阵](../docs/phase4-integration-acceptance.md)、[真实知识试验手册](../workflows/knowledge_value_chain/real-knowledge-pilot.md)；提供文本 v0.1.1 入口同 bridge，明确不是 HTTP，原 URL v0.1.0 保持。输出必须在仓库外，分类/许可/合成队列与数值和 XML 范围收紧；双入口合成演示及 CLI 测试。当前是集成候选，CI/审批/main 合并以实际记录为准；不能关闭 K03、真实 K04.5、KE 0/216、KA 0/144、CF 0/60、KP not-run、正式发布门禁。真实源和个人材料留本地；不调用付费模型、外部发布或交易。下一步以真实授权自有知识小样试验，独立审查及负责人决定。

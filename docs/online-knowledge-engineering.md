@@ -94,3 +94,6 @@ flowchart TD
 
 ## K05/K06 下游候选
 [内容助手应用架构](assets/architecture/content-assistant-architecture.svg) · [知识产品与反馈集成架构](assets/architecture/knowledge-products-feedback-integration.svg) · [分阶段契约](../workflows/knowledge_value_chain/content-products-feedback.md)。复用 K04.5 bridge；真实知识权限及独立效果未验收，不自动执行平台或业务操作。
+
+## Integration supplement
+[Owner pilot](../workflows/knowledge_value_chain/real-knowledge-pilot.md) adds explicit supplied UTF-8 record v0.1.1 over the same bridge; URL v0.1.0 unchanged. Not actual platform access or full-medium verification. [Acceptance](phase4-integration-acceptance.md) separates engineering from real source/security/model/business.

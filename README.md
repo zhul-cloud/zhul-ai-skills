@@ -374,7 +374,10 @@ flowchart TD
 | SAI-001 | 53 个案例、134 个探索会话、402 个正式会话/宿主 cohort；合规实际完成 0/134、0/402 |
 | ChatGPT Native Skill | v0.1.0 ZIP 已构建；NS-001 宿主验收 0/8，等待操作者验证 |
 | Phase 4-K01 | 文档型基础规范、十域目录及模板候选；CI #1137 通过，独立验收待完成 |
-| Phase 4-K02 | 销售全旅程知识地图与企业来源盘点候选；企业现行 SOP 及授权待确认 |
+| Phase 4-K02 | 销售全旅程知识地图；五套详细 SOP Excel 权威源确认，其他企业授权待核 |
+| Phase 4-K03 | 初步审计与候选，真实来源及独立验收仍开放 |
+| Phase 4-K04–K06 | Draft 工程候选；合成集成测试与真实知识/模型/变现门禁分开 |
+| Phase 4 Integration & Acceptance | [集成验收矩阵](docs/phase4-integration-acceptance.md) · [真实知识试验](workflows/knowledge_value_chain/real-knowledge-pilot.md) |
 | Release | 未获得正式发布授权 |
 
 已记录的工程证据：[CI #1087](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43679033428)（上一轮双体系架构提交的静态及工程测试成功，限定受测版本）；[CI #1050](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43676070303)（180 项单元测试通过，限定受测版本）；[SAI 工程验证](evals/sales-integration-001/engineering-validation.md)。
@@ -414,7 +417,7 @@ ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力�
 
 ![ZHUL Online Knowledge Integration · 在线知识集成架构](docs/assets/architecture/online-knowledge-integration.svg)
 
-[K04.5 在线知识集成](workflows/knowledge_value_chain/online-integration.md) · URL 采集记录与正文摘要 → 知识助手单步计划 → 私有编辑知识候选；合成工程测试与真实网络/安全/内容评审分别验收，真实试验尚未执行、未验收。
+[K04.5 在线知识集成](workflows/knowledge_value_chain/online-integration.md) · URL 或合法提供文本的来源记录与正文摘要 → 知识助手单步计划 → 私有编辑知识候选；合成工程测试与真实网络/安全/内容评审分别验收，真实试验尚未执行、未验收。
 
 ### ZHUL Content Assistant · 烛龙内容助手（K05 Draft）
 
@@ -427,3 +430,5 @@ ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力�
 ![Knowledge Products & Feedback · 知识产品与反馈集成架构](docs/assets/architecture/knowledge-products-feedback-integration.svg)
 
 [分阶段运行指南](workflows/knowledge_value_chain/content-products-feedback.md) · [CF/KP 评估](evals/content-products-001/README.md)。可编辑清单、试验假设/阈值、待验证反馈与净收益计算；合成不代表真实变现。
+
+[Phase 4 集成验收](docs/phase4-integration-acceptance.md) · [真实知识试验操作手册](workflows/knowledge_value_chain/real-knowledge-pilot.md) · [ADR-0017](docs/adr/0017-phase4-integration.md)。本地自有笔记/摘录可用专门入口进入同一桥接；不代表在线来源试验或正式发布已验收。

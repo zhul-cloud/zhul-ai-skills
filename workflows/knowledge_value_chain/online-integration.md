@@ -11,6 +11,7 @@
 ```mermaid
 flowchart TD
  A["Opt-in public HTTPS adapter"] -.-> B["Source record + extracted text"]
+ U["Provided UTF-8 · authorized local note/excerpt"] --> B
  B --> C["Bridge · record/text integrity"]
  H["Trusted local operator · separate scope declarations"] --> C
  C --> R["Knowledge Assistant · one-step preview"]
@@ -60,3 +61,6 @@ No claim production hardening or independent security acceptance. Do not conduct
 | Independent security and semantic rights review | not-run; developer findings above only |
 | Knowledge registration, model behavior, platform integration | not-run; no authorized write or model call |
 K04.5 overall acceptance remains open. K05 may continue only as isolated draft engineering; does not bypass real-source, K03, KE-001, KA-001, frozen or formal release gates.
+
+## Phase 4 integration supplement
+[Provided text intake](provided_intake.py) generates separate [0.1.1 supplied record](provided-source-record-schema.json), exact supplied UTF-8 bytes only, partial coverage, no HTTP response digest. URL schema 0.1.0 unchanged. Both use the same bridge; no network or actual original medium claim for supplied text. [Owner pilot](real-knowledge-pilot.md) documents the new staged path. Output outside repository enforced; actual live security/review gate unchanged.

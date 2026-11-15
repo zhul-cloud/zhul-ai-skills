@@ -12,11 +12,13 @@ def scope(sha,use):
 def demo(provided=False):
     b=cp.bridge
     fixture=json.loads((Path(__file__).parent/"fixtures/manifest.json").read_text(encoding="utf-8"))
-    record,t=b.intake.collect("SYN-01","https://example.com/test",allowed_hosts={"example.com"},
-        network_authorized=True,public_scope_confirmed=True,
-        transport=lambda h,path:("text/html","<p>先写出最关键的可验证假设。</p><p>小规模试验后再决定是否扩大投入。</p>".encode()))
     if provided:
+        t="先写出最关键的可验证假设。\n小规模试验后再决定是否扩大投入。"
         record=b.provided_record("SYN-01",t.encode())
+    else:
+        record,t=b.intake.collect("SYN-01","https://example.com/test",allowed_hosts={"example.com"},
+            network_authorized=True,public_scope_confirmed=True,
+            transport=lambda h,path:("text/html","<p>先写出最关键的可验证假设。</p><p>小规模试验后再决定是否扩大投入。</p>".encode()))
     request={"app":"knowledge-assistant","allow_draft":True,"intent":"distill","task_id":"SYN-TASK",
         "cohort":"synthetic","record_sha256":b.canonical_digest(record),"text_sha256":record["text_sha256"],
         "category":"knowledge","read_authorized":True,"derive_authorized":True,"value":"advance",
