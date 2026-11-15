@@ -51,3 +51,6 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 
 ## Phase 3 — Sales Assistant Integration
 负责人启动 [销售助手集成与验证工程](../applications/sales-assistant/integration-plan.md)。远程资产摘要已核对，路由及对照方案为计划稿；本地静态检查及独立行为测试未执行。按证据推进最小集成，Phase 2 未完成验收仍保留。
+
+## 长期蓝图（Phase 4–6，候选）
+见 [Target Architecture & Delivery Blueprint](target-architecture.md)。Phase 4 企业知识（文档资产与授权引用优先）；Phase 5 独立 ERP/CRM/OA 集成（只读契约、确认接口与权限、合成验证、获批试点）；Phase 6 跨部门智能应用（按价值与风险排序）。保留 Phase 2/3 真实验证任务与冻结门禁；规划不是当期实施、工期承诺或发布授权。知识盘点可先做低成本准备，基础设施建设须有实际阻断证据。
