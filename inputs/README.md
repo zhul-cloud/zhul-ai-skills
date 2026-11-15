@@ -2,6 +2,7 @@
 将不同渠道的业务资料转换为各场景自己的契约；不强迫用户填写固定表单。
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  A["文本 / JSON"] --> B["P0 Adapter：有限提取"]
  X["图片 / 文档 / CRM"] -.-> B
