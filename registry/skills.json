@@ -258,6 +258,14 @@
       "path": "skills/domain/deal-closing/SKILL.md",
       "status": "draft",
       "dependencies": []
+    },
+    {
+      "name": "customer-development",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/customer-development/SKILL.md",
+      "status": "draft",
+      "dependencies": []
     }
   ]
 }
