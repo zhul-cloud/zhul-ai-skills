@@ -7,7 +7,7 @@
 **Build once. Reuse everywhere. Evolve continuously.**  
 一次研发，多场景复用，持续进化。
 
-[快速开始](#quickstart) · [总体架构](#architecture) · [能力地图](#capabilities) · [平台分发](#distribution) · [研发与验证](#engineering) · [路线图](docs/roadmap.md)
+[快速开始](#quickstart) · [总体架构](#architecture) · [知识工程](#knowledge-engineering) · [能力地图](#capabilities) · [平台分发](#distribution) · [研发与验证](#engineering) · [路线图](docs/roadmap.md)
 
 > 当前处于研发与业务验证阶段。仓库现为私有，开放是长期方向；Draft 资产仅供明确授权试验。安装包构建与 CI 通过不代表实际宿主或业务效果已验证。
 
@@ -72,7 +72,7 @@ python3 -m unittest discover -s evals/tests -v
 | 阶段 | 交付目标 |
 |---|---|
 | Phase 1–3（现有研发阶段） | 基础工程、业务验证与销售助手集成；保留既有独立验收门禁 |
-| Phase 4（规划） | 企业知识体系：销售、产品、采购、SOP、企业政策与经验的版本化知识资产 |
+| Phase 4（Draft 工程已集成） | 企业知识体系与知识价值链；真实来源、独立行为及商业验收仍开放 |
 | Phase 5（规划） | 企业系统集成：ZHUL ERP 优先候选，授权只读契约、合成测试及受控试点；写入另行审批 |
 | Phase 6（规划） | 企业智能应用：采购、营销、运营、经营分析，按实证价值逐步扩展 |
 
@@ -201,6 +201,9 @@ flowchart TD
 | [烛龙销售助手](applications/sales-assistant/README.md) | 客户解读、英文沟通、销售协作 | v0.1.0 冻结人工 MVP；未注册 |
 | [销售助手 v0.2.0](applications/sales-assistant/integration-plan.md) | 主动销售、专项协作、个性化、陪练 | 候选设计与评估准备；正式集成未通过门禁 |
 
+| [烛龙知识助手](applications/knowledge-assistant/README.md) | 学习、知识价值判断、比较、蒸馏和登记提案 | 手工 Draft；未注册、独立行为验收待完成 |
+| [烛龙内容助手](applications/content-assistant/README.md) | 基于获准知识的内容创作与产品交接 | 手工 Draft；未注册，真实创作与商业验收待完成 |
+
 其他业务应用为规划方向，见 [应用目录](applications/README.md)。独立 Skill 与已注册应用不是同一概念。
 
 ### Skill Library · 技能库
@@ -210,7 +213,7 @@ flowchart TD
 | 层级 | 数量 | 代表能力与入口 |
 |---|---:|---|
 | [Core](skills/core/README.md) | 12 | 第一性原理、苏格拉底式提问、批判性思维、系统思维、战略思维等 |
-| [Domain](skills/domain/README.md) | 11 | 客户研究、资格判断、消息解读、英文回复、销售沟通、需求挖掘、跟进、异议处理、成交、客户开发、销售教练 |
+| [Domain](skills/domain/README.md) | 17 | 11 项销售领域技能 + 6 项知识工程技能（均为 Draft） |
 | [Meta](skills/meta/README.md) | 9 | 开源研究、分析、评估、蒸馏、技能创建、测试、评审、发布和进化 |
 | [Enterprise](skills/enterprise/README.md) | 0 | 企业专属能力扩展位置；配置另行管理 |
 
@@ -224,19 +227,77 @@ flowchart TD
 | [Sales Knowledge Base](knowledge/sales/README.md) | 销售思想、方法论、分析模型、行动指南和合成案例 |
 | [Enterprise Profiles](profiles/README.md) | 企业身份、政策与参数，审批和版本独立 |
 
-#### Knowledge Collaboration Architecture · 知识协作架构
+知识默认不自动注入运行时。Fouwell 配置仍有待审批提案，不能据此承诺价格、评分或其他业务条件。
+
+## Knowledge Engineering
+
+**烛龙知识库工程化 · Phase 4 K01–K06 Draft**
+
+从个人、企业及获准外部知识源出发，经过采集、价值评估、资产对照、蒸馏、评审及登记提案，形成可版本化的知识参考资产；按需供给 Skills 和业务应用，也可经单独授权进入原创内容与知识产品流程。GitHub 保存工程资产，不替代个人 Wiki 或企业原始知识库；ERP、CRM、OA 独立管理业务主数据。
+
+[知识资产目录](knowledge/catalog.md) · [知识规范](docs/knowledge-standard.md) · [知识价值链工程入口](workflows/knowledge_value_chain/README.md) · [集成验收](docs/phase4-consolidation.md)
+
+### 1. Knowledge Collaboration · 知识协作架构
 
 ![Knowledge Collaboration Architecture · 知识协作架构](docs/assets/architecture/knowledge-collaboration-architecture.svg)
 
-[Knowledge Collaboration Architecture · 知识协作架构](docs/knowledge-collaboration-architecture.md) 明确个人、企业及外部知识源经受控知识工程形成版本化资产，Skill 按需引用与独立验证，ERP 独立维护商品档案及实际业务数据；[K03 盘点计划](knowledge/phase4-k03-plan.md) 已有初步本地统计及 Draft 候选，[R01–R08 接管审计](knowledge/phase4-k03-review.md) 已提交审阅候选，整体验收未完成。
+[知识协作架构](docs/knowledge-collaboration-architecture.md) · [K03 盘点计划](knowledge/phase4-k03-plan.md) · [K03 审计](knowledge/phase4-k03-review.md)。个人、企业及外部知识经受控工程形成版本化资产，Skill 显式引用；来源覆盖、权利与独立审查仍开放。
 
-#### Knowledge Value Chain · 知识价值链
+### 2. Knowledge Value Chain · 知识价值链
 
 ![Knowledge Value Chain · 知识价值链](docs/assets/architecture/knowledge-value-chain.svg)
 
-[Knowledge Value Chain · 知识价值链（规划）](docs/knowledge-value-chain.md)：多格式知识采集、原创内容工厂及知识产品，兼顾企业智能价值与个人知识分享；不复制 ERP 商品档案，不默认自动采集或发布。
+[知识价值链](docs/knowledge-value-chain.md) · [离线工程与合成试验](workflows/knowledge_value_chain/README.md)。多格式受控输入、人工编辑证据、渠道草稿、产品与反馈；合成试验不代表真实变现。
 
-知识默认不自动注入运行时。Fouwell 配置仍有待审批提案，不能据此承诺价格、评分或其他业务条件。
+### 3. Online Knowledge Engineering · 在线知识工程
+
+![Online Knowledge Engineering · 在线知识工程](docs/assets/architecture/online-knowledge-engineering.svg)
+
+[在线知识工程](docs/online-knowledge-engineering.md) · [采集契约](workflows/knowledge_value_chain/online-intake.md)。Skill 按能力、Adapter 按来源、Application 按业务目标编排。六项知识工程 Draft：Collector / Evaluator / Analyzer / Distiller / Reviewer / Publisher；[KE-001](evals/knowledge-engineering-001/README.md) 独立行为评估仍待执行。
+
+### 4. ZHUL Knowledge Assistant · 烛龙知识助手
+
+![ZHUL Knowledge Assistant Architecture · 知识助手应用架构](docs/assets/architecture/knowledge-assistant-architecture.svg)
+
+[应用说明](applications/knowledge-assistant/README.md) · [手工试用](applications/knowledge-assistant/manual-pilot.md) · [KA-001](evals/knowledge-assistant-001/README.md)。手工应用及离线单步计划候选；不等于自动模型调用、安装或登记。
+
+### 5. Online Knowledge Integration · 在线知识集成
+
+![ZHUL Online Knowledge Integration · 在线知识集成架构](docs/assets/architecture/online-knowledge-integration.svg)
+
+[桥接契约](workflows/knowledge_value_chain/online-integration.md) · [真实知识试验](workflows/knowledge_value_chain/real-knowledge-pilot.md)。获准 URL 记录或实际提供文本的独立来源契约、正文摘要校验、单步计划与可选私有编辑候选；真实网络/内容安全验收仍开放。
+
+### 6. Native Knowledge Tool Integration · 原生知识工具集成
+
+![Native Knowledge Tool Integration · 原生知识工具集成](docs/assets/architecture/native-knowledge-tool-integration.svg)
+
+[原生工具契约](docs/native-tool-integration.md) · [Codex 试验指引](applications/knowledge-assistant/native-pilot-instructions.md)。固定工具入口与允许范围；不新增 MCP 或独立运行时。微信 RKP-001 真实尝试遇到访问验证，未获得正文，目前暂停；不重试绕过。
+
+### 7. Host Capability Integration · 多宿主能力适配
+
+![Host Capability Integration · 宿主能力适配](docs/assets/architecture/host-capability-integration.svg)
+
+[宿主架构与契约](docs/host-capability-adapter.md) · [跨宿主试验](applications/knowledge-assistant/host-pilot-instructions.md)。四平台 ChatGPT、Codex、Claude Code、WorkBuddy；分别识别 Chat/Work、Codex local/cloud 等模式，按实际授权选择原生浏览或脚本、失败停止。当前为 Draft，不能根据宿主名称推定能力或网络权限；正式跨宿主验收未完成。
+
+### 8. Open Capability Strategy · 开放能力复用
+
+![Open Capability Implementation · 开放能力实现](docs/assets/architecture/open-capability-implementation.svg)
+
+[开放能力复用策略](docs/open-capability-strategy.md) · [ADR-0019](docs/adr/0019-open-capability-strategy.md) · [WeChat 工具复用候选](workflows/knowledge_value_chain/wechat-adopt-first.md)。先评估不做/内部复用，再评估 Adopt、Adapt、Distill、Build；固定版本、契约优先、可替换实现、证据驱动。无自动切换或已验证真实来源的宣称。
+
+### 9. Content Factory · 烛龙内容助手
+
+![Content Assistant Architecture · 内容助手应用架构](docs/assets/architecture/content-assistant-architecture.svg)
+
+[内容助手](applications/content-assistant/README.md) · [手工协作指令](applications/content-assistant/mvp-instructions.md)。按批准知识与用途组织人工编辑的文章、图文和口播稿，不自动发布；真实模型与原创质量待独立验证。
+
+### 10. Knowledge Products & Feedback · 知识产品与反馈
+
+![Knowledge Products & Feedback · 知识产品与反馈集成架构](docs/assets/architecture/knowledge-products-feedback-integration.svg)
+
+[分阶段运行契约](workflows/knowledge_value_chain/content-products-feedback.md) · [CF/KP 评估](evals/content-products-001/README.md) · [多形态知识产品策略](docs/knowledge-product-format-strategy.md) · [知识产品设计规范](docs/knowledge-product-design-standard.md) · [互联网原生视觉规范](docs/internet-visual-design-standard.md)。One Knowledge, Multiple Products；按实际用户任务选择载体，不把清单和模拟反馈当作真实商业验证。
+
+上述十张知识工程视图为已入库的逻辑架构与 Draft 工程候选，不是全部自动运行的生产调用链。正式评估 KE-001 0/216、KA-001 0/144、CF-001 0/60；KP-001 实际商业试验未执行。来源许可、独立安全、行为及商业验收门禁不变。
 
 ## Distribution
 
@@ -381,7 +442,7 @@ flowchart TD
 | Phase 4-K02 | 销售全旅程知识地图；五套详细 SOP Excel 权威源确认，其他企业授权待核 |
 | Phase 4-K03 | 初步审计与候选，真实来源及独立验收仍开放 |
 | Phase 4-K04–K06 | Draft 工程候选；合成集成测试与真实知识/模型/变现门禁分开 |
-| Phase 4 Integration & Acceptance | [集成验收矩阵](docs/phase4-integration-acceptance.md) · [真实知识试验](workflows/knowledge_value_chain/real-knowledge-pilot.md) |
+| Phase 4 Integration & Acceptance | PR #27 已合并 main，历史已归档；合并前 CI #1542 通过，独立评审、实际渲染和真实业务验收仍开放。见 [集成记录](docs/phase4-consolidation.md) |
 | Release | 未获得正式发布授权 |
 
 已记录的工程证据：[CI #1087](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43679033428)（上一轮双体系架构提交的静态及工程测试成功，限定受测版本）；[CI #1050](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43676070303)（180 项单元测试通过，限定受测版本）；[SAI 工程验证](evals/sales-integration-001/engineering-validation.md)。
@@ -394,64 +455,7 @@ flowchart TD
 
 遵守 [AGENTS.md](AGENTS.md)、[开源借鉴规范](docs/open-source-policy.md)、[应用调用协议](docs/application-invocation-protocol.md) 与 [CHANGELOG](CHANGELOG.md)。GitHub 是工程资产的唯一可信源；真实客户资料、原始报告、敏感交易信息及凭据不得进入仓库。未经授权不公开仓库、不发布、不执行外部业务操作。许可证与公开分发须经独立审查。
 
-README 表达项目定位、导航和逻辑架构；执行规则以 SKILL.md、正式规范、注册表及冻结清单为准。
-
+每次重大架构更新必须在同一变更中同步根 README 的架构图、职责与状态说明及权威文档链接，并按文档规范检查。README 表达项目定位、导航和逻辑架构；执行规则以 SKILL.md、正式规范、注册表及冻结清单为准。
 ---
 
 ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力。
-
-### Knowledge Value Chain · Offline Draft Pilot
-[运行与验证指南](workflows/knowledge_value_chain/README.md) — K04–K06 合成端到端工程候选。多格式文本/侧车受控输入、人工编辑证据、三渠道草稿、知识产品及模拟反馈；不代表实际平台接入或变现，真实知识与独立评审门禁仍开放。
-
-### Online Knowledge Engineering · 在线知识工程
-
-![Online Knowledge Engineering · 在线知识工程](docs/assets/architecture/online-knowledge-engineering.svg)
-
-[在线知识工程架构](docs/online-knowledge-engineering.md) · [在线采集候选](workflows/knowledge_value_chain/online-intake.md)。Skill 按能力、Adapter 按来源、Application 按业务目标编排；K04.1 URL 来源契约与 K04.2 公开 HTTPS 读取候选，真实平台接入与独立验收未完成。
-
-[Knowledge Engineering Skills · 六项知识工程 Draft](skills/domain/README.md) · [KE-001 独立评估计划](evals/knowledge-engineering-001/README.md)。Collector / Evaluator / Analyzer / Distiller / Reviewer / Publisher，候选独立注册，实际行为与应用编排待验证。
-
-### ZHUL Knowledge Assistant · 烛龙知识助手（Draft）
-
-![ZHUL Knowledge Assistant Architecture · 烛龙知识助手应用架构](docs/assets/architecture/knowledge-assistant-architecture.svg)
-
-[应用入口](applications/knowledge-assistant/README.md) · [手工试用](applications/knowledge-assistant/manual-pilot.md) · [KA-001](evals/knowledge-assistant-001/README.md)。K04.4 手工应用编排和单步离线路由候选，未注册/安装/实际模型执行；K04.5 真实在线验证待执行。
-
-### Online Knowledge Integration · 在线知识集成架构
-
-![ZHUL Online Knowledge Integration · 在线知识集成架构](docs/assets/architecture/online-knowledge-integration.svg)
-
-[K04.5 在线知识集成](workflows/knowledge_value_chain/online-integration.md) · URL 或合法提供文本的来源记录与正文摘要 → 知识助手单步计划 → 私有编辑知识候选；合成工程测试与真实网络/安全/内容评审分别验收，真实试验尚未执行、未验收。
-
-### ZHUL Content Assistant · 烛龙内容助手（K05 Draft）
-
-![Content Assistant Architecture · 烛龙内容助手应用架构](docs/assets/architecture/content-assistant-architecture.svg)
-
-[内容助手](applications/content-assistant/README.md) · [手工创作指令](applications/content-assistant/mvp-instructions.md)；按知识版本与用途声明组织三渠道独立编辑稿，模型及真实公开内容未验收。
-
-### Knowledge Products & Feedback · 知识产品与反馈（K06 Draft）
-
-![Knowledge Products & Feedback · 知识产品与反馈集成架构](docs/assets/architecture/knowledge-products-feedback-integration.svg)
-
-[分阶段运行指南](workflows/knowledge_value_chain/content-products-feedback.md) · [CF/KP 评估](evals/content-products-001/README.md)。可编辑清单、试验假设/阈值、待验证反馈与净收益计算；合成不代表真实变现。
-
-[Phase 4 集成验收](docs/phase4-integration-acceptance.md) · [真实知识试验操作手册](workflows/knowledge_value_chain/real-knowledge-pilot.md) · [ADR-0017](docs/adr/0017-phase4-integration.md)。本地自有笔记/摘录可用专门入口进入同一桥接；不代表在线来源试验或正式发布已验收。
-
-### Native Knowledge Tool Integration · 原生知识工具集成（Draft）
-[集成架构图与运行契约](docs/native-tool-integration.md) · [Codex 试验指引](applications/knowledge-assistant/native-pilot-instructions.md)。仅知识采集 WeChat 候选，复用 AI 宿主原生执行；不建设 MCP Server，尚未通过真实宿主与网络验收。
-
-### Host Capability Integration · 四平台宿主能力适配（Draft）
-[宿主能力架构与契约](docs/host-capability-adapter.md) · [四平台试验指引](applications/knowledge-assistant/host-pilot-instructions.md)。ChatGPT Chat/Work、Codex、Claude Code、WorkBuddy 原生能力按实际授权选择；尚未实测，不建设 MCP Server。
-
-### Open Capability Strategy · 开放能力复用
-[开放复用策略与能力实现架构图](docs/open-capability-strategy.md) · [ADR-0019](docs/adr/0019-open-capability-strategy.md) · [WeChat 首个实践](workflows/knowledge_value_chain/wechat-implementation-selection.md)。开源、复用、契约优先；实现可替换、证据驱动进化；负责人认可方向，规范待评审，不代表自动切换或外部能力已验证。
-
-[WeChat Adopt-first 工具级复用候选](workflows/knowledge_value_chain/wechat-adopt-first.md)（Draft）：固定实现选择、原始上游解析接口、现有安全传输与一致性门禁；未验证真实来源。不改变默认实现。
-
-[多形态知识产品策略 · One Knowledge, Multiple Products](docs/knowledge-product-format-strategy.md)（Draft，内部原型验证；未改变 K06 工程契约）。
-
-[烛龙知识产品设计规范 v1.0](docs/knowledge-product-design-standard.md) · [设计与验收模板](templates/knowledge-product-design-template.md)（Draft，统一产品品牌/内容/载体/验收；现有 K06 契约保持）。
-
-[烛龙互联网原生视觉规范 v1.0](docs/internet-visual-design-standard.md)（Draft） · [宿主能力集成图](docs/assets/architecture/host-capability-integration.svg) · [原生知识工具集成图](docs/assets/architecture/native-knowledge-tool-integration.svg) · [开放能力实现图](docs/assets/architecture/open-capability-implementation.svg)。现有根 README 的 12 张图保持路径；首轮 15 张 SVG 样式迁移，非新增架构或功能。全仓目录扫描、实际渲染与独立评审待补。
-
-[Phase 4 工程收敛候选及验收记录](docs/phase4-consolidation.md)：统一 main-target Draft，已核前置 CI 与冻结资产；正式评审、视觉验收和合并仍开放。
