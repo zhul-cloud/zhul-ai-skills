@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Documentation: restore research, Meta skill factory, evaluation and release/evolution infrastructure to the system architecture; dual runtime/engineering views share existing infrastructure. No new component, dependency or runtime change.
 - Documentation: four bilingual, self-contained SVG architecture views on the root README, retaining Mermaid source in expandable sections; no architecture or runtime change.
 - Documentation: rebuild root README as project homepage, verified registry counts, quickstart, logical architecture/dependency/distribution/evolution diagrams and current evidence-gated roadmap; reference review recorded in research/analyses/readme-redesign-001.md. No architecture or runtime change.
 - Sales Assistant Phase 3: bounded orchestration proposal, SAI-001 preregistration (53 cases, 134 cells), offline multi-arm manual evaluation adapter and fixture tests. Static/behavior execution pending; frozen MVP unchanged.
