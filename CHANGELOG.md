@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Governance: owner-endorsed Codex-first R&D collaboration standard, role-based responsibilities, independent evaluation and Context as Code; update AGENTS, project navigation and main takeover references. No execution or release gate changes.
 - Documentation: target architecture blueprint with enterprise knowledge gaps, optional ZHUL ERP integration and evidence-gated Phase 4–6; current architecture and validation scope unchanged. No connector, production data access, new skill or release.
 - Documentation: restore research, Meta skill factory, evaluation and release/evolution infrastructure to the system architecture; dual runtime/engineering views share existing infrastructure. No new component, dependency or runtime change.
 - Documentation: four bilingual, self-contained SVG architecture views on the root README, retaining Mermaid source in expandable sections; no architecture or runtime change.
