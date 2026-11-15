@@ -78,3 +78,6 @@ CI #1050（受测 head a08edb7f）180/180 单元测试，新增打包测试3/3�
 
 ## README 首页重构（负责人授权）
 根 README 已按定位、快速开始、总体架构、能力地图、平台分发、研发验证、目录和进度重构，四张 Mermaid 图分别描述逻辑架构、能力依赖、分发、进化，保持现有规范/注册表和冻结资产。参考调研见 [README redesign](../research/analyses/readme-redesign-001.md)；无上游代码或素材引入。实际宿主 NS-001 由负责人稍后验证，仍 0/8，Codex 真实行为评估门禁不变。仅文档修改，未发布；CI 与实际 Mermaid 渲染分别确认。
+
+## README 架构图视觉升级
+按负责人反馈，根 README 四张图改为 GitHub 相对路径嵌入的独立双语 SVG 卡片式视觉视图，Mermaid 源图保留在折叠区。资产位于 docs/assets/architecture/（system、capability、distribution、evolution）；同步维护视觉图和逻辑图，未改变架构、运行或发布门禁。继续使用 feat/business-validation-v0.2 / PR #3；实际 GitHub SVG 显示和最新 CI 需核对。
