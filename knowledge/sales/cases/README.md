@@ -7,3 +7,5 @@
 [客户开发教学合成案例](development-cases-001.md) 五案；[CD-001 独立验收](../../../skills/domain/customer-development/tests/cases.md) 18案，未运行。
 
 [销售教练教学合成案例](coaching-cases-001.md) 五案；[SCO-001 独立验收](../../../skills/domain/sales-coaching/tests/cases.md) 18案，未运行。
+
+[RP-001 价格异议到价值谈判](roleplay-001-price-to-value.md) — 负责人实际参与的虚构交互陪练复盘，非真实订单或独立验收。
