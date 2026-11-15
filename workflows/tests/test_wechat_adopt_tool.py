@@ -49,7 +49,7 @@ class AdoptCandidateTests(unittest.TestCase):
         self.path.write_bytes(FIXTURE)
 
     def synthetic_reader(self):
-        blob = hashlib.sha1(b"blob " + str(len(FIXTURE)).encode() + b"\\0" + FIXTURE).hexdigest()
+        blob = hashlib.sha1(b"blob " + str(len(FIXTURE)).encode() + bytes([0]) + FIXTURE).hexdigest()
         with patch.object(candidate, "UPSTREAM_BLOB", blob), patch.object(candidate, "UPSTREAM_SHA256", hashlib.sha256(FIXTURE).hexdigest()):
             return candidate.pinned_reader(self.path)
 
