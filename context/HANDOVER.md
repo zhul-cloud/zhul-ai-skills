@@ -81,3 +81,6 @@ CI #1050（受测 head a08edb7f）180/180 单元测试，新增打包测试3/3�
 
 ## README 架构图视觉升级
 按负责人反馈，根 README 四张图改为 GitHub 相对路径嵌入的独立双语 SVG 卡片式视觉视图，Mermaid 源图保留在折叠区。资产位于 docs/assets/architecture/（system、capability、distribution、evolution）；同步维护视觉图和逻辑图，未改变架构、运行或发布门禁。继续使用 feat/business-validation-v0.2 / PR #3；实际 GitHub SVG 显示和最新 CI 需核对。
+
+## README 总体架构补全研发基础设施
+按负责人指出的遗漏，将原有横向 Evolution/Meta 与评估工程明确纳入首页双体系总图：Intelligence Runtime（业务运行）与 Skill Engineering（研发进化），共享知识、配置、契约、注册、宿主分发和工程治理。SVG、README Mermaid 和 docs/architecture.md 展示口径同步；不改变原有架构、依赖、冻结资产、发布与验证门禁。实际 GitHub 渲染和本轮 CI 待确认。
