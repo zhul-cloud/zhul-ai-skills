@@ -5,6 +5,11 @@
 
 ## 1. Architecture · 架构关系
 
+![Knowledge Collaboration Architecture · 知识协作架构](assets/architecture/knowledge-collaboration-architecture.svg)
+
+<details>
+<summary>Mermaid source · 逻辑图源码</summary>
+
 ```mermaid
 flowchart TD
     subgraph Sources["Knowledge Sources · 知识来源"]
@@ -33,6 +38,8 @@ flowchart TD
     G -.->|适用政策约束| A
     A -.->|授权且复核的经验反馈| K
 ```
+
+</details>
 
 逻辑图，非自动调用链；来源接入、知识引用、外部数据及反馈均需独立授权和证据。Methodology 是跨领域或领域内资产类型，不另建和现有 knowledge/<domain>、Core Skills 重复的运行层。Enterprise Knowledge 原件仍留授权企业环境，工程仓库仅收录明确获准且复核的非敏感衍生资产；企业配置/政策独立维护。业务运行不依赖 Meta 或个人 Wiki；通用能力在无 ERP、无个人 Wiki 时仍可工作。
 
