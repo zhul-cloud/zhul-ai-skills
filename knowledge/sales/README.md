@@ -28,3 +28,6 @@ flowchart TD
 
 ## 成交推进知识增量
 [成交方法论](methodology/deal-closing.md) · [四维成交就绪模型](frameworks/closing-readiness.md) · [行动指南](../../skills/domain/deal-closing/references/closing-playbook.md) · [教学案例](cases/closing-cases-001.md)。Draft，独立评估未执行。
+
+## 客户开发知识增量
+[客户开发方法论](methodology/customer-development.md) · [四维客户价值匹配](frameworks/customer-value-match.md) · [行动指南](../../skills/domain/customer-development/references/development-playbook.md) · [教学案例](cases/development-cases-001.md)。Draft，独立评估未执行。
