@@ -42,3 +42,6 @@ Redirect failures additionally retain only a fixed target category: missing, uns
 
 ## Open capability selection
 [WeChat 实现选择记录](wechat-implementation-selection.md) applies the owner-endorsed [open capability strategy](../../docs/open-capability-strategy.md) without changing runtime, network policy or source contract. Current Adapt binding unchanged; standalone Adopt is research-only pending compliant execution review. No automatic alternate on access denial.
+
+## Fixed upstream comparison candidate
+[Adopt-first tool candidate](wechat-adopt-first.md) adds an explicit original-parser implementation selectable before a request by the existing native wrapper. Source record v0.1.0 and bounded transport remain unchanged; a comparison mismatch is blocked, never an alternate request. No default binding change or new service.
