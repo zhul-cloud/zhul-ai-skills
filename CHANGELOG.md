@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Validation: explicit owner-authorized RKP-001-R2 diagnostic retry returned http-non-200 before body extraction; no further request, content capture or downstream result.
 - Fix: preserve safe allowlisted intake failure categories instead of IntakeError-only diagnostics; add redaction and parser failure regressions (101 workflow tests); no network retry or permission change.
 - Validation: actual owner-authorized RKP-001 Codex native invocation returned a valid blocked/not-read record with no body; preserve no-retry and provenance limits, no downstream knowledge result claimed.
 - Validation: record Codex RKP-001 instruction/pin checks and 100 offline workflow tests at 395179c; preserve unconfirmed source/egress gates and explicitly report no live acquisition.

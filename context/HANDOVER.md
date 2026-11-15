@@ -207,3 +207,7 @@ PR #19 head 1413dafd4694fbe34c9f9ac8eb9c0c86796290fd CI #1361 succeeded (status 
 ## RKP-001 失败原因排查
 
 旧记录只保存 IntakeError 且无原始响应，不能追溯具体触发检查。本次只做 DNS 诊断，授权执行环境返回公网地址；不证明失败当时的解析或 HTTP 结果。确定发现可观测性缺陷：多类拒绝压成异常类型。已为 existing reason 字符串补固定安全分类码与脱敏回归，101 workflows 测试通过；未更改权限、网络行为、schema 或重试政策。无文章 HTTP 重试，真实来源依然 not-read；后续记录见 Native validation record。
+
+## RKP-001-R2 明确授权重试
+
+负责人重新提供链接并明确授权重试。使用 `49a251b` 实际单次调用 native wrapper，返回 `http-non-200`，确定失败在 HTTP 非200响应检查、尚未进入正文提取；未记录具体状态码，不能断定重定向或封禁。无正文、无进一步请求或浏览器切换，后续知识工程仍未执行。详细非敏感证据见 Native validation record。
