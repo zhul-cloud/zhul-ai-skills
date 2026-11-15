@@ -23,7 +23,7 @@ class NativeToolTests(unittest.TestCase):
         self.out = Path(self.tmp.name)/"capture"
         self.args = dict(url=URL, source_id="TEST-01", out=self.out, host="codex-local",
                          allow_draft=True, authorize_network=True, confirm_public_scope=True,
-                         confirm_egress_review=True)
+                         confirm_egress_review=True, confirm_knowledge_non_sensitive=True)
 
     def run_fake(self, mode="partial"):
         def fake(argv, **kwargs):
@@ -47,7 +47,7 @@ class NativeToolTests(unittest.TestCase):
     def test_native_partial(self):
         r=self.run_fake()
         self.assertEqual(r["status"],"partial")
-        self.assertTrue(r["process_invoked"])
+        self.assertTrue(r["invocation_attempted"])
         self.assertTrue(r["capture_validated"])
         self.assertIsNotNone(r["plan"])
         self.assertEqual(r["model_execution"],"not-run")
@@ -73,18 +73,18 @@ class NativeToolTests(unittest.TestCase):
 
     def test_no_process_without_scope_or_host(self):
         for change in ({"host":"chatgpt"},{"allow_draft":False},{"authorize_network":False},
-                       {"confirm_public_scope":False},{"confirm_egress_review":False},
+                       {"confirm_public_scope":False},{"confirm_egress_review":False},{"confirm_knowledge_non_sensitive":False},
                        {"url":"https://example.com/s/a"},{"url":URL+"?x=1"},
                        {"out":native.ROOT/"no-native-output"}):
             with self.subTest(change=change):
                 r=native.invoke(**{**self.args,**change},runner=lambda *a,**kw:self.fail("process called"))
                 self.assertEqual(r["status"],"blocked")
-                self.assertFalse(r["process_invoked"])
+                self.assertFalse(r["invocation_attempted"])
         self.assertFalse(self.out.exists())
 
     def test_cli_offline_denial(self):
         r=subprocess.run([sys.executable,str(HERE/"native_intake.py"),URL,"--source-id","TEST-01",
                           "--out",str(self.out),"--host","codex-local"],capture_output=True,text=True,timeout=10)
         self.assertEqual(r.returncode,2)
-        self.assertFalse(json.loads(r.stdout)["process_invoked"])
+        self.assertFalse(json.loads(r.stdout)["invocation_attempted"])
         self.assertFalse(self.out.exists())
