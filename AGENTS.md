@@ -10,3 +10,5 @@ Project scope: read docs/project-vision.md and docs/roadmap.md before expanding 
 Customer-facing communication: new/revised sales skills and application candidates must reference [Human Communication Standard](docs/human-communication-standard.md), include HCQC review and independent naturalness/semantic-fidelity evaluation; frozen baseline assets remain unchanged until comparison. Do not mistake natural style for permission to invent experiences or impersonate.
 
 Knowledge assets: follow docs/knowledge-standard.md for new/revised domain skills; record knowledge increment or reuse rationale, update domain knowledge map and changelog; preserve authoritative sources and frozen assets. Knowledge is reference, not runtime authorization.
+
+Worldview: use knowledge/worldview as optional cross-domain design reference, not mandatory runtime instruction. Follow docs/worldview-reference-standard.md for pinned adoption, impact review and regression; do not silently sync deployed or frozen agents, classify people as enemies, infer individual motivation without evidence, or overanalyze simple tasks.
