@@ -8,6 +8,7 @@ Default blocks unverified skills. --allow-draft is only for sandbox evaluation. 
 
 ## 运行架构
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
  A[调用方已分类意图] --> R[确定性路由]
  R --> D[直接任务或单技能或组合]
