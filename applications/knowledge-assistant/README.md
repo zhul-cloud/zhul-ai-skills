@@ -1,0 +1,45 @@
+# 烛龙知识助手 | ZHUL Knowledge Assistant
+ID knowledge-assistant · v0.1.0 Draft · manual-pilot candidate, not registered, host execution not-run. Unified entry for learning, knowledge value judgment, evidence-based distillation, review and registration proposals. [Product](product-spec.md) · [Workflow](workflow-spec.md) · [Manual instructions](mvp-instructions.md) · [Pilot](manual-pilot.md) · [KA-001](../../evals/knowledge-assistant-001/README.md).
+
+## 应用架构
+```mermaid
+flowchart TD
+ U["User · 链接 / 资料 / 笔记"]:::app
+ A["ZHUL Knowledge Assistant · Draft"]:::app
+ G["Explicit opt-in / scope · 人工确认"]:::gate
+ R["Intent & next-step plan · 参考路由"]:::workflow
+ S["Provided source · 实际提供的材料"]:::planned
+ O["Learning / candidate / next step · 草稿"]:::app
+ E["Independent review + owner approval"]:::gate
+ K["Knowledge System · 授权登记另行执行"]:::planned
+ C["Content Assistant · K05 planned"]:::planned
+ U -.-> A -.-> G -.-> R
+ S -.-> R
+ R -.-> O
+ O -.-> E -.-> K
+ K -.-> C
+ classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+ classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
+ classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
+ classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+```
+## 技能协作
+```mermaid
+flowchart TD
+ I{"Goal · 当前目标"}:::workflow
+ L["Direct learning · 快速学习"]:::app
+ C["Collector · 采集方案"]:::skill
+ E["Evaluator · 价值"]:::skill
+ A["Analyzer · 比较"]:::skill
+ D["Distiller · 蒸馏"]:::skill
+ R["Reviewer · 内容审查"]:::skill
+ G["Independent evidence / owner · 人工门禁"]:::gate
+ P["Publisher · 登记方案"]:::skill
+ I -.-> L & C & E & A & D & R
+ D -.-> R -.-> G -.-> P
+ classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
+ classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+ classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+ classDef gate fill:#fef3c7,stroke:#d97706,color:#78350f
+```
+蓝色应用/交付，紫色计划，青色六项注册 Draft，琥珀色人为门禁，灰色候选边界。虚线均为概念或手工交接，不是自动执行。参考 [preview.py](preview.py) 仅选择下一步及可选固定文本 scaffold；不读取来源、不调用任何网络/模型、不写文件、不登记知识，未接入 launch/invoke 或新 registry 项。真实线上验证 K04.5、K05 内容助手、许可及独立验收另行处理。

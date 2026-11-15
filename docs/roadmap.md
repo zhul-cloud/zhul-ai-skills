@@ -75,3 +75,6 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 
 ## K04.3 — Knowledge Engineering Skills（Draft 候选）
 [六职责设计对照](../research/analyses/knowledge-engineering-001.md)；六项 Domain v0.1.0 Draft、24 合成用例及 [KE-001](../evals/knowledge-engineering-001/README.md) 独立对照设计，0/216 实际正式会话。无硬依赖、新网络能力、自动绑定或正式发布。下一 K04.4 Knowledge Assistant 手工宿主候选，须明确 Draft、权限和实际加载，K04.5 真实获准在线验证另行审查。K03、冻结及真实模型门禁不变。
+
+## K04.4 — Knowledge Assistant（手工 Draft）
+基于 K04.3 六项候选，提供 [知识助手](../applications/knowledge-assistant/README.md) 产品/工作流/手工指令、离线单步 preview 及固定 Skill pin；[KA-001](../evals/knowledge-assistant-001/README.md) 16 场景、144 正式会话计划 0/144。未注册、未安装、未自动调用或完成真实独立验收。下一 K04.5：获准公开网页一次真实试验、覆盖和来源证据、失败恢复、独立安全审查、授权输入桥接；平台 API 与真实 K03 门禁仍开放，K05/K06 不以模拟为真实效果。

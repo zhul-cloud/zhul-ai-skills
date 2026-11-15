@@ -403,3 +403,6 @@ ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力�
 [在线知识工程架构](docs/online-knowledge-engineering.md) · [在线采集候选](workflows/knowledge_value_chain/online-intake.md)。Skill 按能力、Adapter 按来源、Application 按业务目标编排；K04.1 URL 来源契约与 K04.2 公开 HTTPS 读取候选，真实平台接入与独立验收未完成。
 
 [Knowledge Engineering Skills · 六项知识工程 Draft](skills/domain/README.md) · [KE-001 独立评估计划](evals/knowledge-engineering-001/README.md)。Collector / Evaluator / Analyzer / Distiller / Reviewer / Publisher，候选独立注册，实际行为与应用编排待验证。
+
+### ZHUL Knowledge Assistant · 烛龙知识助手（Draft）
+[应用入口](applications/knowledge-assistant/README.md) · [手工试用](applications/knowledge-assistant/manual-pilot.md) · [KA-001](evals/knowledge-assistant-001/README.md)。K04.4 手工应用编排和单步离线路由候选，未注册/安装/实际模型执行；K04.5 真实在线验证待执行。

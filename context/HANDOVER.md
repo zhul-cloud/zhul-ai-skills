@@ -168,3 +168,6 @@ K01 PR #5 固定头 a95b00bc 的 CI #1137 成功（非内容/业务验收），�
 
 ## K04.3 · 知识工程 Skills（候选）
 基于 PR #11 head c4a114c95e5ee79c8afa718b1cad11314d7394dd，CI #1297 通过。分支 feat/knowledge-engineering-skills；[研究对照](../research/analyses/knowledge-engineering-001.md)，六项 Domain Draft 0.1.0（collector/evaluator/analyzer/distiller/reviewer/publisher），无硬依赖、仅手工交接；[KE-001](../evals/knowledge-engineering-001/README.md) 24 合成案例 A/B/C 216 正式计划，0/216 not-run，未独立验证。既有知识规范复用，未复制源资料、未实际登记知识或增加平台权限。下一 K04.4 手工 Knowledge Assistant、K04.5 真实获准集成；保留 K03/付费模型/冻结/发布门禁。分支依赖 PR #11，#8/#9/#10/#11 尚待整合，实际 CI/PR 以 GitHub 为准。
+
+## K04.4 · ZHUL Knowledge Assistant（手工宿主候选）
+PR #12 head 615a51bd21110540a468a44cd0b5d9c141d86151 CI #1302 成功，六项 Draft 为固定引用（非正式冻结），KE-001 仍 0/216。分支 feat/knowledge-assistant-mvp；[产品与手工试用](../applications/knowledge-assistant/README.md)、[单步参考路由](../applications/knowledge-assistant/preview.py)、[KA-001](../evals/knowledge-assistant-001/README.md) 16 合成场景 0/144 正式会话。preview 使用本地操作者声明、只输出下一步计划或 scaffold，不核实真实权限/评审，不实际读取来源、联网、调用 Skill/模型、写文件、登记或发布。未接 launch/invoke/registry；真实宿主未验收。下一 K04.5 获准公开来源、实际解析证据、失败恢复、独立安全和输入桥接验证；K03 源级、冻结、真实模型/成本、权限、正式发布门禁与 #9/#10 离线收敛问题不变。依赖 PR #12，实际 CI 与 PR 状态以 GitHub 为准。

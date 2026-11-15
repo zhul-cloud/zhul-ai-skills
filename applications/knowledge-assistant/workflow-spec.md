@@ -1,0 +1,23 @@
+# Knowledge Assistant · Workflow Specification v0.1.0
+2026-11-15 · Draft. Human-controlled, turn-by-turn manual handoffs; not a registered composition, autonomous loop, Skill dependency or external-action engine. Follow [Composition Protocol](../../docs/skill-composition-protocol.md) (at most three bounded steps per plan, no recursion); the offline reference planner selects at most one skill per call.
+## Context envelope
+Keep goal, task ID (local opaque), source ID/version/scope and actual available material/coverage, source statements vs confirmed facts vs inference, intended audience/use, existing asset versions actually read, comparison decision, candidate ID/version/digest, independently reviewed evidence, owner approval for exact candidate and use, unresolved issues, next action and stop condition. No implicit permission or background storage. Keep raw private data outside Git. Within a task use only actual visible authorized evidence. Changing source, target use, candidate revision or user task invalidates affected approvals/comparisons; re-check each, never inherit blanket consent. On task switch explicitly reset; ambiguity asks one question. The stateless planner keeps no context or actual evidence and cannot verify a caller's declaration.
+## Routing
+| Goal / condition | One primary role or direct output | Gate |
+|---|---|---|
+| learn with supplied readable text | direct | authorized read, no full-media claim if partial |
+| no readable text, collect requested | collector | prepare plan/fallback only; no invocation of adapter |
+| evaluate | evaluator | actual authorized text; no derivation without separate rights |
+| compare | analyzer | actual current source and existing asset text/version; missing comparison unknown |
+| distill | evaluator / analyzer / distiller (on successive verified checkpoints) | valid source, derivation scope, evaluated advance, known comparison increment; reuse links existing, conflict stops, skip/reject stops |
+| review | reviewer | fixed candidate and actual source; self-review not independent |
+| register | publisher plan | exact current candidate, independent review and owner registration scope, current catalog and version; any mismatch stops |
+| content-handoff | direct handoff plan | fixed candidate/asset, separate public/commercial draft scope and actual review/owner authorization for intended use; not actual content generation |
+| stop / other | direct | no additional skills or actions |
+For evaluate/compare/review, unmet rights are handled as blockers or minimal lawful explanation, not permission to produce a derivative. The manual host must independently check the actual rights and evidence; a route plan cannot verify them. The CLI is deliberately conservative (non-sensitive only; read declaration required; all assessment/derivative modes require applicable derivative declaration). It may ask for more inputs than a live human-guided learning conversation. No auto continuation; owner may stop or edit at any gate.
+## Review and registration
+Content review, build, independent effect, and authorization separate. Existing catalog, [asset template](../../templates/knowledge-asset-template.md), [enterprise knowledge foundation](../../docs/enterprise-knowledge-standard.md) remain canonical. Before an actual registration (out of scope), independently verify evidence and owner authorization at exact revision and target scope, check catalog collisions, frozen and dependent assets, preview changes, separate tool-specific confirmation, read back result. Reviewer and author in same context cannot create independent evidence. User reported review/approval must remain reported until actually verified; planner never flips approved/verified/persisted.
+## Output
+Natural response: current result (or blocker) → material evidence/unknowns → one next action. Detailed asset uses existing template; internal notes and shareable output separate. No forced table, status or all six skills in normal answers. State names in reference planner describe plan only: inactive, needs-input, blocked, planned, reuse-reference, stopped, out-of-scope. On candidate handoff mark actual execution not-run; selected skill paths/pins are a proposed load list, not loaded or invoked.
+## Integration
+Manual app only; not in registry/applications.json nor launch/invoke. Existing CLI dispatch expects registered executable workflow; registering now would advertise unsupported execution. Online intake K04.2 is not automatically invoked. K04.5 will validate a separately approved real source and scoped bridge, security review, source coverage and failure recovery. Content Assistant is K05 candidate, no social or sales actions.

@@ -81,3 +81,6 @@ flowchart TD
 
 ## K04.3 研发补充（Draft）
 六项 Domain Skill 按职责分别登记 v0.1.0 Draft，见 [能力索引](../skills/domain/README.md)、[内部设计对照](../research/analyses/knowledge-engineering-001.md) 与 [KE-001](../evals/knowledge-engineering-001/README.md)。从职责差异得出候选增量假设，不等同实际增益；独立评审/对照未执行，不绑定运行时，不替代 K03 源级门禁。K04.4 手工 Knowledge Assistant 编排尚待研发。
+
+## K04.4 手工应用候选
+[ZHUL Knowledge Assistant](../applications/knowledge-assistant/README.md) 定义八种目标模式及停止/无关、逐回合最小 Skill 选择、范围和版本门禁。离线 reference planner 提议下一步并可输出固定候选 Skill 文本 scaffold，既不访问源也不调用模型/工具；没有实际权限验证、入库或公开内容执行。应用未注册；[KA-001](../evals/knowledge-assistant-001/README.md) 独立评估 not-run；真实 K04.5 另行完成。

@@ -61,3 +61,5 @@ flowchart TD
 
 ## Knowledge Engineering
 [KE-001](knowledge-engineering-001/README.md) · 六项候选、24 合成案例、A/B/C 对照计划，not-run；与 SAI、BP、NS 独立。
+
+[KA-001](knowledge-assistant-001/README.md) — 应用级手工知识助手对照计划 16 合成场景 / 144 sessions，not-run，与 KE-001 单技能及真实在线集成独立。

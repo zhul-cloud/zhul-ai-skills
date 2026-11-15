@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Draft K04.4 Knowledge Assistant product, manual instructions and workflow, stateless one-step preview and six pinned Skill scaffolds, offline planner tests and KA-001 app evaluation plan. No registered dispatch, source/network/model calls, persisted knowledge, live host or publication.
 - Draft K04.3: six knowledge engineering Domain Skills (collector/evaluator/analyzer/distiller/reviewer/publisher), internal baseline comparison, 24 synthetic cases and KE-001 216-session independent evaluation plan; no actual runs, runtime binding, platform account access or publication.
 - Online knowledge engineering: owner-endorsed architecture/ADR-0016, bilingual SVG, K04.1 URL source contract and K04.2 opt-in HTTPS text adapter with blocked platform routing and offline mock tests. Six capability roles and applications remain candidates; no live platform, model, production or publication validation.
 - Draft engineering: K04–K06 offline knowledge value chain synthetic pilot, bounded multi-format text/sidecar intake, editorial evidence mapping, deterministic channel drafts, checklist product and simulated feedback math; add fixture tests and CI command. K03 source acceptance, independent model/content evaluation, publication and commercial proof remain open.
