@@ -254,3 +254,6 @@ Owner paused RKP-001 live validation and approved image/PDF internal prototypes.
 
 ## 全项目互联网视觉升级 · 首轮 Draft
 接管 PR #25 head 5db02f6c8cd3e3a078da9f4c701d9d3f078cb40b，已知 CI #1461 success。负责人认可蓝紫互联网风格并要求统一 README 图像。分支 docs/internet-visual-upgrade，[规范及迁移清单](../docs/internet-visual-design-standard.md)。实际替换根 README 12 张 SVG 及追加三张已知架构图（15 张），路径不变；原文字/title/desc、viewBox、path d、marker 与虚线签名保持。属于矢量样式重绘，不是架构拓扑变化。因连接器未提供完整目录树，未证明覆盖所有子 README、SVG、其他图片或 Mermaid；待完整 checkout 全仓扫描、真实 GitHub/手机渲染、对比度及独立评审。新版参考 PNG 不作为工程资产，未提交知识原图/产品。无功能、Skill pin、冻结、发布门禁变更。不恢复 RKP-001；RKP-004 仍待正式权利/产品和独立验收。新 PR CI 另查。完成视觉剩余后再收敛 Draft PR。
+
+## Visual Upgrade Acceptance · inventory step
+PR #26 initial head bb0447f8, CI #1486 success. Added tracked README/SVG inventory script and existing CI step so complete checkout can expose missing references, legacy/other imagery, inline Mermaid and SVG parse/id defects. New CI and inventory results not yet observed at writing; visual render/contrast and independent review remain open. Continue from docs/internet-visual-upgrade; do not merge before review. No runtime/frozen/release changes.
