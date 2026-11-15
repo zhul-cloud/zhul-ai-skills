@@ -69,3 +69,6 @@ Draft PR #3 已建立；CI #982 / #986 均通过，最新受测代码 f0b57dd4 �
 
 ## PX-05 Codex 工程接管（最新研发入口）
 [Codex Engineering Handover](../applications/sales-assistant/codex-handover.md) 已提交：PX-01–04 完整设计链、负责人主动询盘实践、11 项 Draft 能力、现有评估执行器和 C01–C08 门禁。设计快照 237d1352 的 CI #1034 成功，18 个唯一冻结路径 blob 核对一致。Codex 下一步 C01 工程接管与 C02 真实独立会话执行可行性、配置、权限和计费方案；未授权付费调用，不混合宿主，不能使用模拟回答作为真实证据。原始 Task-01 未核实，合规探索 0/134、正式 0/402；P3-04 仍阻断。产品设计阶段 PX-01–05 草稿交接完成，不继续扩展基础设施。未合并或发布。
+
+## ChatGPT Native Skills Distribution draft
+负责人要求全局技能体验。官方 2026-11-15 指南核对后，新增 hosts/chatgpt/native_sales.py 及三项离线测试，最小单入口 ZIP 使用 v0.1 冻结三份执行指令，核对六项 MVP pin；不改变原 exporter 或注册表。不包装未验证 v0.2 全量能力。ChatGPT Skills 官方支持符合条件的 Business/Enterprise/Healthcare/Edu，Plus 未列，实际账户和导入待查。无 MCP、安装、发布或模型调用。见 hosts/chatgpt/README.md；后续 CI、真实上传及独立行为仍分开记录。P3-04 门禁不变。
