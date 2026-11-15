@@ -1,5 +1,5 @@
 # Domain Skills | 通用业务能力
-销售方向八项已注册 Draft，其余为规划。
+销售方向九项已注册 Draft，其余为规划。
 ```mermaid
 flowchart TD
  D["Domain Skills"] --> S["销售：初版"]
@@ -14,6 +14,7 @@ flowchart TD
  S --> X["需求挖掘"]
  S --> F["销售跟进"]
  S --> B["异议处理"]
+ S --> J["成交推进"]
  S -.-> N["谈判 / 复盘：候选"]
 ```
 ## 客户背调协作
@@ -59,3 +60,5 @@ flowchart TD
 [Sales Follow-up](sales-follow-up/README.md) — 跨轮次时机、价值、节奏、暂停与激活，HCQC；未集成冻结 MVP。
 
 [Objection Handling](objection-handling/README.md) — 明确异议的核实、解决路径和HCQC；未集成冻结 MVP。
+
+[Deal Closing](deal-closing/README.md) — 真实成交信号、四维就绪、授权交接及HCQC；未集成冻结 MVP。
