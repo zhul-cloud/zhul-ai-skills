@@ -251,3 +251,6 @@ Owner paused RKP-001 live validation and approved image/PDF internal prototypes.
 
 ## K06 · Knowledge Product Design Standard v1.0（Draft）
 基线 PR #24 head 64d725969aa6ca36d3bf8780df3099c9dd269b83 CI #1448 success（状态已核，未核日志）。负责人认可建立统一规范；分支 docs/knowledge-product-design-standard。[设计规范](../docs/knowledge-product-design-standard.md) 与 [设计验收模板](../templates/knowledge-product-design-template.md)。RKP-003 真实图片手工识别、现有资产比较、内部原创设计及一张海报/五页 PDF 在会话完成；RKP-002/003 非自动运行或独立验证，权利/实际效果未核。未在本轮重新打开旧产品文件；仅用前轮记录和可见设计语言提炼规范，精确色值、尺寸、命名、G1–G7 为初始设计建议，不是已实证标准。只沉淀工程规则和非敏感摘要，不提交图片、原文或手册。无 Skill、运行时代码、schema、冻结资产、发布门禁修改；不重启 RKP-001。下一步使用固定原型记录实际内部用户任务及反馈，补授权/独立审核，负责人决定修订/继续/停止。真实 K05/K06 CLI、CF/KP 与市场变现仍开放。精确 PR CI 另查。
+
+## 全项目互联网视觉升级 · 首轮 Draft
+接管 PR #25 head 5db02f6c8cd3e3a078da9f4c701d9d3f078cb40b，已知 CI #1461 success。负责人认可蓝紫互联网风格并要求统一 README 图像。分支 docs/internet-visual-upgrade，[规范及迁移清单](../docs/internet-visual-design-standard.md)。实际替换根 README 12 张 SVG 及追加三张已知架构图（15 张），路径不变；原文字/title/desc、viewBox、path d、marker 与虚线签名保持。属于矢量样式重绘，不是架构拓扑变化。因连接器未提供完整目录树，未证明覆盖所有子 README、SVG、其他图片或 Mermaid；待完整 checkout 全仓扫描、真实 GitHub/手机渲染、对比度及独立评审。新版参考 PNG 不作为工程资产，未提交知识原图/产品。无功能、Skill pin、冻结、发布门禁变更。不恢复 RKP-001；RKP-004 仍待正式权利/产品和独立验收。新 PR CI 另查。完成视觉剩余后再收敛 Draft PR。
