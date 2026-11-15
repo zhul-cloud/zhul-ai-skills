@@ -41,3 +41,5 @@
 [共享认知底座](../knowledge/worldview/README.md) · [版本化引用标准](worldview-reference-standard.md) · [WV-001](../evals/worldview-001/README.md)
 
 [长期目标架构与分期交付蓝图](target-architecture.md) — Proposed；企业知识、ZHUL ERP 可选集成和智能应用扩展。
+
+[研发协作规范 · Codex-first](rd-collaboration-standard.md) — 负责人认可的统一研发工作台、角色分工、独立评审与上下文治理。
