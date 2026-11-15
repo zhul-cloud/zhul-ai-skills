@@ -1,0 +1,25 @@
+# ZHUL Knowledge Catalog · 企业知识资产目录 v0.1.0
+2026-11-15 · K01 初始目录，非完整企业业务资产清单、自动检索或已批准政策。现有状态基于 main 0331eafcb7c8e549636f290bc8f913fc5f2527a5 的可见索引；其他企业环境未盘点。术语见 [企业知识基础规范](../docs/enterprise-knowledge-standard.md)。
+## 领域目录
+| ID | 知识域 | 建设状态 | 权威入口 / 下一缺口 |
+|---|---|---|---|
+| KD-WORLDVIEW | Worldview 共享认知 | available-draft | [六模块及原则](worldview/README.md)；WV-001 独立评估 |
+| KD-SALES | Sales 销售 | available-draft | [销售知识库](sales/README.md)；SOP、行动指南与经验证培训案例 |
+| KD-PRODUCT | Product & Technical 产品技术 | planned | 规格资料来源、分类选型、兼容性、鉴别与质量边界 |
+| KD-PROCUREMENT | Procurement & Supply Chain 采购供应链 | planned | 寻源、比价、供应商评价、谈判与履约异常 |
+| KD-MARKETING | Marketing & Growth 营销增长 | planned | 渠道、SEO、内容、商机增量与指标 |
+| KD-FULFILLMENT | Fulfillment & Service 履约售后 | planned | 质检、交付、物流、售后与服务复盘 |
+| KD-FINANCE | Finance & Operations 财务经营 | planned | 指标定义、利润成本、现金风险；真实数据在业务系统 |
+| KD-MANAGEMENT | Organization & Management 组织管理 | planned | 职责、培训、协作、管理流程 |
+| KD-ENTERPRISE | Enterprise SOP & Profile 企业专属 | partial / proposed | [配置索引](../profiles/README.md)、[Fouwell 配置提案](../profiles/enterprise/fouwell/README.md)；SOP 权威源、政策审批及版本清单未核实 |
+| KD-EXPERIENCE | Practice & Experience 实践经验 | available-draft (partial) | [销售合成案例](sales/cases/README.md)、[主动询盘旅程](sales/methodology/proactive-inquiry-journey.md)；授权复盘和失败案例 |
+所有待建域均是目录规划，不宣称存在独立知识资产或已确定负责人。partial 表示部分有入口；按资产状态分别确认。首批建议销售/产品/采购，实际顺序由业务价值、权威来源和负责人批准决定。
+
+## 首批固定引用样本（3 项）
+以下从既有文件索引，不修改原文；共同基线 commit：0331eafcb7c8e549636f290bc8f913fc5f2527a5。所有样本效果证据 not-run；尚无新消费者绑定，实际加载 not-run，维护负责人 unknown；不构成企业政策授权。
+| ID | 类型 / 版本 | 入口与用途 | Git blob |
+|---|---|---|---|
+| K-WORLDVIEW-001 | worldview / v1.0.0 | [共同决策原则](worldview/decision-principles.md)；复杂决策视角，非强制步骤；设计知识 | 7e868d51f66da8b42e33e8d30948e68ef4482778 |
+| K-SALES-001 | philosophy / v1.1 | [销售核心思想](sales/philosophy/sales-philosophy.md)；关系与价值导向，不代表证实转化规律；负责人认可的设计讨论 | 91d4efc1ac5109621cf5df321bb040fafba24a21 |
+| K-SALES-002 | methodology / v0.1.0 | [主动询盘成交旅程](sales/methodology/proactive-inquiry-journey.md)；负责人实践蒸馏，实际折扣和节奏未授权，不是政策 | 853753e7c6ca51cf8de256457fa523aed4bea189 |
+引用记录需进一步明确候选、实际加载、授权、适用限制与独立证据；见 [模板](../templates/knowledge-asset-template.md)。历史文档本身仍为权威源；逐项内容审查尚待独立评审，不标记 verified。

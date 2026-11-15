@@ -54,3 +54,6 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 
 ## 长期蓝图（Phase 4–6，候选）
 见 [Target Architecture & Delivery Blueprint](target-architecture.md)。Phase 4 企业知识（文档资产与授权引用优先）；Phase 5 独立 ERP/CRM/OA 集成（只读契约、确认接口与权限、合成验证、获批试点）；Phase 6 跨部门智能应用（按价值与风险排序）。保留 Phase 2/3 真实验证任务与冻结门禁；规划不是当期实施、工期承诺或发布授权。知识盘点可先做低成本准备，基础设施建设须有实际阻断证据。
+
+## Phase 4-K01 — 企业知识体系基础工程
+负责人明确启动 K01；复用现有文档架构，建设 [基础规范](enterprise-knowledge-standard.md)、[知识资产目录](../knowledge/catalog.md)、[条目模板](../templates/knowledge-asset-template.md) 和 [验收记录](../knowledge/phase4-k01.md)。仅 K01 文档型工作获授权；K02 之后为候选，Phase 2/3 验证、实测及冻结门禁仍保留，不新增运行设施。

@@ -53,3 +53,6 @@ Phase 4 的文档知识盘点可并行作为低成本准备，不替代 Phase 2/
 
 ## Governance
 共享的六类支撑：Knowledge System、Input/Output、Registry（skill/application/composition/upstream）、Distribution（host adapter、pack/verify、受控本地部署）、Engineering Governance（标准/模板/ADR/CI）、Security & Permission（隐私/最小权限/审批）。安全为贯穿约束，不声称独立权限平台已建成。九大原则贯穿设计与交付。未来技术选择、持久化、接口、权限及运行模式实质变更须另行 ADR。详见 [工程原则](engineering-principles.md)。
+
+## K01 启动记录
+负责人已授权 [Phase 4-K01](../knowledge/phase4-k01.md) 的文档型基础工作；现有 [十域目录](../knowledge/catalog.md) 与 [基础规范](enterprise-knowledge-standard.md) 为长期知识蓝图的初始可维护入口。Phase 4–6 其余范围仍按证据与授权推进，非全部批准建设。

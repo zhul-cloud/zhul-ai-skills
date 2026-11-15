@@ -103,3 +103,6 @@ C01 工程检查结果：`python3 scripts/validate.py` 通过（32 个注册技�
 C02 可行性结论：现有 `evals/sales_integration.py` 明确是离线 manual-host adapter，只生成任务包、导入操作者回答和报告，不连接模型或网络；本次环境未发现可用的模型/API 凭证或已授权独立宿主配置。因此本次仅完成执行器与门禁可行性审计，未执行真实模型/宿主会话，探索仍为 0/134、正式仍为 0/402。要进入 C03，负责人仍需先批准独立宿主、可观察模型/版本与设置、会话隔离、工具关闭、认证方式及调用/成本上限；若改用 API，必须作为独立 cohort 预登记，不得与 Native 结果混用。
 
 本次接管没有修改冻结资产、注册表或运行时，也没有发布或合并候选集成。P3-04 及正式发布继续阻断；下一步是取得明确授权并完成独立宿主条件登记，然后再生成并执行探索任务包。
+
+## Phase 4-K01 企业知识体系基础工程（负责人授权）
+基于 main 0331eafcb7c8e549636f290bc8f913fc5f2527a5，在 feat/phase4-k01-knowledge-foundation 开发 [基础规范](../docs/enterprise-knowledge-standard.md)、[资产目录](../knowledge/catalog.md)、[条目模板](../templates/knowledge-asset-template.md) 与 [K01 记录](../knowledge/phase4-k01.md)。十个逻辑知识域索引、三项既有知识固定引用；无新业务知识造填、企业政策批准、RAG、自动加载或生产接口。K01 范围由本轮最小实施定义，K02/K03 为候选建议；保持 C01/C02 接管结论、SAI-001 0/134、0/402 和 P3-04 门禁，实际分支/PR/CI 以 GitHub 为准，独立验收仍待审查。
