@@ -58,3 +58,6 @@ Cross-cutting: direct requests stay concise; user can navigate without skill nam
 
 ## Next
 PX-03 draft personalization/profile requirements: company policy, salesperson preferences and customer/opportunity context as independent logical inputs. No persistence, config schema implementation or new infrastructure by default. P3-03-T3 remains deferred to Codex, P3-04 waits for behavior evidence.
+
+## PX-02 负责人实践反馈补充
+[主动询盘成交旅程](../../knowledge/sales/methodology/proactive-inquiry-journey.md) 补足 J02–J06：热情接待、自我介绍、采购报价等待期间主动互动、正式报价、四类价值跟进、长期合作机会。关系建设为贯穿轨道；第三轮降价试探为现行实践描述，候选设计须先检查真实价格障碍与授权，不自动降价。任何有效回复后重新判断；不硬套时间或次数。仅知识/体验设计补充，不改变执行基线或评估冻结资源。
