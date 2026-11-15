@@ -115,3 +115,6 @@ K01 PR #5 固定头 a95b00bc 的 CI #1137 成功（非内容/业务验收），�
 
 ## K02 · Fouwell SOP 权威优先级最终确认
 负责人明确“按详细Excel为准”。五份 v1.0 详细 Excel 是唯一销售 SOP 权威源，简洁总图仅用于展示，不得覆盖阶段、Gate 或触发规则；详细35 Stage 作为业务导航，工作簿内部冲突待负责人澄清。重新核对六项 SHA256 一致、五份阶段总览35项名称。详见 [权威记录](../profiles/enterprise/fouwell/sales-sop-authority.md)。不改变原件、冻结、运行或审批门禁；PR #6 尚待合并。
+
+## 知识协作架构与 K03 调整（负责人认可）
+[Knowledge Collaboration Architecture v1.0](../docs/knowledge-collaboration-architecture.md) / [ADR-0014](../docs/adr/0014-knowledge-collaboration.md) 固化个人/企业/外部知识源 → 知识工程 → 版本化知识 → Skills → 应用及复核反馈；ERP 商品档案与业务事实独立。K03 调整为 [知识发现与蒸馏](../knowledge/phase4-k03-plan.md)，本地 Wiki 只读盘点，跳过商品资料，本地路径由负责人私下提供 Codex，不写入 Git；先审计与候选评审，后授权迁移。未读取 Wiki、未产生审计结果、未导入原件、未连接 ERP 或修改冻结；K01/K02 仍按 PR #5/#6 实际状态，原验证门禁不变。
