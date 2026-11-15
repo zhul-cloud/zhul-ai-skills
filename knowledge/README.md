@@ -7,3 +7,6 @@
 
 ## 企业知识蓝图（规划）
 [知识域缺口与分期路线](../docs/target-architecture.md)：现有 Worldview 与 Sales 基础上按需扩展 Product & Technical、Procurement、Marketing、Fulfillment、Finance & Operations、Organization 等领域；企业 SOP 与批准政策、实践案例须区分权威源和授权。仍为索引与版本化文档优先，不代表已创建新知识库或自动检索。
+
+## Phase 4-K01 · 企业知识基础
+[知识资产目录](catalog.md) · [基础规范](../docs/enterprise-knowledge-standard.md) · [条目模板](../templates/knowledge-asset-template.md) · [K01 交付记录](phase4-k01.md)。十个逻辑知识域登记现有入口和待建缺口，三项既有知识固定版本引用；不等于十个知识库已经建成。企业事实仍在各自权威系统，实际企业政策仍需审批。候选文档工程，独立验收待完成。
