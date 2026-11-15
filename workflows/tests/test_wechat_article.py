@@ -104,6 +104,56 @@ class WeChatAdapterTest(unittest.TestCase):
         self.assertTrue(intake.block_reason(intake.IntakeError(
             "non-200 response; no redirect or authentication retry")).endswith("http-non-200"))
 
+    def test_adapted_reader_parity_and_observed_metadata(self):
+        reader = load("adapted_reader_test", HERE / "wechat_reader.py")
+        data = b'<html><head><meta property="og:title" content="Example"><meta name="author" content="Synthetic"></head><body><div id="js_content"><h2>Heading</h2><p>Body &amp; details <a href="https://example.test/private">link</a></p><img src="https://example.test/image"></div></body></html>'
+        item = reader.parse_article(data.decode())
+        self.assertEqual(item["title"], "Example")
+        self.assertEqual(item["author"], "Synthetic")
+        self.assertIsNone(item["image_count"])
+        self.assertEqual(item["body"], "Heading\nBody & details link")
+        self.assertEqual(intake.parse_wechat("text/html", data), intake.parse_wechat_baseline("text/html", data))
+        record, body, calls = self.capture(data)
+        self.assertEqual(body, item["body"])
+        self.assertEqual(len(calls), 1)
+        self.assertIsNone(record["title"])
+        self.assertIsNone(record["author"])
+        self.assertEqual(record["license"], "unknown")
+        self.assertNotIn("example.test", body)
+        bridge.validate_record(record)
+
+    def test_adapted_reader_conservative_visibility_and_verification(self):
+        safe = b'<div id="js_content"><p>Visible</p><section aria-hidden="true">secret</section><span style="display:none">secret</span><template>secret</template></div>'
+        self.assertEqual(self.capture(safe)[1], "Visible")
+        for data in (b'<div hidden><div id="js_content">hidden</div></div>',
+                     b'<div id="js_content" style="visibility:hidden">hidden</div>',
+                     b'<template><div id="js_content">fake</div></template><div id="js_content">actual</div>',
+                     '<title>安全验证</title><div id="js_content">stub</div>'.encode()):
+            with self.subTest(data=data):
+                record, body, calls = self.capture(data)
+                self.assertEqual(record["status"], "blocked")
+                self.assertEqual(len(calls), 1)
+                self.assertIsNone(body)
+
+    def test_access_check_never_reaches_adapted_reader(self):
+        calls = []
+        def redirect(host, path):
+            calls.append((host,path))
+            raise intake.HTTPStatusError(302, "/verify_wx?private=secret", host)
+        original = intake.parse_wechat
+        try:
+            intake.parse_wechat = lambda *_: self.fail("reader invoked after access check")
+            rec, body = intake.collect("TEST-01", URL, allowed_hosts={"mp.weixin.qq.com"},
+                network_authorized=True, public_scope_confirmed=True, enable_wechat=True,
+                transport=redirect)
+        finally:
+            intake.parse_wechat=original
+        self.assertEqual(len(calls),1)
+        self.assertEqual(rec["status"],"blocked")
+        self.assertIsNone(body)
+        self.assertEqual(rec["reason"],"transport or extraction blocked: http-status-302; redirect-access-check")
+        self.assertNotIn("secret",rec["reason"])
+
     def test_bridge_learn_and_tamper(self):
         rec, text, _ = self.capture()
         req = {"app":"knowledge-assistant","allow_draft":True,"intent":"learn",
