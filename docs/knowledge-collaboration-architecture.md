@@ -69,7 +69,7 @@ Discovery（盘点与缺口） → Selection（价值、可信度、复用性和
 | 私密、过时、重复、冲突或不可核实 | 排除或进入待核/冲突列表，不启用、不自动归档原文 |
 
 ## 5. Phase 4-K03 · local discovery plan
-负责人指定个人本地 Wiki 为候选知识源，并明确本轮跳过商品资料。K03 从原“产品与技术知识源盘点”候选调整为 Knowledge Discovery & Distillation；不重排 Phase 2/3 未完成验证、K01/K02 或 Phase 5 ERP 门禁。执行计划见 [K03](../knowledge/phase4-k03-plan.md)。本会话没有读取本地目录、修改原件、生成审计结果或执行迁移。Codex 应在获准本地环境中先做只读盘点、覆盖率和排除清单，再由负责人审查高价值候选及可入库范围。自动化同步、RAG、知识检索服务、ERP 接口设计、批量导入均非本次决策。
+负责人指定个人本地 Wiki 为候选知识源，并明确本轮跳过商品资料。K03 从原“产品与技术知识源盘点”候选调整为 Knowledge Discovery & Distillation；不重排 Phase 2/3 未完成验证、K01/K02 或 Phase 5 ERP 门禁。执行计划见 [K03](../knowledge/phase4-k03-plan.md)。初版设计时未读取本地目录；后续 Codex 已提交初步统计与候选，覆盖台账和来源/语义审查仍未完整验证。见 [K03 审计补充](../knowledge/phase4-k03-review.md)。自动化同步、RAG、知识检索服务、ERP 接口设计、批量导入均非本次决策。
 
 ## 6. 知识价值链扩展（Proposed）
-[Knowledge Value Chain](knowledge-value-chain.md) 将多格式知识输入与可选原创内容创作、知识产品及分享/变现方向纳入目标蓝图，保留个人、企业内部与获准公开的独立权限边界。沿用现有知识工程、Skill Factory 与输入输出契约；不新增已实现运行层。商品档案仍归 ERP。K03 本地审计未执行，K04–K06 为候选，详见 [ADR-0015](adr/0015-knowledge-value-chain.md)。
+[Knowledge Value Chain](knowledge-value-chain.md) 将多格式知识输入与可选原创内容创作、知识产品及分享/变现方向纳入目标蓝图，保留个人、企业内部与获准公开的独立权限边界。沿用现有知识工程、Skill Factory 与输入输出契约；不新增已实现运行层。商品档案仍归 ERP。K03 初步本地审计已提交，整体验收未通过，K04–K06 为候选，详见 [ADR-0015](adr/0015-knowledge-value-chain.md)。
