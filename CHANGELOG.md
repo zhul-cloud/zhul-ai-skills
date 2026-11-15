@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Knowledge Assistant: refine the previous conservative assessment contract so explicit evaluate can plan non-derivative value/limitations judgment within confirmed read scope, even with derivative scope unknown/denied (ADR-0021). Preserve all later derivative gates, frozen Skill pins and bridge declarations; add read/exclusion/consent regressions and actual supplied-text CLI coverage with Chinese paths and exact UTF-8 bytes. No model call, asset, registration, source-rights approval or release.
 - Acceptance follow-up: record merged PR #28/main `1391210` and final four-job CI; distinguish independent PR #28 review from historical consolidation, prioritize executable preparation and preserve real gates. Independent offline security review passed 28 temporary synthetic assertions (no live egress/source/host acceptance); preregister separate codex-cloud pilot coverage before execution.
 - Knowledge candidate K-SALES-PHRASE-001 v0.1.1: separate missing attachment from still-unverified facts in PH-02; second-subject conditional static HCQC review and narrow revision recheck recorded for five synthetic examples, not original-source rights/model/business validation. Frozen assets unchanged.
 - Visual: independently rendered all 15 local architecture SVGs (553 text nodes); changed only evolution Discover 01 fill to existing Secondary for 4.284→6.822 contrast and rerendered. Color-model checks are limited; GitHub embeds, 24 README Mermaid and mobile rendering remain unverified.

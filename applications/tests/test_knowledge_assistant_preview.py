@@ -52,8 +52,27 @@ class TestKnowledgeAssistantPlan(unittest.TestCase):
         self.check("needs-input",category="unknown")
     def test_derive_permission(self):
         self.check("planned",derive_scope="denied")
-        self.check("blocked",intent="distill",derive_scope="denied")
-        self.check("needs-input",intent="evaluate",derive_scope="unknown")
+        for intent in ("compare","distill","review","register","content-handoff"):
+            with self.subTest(intent=intent):
+                self.check("blocked",intent=intent,derive_scope="denied")
+                self.check("needs-input",intent=intent,derive_scope="unknown")
+    def test_evaluate_with_read_scope_only(self):
+        for scope in ("unknown","denied","confirmed"):
+            for coverage in ("provided","partial"):
+                with self.subTest(scope=scope,coverage=coverage):
+                    self.check("planned","evaluator",intent="evaluate",derive_scope=scope,source_status=coverage)
+    def test_evaluate_still_requires_readable_non_sensitive_scope_and_draft(self):
+        for fields,status in (({"read_scope":"unknown"},"needs-input"),
+                              ({"read_scope":"denied"},"blocked"),
+                              ({"category":"unknown"},"needs-input"),
+                              ({"category":"product"},"blocked"),
+                              ({"category":"sensitive"},"blocked"),
+                              ({"source_status":"unknown"},"needs-input"),
+                              ({"source_status":"link-only"},"needs-input"),
+                              ({"source_status":"unreadable"},"needs-input"),
+                              ({"allow_draft":False},"inactive")):
+            with self.subTest(fields=fields):
+                self.check(status,intent="evaluate",derive_scope="unknown",**fields)
     def test_assessment(self):
         self.check("planned","evaluator",intent="evaluate")
         self.check("planned","analyzer",intent="compare")

@@ -72,12 +72,12 @@ def make_plan(*, app, allow_draft, intent, candidate_ref=None, reviewed_ref=None
         return result("needs-input", "Provide lawful readable text or excerpt; no live access")
     if intent == "learn":
         return result("planned", "Direct learning from provided coverage only")
+    if intent == "evaluate":
+        return result("planned", "Assess value and limitations within read scope only; no derivation or permission grant", "evaluator")
     if v["derive_scope"] == "denied":
         return result("blocked", "Derivative scope denied")
     if v["derive_scope"] != "confirmed":
         return result("needs-input", "Confirm applicable derivative scope before this mode")
-    if intent == "evaluate":
-        return result("planned", "Assess value and limitations, not permission", "evaluator")
     if intent == "compare":
         return result("planned", "Compare only actual fixed evidence; unknown if not supplied", "analyzer")
     if v["value"] in ("skip", "blocked") or v["comparison"] == "reject":

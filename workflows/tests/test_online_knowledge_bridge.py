@@ -49,6 +49,27 @@ class OnlineBridgeTests(unittest.TestCase):
         r=self.call(intent="learn",derive_authorized=False,editorial=None)
         self.assertEqual(r["plan"]["selected_skills"],[])
         self.assertIsNone(r["knowledge_draft"])
+    def test_evaluate_no_derivation(self):
+        r=self.call(intent="evaluate",derive_authorized=False,value="unknown",comparison="unknown",identity=None,editorial=None)
+        self.assertEqual(r["status"],"planned")
+        self.assertEqual(r["plan"]["selected_skills"],["knowledge-evaluator"])
+        self.assertIsNone(r["knowledge_draft"])
+        for field in ("source_rights_verified","registration_executed","published","release_authorized"):
+            self.assertFalse(r[field])
+        self.assertEqual(r["model_execution"],"not-run")
+        self.assertEqual(r["independent_review"],"not-run")
+    def test_evaluate_exclusions_and_unavailable_source(self):
+        for fields in ({"read_authorized":False},{"category":"product"},{"category":"sensitive"},{"category":"unknown"}):
+            with self.subTest(fields=fields):
+                r=b.bridge(self.record,None,{**self.req,"intent":"evaluate","derive_authorized":False,**fields})
+                self.assertEqual(r["status"],"blocked");self.assertIsNone(r["plan"])
+        record,text=b.intake.collect("SYN-BLOCKED","https://example.com/test",allowed_hosts={"example.com"},
+            network_authorized=True,public_scope_confirmed=True,transport=Mock(side_effect=OSError("synthetic")))
+        request={**self.req,"intent":"evaluate","derive_authorized":False,
+            "record_sha256":b.canonical_digest(record),"text_sha256":None}
+        r=b.bridge(record,None,request)
+        self.assertEqual(r["status"],"needs-input");self.assertIsNone(r["plan"])
+        with self.assertRaises(b.BridgeError):self.call(intent="evaluate",allow_draft=False,derive_authorized=False)
     def test_assess_then_compare(self):
         self.assertEqual(self.call(value="unknown")["plan"]["selected_skills"],["knowledge-evaluator"])
         self.assertEqual(self.call(comparison="unknown")["plan"]["selected_skills"],["knowledge-analyzer"])
@@ -120,6 +141,48 @@ class OnlineBridgeTests(unittest.TestCase):
             self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,2)
             self.assertEqual((dest/"bridge-report.json").read_bytes(),report)
             self.assertEqual((source/"source-text.txt").read_bytes(),self.text)
+    def test_provided_intake_cli_to_read_only_evaluation(self):
+        with tempfile.TemporaryDirectory(prefix="zhul-evaluate-") as tmp:
+            root=Path(tmp);work=root/"中文路径";work.mkdir()
+            note=work/"提供材料.md"
+            payload="先确认真实问题。\r\n没有新价值时暂停跟进。\r\n".encode("utf-8")
+            note.write_bytes(payload)
+            capture=work/"capture"
+            cmd=[sys.executable,str(P/"provided_intake.py"),"--input",str(note),"--source-id","SYN-EVALUATE",
+                "--confirm-local-read","--confirm-knowledge-non-sensitive","--out",str(capture)]
+            completed=subprocess.run(cmd,capture_output=True)
+            self.assertEqual(completed.returncode,0,completed.stderr)
+            record_bytes=(capture/"source-record.json").read_bytes()
+            record=json.loads(record_bytes)
+            self.assertFalse(record["derive_authorized"])
+            self.assertEqual((capture/"source-text.txt").read_bytes(),payload)
+            request={**self.req,"intent":"evaluate","record_sha256":b.canonical_digest(record),
+                "text_sha256":record["text_sha256"],"derive_authorized":False,"value":"unknown",
+                "comparison":"unknown","identity":None,"editorial":None}
+            req=work/"request.json";req.write_text(json.dumps(request),encoding="utf-8")
+            request_bytes=req.read_bytes()
+            dest=work/"evaluation"
+            cmd=[sys.executable,str(P/"bridge.py"),"--capture",str(capture),"--request",str(req),
+                "--confirm-local-read","--out",str(dest)]
+            completed=subprocess.run(cmd,capture_output=True)
+            self.assertEqual(completed.returncode,0,completed.stderr)
+            report=json.loads((dest/"bridge-report.json").read_bytes())
+            self.assertEqual(report["status"],"planned")
+            self.assertEqual(report["plan"]["selected_skills"],["knowledge-evaluator"])
+            self.assertEqual(report["integrity"],"record-reference-and-text-matched")
+            self.assertIsNone(report["knowledge_draft"])
+            for field in ("source_rights_verified","registration_executed","published","release_authorized"):
+                self.assertFalse(report[field])
+            self.assertEqual(report["model_execution"],"not-run")
+            self.assertEqual(report["plan"]["actual_load"],"not-run")
+            self.assertFalse(report["plan"]["external_actions"])
+            self.assertFalse(report["plan"]["authorization_verified"])
+            self.assertNotIn(payload.decode("utf-8"),json.dumps(report,ensure_ascii=False))
+            self.assertEqual([f.name for f in dest.iterdir()],["bridge-report.json"])
+            self.assertEqual(note.read_bytes(),payload)
+            self.assertEqual((capture/"source-text.txt").read_bytes(),payload)
+            self.assertEqual((capture/"source-record.json").read_bytes(),record_bytes)
+            self.assertEqual(req.read_bytes(),request_bytes)
     def test_symlink(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/"original").write_bytes(b"x")
