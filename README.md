@@ -243,3 +243,5 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是 ZH
 [烛龙成交推进 · Draft](skills/domain/deal-closing/README.md) · [成交方法论](knowledge/sales/methodology/deal-closing.md) · [专项调研](research/analyses/deal-closing-001.md)。
 
 [烛龙客户开发 · Draft](skills/domain/customer-development/README.md) · [开发方法论](knowledge/sales/methodology/customer-development.md) · [专项调研](research/analyses/customer-development-001.md)。
+
+[烛龙销售教练 · Draft](skills/domain/sales-coaching/README.md) · [教练方法论](knowledge/sales/methodology/sales-coaching.md) · [专项调研](research/analyses/sales-coaching-001.md)。
