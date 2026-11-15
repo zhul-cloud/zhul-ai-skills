@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- RKP-006: append all six once-only first answers at the unchanged current revision and fresh unexposed same-model isolated review; visible-text functional criteria passed, actual action/background cessation remains not-assessed, formal counts and owner acceptance unchanged; exact temporary packet cleanup verified.
 - Behavior start plan: propose a 12-session KA exploratory comparison with human-authoritative blind review, explicit host/tool limitations and zero incremental budget; preparation/execution require the stated owner decisions and are not started.
 - R&D rules: require complete preregistered retests after failed instruction/skill revisions, fresh unexposed reviewers and explicit reviewer types; lead reports with behavior counts and maintain each status fact once in concise documents.
 - Handover: keep one-screen current status, archive the full prior history with compatible anchors, and link repeated README/manual/runbook/roadmap/matrix results to authoritative status, evidence and evaluation protocols.
