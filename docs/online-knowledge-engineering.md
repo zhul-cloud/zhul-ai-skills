@@ -100,3 +100,6 @@ flowchart TD
 
 ## K04.6 平台适配补充（Draft）
 负责人认可公众号优先研发。复用现有 Adapter 层及 URL 记录 v0.1.0；[研究](../research/analyses/platform-source-adapters-001.md)、[显式启用及验收](../workflows/knowledge_value_chain/online-intake.md)。仅 mp.weixin.qq.com 的短文章链接，在可信宿主另行确认实际条款、来源与隔离网络安全后才获准读取；无自动重试、绕过验证、媒体下载或新的依赖。正文容器提取只是 partial，标题/作者仍未知，bridge 允许该受限覆盖；不新增 Skill、不变更逻辑架构或冻结资产。真实样本、独立安全评审以及所有 A-gates 仍待验证。小红书、抖音依次研究，不提前开启。
+
+## K04.6 原生工具调用（独立 Draft）
+[Native Tool Integration](native-tool-integration.md) / [ADR-0018](adr/0018-native-knowledge-tools.md) 复用现有 Adapter 和 bridge 校验，依赖可信宿主 Python/Shell；仅 WeChat 短链接，固定工具清单及 30 秒子进程截止时间。不新增 MCP、独立 Agent Runtime 或 Skill，真实来源及实际宿主验证开放。原手工应用不变。
