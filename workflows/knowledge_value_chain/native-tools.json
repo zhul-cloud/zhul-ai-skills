@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "tools": [
+    {
+      "id": "wechat.article.capture",
+      "version": "0.1.0",
+      "host": "codex-local",
+      "entrypoint": "workflows/knowledge_value_chain/online_intake.py",
+      "network": "explicit-single-public-https",
+      "host_allowlist": [
+        "mp.weixin.qq.com"
+      ],
+      "timeout_seconds": 30,
+      "result_contract": "workflows/knowledge_value_chain/source-record-schema.json",
+      "side_effects": [
+        "private-capture-directory"
+      ],
+      "fallback": "authorized-supplied-text",
+      "availability": "requires-host-permissions"
+    }
+  ]
+}
