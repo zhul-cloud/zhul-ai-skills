@@ -42,3 +42,5 @@ D3 候选：[objection-handling](../skills/domain/objection-handling/README.md) 
 知识沉淀：[Sales Knowledge Base](../knowledge/sales/README.md) v0.1.0 纯文档初版，负责人认可；[知识规范](knowledge-standard.md) 纳入后续领域技能研发。无新增运行基础设施，冻结MVP不变。下一原子候选 deal-closing 先研究。
 
 共享认知底座：[Worldview v1.0.0](../knowledge/worldview/README.md) 六模块及版本化引用，WV-001 十二案未执行；不绑定未知的三个智能体、不改冻结资产。下一原子候选仍为 deal-closing。
+
+D3 候选：[deal-closing](../skills/domain/deal-closing/README.md) v0.1.0 Draft，DC-001 18案、成交知识资产与 HCQC 待独立验收；无外部操作、Worldview 运行绑定或冻结MVP变更。下一原子候选 customer-development。
