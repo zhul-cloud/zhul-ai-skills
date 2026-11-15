@@ -57,3 +57,5 @@
 [Phase 4 Integration & Acceptance](phase4-integration-acceptance.md) · [ADR-0017](adr/0017-phase4-integration.md) · [真实知识试验](../workflows/knowledge_value_chain/real-knowledge-pilot.md)。
 
 [开放能力复用策略与集成图](open-capability-strategy.md) · [ADR-0019](adr/0019-open-capability-strategy.md) — 负责人认可方向，待评审；Adopt/Adapt/Distill/Build 全资产选择与显式替换规则。
+
+[烛龙知识产品设计规范 v1.0](knowledge-product-design-standard.md) · [多形态策略](knowledge-product-format-strategy.md) · [产品设计与验收模板](../templates/knowledge-product-design-template.md) — Draft，品牌与格式质量、证据、授权及实际用户反馈。
