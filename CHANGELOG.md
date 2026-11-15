@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Handover: record K03 remaining audit, provenance, semantic review, governance reconciliation and owner acceptance tasks for ChatGPT web continuation; clarify preliminary evidence and preserve release gates.
+- Knowledge: Phase 4-K03 read-only personal Wiki audit with reconciled aggregate inventory, exclusions, candidate classification, duplicate/conflict findings and owner-review gates; no source migration or sensitive content committed.
+- Knowledge: Fouwell A1 company profile candidate distilled from authorized overview, agency-certificate index and brand-material notes; sensitive identifiers, credentials, raw assets and product master data excluded; draft only.
+- Knowledge: Fouwell marketing strategy candidate v2.0.0 distilled with V2 as primary source and V1/related plans as comparison; channel strategy and content workflow only, no product master, unverified metrics, automatic publishing or K04 implementation.
+- Knowledge: audited two 365-phrase workbooks and one chat export as sales knowledge candidates; selected Fouwell workbook as primary review source, preserved external comparison and privacy/licensing gates, and excluded raw bulk migration.
+- Knowledge: generated a 34-scenario deduplicated sales phrase review pack from the Fouwell workbook; retained only sheet IDs, themes and source fingerprints, with no raw phrase or chat content.
+- Knowledge: distilled 16 safety-bounded sales phrase method candidates from the Fouwell workbook; rejected coercive, threatening, fear-based and unverified-claim patterns; pending HCQC and independent content review.
+- Knowledge: mapped 16 phrase candidates against existing Sales assets; identified five priority increments and retained policy gates for payment, after-sales, credit and contract content.
+- Knowledge: complete the first phrase candidate batch with five original synthetic bilingual examples, factual prerequisites, stop conditions, HCQC author checks and independent acceptance criteria; no Skill or frozen asset changes.
 - Documentation: add bilingual vector diagrams for Knowledge Collaboration and Knowledge Value Chain, embed in the root README and corresponding architecture documents, preserve Mermaid source. No runtime or architecture decision change.
 - Architecture proposal: multi-format knowledge intake and optional original content / knowledge products lane (ADR-0015); K04–K06 proposed; source provenance, permission and publishing gates, ERP product master excluded. No actual ingestion, posting, new runtime or skill changes.
 - Architecture: owner-endorsed Knowledge Collaboration Architecture and ADR-0014; source-to-knowledge-to-Skill curation loop, ERP product master boundary, K03 local discovery plan. No local audit, automatic ingestion, external connection or runtime change.

@@ -43,3 +43,14 @@ flowchart TD
 
 ## Phase 4-K02 · 企业与销售知识建设
 [销售全旅程知识地图](lifecycle-map.md) · [企业知识源盘点](enterprise-source-inventory.md)。九个场景的通用知识导航与十类企业知识采集要求，非已批准 SOP；以现有 Git 资产为源，独立内容审查和效果验证待执行。
+
+## 话术库候选审计
+[销售话术库候选审计](phrase-library-audit.md)：福唯版业务365工作簿作为候选主版本，通用版作对照，聊天记录只作脱敏实践反馈；未批量迁移原文。
+
+[自动候选复核包](phrase-candidate-review-pack.md)：34 个去重后的主题场景索引，等待逐项人工复核。
+
+[话术蒸馏候选](phrase-distillation-candidates.md)：第一批 16 个安全方法候选，已去除高风险施压模式，待独立内容评审。
+
+[话术复用映射](phrase-reuse-map.md)：与现有 Sales Skill/知识资产的 reuse、increment 和 policy gate 判断。
+
+[首批五类合成话术示例](playbooks/phrase-examples-001.md)：本轮 Draft 交付，含中英示例与适用边界。

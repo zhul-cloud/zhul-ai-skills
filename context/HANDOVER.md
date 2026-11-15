@@ -124,3 +124,33 @@ K01 PR #5 固定头 a95b00bc 的 CI #1137 成功（非内容/业务验收），�
 
 ## 知识架构图补全（2026-11-15）
 按负责人反馈，补齐 docs/assets/architecture/knowledge-collaboration-architecture.svg 与 knowledge-value-chain.svg，嵌入首页 Knowledge 段及对应架构文档并保留 Mermaid 逻辑源。与现有双语架构图样式一致；知识协作及价值链仍为逻辑/目标视图，未新增功能或依赖。PR #6 仍在 K01 PR #5 之上，合并和最新 CI 以实际 GitHub 状态为准；实际页面渲染需单独检查。
+
+## Phase 4-K03 本地知识库审计（2026-11-15）
+
+已从远程最新 `main`（`513070743b36d503a4c84ef7d97c6149199d227e`）执行个人本地 Wiki 只读盘点。安全聚合结果记录于 [K03 审计报告](../knowledge/phase4-k03-audit.md)：166 个合格 Markdown 文档进入候选分析；商品/型号/规格、客户/供应商/交易、企业项目和营销素材等按计划排除；未发现字节级重复；销售、采购、SEO/GEO、AI 架构和个人方法论候选需人工复核。原件未修改，原文、敏感标识和详细清单未进入 Git。K03 尚未产生迁移或正式知识资产；下一步等待负责人确认候选范围、授权和评审人。
+
+## K03-E Fouwell 企业 Profile 候选（2026-11-15）
+
+负责人确认 A1 四项资料可复核。已从 `company/overview.md`、`company/代理资质.md`、`company/品牌素材.md` 蒸馏非敏感企业定位候选，写入 [company-profile-candidate.md](../profiles/enterprise/fouwell/company-profile-candidate.md)。税号、银行账户、电话、地址、个人信息、原始证书/品牌文件和具体产品主数据均未进入 Git；`company/产品目录.md` 继续作为 ERP 权威候选而跳过。Profile 仍是 Draft，未批准、未自动加载、未转为 Skill，待负责人逐项确认对外主张和证据范围。
+
+## K03-F Fouwell 营销方案候选（V2 主版本，2026-11-15）
+
+负责人指定 `Fouwell营销解决方案-V2.md` 为主版本。已形成 [Marketing Strategy Candidate v2.0.0](../profiles/enterprise/fouwell/marketing-strategy-candidate.md)，仅蒸馏渠道角色、素材分层、输入到内容的策略结构及与 V1/相关方案的版本关系。具体型号、产品主数据、未经核实数字、客户案例、原始素材和平台发布动作均未进入候选；K04 Content Factory 尚未实现。候选仍待负责人确认有效性、来源授权、内容版权和独立效果评估。
+
+## K03-G 销售话术库候选审计（2026-11-15）
+
+已审计两份业务365话术工作簿和一份沟通群聊天记录。安全结论记录于 [销售话术库候选审计](../knowledge/sales/phrase-library-audit.md)：福唯版作为候选主版本，通用版作为对照，聊天记录仅作为脱敏实践反馈；原始话术、真实聊天、客户/联系方式、价格和产品事实均未进入 Git。下一步应先对福唯版做场景去重、授权和敏感字段清理，再从高价值主题选择少量合成/脱敏示例，经 HCQC 与独立内容评审后沉淀。
+
+已自动生成 [34 个场景的去重候选复核包](../knowledge/sales/phrase-candidate-review-pack.md)，仅含工作表编号、主题和来源指纹，不含原始话术；负责人复核后再决定小批量蒸馏范围。
+
+在不复制原始话术的前提下，已形成 [16 个安全方法级蒸馏候选](../knowledge/sales/phrase-distillation-candidates.md)。候选已排除道德施压、威胁、恐惧营销和未核实承诺；仍需来源授权核验、HCQC、独立内容评审及与现有 Skill 的冲突检查。
+
+已完成 [话术复用映射](../knowledge/sales/phrase-reuse-map.md)：候选多数复用现有 Sales 能力，优先增量为 PH-02、PH-05、PH-06、PH-07、PH-12；付款、售后、账期和合同候选继续等待企业政策门禁。
+
+## K03-G 本轮话术整理交付完成
+
+已完成五类优先增量的 [合成示例 001](../knowledge/sales/playbooks/phrase-examples-001.md)：产品信息更正、样品费用、重量差异、物流未知、贸易企业身份。每类包含合成事实、中英条件稿、停止条件及 HCQC 开发者自查；目录与复用映射已关联。本轮编辑完成，来源许可、隔离独立内容评审、模型/宿主和业务效果仍未验收，不将自查视为独立证据。未改来源、Skill、冻结资产或发布版本。
+
+## 最新交接：K03 未完成任务移交 ChatGPT 网页端
+
+负责人授权提交本轮候选及剩余任务并合并 main。完整未执行清单、关闭条件、审计证据限制与网页端接手顺序见 [K03 剩余任务交接](../knowledge/phase4-k03-handover.md)。该记录优先于此前笼统的“审计完成”说法；K03 整体验收未完成。合并为研发草稿整合，不是独立验证或发布。
