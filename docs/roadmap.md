@@ -72,3 +72,6 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 
 ## Phase 4-K04.1–K04.5 — Online Knowledge Engineering（启动）
 负责人认可 [在线架构](online-knowledge-engineering.md) 与 [ADR-0016](adr/0016-online-knowledge-engineering.md)。K04.1 初版 URL 来源契约；K04.2 opt-in 通用 HTTPS 文本读取候选，平台识别只回退，不读取受限内容；K04.3 六项知识能力研究、简报与独立对照；K04.4 Knowledge Assistant 手工宿主；K04.5 首个获准真实来源端到端验证。K04.3–K04.5 未实施；K05 AI 内容工厂与 K06 知识产品真实效果仍待独立验收。离线 #9/#10 并行实现重叠，本次采用 #10 候选基线，集成前差异评审。K03 真实源门禁未关闭，不自动发布、交易、调用付费模型或连接社媒账号。
+
+## K04.3 — Knowledge Engineering Skills（Draft 候选）
+[六职责设计对照](../research/analyses/knowledge-engineering-001.md)；六项 Domain v0.1.0 Draft、24 合成用例及 [KE-001](../evals/knowledge-engineering-001/README.md) 独立对照设计，0/216 实际正式会话。无硬依赖、新网络能力、自动绑定或正式发布。下一 K04.4 Knowledge Assistant 手工宿主候选，须明确 Draft、权限和实际加载，K04.5 真实获准在线验证另行审查。K03、冻结及真实模型门禁不变。

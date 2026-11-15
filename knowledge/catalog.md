@@ -40,3 +40,6 @@ K-SALES-PHRASE-001 · [销售沟通合成示例 001](sales/playbooks/phrase-exam
 
 ## K03 治理与候选审阅
 本目录为唯一知识域与资产入口；[来源索引](source-registry.md) 补充来源导航，[统一模板](../templates/knowledge-asset-template.md) 用于新资产。建设 / 内容评审 / 独立效果 / 授权四轴遵循基础规范。K03 [补充审计](phase4-k03-review.md) 为非独立评审；个人 Wiki 台账、来源许可、企业候选核准仍待核，未整体验收。
+
+## K04.3 知识工程能力复用索引
+[在线工程架构](../docs/online-knowledge-engineering.md) / [K04.3 研发依据](../research/analyses/knowledge-engineering-001.md)：六项通用执行候选引用既有知识规范、企业基础规范、模板和来源契约；不复制规则或新增重复知识域。独立效果 not-run，实际加载 not-run，未批准真实来源或运行绑定。

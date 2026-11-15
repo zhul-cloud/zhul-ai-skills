@@ -58,3 +58,6 @@ flowchart TD
 
 ## Sales Integration Eval
 [SAI-001 offline adapter](sales-integration-001/README.md) supports pinned multi-arm, multi-turn manual evaluation with blind double review. No live model/API runner or behavioral evidence yet.
+
+## Knowledge Engineering
+[KE-001](knowledge-engineering-001/README.md) · 六项候选、24 合成案例、A/B/C 对照计划，not-run；与 SAI、BP、NS 独立。

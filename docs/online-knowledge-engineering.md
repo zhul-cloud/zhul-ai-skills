@@ -78,3 +78,6 @@ flowchart TD
 | K04.5 | online-to-knowledge integration | approved live source、解析覆盖/来源保真、授权拒绝/注入/失败恢复、独立评审和写入批准；先一条公开网页再逐平台扩展 |
 | K05/K06 | 内容工厂、知识产品及反馈 | 复用离线原型；独立原创/事实/版权、真实渠道及需求、实际净收益证据单独验证 |
 研发启动不等于 K03 整体验收完成，K03 源级许可、独立内容评审、实际业务事实/模型/宿主及正式发布门禁仍开放。没有新线上服务、自动采集调度、账号接入、向量库、付费 API 或外部发布。在线指获准读取在线来源，不意味着已部署 web 服务。真实采集失败须按实际结果记录，不编造成功。
+
+## K04.3 研发补充（Draft）
+六项 Domain Skill 按职责分别登记 v0.1.0 Draft，见 [能力索引](../skills/domain/README.md)、[内部设计对照](../research/analyses/knowledge-engineering-001.md) 与 [KE-001](../evals/knowledge-engineering-001/README.md)。从职责差异得出候选增量假设，不等同实际增益；独立评审/对照未执行，不绑定运行时，不替代 K03 源级门禁。K04.4 手工 Knowledge Assistant 编排尚待研发。

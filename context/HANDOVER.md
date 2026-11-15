@@ -165,3 +165,6 @@ K01 PR #5 固定头 a95b00bc 的 CI #1137 成功（非内容/业务验收），�
 
 ## 在线知识工程启动（2026-11-15）
 负责人认可架构并要求开始研发。基线 PR #10 head cd8dc8876b97d173615d939c0aad2b74deb4fb0e CI #1277 成功；PR #9 head e8e9e7c992ec55abac82419a151d38d66717793f CI #1262 成功，两份离线实现职责重叠，均未合并，本轮选择 #10 候选基线，不自动合并/关闭 #9。分支 feat/online-knowledge-engineering；[在线架构](../docs/online-knowledge-engineering.md)、[ADR-0016](../docs/adr/0016-online-knowledge-engineering.md)、[图](../docs/assets/architecture/online-knowledge-engineering.svg)、[运行指南](../workflows/knowledge_value_chain/online-intake.md)。K04.1 URL 来源 envelope/schema，K04.2 显式授权 HTTPS 读取候选、允许域、DNS 检查、TLS、无重定向、受限平台回退及 mock 测试。无真实网络连接试验或安全独立审查，非生产服务；K04.3–K04.5 待研发，K05/K06 真实效果待验证。K03 源验收、冻结、模型、敏感资料和正式发布门禁不变。实际 CI、PR 及合并以 GitHub 为准。
+
+## K04.3 · 知识工程 Skills（候选）
+基于 PR #11 head c4a114c95e5ee79c8afa718b1cad11314d7394dd，CI #1297 通过。分支 feat/knowledge-engineering-skills；[研究对照](../research/analyses/knowledge-engineering-001.md)，六项 Domain Draft 0.1.0（collector/evaluator/analyzer/distiller/reviewer/publisher），无硬依赖、仅手工交接；[KE-001](../evals/knowledge-engineering-001/README.md) 24 合成案例 A/B/C 216 正式计划，0/216 not-run，未独立验证。既有知识规范复用，未复制源资料、未实际登记知识或增加平台权限。下一 K04.4 手工 Knowledge Assistant、K04.5 真实获准集成；保留 K03/付费模型/冻结/发布门禁。分支依赖 PR #11，#8/#9/#10/#11 尚待整合，实际 CI/PR 以 GitHub 为准。
