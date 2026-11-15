@@ -224,6 +224,8 @@ flowchart TD
 
 [Knowledge Collaboration Architecture · 知识协作架构](docs/knowledge-collaboration-architecture.md) 明确个人、企业及外部知识源经受控知识工程形成版本化资产，Skill 按需引用与独立验证，ERP 独立维护商品档案及实际业务数据；[K03 盘点计划](knowledge/phase4-k03-plan.md) 未执行。
 
+[Knowledge Value Chain · 知识价值链（规划）](docs/knowledge-value-chain.md)：多格式知识采集、原创内容工厂及知识产品，兼顾企业智能价值与个人知识分享；不复制 ERP 商品档案，不默认自动采集或发布。
+
 知识默认不自动注入运行时。Fouwell 配置仍有待审批提案，不能据此承诺价格、评分或其他业务条件。
 
 ## Distribution
