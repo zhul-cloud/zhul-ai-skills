@@ -63,7 +63,7 @@ python3 -m unittest discover -s evals/tests -v
 
 ### 1. System Architecture · 总体架构
 
-首页矢量图用于快速阅读；展开下方 Mermaid 源图可查看完整逻辑关系。两种视图均遵循现有架构，变更时同步维护。
+烛龙包含两大互补体系：**Intelligence Runtime（智能能力运行）**负责业务使用，**Skill Engineering（技能研发与进化）**负责能力供给、评估和维护。两者共享工程基础设施，通过受控研发交付和业务反馈形成闭环。
 
 ![System Architecture · 系统总体架构](docs/assets/architecture/system-architecture.svg)
 
@@ -72,32 +72,58 @@ python3 -m unittest discover -s evals/tests -v
 
 ```mermaid
 flowchart TD
-    U["Users · 企业用户"]:::infra
-    H["Host Layer · AI 宿主<br/>ChatGPT / Codex / Claude Code / WorkBuddy"]:::infra
-    A["Application Layer · 业务应用<br/>客户背调 / 销售助手"]:::app
-    O["Orchestration Layer · 编排<br/>Invocation / Workflow / Runtime / Composition"]:::workflow
-    S["Capability Layer · 原子能力<br/>Core / Domain / Enterprise（规划）"]:::skill
-    K["Knowledge & Profiles · 参考资产<br/>方法论 / 知识模型 / 企业政策"]:::infra
-    I["Infrastructure · 工程支撑<br/>Input / Output / Registry / Distribution"]:::infra
-    E["External Systems · ERP / CRM / OA<br/>业务数据归外部系统"]:::planned
-
-    U --> H
+    H["Experience & Hosts · 用户与 AI 宿主<br/>ChatGPT / Codex / Claude Code / WorkBuddy"]:::infra
+    subgraph R["A · Intelligence Runtime | 智能能力运行"]
+        direction TB
+        A["Application Layer · 业务应用<br/>客户背调 / 销售助手"]:::app
+        O["Orchestration Layer · 编排<br/>Invocation / Workflow / Runtime / Composition"]:::workflow
+        S["Capability Layer · 原子能力<br/>Core / Domain / Enterprise（规划）"]:::skill
+        A --> O --> S
+    end
+    subgraph D["B · Skill Engineering | 研发与进化"]
+        direction TB
+        RE["Research Engine · 研究<br/>Researcher / Analyzer / Evaluator / Distiller"]:::gov
+        SF["Skill Factory · Meta Skills<br/>Creator / Tester / Reviewer"]:::gov
+        EV["Evaluation Infrastructure · 评估<br/>Eval Engine / Eval Lab / Native Eval"]:::gov
+        EL["Release & Evolution · 发布与进化<br/>Publisher / Evolver / Feedback / Regression"]:::gov
+        RE -.-> SF -.-> EV -.-> EL
+    end
+    subgraph I["C · Shared Infrastructure | 共享基础设施与工程治理"]
+        direction LR
+        K["Knowledge / Profiles<br/>知识与企业配置"]:::infra
+        C["Input / Output<br/>输入输出契约"]:::infra
+        P["Registry / Distribution<br/>注册、宿主适配与分发"]:::infra
+        G["Docs / ADR / CI<br/>规范、模板、校验与治理"]:::infra
+    end
     H -.-> A
-    A --> O
-    O --> S
-    K -.->|显式授权引用| S
-    I --- O
-    E -.->|可选契约集成 · 未实现| A
+    H -.-> RE
+    EV -.->|受控研发供给| S
+    S -.->|业务反馈| EL
+    O --- C
+    S -.-> K
+    EL --- P
+    SF --- G
+    X["External Systems · ERP / CRM / OA<br/>独立业务系统 · 可选集成未实现"]:::planned
+    X -.-> A
     classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
     classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
     classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
     classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
     classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
 ```
 
 </details>
 
-蓝色：应用；紫色：编排；青色：原子能力；灰色：宿主、参考和工程支撑。实线表达逻辑职责或参考实现关系，不是生产调用链；虚线表示需人工接入、授权引用或规划集成。Meta Skills 位于横向研发体系，不进入业务运行依赖。现有 Runtime 仅编译计划，工作流采用人工交接；没有通用自动模型运行器或生产外部系统接口。
+| 研发基础设施 | 职责与入口 |
+|---|---|
+| Research Engine · 研究引擎 | [Research Hub](research/README.md)：候选研究、分析、评估与独立蒸馏 |
+| Skill Factory · 研发工厂 | [Meta Skills](skills/meta/README.md)：九项 Draft 研发能力，角色分工与人工评审 |
+| Evaluation Infrastructure · 评估设施 | [Eval Engine](evals/README.md)、[Eval Lab](docs/eval-lab.md)、[Native Eval](docs/native-eval-protocol.md)：离线工具、候选评审和独立宿主试验 |
+| Release & Evolution · 发布与进化 | [生命周期](docs/skill-lifecycle.md)、[发布协议](docs/release-protocol.md)：版本、反馈、回归、评审和授权发布 |
+| Shared Infrastructure · 共享支撑 | [注册](registry/README.md)、[分发](distribution/README.md)、[技术规范](docs/README.md)、[CI](.github/ENGINEERING.md)，以及知识、配置、输入输出契约与模板校验 |
+
+蓝色：应用；紫色：编排；青色：原子能力；琥珀色：研发与进化；灰色：共享支撑。实线表达逻辑职责或参考实现关系，不是生产调用链；虚线表示人工接入、参考、研发协作、反馈或规划集成。Meta Skills 不进入业务运行依赖；评估和发布仍遵守独立验证与人工授权门禁。现有 Runtime 仅编译计划，工作流采用人工交接；不存在已经完成的通用自动模型执行、自动多 Agent 研发流水线或生产外部系统接口。
 
 ### 2. Capability Architecture · 能力分层与知识分离
 
