@@ -68,3 +68,6 @@ flowchart TD
 
 ## PX-03 个性化配置设计
 [Personalization Specification](personalization-spec.md)：企业政策、业务员呈现偏好、客户/商机上下文三层逻辑输入及冲突处理。未实现配置加载或批准生产配置。
+
+## PX-04 响应与交互交付设计
+[Response & Interaction Standard](response-interaction-standard.md)：按意图及呈现深度交付，主动沟通与四类价值跟进、保真复核及十二个合成示例。候选体验规范，非运行契约或已验证行为。
