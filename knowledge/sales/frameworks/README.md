@@ -1,0 +1,10 @@
+# Frameworks | 销售模型
+模型索引，避免复制维护原有规则。
+| 模型 | 权威参考 | 用途 |
+|---|---|---|
+| 五维话题 × 七类目的 | [双轴沟通模型](../../../skills/domain/sales-conversation/references/conversation-model.md) | 聊什么/为什么聊，非等级 |
+| 四类需求 | [需求挖掘](../../../skills/domain/sales-discovery/SKILL.md) | 明确、待澄清、关联假设、未来假设 |
+| 双轨跟进 | [跟进模型](follow-up-dual-track.md) | 关系与商业机会分离 |
+| 异议冰山 | [冰山模型](objection-iceberg.md) | 明示顾虑与待验证根因 |
+| 真人化沟通 | [HCQC](../../../docs/human-communication-standard.md) | 真实性、自然度、语义保真 |
+模型是当前设计参考，不是心理诊断或已验证预测模型。
