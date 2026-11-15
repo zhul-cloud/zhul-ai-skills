@@ -222,6 +222,8 @@ flowchart TD
 | [Sales Knowledge Base](knowledge/sales/README.md) | 销售思想、方法论、分析模型、行动指南和合成案例 |
 | [Enterprise Profiles](profiles/README.md) | 企业身份、政策与参数，审批和版本独立 |
 
+[Knowledge Collaboration Architecture · 知识协作架构](docs/knowledge-collaboration-architecture.md) 明确个人、企业及外部知识源经受控知识工程形成版本化资产，Skill 按需引用与独立验证，ERP 独立维护商品档案及实际业务数据；[K03 盘点计划](knowledge/phase4-k03-plan.md) 未执行。
+
 知识默认不自动注入运行时。Fouwell 配置仍有待审批提案，不能据此承诺价格、评分或其他业务条件。
 
 ## Distribution
