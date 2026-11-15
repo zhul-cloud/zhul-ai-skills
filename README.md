@@ -83,6 +83,7 @@ flowchart TD
 | Applications | [业务应用中心](applications/README.md) |
 | Inputs | [输入中心](inputs/README.md) |
 | Skills | [能力地图](skills/README.md) |
+| Knowledge | [知识资产中心](knowledge/README.md) |
 | Docs | [技术规范](docs/README.md) |
 | Research | [研究证据](research/README.md) |
 | Evals | [评估实验](evals/README.md) |
@@ -232,3 +233,6 @@ ZHUL 是独立产品品牌，Fouwell 是首个企业实践场景。GitHub 是 ZH
 [烛龙销售跟进 · Draft](skills/domain/sales-follow-up/README.md) · [调研](research/analyses/sales-follow-up-001.md)。
 
 [烛龙异议处理 · Draft](skills/domain/objection-handling/README.md) · [专项调研](research/analyses/objection-handling-001.md)。
+
+## Sales Knowledge Base
+[烛龙销售知识库](knowledge/sales/README.md) · [知识资产规范](docs/knowledge-standard.md)。文档知识与技能执行分离，未实现自动检索或业务验证。
