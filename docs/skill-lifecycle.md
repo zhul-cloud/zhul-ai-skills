@@ -23,3 +23,6 @@ Researcher → Analyzer → Evaluator → Distiller 按 [研究协议](research-
 
 ## Release & Evolution Engine
 Publisher 与 Evolver 遵循 [发布与进化协议](release-protocol.md)。发布须固定版本、验证证据和负责人审批；收集反馈与上游变更后，经 Creator、Tester、Reviewer 回归验证再进入下一次发布。定时跟踪需独立配置调度器。
+
+## 知识沉淀门禁
+Distillation 与 Engineering 执行 [知识资产规范](knowledge-standard.md)：新增或引用已有领域知识，记录知识增量/复用理由、来源和限制；更新知识地图。Evolution 将授权反馈提炼为知识及回归，不把案例当作未经验证的成功证据。
