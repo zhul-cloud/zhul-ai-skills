@@ -39,3 +39,5 @@
 [知识资产规范](knowledge-standard.md) · [知识中心](../knowledge/README.md)
 
 [共享认知底座](../knowledge/worldview/README.md) · [版本化引用标准](worldview-reference-standard.md) · [WV-001](../evals/worldview-001/README.md)
+
+[长期目标架构与分期交付蓝图](target-architecture.md) — Proposed；企业知识、ZHUL ERP 可选集成和智能应用扩展。
