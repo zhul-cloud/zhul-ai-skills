@@ -242,6 +242,14 @@
       "path": "skills/domain/sales-follow-up/SKILL.md",
       "status": "draft",
       "dependencies": []
+    },
+    {
+      "name": "objection-handling",
+      "version": "0.1.0",
+      "layer": "domain",
+      "path": "skills/domain/objection-handling/SKILL.md",
+      "status": "draft",
+      "dependencies": []
     }
   ]
 }
