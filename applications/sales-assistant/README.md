@@ -65,3 +65,6 @@ flowchart TD
 
 ## PX-02 用户旅程
 [全生命周期用户旅程](user-journey.md)：九类业务场景与独立陪练轨道、四组合成交互走查；非 CRM 阶段、非已实现能力。
+
+## PX-03 个性化配置设计
+[Personalization Specification](personalization-spec.md)：企业政策、业务员呈现偏好、客户/商机上下文三层逻辑输入及冲突处理。未实现配置加载或批准生产配置。
