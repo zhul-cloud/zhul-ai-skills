@@ -8,3 +8,11 @@ Create a private ChatGPT Project named 烛龙客户背调. Copy project-instruct
 [Instructions](project-instructions.txt) · [Pilot cases](pilot-cases.md) · [Tests](tests/README.md).
 
 统一入口：`python3 hosts/universal.py export --host chatgpt --app "客户背调" --out /tmp/zhul-chatgpt --allow-draft`。旧 export.py 兼容入口复用统一资产收集，保留旧 manifest 协议；新 verify 只接受 universal-host-v1.0 包。[平台适配中心](../README.md)。
+
+## Native Skills distribution pilot v0.1.0
+2026-11-15 official sources: [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), [Build skills](https://developers.openai.com/plugins/build/skills), [Plugin packaging](https://developers.openai.com/plugins/build/plugins). Eligible Business/Enterprise/Healthcare/Edu workspaces; check actual UI and permissions. Plus not listed. Native skills are distinct from Project exports and plugin submission; no MCP required for instruction-only workflows.
+```sh
+python3 hosts/chatgpt/native_sales.py pack --out /tmp/zhul-sales-assistant.zip --allow-draft
+python3 hosts/chatgpt/native_sales.py verify --bundle /tmp/zhul-sales-assistant.zip
+python3 -m unittest discover -s hosts/chatgpt/tests -v
+```Wrapper contains one SKILL.md plus three exact frozen execution references; checks all six MVP pins before packing. No v0.2 candidate, company profile, customer records, scripts, secrets or automatic install. Verify against trusted checkout, review before upload. Eligible account: Plugins > Skills > Create > Upload from your computer; inspect scan and install if offered, then explicitly select assistant and opt in to Draft in a fresh ordinary chat. ZIP layout, reference access, account-wide discovery and observed host behavior still require actual testing. If screen unavailable, use manual three-file instructions or Project; no account workaround. This is not a plugin submission or approved release. Test explicit activation, absent consent, unrelated task, reference failure, direct translation, customer switch, no external action; distinguish observed traces from model claims. v0.2 integration remains evidence-gated.
