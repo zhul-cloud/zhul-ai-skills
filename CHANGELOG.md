@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Draft K06: owner-endorsed knowledge product design standard v1.0 and reusable design/acceptance template; brand/content/format/version checks, G1–G7 gates, RKP-003 non-sensitive summary. No runtime or release change.
 - Draft governance: owner-endorsed One Knowledge, Multiple Products strategy and non-sensitive RKP-002 internal prototype summary; pause WeChat live trial, no runtime/schema/assets/release change.
 - Draft Cloud host adaptation: explicitly register `codex-cloud` as a separate script-capable host with the existing gates and no equivalence claim to `codex-local`; no live source attempt.
 - Draft WeChat Adopt-first: reject unmodified online CLI at reviewed revisions, add fixed opt-in original parser dependency/byte pins, existing transport/strict parity, explicit native implementation selection and offline regression; default Adapt retained, no external execution or live retry.
