@@ -9,6 +9,9 @@ ERP、CRM、OA 为独立系统，可选择通过输入输出契约与执行协�
 ## 逻辑层级
 Application（用户入口）；Orchestration（Invocation、Workflow、Runtime、Composition）；Capability（Core、Domain、Enterprise）；Infrastructure（Input、Output、Registry、Distribution）；Evolution（Research、Evaluation、Feedback、Regression，Meta 作为横向研发能力）。Host Adapter 横向连接四平台。此为逻辑视图，不表示每项均已自动执行或独立服务化。九大工程原则贯穿所有层级。
 
+## 总体架构的两大体系（现有架构的展示口径）
+[Intelligence Runtime / Skill Engineering 双体系总览](../README.md) 将原有 Application、Orchestration、Capability 归入业务运行视图，将原有横向 Evolution 与 Meta 研发能力归入研发进化视图。研发视图明确包含 [Research Hub](../research/README.md)、[Meta Skills](../skills/meta/README.md)、[Eval Engine / Eval Lab / Native Eval](../evals/README.md) 和 [Release & Evolution](release-protocol.md)。两者共享 Knowledge、Profiles、Input/Output、Registry、Host Adapter、Distribution、Docs/ADR/CI、模板与校验工具。受控研发交付供给业务能力，授权且脱敏复核的业务反馈进入研究、评估与回归；不构成业务运行对 Meta 的依赖，不表示自动多 Agent 流水线、生产接口或新增基础设施已实现。此为原有逻辑层的重新分组与可视化，不改变既有架构决策、接口、权限或门禁。
+
 ## 九大工程原则
 | 原则 | 设计约束 | 验收 |
 |---|---|---|
