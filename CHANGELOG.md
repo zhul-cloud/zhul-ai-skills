@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Knowledge: document-only sales knowledge base v0.1.0, philosophy, methodology, framework and playbook index, five synthetic teaching cases, ADR 0011 and lifecycle knowledge gate. No runtime or frozen asset changes; behavior not verified.
 - Domain: objection-handling v0.1.0 Draft, pinned upstream study, evidence-based objection resolution, HCQC and 16 planned cases; no automated concession, credit approval or integration.
 - Domain: sales-follow-up v0.1.0 Draft, pinned upstream research, feedback-dependent cadence, relationship maintenance, HCQC and 14 planned SF-001 cases; Fouwell cadence proposal inactive; frozen MVP unchanged.
 - Quality governance: Human Communication Standard v1.0, HCQC-001 16 synthetic cases and independent comparison plan; applies to new/revised customer-facing candidates, frozen runtime assets unchanged.
