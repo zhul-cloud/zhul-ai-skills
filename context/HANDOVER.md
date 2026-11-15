@@ -36,3 +36,6 @@ Phase 2 — Business Validation，迁移时读取分支 `feat/business-validatio
 
 ## P3-02 更新
 [编排规范](../applications/sales-assistant/orchestration-spec.md)、[路由冲突矩阵](../applications/sales-assistant/routing-cases.md)、[ADR 0013](../docs/adr/0013-sales-assistant-orchestration.md) 已提交设计稿，22 个候选冲突场景未实测。下一步 P3-03 固定实验矩阵、案例与判据及版本引用；本地静态检查仍待执行。保持原冻结 MVP、Skill 及注册表不变。
+
+## P3-03 更新
+[SAI-001 评估工程](../evals/sales-integration-001/README.md) 已预登记，53 案例、134 组合、402 正式会话；尚无行为结果。下一步运行 P3-01 完整静态检查及 SAI-001 探索/独立基线试验，记录宿主/模型/设置与盲评证据；未获证据不得推进 P3-04 正式集成。冻结 MVP 不变。
