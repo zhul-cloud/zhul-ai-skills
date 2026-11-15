@@ -445,3 +445,5 @@ ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力�
 [WeChat Adopt-first 工具级复用候选](workflows/knowledge_value_chain/wechat-adopt-first.md)（Draft）：固定实现选择、原始上游解析接口、现有安全传输与一致性门禁；未验证真实来源。不改变默认实现。
 
 [多形态知识产品策略 · One Knowledge, Multiple Products](docs/knowledge-product-format-strategy.md)（Draft，内部原型验证；未改变 K06 工程契约）。
+
+[烛龙知识产品设计规范 v1.0](docs/knowledge-product-design-standard.md) · [设计与验收模板](templates/knowledge-product-design-template.md)（Draft，统一产品品牌/内容/载体/验收；现有 K06 契约保持）。
