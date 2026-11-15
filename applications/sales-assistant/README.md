@@ -59,3 +59,6 @@ flowchart TD
 
 ## P3-03 评估工程
 [SAI-001](../../evals/sales-integration-001/README.md) 预登记，未运行；与原 SA-001、HCQC-001 独立验收记录区分。
+
+## v0.2 候选体验设计（并行设计）
+[产品与使用体验设计](experience-design.md)：对话优先、按需深度、销售协作及个性化边界。设计稿，未改变冻结 MVP、未集成或注册。
