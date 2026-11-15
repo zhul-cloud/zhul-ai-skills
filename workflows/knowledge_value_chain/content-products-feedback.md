@@ -63,3 +63,6 @@ Use [real knowledge pilot](real-knowledge-pilot.md) with explicitly supplied UTF
 
 ## Product format selection (owner-endorsed Draft)
 [One Knowledge, Multiple Products](../../docs/knowledge-product-format-strategy.md) defines format selection by user need, value and verification rather than default Excel/checklist. RKP-002 internal manual image/PDF prototype experience is distinct from the existing checklist CLI contract. No schema, renderer, runtime, permission or publication change; real feedback pending.
+
+## Product design standard (Draft governance)
+Follow [ZHUL Knowledge Product Design Standard](../../docs/knowledge-product-design-standard.md) and [design/acceptance template](../../templates/knowledge-product-design-template.md) for manual prototypes and future approved product-format work. Gate IDs are product design checks, not replacements of K06 CLI, KP-001, CF-001 or A01–A07. No automated renderer, schema, release or rights change.
