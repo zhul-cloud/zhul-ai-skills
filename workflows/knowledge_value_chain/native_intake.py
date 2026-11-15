@@ -5,6 +5,7 @@ import json
 import subprocess
 import sys
 import bridge
+from host_capabilities import SCRIPT_HOSTS
 
 ROOT = Path(__file__).resolve().parents[2]
 ENTRY = "workflows/knowledge_value_chain/online_intake.py"
@@ -13,7 +14,7 @@ DEADLINE = 30
 
 def tool():
     data = bridge.json_load((ROOT / "workflows/knowledge_value_chain/native-tools.json").read_bytes())
-    expected = {"id": TOOL_ID, "version": "0.1.0", "host": "codex-local",
+    expected = {"id": TOOL_ID, "version": "0.1.0", "hosts": list(SCRIPT_HOSTS),
                 "entrypoint": ENTRY, "network": "explicit-single-public-https",
                 "host_allowlist": ["mp.weixin.qq.com"], "timeout_seconds": DEADLINE,
                 "result_contract": "workflows/knowledge_value_chain/source-record-schema.json",
@@ -25,7 +26,7 @@ def tool():
 
 def invoke(*, url, source_id, out, host, allow_draft=False, authorize_network=False,
            confirm_public_scope=False, confirm_egress_review=False,
-           confirm_knowledge_non_sensitive=False, runner=None):
+           confirm_knowledge_non_sensitive=False, confirm_native_capabilities=False, runner=None):
     """Host-supplied declarations are not authenticated grants; actual sandbox governs access."""
     result = {"tool": TOOL_ID, "status": "blocked", "invocation_attempted": False,
               "capture_validated": False, "plan": None, "reason": None,
@@ -35,9 +36,10 @@ def invoke(*, url, source_id, out, host, allow_draft=False, authorize_network=Fa
         return result
     try:
         spec = tool()
-        bridge.need(host == spec["host"] and allow_draft is True and authorize_network is True
+        bridge.need(host in spec["hosts"] and allow_draft is True and authorize_network is True
                     and confirm_public_scope is True and confirm_egress_review is True
-                    and confirm_knowledge_non_sensitive is True,
+                    and confirm_knowledge_non_sensitive is True
+                    and confirm_native_capabilities is True,
                     "explicit Draft, host, source and reviewed-egress declarations required")
         bridge.need(isinstance(source_id,str) and bridge.intake.SOURCE_ID.fullmatch(source_id),
                     "invalid source ID")
@@ -96,6 +98,7 @@ def main():
     p.add_argument("--confirm-public-scope",action="store_true")
     p.add_argument("--confirm-egress-review",action="store_true")
     p.add_argument("--confirm-knowledge-non-sensitive",action="store_true")
+    p.add_argument("--confirm-native-capabilities",action="store_true")
     args = p.parse_args()
     result = invoke(**vars(args))
     print(json.dumps(result,ensure_ascii=False,allow_nan=False))
