@@ -90,6 +90,7 @@ python3 -m unittest discover -s evals/tests -v
 <summary>Mermaid source · 逻辑图源码</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
     H["Experience & Hosts · 用户与 AI 宿主<br/>ChatGPT / Codex / Claude Code / WorkBuddy"]:::infra
     subgraph R["A · Intelligence Runtime | 智能能力运行"]
@@ -129,12 +130,12 @@ flowchart TD
     Q --- G
     X["External Systems · ERP / CRM / OA<br/>独立业务系统 · 可选集成未实现"]:::planned
     X -.-> A
-    classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef workflow fill:#ede9fe,stroke:#9333ea,color:#581c87
-    classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
-    classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+    classDef app fill:#EAF0FF,stroke:#2455D6,color:#17233E
+    classDef workflow fill:#F1ECFF,stroke:#6941C6,color:#17233E
+    classDef skill fill:#E8F8F5,stroke:#087D79,color:#17233E
+    classDef gov fill:#FFF3D9,stroke:#975711,color:#17233E
+    classDef infra fill:#F0F3FA,stroke:#64748B,color:#17233E
+    classDef planned fill:#F6F8FF,stroke:#64748B,color:#475569,stroke-dasharray:5 4
 ```
 
 </details>
@@ -163,6 +164,7 @@ flowchart TD
 <summary>Mermaid source · 逻辑图源码</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
     E["Enterprise · 企业技能<br/>企业专属能力（规划）"]:::planned
     D["Domain · 领域技能<br/>销售 / 未来其他业务领域"]:::skill
@@ -177,10 +179,10 @@ flowchart TD
     M -.->|研发服务| C
     K -.->|按需参考| D
     P -.->|经授权政策| E
-    classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
-    classDef planned fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+    classDef skill fill:#E8F8F5,stroke:#087D79,color:#17233E
+    classDef gov fill:#FFF3D9,stroke:#975711,color:#17233E
+    classDef infra fill:#F0F3FA,stroke:#64748B,color:#17233E
+    classDef planned fill:#F6F8FF,stroke:#64748B,color:#475569,stroke-dasharray:5 4
 ```
 
 </details>
@@ -246,6 +248,7 @@ flowchart TD
 <summary>Mermaid source · 逻辑图源码</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
     R["GitHub · 可信工程源码"]:::infra
     P["Host Adapter · 导出 / 打包 / 校验"]:::app
@@ -260,9 +263,9 @@ flowchart TD
     D -.-> G
     L -.-> G
     W -.-> G
-    classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
-    classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef app fill:#EAF0FF,stroke:#2455D6,color:#17233E
+    classDef infra fill:#F0F3FA,stroke:#64748B,color:#17233E
+    classDef gov fill:#FFF3D9,stroke:#975711,color:#17233E
 ```
 
 </details>
@@ -301,6 +304,7 @@ Codex + 本地 Git 为主要研发工作台，覆盖产品、架构、研究、�
 <summary>Mermaid source · 逻辑图源码</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
     A["真实业务问题 / 反馈"]:::infra
     B["Research · 研究与证据"]:::gov
@@ -313,10 +317,10 @@ flowchart TD
     F -->|通过且获授权| G
     F -->|不通过| C
     G -->|真实使用反馈| A
-    classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef skill fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    classDef gov fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#334155
+    classDef app fill:#EAF0FF,stroke:#2455D6,color:#17233E
+    classDef skill fill:#E8F8F5,stroke:#087D79,color:#17233E
+    classDef gov fill:#FFF3D9,stroke:#975711,color:#17233E
+    classDef infra fill:#F0F3FA,stroke:#64748B,color:#17233E
 ```
 
 </details>
