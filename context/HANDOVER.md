@@ -227,3 +227,6 @@ PR #19 head 1413dafd4694fbe34c9f9ac8eb9c0c86796290fd CI #1361 succeeded (status 
 ## 最新断点：负责人转交 ChatGPT 网页端
 
 本轮保存提交，后续实施由网页端接手。见 [RKP-001 网页端交接](RKP-001-WEB-HANDOVER.md)，包含真实失败证据、开源候选审查、实际测试与未实现任务。继续使用远程 feat/rkp001-native-validation 最新头，不误用 main；未合并、未实际采用上游或完成正文验收。
+
+## RKP-001 Web continuation · upstream Adapt candidate
+Remote intake head `716bbc108d0986e13567b452955af93ab2881bf4`. [Adoption comparison](../research/analyses/wechat-adopt-comparison-001.md) records pinned MIT reader adaptation; only pure extraction adopted, writer/container materially modified, old parser offline comparison only. Existing network, stop-on-302 and host/source gates unchanged; metadata observations not promoted to v0.1.0 record. Three regression methods added, exact PR CI separately verify. No RKP-001 retry or actual body in this session; R4 access-check remains latest live evidence. Independent security and normal authorized accessible-source validation remain next; do not bypass or use fallback as product success. No new architecture, frozen assets, paid API, publication or formal release; private source remains outside Git.
