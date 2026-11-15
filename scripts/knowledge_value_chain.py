@@ -72,9 +72,10 @@ def extract_docx(data):
         info = archive.getinfo("word/document.xml")
         require(info.file_size <= MAX_BYTES, "document XML too large")
         xml = archive.read(info)
-    require(b"<!DOCTYPE" not in xml.upper() and b"<!ENTITY" not in xml.upper(),
+    xml_text = xml.decode("utf-8-sig")
+    require("<!DOCTYPE" not in xml_text.upper() and "<!ENTITY" not in xml_text.upper(),
             "document XML declarations unsupported")
-    root = ET.fromstring(xml)
+    root = ET.fromstring(xml_text)
     ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
     return "\n".join("".join(n.text or "" for n in p.iter(ns + "t"))
                      for p in root.iter(ns + "p"))
@@ -99,8 +100,8 @@ def intake(sources, base, mode):
         if not permitted or scope not in {"synthetic", "private", "internal", "public-candidate"}:
             rec["reason"] = "draft processing not authorized"
             continue
-        if mode == "synthetic" and scope != "synthetic":
-            rec["reason"] = "non-synthetic source in synthetic mode"
+        if (mode == "synthetic") != (scope == "synthetic"):
+            rec["reason"] = "source scope and mode mismatch"
             continue
         for field in ("title", "author", "origin", "source_date", "access_date", "license", "revision"):
             rec[field] = nonempty(source.get(field), field)
@@ -206,6 +207,8 @@ def drafts(asset, candidate):
     if asset["draft_gate"] != "ready":
         return {"status": "blocked", "reason": "candidate disposition/review gate"}
     audience = nonempty(candidate.get("audience"), "audience")
+    language = candidate.get("language", "zh")
+    require(language in {"zh", "en"}, "language must be zh or en")
     viewpoint = nonempty(candidate.get("original_viewpoint"), "original viewpoint")
     steps = candidate.get("actions")
     require(isinstance(steps, list) and steps, "reviewed actions required")
@@ -219,13 +222,19 @@ def drafts(asset, candidate):
     bullets = "\n".join("- " + s for s in steps)
     points = "\n".join("- " + s for s in facts)
     title = asset["title"]
+    zh = language == "zh"
+    ref_line = ", ".join(source_ids)
+    footer = "\n\n## " + ("来源与适用边界" if zh else "Sources and limits") + "\n" + ref_line + "\n" + asset["scope"] + "\n" + asset["limitations"]
     return {"status": "draft", "shared": shared,
-            "wechat_article": "# " + title + "\n\n" + viewpoint + "\n\n## Evidence-linked points\n" + points + "\n\n## Actions\n" + bullets,
-            "xiaohongshu_cards": {"cover": title, "cards": [viewpoint] + facts + steps},
+            "wechat_article": "# " + title + "\n\n" + viewpoint + "\n\n## " + ("证据关联观点" if zh else "Evidence-linked points") + "\n" + points + "\n\n## " + ("行动清单" if zh else "Actions") + "\n" + bullets + footer,
+            "xiaohongshu_cards": {"cover": title, "cards": [viewpoint] + facts + steps,
+                                  "source_ids": source_ids, "limitations": asset["limitations"]},
             "douyin_script": {"hook": title, "voiceover": [viewpoint] + facts + steps,
-                              "closing": "Review the scope and limitations before applying."},
-            "knowledge_product": {"type": "checklist", "title": title + " · practice checklist",
+                              "closing": "使用前请核对适用范围和限制。" if zh else "Review the scope and limitations before applying.",
+                              "source_ids": source_ids, "limitations": asset["limitations"]},
+            "knowledge_product": {"type": "checklist", "title": title + (" · 实践清单" if zh else " · practice checklist"),
                                   "items": [{"action": s, "checked": False} for s in steps],
+                                  "source_ids": source_ids, "version": asset["version"],
                                   "scope": asset["scope"], "limitations": asset["limitations"]},
             "editorial_gate": ["verify facts and source fidelity", "review originality and rights",
                                "verify audience/channel rules and accessibility", "human approval before publication"]}

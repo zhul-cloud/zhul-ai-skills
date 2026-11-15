@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Knowledge value chain: offline K04–K06 Draft CLI, synthetic fixture and unit/CLI tests for bounded text/representation intake, evidence-linked curated candidate, deterministic channel drafts/checklist, cohort metrics and monetization arithmetic. K03 and independent content/model/real revenue/release gates remain open; no automated publishing or external runtime.
 - Knowledge audit: K03 R01–R08 web takeover supplement, repository governance convergence, source/coverage and phrase count corrections, 16-method semantic comparison, five-example developer HCQC review, company/marketing evidence gates and K04–K06 naming corrections. Overall K03 remains open; no independent review, local source access, approval, frozen or runtime change.
 - Handover: record K03 remaining audit, provenance, semantic review, governance reconciliation and owner acceptance tasks for ChatGPT web continuation; clarify preliminary evidence and preserve release gates.
 - Knowledge: Phase 4-K03 read-only personal Wiki audit with reconciled aggregate inventory, exclusions, candidate classification, duplicate/conflict findings and owner-review gates; no source migration or sensitive content committed.

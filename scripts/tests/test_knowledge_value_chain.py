@@ -1,6 +1,8 @@
 import copy
 import json
 import tempfile
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from zipfile import ZipFile
@@ -115,6 +117,18 @@ class KnowledgeValueChainTests(unittest.TestCase):
         r = self.execute()["feedback"]
         self.assertIsNone(r["interest_rate"])
         self.assertIsNone(r["paid_rate"])
+
+    def test_cli_real_process_and_no_overwrite(self):
+        script = FIXTURE.parents[1] / "knowledge_value_chain.py"
+        out = self.base / "demo.json"
+        cmd = [sys.executable, str(script), "--manifest", str(FIXTURE), "--mode", "synthetic", "--out", str(out)]
+        first = subprocess.run(cmd, capture_output=True, text=True)
+        self.assertEqual(first.returncode, 0, first.stderr)
+        result = json.loads(out.read_text(encoding="utf-8"))
+        self.assertEqual(result["feedback"]["net_after_labor"], "50")
+        self.assertFalse(result["feedback"]["real_monetization_verified"])
+        self.assertIn("DEMO-NOTE", result["content"]["wechat_article"])
+        self.assertEqual(subprocess.run(cmd, capture_output=True).returncode, 2)
 
     def test_no_feedback(self):
         del self.data["feedback"]

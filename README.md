@@ -392,3 +392,6 @@ README 表达项目定位、导航和逻辑架构；执行规则以 SKILL.md、�
 ---
 
 ZHUL AI Skills · 从人的专业经验到可持续进化的企业智能能力。
+
+### Knowledge Value Chain Offline Pilot · 知识价值链离线候选
+[K04–K06 合成验证入口](scripts/knowledge-value-chain-pilot.md) — 授权文本与转写采集、证据匹配和人工候选评审、三渠道草稿、清单产品及收益计算；未集成模型或平台、未获真实商业或独立验收证据。K03 整体验收及正式发布门禁仍保留。
