@@ -2,7 +2,9 @@
 import argparse
 import hashlib
 import json
+import os
 import re
+import tempfile
 import sys
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -31,7 +33,7 @@ def read(root, path):
     return p.read_bytes()
 
 def wrapper(name, description, body):
-    return ("---\nname: " + name + "\ndescription: " + description +
+    return ("---\nname: " + name + "\ndescription: " + json.dumps(description, ensure_ascii=False) +
             "\n---\n" + body + "\n").encode("utf-8")
 
 def atom(root, row):
@@ -42,11 +44,12 @@ def atom(root, row):
     need(path == "skills/" + row["layer"] + "/" + name + "/SKILL.md", "unexpected registry path")
     raw = read(root, path)
     head, sep, body = raw.decode("utf-8").removeprefix("---\n").partition("\n---\n")
-    need(sep and "name: " + name in head.splitlines(), "invalid source frontmatter")
+    need(raw.startswith(b"---\n") and sep and "name: " + name in head.splitlines(), "invalid source frontmatter")
     # Preserve the source verbatim, including metadata. The installed entry adds a
     # distinct consent gate; it is not a new registered atomic skill revision.
-    files = {"SKILL.md": wrapper(name, "ZHUL Draft; explicitly select " + name +
-              " and consent before use. Read the frozen local reference for scope.",
+    description = next((x.split(":", 1)[1].strip() for x in head.splitlines() if x.startswith("description:")), "")
+    need(bool(description), "missing source description")
+    files = {"SKILL.md": wrapper(name, ("ZHUL Draft; explicit selection and consent required. " + description)[:1024],
               "# ZHUL Draft entry\nUse only after explicit user selection and Draft consent. "
               "Otherwise do not activate. Read references/source.md verbatim; apply within host permissions. "
               "Only read packaged references as needed; absent repository-wide materials must be supplied explicitly. "
@@ -119,6 +122,17 @@ def installed(dest):
          and receipt.get("files") == data, "unmanaged or changed entry: " + dest.name)
     return data
 
+def write_entry(dest, name, files):
+    dest.mkdir()
+    for rel, raw in files.items():
+        p = manager.checked_path(dest / rel, dest)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with p.open("xb") as f:
+            f.write(raw)
+    with (dest / RECEIPT).open("x", encoding="utf-8") as f:
+        json.dump({"protocol":"zhul-library-v1","name":name,"files":hashes(files)}, f, sort_keys=True)
+    need(installed(dest) == hashes(files), "install verification failed")
+
 def install(directory, entries):
     # Preflight every selected entry before writing any. No overwrite.
     for name in entries:
@@ -126,16 +140,49 @@ def install(directory, entries):
         need(not dest.exists(), "existing entry: " + name)
     directory.mkdir(parents=True, exist_ok=True)
     for name, files in entries.items():
+        write_entry(manager.checked_path(directory / name, directory), name, files)
+
+def replace_or_remove(directory, entries, remove=False):
+    # Archive verified old entries outside the discoverable skills directory.
+    # Keep archives even on failures; never recursively delete user files.
+    for name in entries:
         dest = manager.checked_path(directory / name, directory)
-        dest.mkdir()
-        for rel, raw in files.items():
-            p = manager.checked_path(dest / rel, dest)
-            p.parent.mkdir(parents=True, exist_ok=True)
-            with p.open("xb") as f:
-                f.write(raw)
-        with (dest / RECEIPT).open("x", encoding="utf-8") as f:
-            json.dump({"protocol":"zhul-library-v1","name":name,"files":hashes(files)}, f, sort_keys=True)
-        need(installed(dest) == hashes(files), "install verification failed")
+        installed(dest)
+    archive_base = manager.checked_path(directory.parent / ".zhul-library-backups", directory.parent)
+    archive_base.mkdir(exist_ok=True)
+    archive = Path(tempfile.mkdtemp(prefix="uninstall-" if remove else "update-", dir=archive_base))
+    for name, files in entries.items():
+        dest = manager.checked_path(directory / name, directory)
+        old = installed(dest)
+        if not remove and old == hashes(files):
+            continue
+        target = archive / name
+        if not remove:
+            stage_root = Path(tempfile.mkdtemp(prefix="stage-", dir=archive_base))
+            stage = stage_root / name
+            write_entry(stage, name, files)
+        os.rename(dest, target)
+        if not remove:
+            try:
+                os.rename(stage, dest)
+            except OSError:
+                os.rename(target, dest)
+                raise
+            stage_root.rmdir()
+    return str(archive)
+
+def inventory(directory, entries):
+    result = {}
+    for name, files in entries.items():
+        try:
+            dest = manager.checked_path(directory / name, directory)
+            if not dest.exists():
+                result[name] = "not-installed"
+            else:
+                result[name] = "current" if installed(dest) == hashes(files) else "different-version"
+        except (ValueError, OSError, KeyError):
+            result[name] = "unmanaged-or-modified"
+    return result
 
 def verify(directory, entries):
     for name, files in entries.items():
@@ -161,7 +208,7 @@ def export(out, entries):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=("install","verify","list","export"))
+    p.add_argument("command", choices=("install","update","uninstall","verify","list","export"))
     p.add_argument("--host", choices=tuple(NATIVE)+UPLOAD, required=True)
     p.add_argument("--scope", choices=("user","project"), default="user")
     p.add_argument("--project", type=Path)
@@ -172,16 +219,24 @@ def main():
     a = p.parse_args()
     try:
         entries = selected(catalog(), a.select)
-        if a.command in ("install","export"):
+        if a.command in ("install","update","uninstall","export"):
             need(a.allow_draft and a.confirm, "explicit Draft opt-in and confirmation required")
         if a.command == "export":
             need(a.host in UPLOAD and a.out is not None, "upload host and output required")
             export(a.out, entries)
-        elif a.command != "list":
+        elif a.host in NATIVE:
             directory = location(a.host, a.scope, a.project)
             if a.command == "install":
                 install(directory, entries)
-            verify(directory, entries)
+            elif a.command in ("update", "uninstall"):
+                archive = replace_or_remove(directory, entries, remove=a.command == "uninstall")
+                print(json.dumps({"archive":archive}, ensure_ascii=False))
+            if a.command in ("install","update","verify"):
+                verify(directory, entries)
+            if a.command == "list":
+                print(json.dumps({"installed":inventory(directory, entries)}, ensure_ascii=False))
+        else:
+            need(a.command == "list", "upload hosts support export/list only")
         print(json.dumps({"status":a.command,"entries":list(entries),"count":len(entries),
                           "host_validation":"not-run"}, ensure_ascii=False))
         return 0
