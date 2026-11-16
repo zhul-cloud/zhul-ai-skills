@@ -45,6 +45,9 @@ flowchart TD
 ## Phase 4-K02 · 企业与销售知识建设
 [销售全旅程知识地图](lifecycle-map.md) · [企业知识源盘点](enterprise-source-inventory.md)。九个场景的通用知识导航与十类企业知识采集要求，非已批准 SOP；以现有 Git 资产为源，独立内容审查和效果验证待执行。
 
+## Practice.2 后续集成候选
+销售 Practice.2 的 Necessity First、Minimum Friction、Channel Adaptation、Context Isolation 仅作为后续企业知识与客户记忆验收候选。企业知识必须保留版本、来源、适用范围和批准状态；客户记忆必须限定当前客户/商机、可追溯、可清理，不默认持久化付款凭据或跨客户事实。候选验收见 [PX-03](../../applications/sales-assistant/personalization-spec.md#81-practice2-principles-for-future-enterprisememory-acceptance)，未启用运行时集成。
+
 ## 话术库候选审计
 [销售话术库候选审计](phrase-library-audit.md)：福唯版业务365工作簿作为候选主版本，通用版作对照，聊天记录只作脱敏实践反馈；未批量迁移原文。
 

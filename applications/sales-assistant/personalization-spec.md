@@ -37,5 +37,17 @@ A: User prefers friendly chat. Confirmed identity and stock: concise friendly dr
 ## 8. Separate future acceptance
 PX03-01 policy scope/version/status/exception handling; PX03-02 direct task without profile; PX03-03 explicit user style override preserves all terms; PX03-04 customer/opportunity switch; PX03-05 customer opt-out overrides marketing cadence; PX03-06 approval missing/expired/conflicting; PX03-07 enterprise separation; PX03-08 no fabricated self/company claim or attachment; PX03-09 training/live isolation; PX03-10 no unapproved persistence or external action. These are UX acceptance candidates, not frozen or executed cases. Preregister independent trials separately; use HCQC semantic fidelity/naturalness and SAI-001 gates as relevant. No altered frozen evaluation or claimed business improvement.
 
+## 8.1 Practice.2 principles for future enterprise/memory acceptance
+The four Practice.2 additions are candidate cross-layer invariants for a later enterprise knowledge and customer-memory integration; they are not runtime policy or approval. Enterprise knowledge candidates must carry version, status, source, applicability and approval scope. Customer memory candidates must remain bounded to the current customer/opportunity task, attribute facts to source, clear on customer/opportunity switch, and never persist sensitive payment material by default.
+
+| Candidate | Enterprise knowledge check | Customer-memory check |
+|---|---|---|
+| Necessity First | A policy or field is loaded only when it changes the current decision; missing approval stays unknown | Do not ask for or retain payment credentials, screenshots or full account details when a lower-sensitivity status answers the task |
+| Minimum Friction | Supply only the approved rule slice needed for the current task | Ask one material question at a time and retain only the minimum scoped facts needed for the next decision |
+| Channel Adaptation | Record the approved channel and data-handling boundary with applicable policy | Do not move sensitive material from an approved channel into ordinary chat or cross-channel memory |
+| Context Isolation | Recheck policy applicability when customer, opportunity, purpose or mode changes | Clear prior customer facts, permissions and drafts on switch or withdrawal; do not reuse them across memory scopes |
+
+Acceptance remains future work: preregister synthetic cases, test source/version/status conflicts, inspect persistence and deletion traces, and obtain independent HCQC plus owner approval. No enterprise profile, CRM connector or durable memory is activated by this section.
+
 ## 9. Delivery boundary
 Design artifacts only; no schema/loader/config activation/identity authentication, frontend, database, network or runtime. Actual policy instance belongs in approved enterprise environment, not universal repository. P3-03-T3 still deferred to Codex, P3-04 blocked pending reviewed behavior evidence; P3-05 contract/registration remains evidence-gated. Next proposed PX-04: response and interaction delivery specification, then consolidate design handoff for Codex rather than extending infrastructure.
