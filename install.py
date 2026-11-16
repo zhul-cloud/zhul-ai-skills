@@ -1,0 +1,193 @@
+"""ZHUL Draft library installer. Explicit local deployment; no model/network calls."""
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "distribution"))
+sys.path.insert(0, str(ROOT / "hosts/chatgpt"))
+import manager
+import native_sales
+
+NATIVE = {"codex": ".agents/skills", "claude-code": ".claude/skills"}
+UPLOAD = ("chatgpt", "workbuddy")
+NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+RECEIPT = ".zhul-library.json"
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def read(root, path):
+    p = manager.checked_path(root / path, root)
+    need(p.is_file() and p.stat().st_size <= 1_000_000, "missing/large asset: " + str(path))
+    return p.read_bytes()
+
+def wrapper(name, description, body):
+    return ("---\nname: " + name + "\ndescription: " + description +
+            "\n---\n" + body + "\n").encode("utf-8")
+
+def atom(root, row):
+    name = row["name"]
+    need(NAME.fullmatch(name) and len(name) <= 64, "invalid skill name")
+    need(row["status"] == "draft" and not row["dependencies"], "review new registry status/dependencies")
+    path = row["path"]
+    need(path == "skills/" + row["layer"] + "/" + name + "/SKILL.md", "unexpected registry path")
+    raw = read(root, path)
+    head, sep, body = raw.decode("utf-8").removeprefix("---\n").partition("\n---\n")
+    need(sep and "name: " + name in head.splitlines(), "invalid source frontmatter")
+    # Preserve the source verbatim, including metadata. The installed entry adds a
+    # distinct consent gate; it is not a new registered atomic skill revision.
+    files = {"SKILL.md": wrapper(name, "ZHUL Draft; explicitly select " + name +
+              " and consent before use. Read the frozen local reference for scope.",
+              "# ZHUL Draft entry\nUse only after explicit user selection and Draft consent. "
+              "Otherwise do not activate. Read references/source.md verbatim; apply within host permissions. "
+              "Only read packaged references as needed; absent repository-wide materials must be supplied explicitly. "
+              "Never claim unavailable files or dependent capabilities were loaded. No external actions without separate authorization."),
+             "references/source.md": raw}
+    refs = root / path.removesuffix("SKILL.md") / "references"
+    if refs.exists():
+        manager.checked_path(refs, root)
+        for p in sorted(refs.iterdir()):
+            need(p.suffix == ".md" and p.is_file(), "review new reference format")
+            files["references/" + p.name] = read(root, p.relative_to(root))
+    return files
+
+def catalog(root=ROOT):
+    root = Path(root).resolve()
+    rows = json.loads(read(root, "registry/skills.json"))["skills"]
+    result = {}
+    for row in rows:
+        name = row["name"]
+        need(name not in result, "duplicate skill")
+        result[name] = atom(root, row)
+    result[native_sales.NAME] = {k.split("/", 1)[1]: v for k, v in native_sales.payload(root).items()}
+    pins = json.loads(read(root, "applications/knowledge-assistant/asset-pins.json"))
+    need(pins["version"] == "0.1.0", "unexpected knowledge version")
+    for app in ("knowledge-assistant", "content-assistant"):
+        name = "zhul-" + app
+        files = {"references/mvp-instructions.md": read(root, "applications/" + app + "/mvp-instructions.md")}
+        if app == "knowledge-assistant":
+            for row in pins["skills"]:
+                raw = read(root, row["path"])
+                need(native_sales.blob(raw) == row["blob"], "knowledge pin mismatch")
+                files["references/" + row["name"] + ".md"] = raw
+        files["SKILL.md"] = wrapper(name, "ZHUL " + app + " manual v0.1.0 Draft; explicit selection and consent required.",
+            "# Manual Draft\nOnly activate upon explicit selection and Draft consent. Read references/mvp-instructions.md. "
+            "For knowledge routing provide only the selected packaged role reference when needed and permitted; "
+            "do not claim actual load without reading. Stop or disclose missing resources. No automatic external actions.")
+        result[name] = files
+    # Reuse existing registered application export with exact references; no scripts.
+    app, payload, _ = manager.u.collect("客户背调", True, root)
+    need(app["id"] == "customer-due-diligence", "unexpected application")
+    result[manager.u.SKILL] = {"SKILL.md": manager.u.native_entry(app),
+                               **{"references/" + k:v for k,v in payload.items()}}
+    return result
+
+def selected(all_entries, names):
+    need(len(names) == len(set(names)), "duplicate selection")
+    need(all(n in all_entries for n in names), "unknown entry")
+    return {k:all_entries[k] for k in names} if names else all_entries
+
+def location(host, scope, project=None, home=None):
+    need(host in NATIVE, "native host required")
+    if scope == "user":
+        need(project is None, "project not allowed in user scope")
+        base = Path.home() if home is None else Path(home)
+    else:
+        need(project is not None, "explicit existing project required")
+        base = Path(project)
+    base = manager.checked_path(base)
+    need(base.is_dir(), "existing destination root required")
+    return manager.checked_path(base / NATIVE[host], base)
+
+def hashes(files):
+    return {k:sha(v) for k,v in files.items()}
+
+def installed(dest):
+    data = manager.tree(dest)
+    data.pop(RECEIPT, None)
+    receipt = manager.read_json(dest / RECEIPT)
+    need(receipt.get("protocol") == "zhul-library-v1" and receipt.get("name") == dest.name
+         and receipt.get("files") == data, "unmanaged or changed entry: " + dest.name)
+    return data
+
+def install(directory, entries):
+    # Preflight every selected entry before writing any. No overwrite.
+    for name in entries:
+        dest = manager.checked_path(directory / name, directory)
+        need(not dest.exists(), "existing entry: " + name)
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, files in entries.items():
+        dest = manager.checked_path(directory / name, directory)
+        dest.mkdir()
+        for rel, raw in files.items():
+            p = manager.checked_path(dest / rel, dest)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            with p.open("xb") as f:
+                f.write(raw)
+        with (dest / RECEIPT).open("x", encoding="utf-8") as f:
+            json.dump({"protocol":"zhul-library-v1","name":name,"files":hashes(files)}, f, sort_keys=True)
+        need(installed(dest) == hashes(files), "install verification failed")
+
+def verify(directory, entries):
+    for name, files in entries.items():
+        dest = manager.checked_path(directory / name, directory)
+        need(installed(dest) == hashes(files), "version mismatch: " + name)
+
+def export(out, entries):
+    # One ZIP per skill; no claim that hosts support importing an entire suite.
+    out = Path(out)
+    out.mkdir(exist_ok=False)
+    manifest = {}
+    for name, files in entries.items():
+        path = out / (name + ".zip")
+        with ZipFile(path, "x", ZIP_DEFLATED) as z:
+            for rel, raw in sorted(files.items()):
+                z.writestr(name + "/" + rel, raw)
+        with ZipFile(path) as z:
+            need(set(z.namelist()) == {name + "/" + r for r in files}
+                 and all(z.read(name + "/" + r) == v for r,v in files.items()), "ZIP mismatch")
+        manifest[name] = sha(path.read_bytes())
+    with (out / "manifest.json").open("x", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2, sort_keys=True)
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("command", choices=("install","verify","list","export"))
+    p.add_argument("--host", choices=tuple(NATIVE)+UPLOAD, required=True)
+    p.add_argument("--scope", choices=("user","project"), default="user")
+    p.add_argument("--project", type=Path)
+    p.add_argument("--out", type=Path)
+    p.add_argument("--select", action="append", default=[])
+    p.add_argument("--allow-draft", action="store_true")
+    p.add_argument("--confirm", action="store_true")
+    a = p.parse_args()
+    try:
+        entries = selected(catalog(), a.select)
+        if a.command in ("install","export"):
+            need(a.allow_draft and a.confirm, "explicit Draft opt-in and confirmation required")
+        if a.command == "export":
+            need(a.host in UPLOAD and a.out is not None, "upload host and output required")
+            export(a.out, entries)
+        elif a.command != "list":
+            directory = location(a.host, a.scope, a.project)
+            if a.command == "install":
+                install(directory, entries)
+            verify(directory, entries)
+        print(json.dumps({"status":a.command,"entries":list(entries),"count":len(entries),
+                          "host_validation":"not-run"}, ensure_ascii=False))
+        return 0
+    except (ValueError, OSError, KeyError) as e:
+        print(json.dumps({"status":"blocked","reason":str(e)}, ensure_ascii=False))
+        return 2
+
+if __name__ == "__main__":
+    raise SystemExit(main())
