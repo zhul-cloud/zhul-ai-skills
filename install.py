@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import tempfile
 import sys
 from pathlib import Path
@@ -134,6 +135,38 @@ def write_entry(dest, name, files):
         json.dump({"protocol":"zhul-library-v1","name":name,"files":hashes(files)}, f, sort_keys=True)
     need(installed(dest) == hashes(files), "install verification failed")
 
+def filter_conflicts(directory, entries, skip=False):
+    """Inspect only selected entry roots; never follow foreign links."""
+    directory = manager.checked_path(directory)
+    usable, conflicts = {}, {}
+    for name, files in entries.items():
+        dest = directory / name
+        try:
+            info = dest.lstat()
+        except FileNotFoundError:
+            usable[name] = files
+            continue
+        linked = stat.S_ISLNK(info.st_mode) or bool(
+            getattr(info, "st_file_attributes", 0) &
+            getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400))
+        if linked:
+            conflicts[name] = "linked existing entry"
+        elif not stat.S_ISDIR(info.st_mode):
+            conflicts[name] = "non-directory existing entry"
+        else:
+            manager.checked_path(dest, directory)
+            try:
+                (dest / RECEIPT).lstat()
+            except FileNotFoundError:
+                conflicts[name] = "unmanaged existing entry"
+            else:
+                # A present receipt is never skipped, even if corrupt or modified.
+                usable[name] = files
+    if conflicts and not skip:
+        raise ValueError("existing skill conflicts: " + "; ".join(
+            str(directory / name) + " (" + reason + ")" for name, reason in conflicts.items()))
+    return usable, conflicts
+
 def install(directory, entries):
     # Preflight every selected entry before writing any. Identical managed entries are idempotent.
     for name in entries:
@@ -145,6 +178,50 @@ def install(directory, entries):
         dest = manager.checked_path(directory / name, directory)
         if not dest.exists():
             write_entry(dest, name, files)
+
+def replace_conflicts(directory, entries):
+    """Explicit replacement: move the old entry itself, never its link target."""
+    directory = manager.checked_path(directory)
+    _, conflicts = filter_conflicts(directory, entries, True)
+    # Validate all managed entries before any mutation; preserve even corrupt
+    # managed entries on failure. Foreign entries are opaque backup objects.
+    changes = []
+    for name, files in entries.items():
+        need(NAME.fullmatch(name) and len(name) <= 64, "invalid entry name")
+        dest = directory / name
+        if name in conflicts:
+            changes.append(name)
+        elif dest.exists():
+            manager.checked_path(dest, directory)
+            if installed(dest) != hashes(files):
+                changes.append(name)
+    directory.mkdir(parents=True, exist_ok=True)
+    backup = None
+    if changes:
+        archive_base = manager.checked_path(directory.parent / ".zhul-library-backups", directory.parent)
+        archive_base.mkdir(exist_ok=True)
+        backup = Path(tempfile.mkdtemp(prefix="replace-", dir=archive_base))
+        # Stage new verified files before moving any existing entry.
+        stage = Path(tempfile.mkdtemp(prefix="stage-", dir=archive_base))
+        for name in changes:
+            write_entry(stage / name, name, entries[name])
+        for name in changes:
+            dest = directory / name
+            old = backup / name
+            # os.rename moves a symlink/junction itself, not the referent.
+            # Do not resolve the old entry or traverse its contents.
+            # A relative symlink must be restored at its original path; the
+            # archived link may not resolve from the backup location.
+            os.rename(dest, old)
+            try:
+                os.rename(stage / name, dest)
+            except OSError:
+                os.rename(old, dest)
+                raise
+        stage.rmdir()
+    install(directory, entries)
+    verify(directory, entries)
+    return {"archive": str(backup) if backup else None, "replaced": changes}
 
 def replace_or_remove(directory, entries, remove=False):
     # Archive verified old entries outside the discoverable skills directory.
@@ -225,11 +302,21 @@ def main():
     choice = p.add_mutually_exclusive_group()
     choice.add_argument("--select", action="append", default=[])
     choice.add_argument("--all", action="store_true", help="all catalog entries (default)")
+    conflict_policy = p.add_mutually_exclusive_group()
+    conflict_policy.add_argument("--skip-conflicts", action="store_true", help="install/verify only: preserve and report unmanaged or linked existing entry roots")
+    conflict_policy.add_argument("--replace-existing", action="store_true", help="install only: archive same-name existing entries and install trusted ZHUL version")
     p.add_argument("--allow-draft", action="store_true")
     p.add_argument("--confirm", action="store_true")
     a = p.parse_args()
     try:
         entries = selected(catalog(), a.select)
+        conflicts = {}
+        requested = len(entries)
+        replacement = {}
+        need(not a.replace_existing or (a.host in NATIVE and a.command == "install"),
+             "--replace-existing only supports native install")
+        need(not a.skip_conflicts or (a.host in NATIVE and a.command in ("install", "verify")),
+             "--skip-conflicts only supports native install/verify")
         if a.command in ("install","update","uninstall","export"):
             need(a.allow_draft and a.confirm, "explicit Draft opt-in and confirmation required")
         if a.command == "export":
@@ -237,8 +324,13 @@ def main():
             export(a.out, entries)
         elif a.host in NATIVE:
             directory = location(a.host, a.scope, a.project)
+            if a.command in ("install", "verify") and not a.replace_existing:
+                entries, conflicts = filter_conflicts(directory, entries, a.skip_conflicts)
             if a.command == "install":
-                install(directory, entries)
+                if a.replace_existing:
+                    replacement = replace_conflicts(directory, entries)
+                else:
+                    install(directory, entries)
             elif a.command in ("update", "uninstall"):
                 archive = replace_or_remove(directory, entries, remove=a.command == "uninstall")
                 print(json.dumps({"archive":archive}, ensure_ascii=False))
@@ -248,7 +340,9 @@ def main():
                 print(json.dumps({"installed":inventory(directory, entries)}, ensure_ascii=False))
         else:
             need(a.command == "list", "upload hosts support export/list only")
-        print(json.dumps({"status":a.command,"entries":list(entries),"count":len(entries),
+        print(json.dumps({"status":a.command if not conflicts else a.command + "-partial",
+                          "entries":list(entries),"count":len(entries),"requested":requested,
+                          "skipped":conflicts, **replacement,
                           "host_validation":"not-run"}, ensure_ascii=False))
         return 0
     except (ValueError, OSError, KeyError) as e:
