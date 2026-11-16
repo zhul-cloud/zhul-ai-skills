@@ -308,8 +308,8 @@
       "title": "报价后客户已读未回",
       "filename": "AG-01_报价后客户已读未回_v1.0.xlsx",
       "revision": "1.0",
-      "observed_sha256": null,
-      "source_status": "indexed-excerpt-only",
+      "observed_sha256": "d79bf0b374cba395086bef571efcde87f7dad32f002c428119da675ba209c30e",
+      "source_status": "raw-bytes-hashed-guide-and-tools-read",
       "approval_status": "unknown",
       "runtime_status": "blocked",
       "candidate_mapping": {
@@ -320,6 +320,29 @@
         ],
         "process_scope": null,
         "evidence": "报价已发送且确认查看，无有效反馈，未拒绝或取消"
+      },
+      "candidate_excerpt_sha256": "6b29bb042931b978433b3fb37a49db6e50e36ad871aa6a3371df2002b3add6d8",
+      "source_locator": {
+        "guide_sheet": "01_行动指南",
+        "section_rows": [
+          3,
+          7,
+          14,
+          18,
+          29,
+          38,
+          49,
+          57
+        ],
+        "tools_sheet": "02_执行工具",
+        "tool_ids": [
+          "ET-01-01",
+          "ET-01-02",
+          "ET-01-03",
+          "ET-01-04"
+        ],
+        "index_row": 4,
+        "case_sheet_present_not_reviewed": true
       }
     },
     {
@@ -327,8 +350,8 @@
       "title": "客户反馈价格高",
       "filename": "AG-02_客户反馈价格高_v1.0.xlsx",
       "revision": "1.0",
-      "observed_sha256": null,
-      "source_status": "indexed-excerpt-only",
+      "observed_sha256": "2ece1ef3e039a11426ad1de2a02e87ba6d4b94555f2f09345330e712a5c9ddc4",
+      "source_status": "raw-bytes-hashed-guide-and-tools-read",
       "approval_status": "unknown",
       "runtime_status": "blocked",
       "candidate_mapping": {
@@ -340,6 +363,28 @@
         ],
         "process_scope": null,
         "evidence": "明确价格高、超预算、目标价或竞价，采购仍可能"
+      },
+      "candidate_excerpt_sha256": "e60b16dbed1a9e5ddcde89f60bd168054b7a3b11cbc87a3b512ff54d4bebccf0",
+      "source_locator": {
+        "guide_sheet": "01_行动指南",
+        "section_rows": [
+          3,
+          7,
+          13,
+          17,
+          28,
+          37,
+          47,
+          55
+        ],
+        "tools_sheet": "02_执行工具",
+        "tool_ids": [
+          "ET-02-01",
+          "ET-02-02",
+          "ET-02-03"
+        ],
+        "index_row": 5,
+        "case_sheet_present_not_reviewed": true
       }
     },
     {
@@ -347,8 +392,8 @@
       "title": "客户反馈交期不满足",
       "filename": "AG-03_客户反馈交期不满足_v1.0.xlsx",
       "revision": "1.0",
-      "observed_sha256": null,
-      "source_status": "indexed-excerpt-only",
+      "observed_sha256": "cb6aa95487efb743eabb1a9354840f3d9a0b0d7a2ac740dfb66b78d8622b0e58",
+      "source_status": "raw-bytes-hashed-guide-and-tools-read",
       "approval_status": "unknown",
       "runtime_status": "blocked",
       "candidate_mapping": {
@@ -360,6 +405,28 @@
         ],
         "process_scope": null,
         "evidence": "明确要求更早发货或到货，时间影响采购"
+      },
+      "candidate_excerpt_sha256": "20c33172a37093deed26dfba318bde024bd3f9753c6800a84ec62ded84ae095a",
+      "source_locator": {
+        "guide_sheet": "01_行动指南",
+        "section_rows": [
+          3,
+          7,
+          13,
+          17,
+          28,
+          38,
+          47,
+          55
+        ],
+        "tools_sheet": "02_执行工具",
+        "tool_ids": [
+          "ET-03-01",
+          "ET-03-02",
+          "ET-03-03"
+        ],
+        "index_row": 6,
+        "case_sheet_present_not_reviewed": true
       }
     },
     {
@@ -367,8 +434,8 @@
       "title": "客户提出技术问题",
       "filename": "AG-04_客户提出技术问题_v1.0.xlsx",
       "revision": "1.0",
-      "observed_sha256": null,
-      "source_status": "indexed-excerpt-only",
+      "observed_sha256": "2cf65a924d78967b6ffc5120f3c72fa83e5aeb83e4edede078cd7618e0b0c641",
+      "source_status": "raw-bytes-hashed-guide-and-tools-read",
       "approval_status": "unknown",
       "runtime_status": "blocked",
       "candidate_mapping": {
@@ -383,6 +450,28 @@
         ],
         "process_scope": null,
         "evidence": "采购相关技术疑问，需要证据核实"
+      },
+      "candidate_excerpt_sha256": "05d083d4c879d6fa612a4efd759910cede5bdc2a2f6813f908b2a90234fcb0fe",
+      "source_locator": {
+        "guide_sheet": "01_行动指南",
+        "section_rows": [
+          3,
+          7,
+          13,
+          17,
+          28,
+          38,
+          48,
+          56
+        ],
+        "tools_sheet": "02_执行工具",
+        "tool_ids": [
+          "ET-04-01",
+          "ET-04-02",
+          "ET-04-03"
+        ],
+        "index_row": 7,
+        "case_sheet_present_not_reviewed": true
       }
     },
     {
@@ -390,8 +479,8 @@
       "title": "客户型号不确定",
       "filename": "AG-05_客户型号不确定_v1.0.xlsx",
       "revision": "1.0",
-      "observed_sha256": null,
-      "source_status": "indexed-excerpt-only",
+      "observed_sha256": "c34620b01ec2a2e329e9fb20095e1861d6b38be114695423f7ba96c052964e7f",
+      "source_status": "raw-bytes-hashed-guide-and-tools-read",
       "approval_status": "unknown",
       "runtime_status": "blocked",
       "candidate_mapping": {
@@ -402,6 +491,28 @@
         ],
         "process_scope": null,
         "evidence": "料号不完整、版本/后缀不清或仅有原始证据"
+      },
+      "candidate_excerpt_sha256": "53fbeb887acdfda43284f2e8a385306400f897a0650a2438e7da977535cd1160",
+      "source_locator": {
+        "guide_sheet": "01_行动指南",
+        "section_rows": [
+          3,
+          7,
+          13,
+          17,
+          28,
+          38,
+          47,
+          55
+        ],
+        "tools_sheet": "02_执行工具",
+        "tool_ids": [
+          "ET-05-01",
+          "ET-05-02",
+          "ET-05-03"
+        ],
+        "index_row": 8,
+        "case_sheet_present_not_reviewed": true
       }
     },
     {
@@ -409,8 +520,8 @@
       "title": "产品缺货",
       "filename": "AG-06_产品缺货_v1.0.xlsx",
       "revision": "1.0",
-      "observed_sha256": null,
-      "source_status": "indexed-excerpt-only",
+      "observed_sha256": "86f7751547ddda4e9a820f20505cc172168b7cbbd33ee6d2ffd1861823edcbdd",
+      "source_status": "raw-bytes-hashed-guide-and-tools-read",
       "approval_status": "unknown",
       "runtime_status": "blocked",
       "candidate_mapping": {
@@ -421,6 +532,28 @@
         ],
         "process_scope": null,
         "evidence": "型号已确认，缺货、无法订货或停产影响需求"
+      },
+      "candidate_excerpt_sha256": "f0e74caa6e7b4ab62f0ffb952a7dbbca169f83ba1964828f9dc2a29e0786c7fb",
+      "source_locator": {
+        "guide_sheet": "01_行动指南",
+        "section_rows": [
+          3,
+          7,
+          13,
+          17,
+          28,
+          37,
+          46,
+          54
+        ],
+        "tools_sheet": "02_执行工具",
+        "tool_ids": [
+          "ET-06-01",
+          "ET-06-02",
+          "ET-06-03"
+        ],
+        "index_row": 9,
+        "case_sheet_present_not_reviewed": true
       }
     },
     {
@@ -428,8 +561,8 @@
       "title": "客户要求更大折扣",
       "filename": "AG-07_客户要求更大折扣_v1.0.xlsx",
       "revision": "1.0",
-      "observed_sha256": null,
-      "source_status": "indexed-excerpt-only",
+      "observed_sha256": "b2a6ae1a9d621ade185684c2d914b879cc648410542c6d0c548ad285087ae384",
+      "source_status": "raw-bytes-hashed-guide-and-tools-read",
       "approval_status": "unknown",
       "runtime_status": "blocked",
       "candidate_mapping": {
@@ -440,6 +573,28 @@
         ],
         "process_scope": null,
         "evidence": "已让价而再次要求折扣，尚未确认订单/付款"
+      },
+      "candidate_excerpt_sha256": "d38b9be3c637108a9384b62c65e1be1998866c83582b8b45c56f94da54ed1026",
+      "source_locator": {
+        "guide_sheet": "01_行动指南",
+        "section_rows": [
+          3,
+          7,
+          13,
+          17,
+          28,
+          37,
+          46,
+          55
+        ],
+        "tools_sheet": "02_执行工具",
+        "tool_ids": [
+          "ET-07-01",
+          "ET-07-02",
+          "ET-07-03"
+        ],
+        "index_row": 10,
+        "case_sheet_present_not_reviewed": true
       }
     },
     {
@@ -447,8 +602,8 @@
       "title": "沉睡客户激活",
       "filename": "AG-08_沉睡客户激活_v1.0.xlsx",
       "revision": "1.0",
-      "observed_sha256": null,
-      "source_status": "indexed-excerpt-only",
+      "observed_sha256": "c01120e0b31dcd893c7ec71fe1672e70b9f89bec71b21e781a7b083fa99f3c15",
+      "source_status": "raw-bytes-hashed-guide-and-tools-read",
       "approval_status": "unknown",
       "runtime_status": "blocked",
       "candidate_mapping": {
@@ -457,15 +612,43 @@
         "stage_candidates": null,
         "process_scope": "Growth",
         "evidence": "历史有效关系、持续无互动、仍值得经营且存在真实联系理由"
+      },
+      "candidate_excerpt_sha256": "eb92ea027fb6da50401b6fe9b9597e04cb20f8c86561af74bdcc3aad91362bba",
+      "source_locator": {
+        "guide_sheet": "01_行动指南",
+        "section_rows": [
+          3,
+          7,
+          13,
+          17,
+          27,
+          36,
+          45,
+          53
+        ],
+        "tools_sheet": "02_执行工具",
+        "tool_ids": [
+          "ET-08-01",
+          "ET-08-02",
+          "ET-08-03"
+        ],
+        "index_row": 11,
+        "case_sheet_present_not_reviewed": true
       }
     }
   ],
   "guide_index": {
     "filename": "Fouwell_销售行动指南总索引_v1.1.xlsx",
-    "status": "indexed-excerpt-only",
-    "observed_sha256": null,
+    "status": "raw-bytes-hashed-index-read",
+    "observed_sha256": "1a7f9b5ead37fc22815cea09ed8df072f505f098e7e0b1248b552761b46122db",
     "approval_status": "unknown",
-    "conflict": "AG-01 alternative version exists; AG-02–04 combined historical file also exists"
+    "conflict": "AG-01 alternative version exists; AG-02–04 combined historical file also exists",
+    "alternative_ag01": {
+      "filename": "Fouwell_AG-01_报价后客户已读未回行动指南_v1.0.xlsx",
+      "observed_sha256": "565170859e7a124a74e2e9e006b9139b5e94ff97e0331f14957a1d524d40602d",
+      "status": "unresolved-source-priority"
+    },
+    "unlocated_reference": "competition-price-specific guide referred to by AG-02/AG-07; not established"
   },
   "profile_and_policy": [
     {
@@ -493,5 +676,12 @@
       "runtime_status": "blocked"
     }
   ],
-  "approved_descriptors": []
+  "approved_descriptors": [],
+  "local_candidate": {
+    "version": "1.0-draft-binding.1",
+    "sha256": "1270b7c9897f08e5c7338f933706c6f3bb262cbdfabfe2732ddb52dcf165afa6",
+    "guide_excerpts": 8,
+    "status": "local-only-draft-blocked",
+    "note": "Local derived non-sensitive candidate delivered to owner in authorized context; not in Git. Source and excerpt approval separate; no runtime loading."
+  }
 }

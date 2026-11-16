@@ -239,3 +239,6 @@
 <a id="windows-integrity-review"></a>[windows-integrity-review](archive/HANDOVER-2026-11-16-before-compaction.md#windows-integrity-review)
 
 </details>
+
+## Fouwell enterprise binding candidate checkpoint
+PR #44 remains Draft. [Fouwell pack](../profiles/enterprise/fouwell/enterprise-knowledge-pack.md): actual hashes for eight AGs and v1.1 index, section/tool locators, local-only draft excerpts (8 hashes matched; 25 tool IDs); no runtime approvals; all five detailed SOP bytes inaccessible, AG-01 source priority unresolved. [Practice.2 alignment candidate](../applications/sales-assistant/enterprise-practice2-acceptance-candidate.md) uses owner report only; no Practice modification or gate closure. Next: authorized local source verification and independent evaluation; no ERP/persistent memory rollout.

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Record actual AG-01–08 and index source fingerprints, local draft excerpt fingerprints and source locators; add proposed Practice.2 enterprise acceptance checks. No approved runtime binding; five SOP originals inaccessible.
 - Draft Fouwell knowledge pack inventory: five expected SOP fingerprints, 35 navigation entries, eight provisional guide mappings, candidate profile/policy references and a read-only local source preflight. Source access blocked; no runtime binding or model run.
 - Isolated Draft sales enterprise knowledge/SOP pilot: versioned metadata selector, manual instructions, synthetic structural cases, proposed SEK-001 behavioral comparison, ADR and SVG. No active Fouwell binding, frozen/distribution change, model execution or ERP integration.
 - SR-001 consolidation: use the current main baseline and one evaluation framework; merge three sales candidate boundaries and all 16 supplemental case coverages (three deduplicated), retire three redundant candidates in favor of current registered regressions, and migrate research candidate navigation. Keep 13 remaining candidate directories byte-identical; packet v0.2.0 has 16 candidates, three registered regressions and 58 cases, with 474 proposed first-response sessions unrun. Preserve registered originals, lifecycle, frozen assets and distribution; no adoption or behavioral acceptance.
