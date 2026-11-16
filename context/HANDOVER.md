@@ -4,26 +4,26 @@
 
 ## 当前状态
 
-- **未经全量复测（SR-001 修订分支）**：[审查候选与验收](../evals/skill-review-repair-001/README.md)。报告覆盖38项，19项候选修订、8项发现映射；现行原技能/注册/冻结/安装不变。[工程预检](../evals/skill-review-repair-001/engineering-preflight.md)完成远程对象检查与合成夹具补齐；候选实际行为 not-run，本地全量回归、独立评审与采纳待批准；未触发 CI。不可当作修复已验收。
+- **未经全量复测（SR-001整合）**：[统一候选/注册回归与计划](../evals/skill-review-repair-001/README.md)。16隔离候选、3现行注册技能回归；58题/474拟议首答均未运行，原件/冻结/安装保持 main。工程证据见[预检](../evals/skill-review-repair-001/engineering-preflight.md)，独立行为、采纳与发布待负责人决定。
 
 - **行为验收**：SAI 探索 **0/134**、正式 **0/402**；KE **0/216**；KA **0/144**。CF 0/60、KP not-run、NS 0/8；38 项 Skill 仍为 Draft。
 - **验收基线**：[`d72cbdd68149f2ee90427680ecdc2f629e21cb15`](https://github.com/zhul-cloud/zhul-ai-skills/commit/d72cbdd68149f2ee90427680ecdc2f629e21cb15)。合并与 CI 状态查 [PR #31](https://github.com/zhul-cloud/zhul-ai-skills/pull/31) / [Git main](https://github.com/zhul-cloud/zhul-ai-skills/tree/main)，不用历史分支名接管。
 - **真实已验与缺口**：[RKP-006 唯一证据](../applications/knowledge-assistant/validation/rkp-006-manual-chain.md#authorized-full-retest-of-the-current-application--2026-11-16)记录当前固定指令的全部六题一次首答与全新、未见旧评分的同模型隔离子代理复核：可见文本功能项均通过，未见文本关键失败。实际动作/后台停止 not-assessed，实用性/用户验收待负责人决定；不等于全面或正式行为验收。
 - **门禁**：K03、真实 K04.5、各线正式行为、来源权利、真实宿主/业务效果及发布继续开放；BB-001/RKP-001 暂停。冻结资产与知识 pins 保持；无付费 API、新在线来源、真实业务或发布授权。
-- **本次范围/下一步**：[本轮技能文本修复](#技能文本修订--2026-11-16)已完成授权范围的原件修订及隔离候选准备，Claude 复核待完成。行为验收起步方案及旧“下轮真实验收待命”继续等负责人通知，不执行。
+- **本次范围/下一步**：[本轮技能文本修复](#技能文本修订--2026-11-16)已完成授权范围的原件修订及隔离候选准备，本轮整合范围与实际工程检查见 SR-001。行为验收起步方案及旧“下轮真实验收待命”继续等负责人通知，不执行。
 
 ## 技能文本修订 · 2026-11-16
 
-依据[固定基线文本审查](../research/evaluations/skills-text-review-2026-11-16.md)，本轮不改历史审查报告、冻结正文或组合 pins。
+下表为 PR #38 历史范围；其中“本轮保留未修/不另建候选”仅描述该轮，不代表当前整合范围。当前唯一范围见 [SR-001](../evals/skill-review-repair-001/README.md)；历史报告、冻结正文及组合 pins 不改。
 | 发现 | 本轮范围 |
 |---|---|
 | M01 / M02 / M03 | 已修两处历史 blob 引用、Reviewer 分范围/双结论及 Reviewer/生命周期权威引用；Reviewer v0.2.1 Draft。 |
 | L01 | 仅 critical-thinking / systems-thinking v0.1.1 正文补选用/排除句；contradiction-analysis 因组合精确固定，按负责人决定本轮保留未修。 |
 | L02 六项 Core | 按负责人决定本轮保留未修；组合精确固定 0.1.0，原件与 pins 不变，不另建候选。 |
-| H01 / M04 | 已按负责人批准准备[三项隔离候选](../research/candidates/skills-text-fixes-20261116/README.md)；原件、注册及分发不变，候选未经行为复测、未替换冻结版本，未获运行或集成授权。 |
+| H01 / M04 | 当时准备的三项研究候选现已迁入[统一 SR-001](../evals/skill-review-repair-001/README.md)；原件、注册及分发不变，候选未经行为复测、未替换冻结版本，未获运行或集成授权。 |
 | L03 / L02 六项 Knowledge | 按负责人范围保留已知未修；coaching 在销售 freeze，六项 Knowledge 在 KA pins 且与 RKP-005/006 证据绑定，措辞收益低，等下次实质修订。 |
 工程实测：[候选修订 7a97209](https://github.com/zhul-cloud/zhul-ai-skills/commit/7a97209dc0d50cc2aab8900a64b1d680d8e17294)，`python scripts/run_checks.py`（任务隔离依赖环境、Windows Python 3.13、正常权限）退出 0；11 套共 355 测试，349 通过、6 明确跳过，静态检查及三项临时合成 demo 完成；28 条 pin（24 个独立文件）blob 一致、四份 freeze/pin 清单与原件不变。43 项原目录导出 ZIP 共 113 文件，无候选路径或候选正文，临时导出已清理；不代表行为、宿主或发布通过。
-复核类型：同模型隔离子代理文本复核及主代理差异检查；不是独立行为验收，Claude 复核待完成。
+复核类型：同模型隔离子代理文本复核及主代理差异检查；不是独立行为验收。该轮已由 Claude 复核并合入 main；当前整合的复核状态见 [SR-001预检](../evals/skill-review-repair-001/engineering-preflight.md)。
 
 ## 四平台销售助手快速开始（Draft 候选）
 负责人要求开箱即用并准备 Codex 试用。基线 a46c8edf6ecf3b6da3eb078a127b5a3c5bfdce25；复用冻结 v0.1.0 native_sales payload 与既有路径校验，新增项目级首次 install/verify（Codex、Claude Code）及同 ZIP 手工试用说明（ChatGPT、WorkBuddy）。[四平台入口](../hosts/sales-quickstart.md)。新 CI 待核，真实安装和模型未运行；不改变冻结、v0.2 或正式验收门禁。不自动升级、发布或新增运行时。

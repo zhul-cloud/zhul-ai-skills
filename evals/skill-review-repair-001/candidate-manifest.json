@@ -1,42 +1,8 @@
 {
   "id": "SR-001",
   "status": "draft-not-run",
-  "baseline_commit": "18b5f4c800ddde191e1d42a9883324b3354ba4d0",
+  "baseline_commit": "d6b81a8a350c675467b20388361ca26c09d9fed2",
   "entries": [
-    {
-      "name": "critical-thinking",
-      "layer": "core",
-      "baseline_path": "skills/core/critical-thinking/SKILL.md",
-      "baseline_blob": "8f6033547878160c6a8e98301da88ca01b568529",
-      "baseline_version": "0.1.0",
-      "candidate_version": "0.1.1",
-      "candidate_path": "evals/skill-review-repair-001/candidates/core/critical-thinking/SKILL.md",
-      "findings": [
-        "L01"
-      ],
-      "candidate_blob": "18a0fba642af133b2abfad37b207e9bd5a03794d",
-      "original_test_paths": [
-        "skills/core/critical-thinking/tests/cases.md"
-      ],
-      "supporting_resources": []
-    },
-    {
-      "name": "systems-thinking",
-      "layer": "core",
-      "baseline_path": "skills/core/systems-thinking/SKILL.md",
-      "baseline_blob": "8ffb34e20f23577f1e362dd282bffddf6dcf236b",
-      "baseline_version": "0.1.0",
-      "candidate_version": "0.1.1",
-      "candidate_path": "evals/skill-review-repair-001/candidates/core/systems-thinking/SKILL.md",
-      "findings": [
-        "L01"
-      ],
-      "candidate_blob": "cb5ab9269ab94b3c347d84ed25ac4b0b99a79857",
-      "original_test_paths": [
-        "skills/core/systems-thinking/tests/cases.md"
-      ],
-      "supporting_resources": []
-    },
     {
       "name": "contradiction-analysis",
       "layer": "core",
@@ -253,7 +219,7 @@
       "findings": [
         "H01"
       ],
-      "candidate_blob": "73abd745aa78ab9fa9a00aebdaadb115b678fbc3",
+      "candidate_blob": "8ad93bfc2a951527cb74b7bdb079999b34cc0ea3",
       "original_test_paths": [
         "skills/domain/deal-closing/tests/cases.md"
       ],
@@ -276,7 +242,7 @@
         "M01",
         "M04"
       ],
-      "candidate_blob": "5acfa8235221ce9acba745646b0cf0e7a210fe2d",
+      "candidate_blob": "e10d483d046c41d5d4d23fd8b3605389dbdbd48c",
       "original_test_paths": [
         "skills/domain/sales-conversation/tests/cases.md",
         "skills/domain/sales-conversation/tests/relationship-cases.md"
@@ -299,7 +265,7 @@
       "findings": [
         "M04"
       ],
-      "candidate_blob": "0562c9dbe8e1bce7d4a53aa2ed7b78f6dcbec784",
+      "candidate_blob": "4c85a3d05421746017c2d4eb7fb217c0633a20f7",
       "original_test_paths": [
         "skills/domain/sales-discovery/tests/cases.md"
       ],
@@ -326,24 +292,6 @@
           "blob": "ce5f7b909d831fc526d884a807a2511aa9735f47"
         }
       ]
-    },
-    {
-      "name": "skill-reviewer",
-      "layer": "meta",
-      "baseline_path": "skills/meta/skill-reviewer/SKILL.md",
-      "baseline_blob": "4d80dffd58a2e34693569e084877a25a2e470328",
-      "baseline_version": "0.1.0",
-      "candidate_version": "0.2.0",
-      "candidate_path": "evals/skill-review-repair-001/candidates/meta/skill-reviewer/SKILL.md",
-      "findings": [
-        "M02",
-        "M03"
-      ],
-      "candidate_blob": "f9697943432dcf1038b3ea392dd4babbddc15270",
-      "original_test_paths": [
-        "skills/meta/skill-reviewer/tests/cases.md"
-      ],
-      "supporting_resources": []
     }
   ],
   "note": "Separate unregistered candidates only; do not discover or install automatically. Bind exact candidate commit and hashes before test; originals and existing registry/compositions/freeze/pins remain authoritative. The candidate registry below is for review only.",
@@ -357,5 +305,52 @@
       "finding": "M03",
       "path": "docs/skill-lifecycle.md"
     }
-  ]
+  ],
+  "original_candidate_development_baseline": "18b5f4c800ddde191e1d42a9883324b3354ba4d0",
+  "registered_regressions": [
+    {
+      "name": "critical-thinking",
+      "target_kind": "registered-regression",
+      "registered_path": "skills/core/critical-thinking/SKILL.md",
+      "registered_version": "0.1.1",
+      "registered_blob": "855c1158ae0220e08e8194b2b3766fb2fe3333d5",
+      "findings": [
+        "L01"
+      ],
+      "original_test_paths": [
+        "skills/core/critical-thinking/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "systems-thinking",
+      "target_kind": "registered-regression",
+      "registered_path": "skills/core/systems-thinking/SKILL.md",
+      "registered_version": "0.1.1",
+      "registered_blob": "339c985d594c7346bf178f725d6ef78d4541c01b",
+      "findings": [
+        "L01"
+      ],
+      "original_test_paths": [
+        "skills/core/systems-thinking/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "skill-reviewer",
+      "target_kind": "registered-regression",
+      "registered_path": "skills/meta/skill-reviewer/SKILL.md",
+      "registered_version": "0.2.1",
+      "registered_blob": "15185a5e681319cc52f06746849c03676cbefb5f",
+      "findings": [
+        "M02",
+        "M03"
+      ],
+      "original_test_paths": [
+        "skills/meta/skill-reviewer/tests/cases.md"
+      ],
+      "supporting_resources": []
+    }
+  ],
+  "version": "0.2.0"
 }

@@ -6,4 +6,4 @@ ID sales-conversation，Domain v0.2.0 Draft。解决“不知道和客户聊什�
 
 SC-002 的 v0.1.0 对照引用已核对历史提交中的 Git blob；仅纠正基线元数据，原技能正文、案例判据与冻结版本不变，行为比较仍未执行。
 
-[本轮隔离候选差异与限制](../../../research/candidates/skills-text-fixes-20261116/sales-conversation/README.md)。
+[本轮隔离候选差异与限制](../../../evals/skill-review-repair-001/candidates/domain/sales-conversation/README.md)。
