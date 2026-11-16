@@ -236,3 +236,12 @@
 <a id="windows-integrity-review"></a>[windows-integrity-review](archive/HANDOVER-2026-11-16-before-compaction.md#windows-integrity-review)
 
 </details>
+
+## 销售场景知识库 · 365 资料新接入
+负责人授权基于本次上传的通用工作簿研发并行候选。[来源审计](../research/analyses/sales-scenario-365-audit.md) · [场景知识索引](../knowledge/sales/scenario-knowledge-365.md)。365 场景文本扫描及12类初分，27个本地知识卡，338待逐项语义评审，66含绘图场景图像未审；本地12项结构检查通过，未知来源权利及独立行为门禁不变。原件及本地衍生包不入Git。独立研究分支基于当前 main，不改企业绑定 PR #44 / Practice 或冻结资产。
+
+## 365 场景知识卡第二批候选交接
+PR #46 独立 Draft。原文件再次核验 SHA-256 匹配，新增338张逐场景知识初稿，原27张不变；365/365候选覆盖，39例英文表达（新增12），15/15本地结构自检。完整原文逐句语义核验、338新增卡源级评审、独立365卡评审、66张含绘图场景图像、来源权利与去重仍开放。[最新证据](../research/analyses/sales-scenario-365-audit.md)；JSON与Markdown仅内部交付，Git记录指纹与状态，未激活资源或改动技能、企业绑定及Practice。下一步独立知识质量审查及可复用增量确认，不自动加载。
+
+## 场景知识精炼检查点 v0.3.0
+PR #46：365卡重新核对原件，1331既有字段指纹全部一致，补记114字段指纹；本地风险评审队列105/107/153，6组复用候选开发者审查，无批准合并或运行；原件权利、逐项语义和独立评审仍阻断。[证据](../research/analyses/sales-scenario-365-audit.md)。
