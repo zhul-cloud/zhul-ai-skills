@@ -1,0 +1,16 @@
+# ZHUL Universal Installer · 烛龙统一安装器
+v0.1.0 Draft · [首页 Quickstart](../README.md#quickstart) · [实现](../install.py) · [回归用例](tests/test_universal_installer.py).
+
+## One library, four hosts
+负责人要求一次安装、按需调用。当前候选覆盖 registry/skills.json 全部 38 项 Draft（原始 SKILL.md 逐字节保留在 references/source.md；生成独立入口以要求显式选择和 Draft 同意，附同目录现有 Markdown references），以及四个应用入口：zhul-customer-due-diligence（现有注册应用）、zhul-sales-assistant（冻结 v0.1.0）、zhul-knowledge-assistant（固定六项候选 pins）、zhul-content-assistant（现有手工 v0.1.0）。三个手工应用不是新注册项；不升级销售 v0.2，不改变任何原始 Skill 或冻结文件。
+复用 native_sales payload、既有客户背调资产收集及 manager 路径守卫；背调包保留已有 Fouwell 未批准示例配置，不得将其作为批准政策。仅分发指令与现有明确参考；不复制整个企业知识库、原始业务/客户数据、执行脚本或 AGENTS.md，不自动加载所有能力。仓库级规范、外部知识等缺失时按原指令停止或降级，须显式提供适用材料。若注册项增加新状态、依赖或非现有参考格式，先评审分发支持。
+[Codex/Claude user scope](https://developers.openai.com/api/reference/cli) 支持 ~/.agents/skills 与 ~/.claude/skills，或显式项目路径。平台实际技能发现、同名冲突、引用访问和行为仍待验证；不能推断云端同步。ChatGPT [Skills 官方说明](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) 限符合条件的工作区（未默认支持 Plus）；[WorkBuddy 技能结构](https://open.workbuddy.cn/docs/skill) 支持单根技能格式。统一 export 每入口一个 ZIP，生成清单并校验内容；不假设一个 ZIP 可安装多个入口，不自动上传，真实导入待验。
+## 命令与安全
+从获准的可信 checkout 根目录运行（Python 3.12+，无需第三方依赖），关闭目标宿主会话。示例在首页；默认 all/user，--select NAME 可重复；--all 与 --select 互斥。install/verify/list/update/uninstall 仅 Codex/Claude Code；ChatGPT/WorkBuddy 仅 export/list（list 是候选目录，不是账户已安装列表）。install/update/uninstall/export 均需 --confirm --allow-draft。先审查可信源码，不能把不可信 repo 的 Python 当作安全沙箱。
+- install：预检全部选择项；相同且完整的已托管入口可重跑，非托管/被改动/不同版本须停止；不覆盖冲突。若宿主其他发现根存在同名系统 Skill（如 skill-creator），须检查真实来源，不以名称证明已加载烛龙版本。可先用独立项目 scope 或明确选择入口。
+- list / verify：根据本地 receipt 与 SHA256 判断选定入口当前、其他内容版本、缺失或未托管/修改；不表示签名、真实发现、行为或资格。
+- update：从显式审核的新 checkout 比对内容摘要；只更新完整且托管的项，增加缺失项，先归档旧内容再置换。不是自动更新；内容版本不是 SemVer 强制升级，旧注册项不自动删除。已删除的注册项须人工另查，不自动覆盖。单操作者，逐项操作，不提供跨全库事务或恶意并发防护。
+- uninstall：先核全部选择项的完整性，再将目录移至发现路径外的 .zhul-library-backups 下，不永久删除任何文件；部分安装用 --select。保留旧内容与 receipt；恢复前人工核验相应归档，关闭宿主，把完整目录移回不存在的原路径，并以相应可信旧 checkout verify。无自动 rollback，勿用覆盖恢复。若错误或部分处理，保留现场与备份，不盲目重试，不提交本地备份到 Git。
+- 旧 distribution/manager.py 和 sales_quickstart.py 单应用入口仍兼容、各自的托管格式不混用。现有手工或托管第三方目录不接管。没有网络访问、模型调用、生产动作、安装账号权限或自动发布。全库安装与每个入口的明确同意独立。
+## 验收
+离线回归覆盖全量目录、两个宿主临时用户路径、重复安装、冲突拒绝、内容改动阻断、升级及归档卸载、各 ZIP。实际 CI 以对应提交为准；真实宿主至少记录可见入口、明确选择、实际参考加载、首次合成回答、非触发/无授权条件、工具边界。先 Codex 销售助手虚构案例，不混入正式行为评估，后续逐宿主验收。未执行真实安装/发布。
