@@ -270,3 +270,6 @@ PR #48 继续推进：[合成手工候选](../applications/sales-assistant/unifi
 
 ## 销售执行与体验候选
 PR #48：[手工执行包](../applications/sales-assistant/execution-packet-pilot.md) · [固定清单](../applications/sales-assistant/execution-packet-pins.json)。9项Skill+5配套引用+HCQC；20新增单元测试、100累计针对性（部分重构目录），额外3项实际固定文本组装走查；无真实模型响应/语义验收或自动分类。下一步固定完整试验条件，真实宿主合成首答与独立评审；原有来源、P06、PDF、全仓与生产门禁不变。
+
+## 销售端到端验收准备
+[固定试验材料与执行入口](../evals/sales-unified-orchestration/README.md)；15项实际文本指纹匹配，100项针对性复测通过，新增题库/组装脚本用2实际+13占位文本通过结构走查，非全真CLI组装；12独立首答0/12、真实P06与独立评审未运行。[详细证据](../applications/sales-assistant/integration-candidate-checkpoint.md)。下一步可信完整checkout生成固定输入后开展现有宿主探索，不新增API费用或架构；源权利、生产与负责人审批仍开放。
