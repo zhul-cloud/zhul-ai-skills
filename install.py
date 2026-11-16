@@ -41,6 +41,7 @@ def atom(root, row):
     need(NAME.fullmatch(name) and len(name) <= 64, "invalid skill name")
     need(row["status"] == "draft" and not row["dependencies"], "review new registry status/dependencies")
     path = row["path"]
+    need(row["layer"] in ("core", "domain", "meta", "enterprise"), "unknown layer")
     need(path == "skills/" + row["layer"] + "/" + name + "/SKILL.md", "unexpected registry path")
     raw = read(root, path)
     head, sep, body = raw.decode("utf-8").removeprefix("---\n").partition("\n---\n")
@@ -134,25 +135,33 @@ def write_entry(dest, name, files):
     need(installed(dest) == hashes(files), "install verification failed")
 
 def install(directory, entries):
-    # Preflight every selected entry before writing any. No overwrite.
+    # Preflight every selected entry before writing any. Identical managed entries are idempotent.
     for name in entries:
         dest = manager.checked_path(directory / name, directory)
-        need(not dest.exists(), "existing entry: " + name)
+        if dest.exists():
+            need(installed(dest) == hashes(entries[name]), "existing different entry; use explicit update: " + name)
     directory.mkdir(parents=True, exist_ok=True)
     for name, files in entries.items():
-        write_entry(manager.checked_path(directory / name, directory), name, files)
+        dest = manager.checked_path(directory / name, directory)
+        if not dest.exists():
+            write_entry(dest, name, files)
 
 def replace_or_remove(directory, entries, remove=False):
     # Archive verified old entries outside the discoverable skills directory.
     # Keep archives even on failures; never recursively delete user files.
     for name in entries:
         dest = manager.checked_path(directory / name, directory)
-        installed(dest)
+        if remove or dest.exists():
+            installed(dest)
+    directory.mkdir(parents=True, exist_ok=True)
     archive_base = manager.checked_path(directory.parent / ".zhul-library-backups", directory.parent)
     archive_base.mkdir(exist_ok=True)
     archive = Path(tempfile.mkdtemp(prefix="uninstall-" if remove else "update-", dir=archive_base))
     for name, files in entries.items():
         dest = manager.checked_path(directory / name, directory)
+        if not dest.exists() and not remove:
+            write_entry(dest, name, files)
+            continue
         old = installed(dest)
         if not remove and old == hashes(files):
             continue
@@ -213,7 +222,9 @@ def main():
     p.add_argument("--scope", choices=("user","project"), default="user")
     p.add_argument("--project", type=Path)
     p.add_argument("--out", type=Path)
-    p.add_argument("--select", action="append", default=[])
+    choice = p.add_mutually_exclusive_group()
+    choice.add_argument("--select", action="append", default=[])
+    choice.add_argument("--all", action="store_true", help="all catalog entries (default)")
     p.add_argument("--allow-draft", action="store_true")
     p.add_argument("--confirm", action="store_true")
     a = p.parse_args()
