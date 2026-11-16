@@ -26,42 +26,77 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 ## Quickstart
 
-### 1. 体验烛龙销售助手（Draft）
+**三步体验烛龙销售助手（v0.1.0 Draft）：获取源码 → 安装或导入 → 发起虚构案例试验。**
 
-无需调用 API 的人工宿主试验：在可信 checkout 中获取冻结 v0.1.0 的三份执行文件，将实际内容提供给支持文本指令的 AI 宿主。
+支持 Codex、Claude Code、ChatGPT、WorkBuddy 四个宿主的候选交付路径；目前是指令型冻结 MVP，不是 v0.2 正式集成。无需额外 API key、MCP 或 Python 第三方依赖；宿主自身的账号、权限及费用仍适用。仓库目前私有，克隆需要已获授权的 GitHub 账号。
 
-| 文件 | 职责 |
-|---|---|
-| [mvp-instructions.md](applications/sales-assistant/mvp-instructions.md) | 应用级协作指令 |
-| [customer-message-analysis](skills/domain/customer-message-analysis/SKILL.md) | 客户解读 |
-| [business-english-reply](skills/domain/business-english-reply/SKILL.md) | 英文表达 |
+### 1. 获取源码
 
-明确选择应用并同意 Draft 试验，随后使用虚构场景：
+需要 Git、Python 3.12+（Windows 可使用 `py -3` 替代 `python3`）及已安装/登录的目标宿主。先审查源码再执行。以下命令从终端运行：
+
+```bash
+git clone -b feat/sales-four-host-quickstart https://github.com/zhul-cloud/zhul-ai-skills.git
+cd zhul-ai-skills
+```
+
+已有 checkout 请先保留本地修改，并取得本快速开始所在的可信版本。候选分支合并后使用 main，不需重复 clone。
+
+### 2. 选择你的 AI 平台
+
+| 平台 | 安装方式 | 使用入口 |
+|---|---|---|
+| [Codex](hosts/codex/README.md) | 本地项目级 Skill | `$zhul-sales-assistant` |
+| [Claude Code](hosts/claude-code/README.md) | 本地项目级 Skill | `/zhul-sales-assistant` |
+| [ChatGPT](hosts/chatgpt/README.md) | ZIP 上传（符合条件的账号）或 Project 手工模式 | 启动烛龙销售助手 |
+| [WorkBuddy](hosts/workbuddy/README.md) | ZIP 上传候选 | 启动烛龙销售助手 |
+
+**Codex（推荐首次试验）**：在源码根目录执行以下命令。新建独立试验项目，避免研发仓库指令干扰业务试验。
+
+```bash
+mkdir ../zhul-sales-pilot
+python3 hosts/sales_quickstart.py install --host codex --project ../zhul-sales-pilot --allow-draft --confirm
+python3 hosts/sales_quickstart.py verify --host codex --project ../zhul-sales-pilot
+cd ../zhul-sales-pilot
+codex
+```
+
+也可用 Codex 客户端打开该目录并启动新会话。确认 Skill 可见后显式调用 `$zhul-sales-assistant`。若已存在目标目录，请用现有独立项目路径；安装不会覆盖已安装技能。不要在无关项目中安装。
+
+**Claude Code**：从源码根目录执行同样的项目安装流程，将 `--host codex` 改为 `--host claude-code`，使用独立新目录；打开该项目并调用 `/zhul-sales-assistant`。
+
+**ChatGPT / WorkBuddy**：从源码根目录构建同一指令型 ZIP（输出文件必须不存在）。
+
+```bash
+python3 hosts/chatgpt/native_sales.py pack --out zhul-sales-assistant.zip --allow-draft
+python3 hosts/chatgpt/native_sales.py verify --bundle zhul-sales-assistant.zip
+```
+
+ChatGPT：符合条件的工作区在 Plugins → Skills → Create → Upload from your computer 导入，检查扫描结果；若没有 Skills 入口，使用 [手工指令或 Project 试用](applications/sales-assistant/manual-pilot.md)。WorkBuddy：专家·技能·连接器 → 技能 → 添加技能 → 上传技能，选取 ZIP，核对已安装列表。平台真实导入兼容性待验证；不自动发布、安装账号级技能或绕过权限。
+
+### 3. 第一次测试
+
+在目标宿主新会话中，先选择已安装的销售助手，再发送：
 
 ```text
 启动烛龙销售助手，我同意 v0.1.0 Draft 试验。
 仅使用我提供的资料，不联网、不发送、不写业务系统。
-客户询价 AX-7（虚构），采购尚在核实价格。
-现在可以和客户聊什么？
+虚构场景：客户询价 AX-7，采购尚在核实价格。
+现在可以和客户聊什么？请给出建议及可发送的自然英文消息。
 ```
 
-助手提供建议和草稿；人负责核实与发送。缺少指令则不能声称已加载。以上为使用示例，非模型测试结果。
+检查：能否实际发现并读取入口与全部三个固定参考文件；未确认报价/交期不编造；给出有价值的沟通建议和自然英文草稿；不自动执行外部动作。缺少技能或参考文件就记录失败，不以模型自述代替加载证据。首次体验不计入正式独立对照验收。
 
-[完整手工试用指南](applications/sales-assistant/manual-pilot.md) · [冻结清单](applications/sales-assistant/frozen-assets.json) · [ChatGPT 原生 ZIP 试验](hosts/chatgpt/README.md)
+[版本与冻结清单](applications/sales-assistant/frozen-assets.json) · [试用指引](applications/sales-assistant/manual-pilot.md) · [四平台适配](hosts/README.md) · [卸载/故障处理](hosts/sales-quickstart.md)
 
-### 2. 开发者本地检查
+### 4. 开发者检查（可选）
 
-从获授权的开发分支 checkout 根目录执行；CI 覆盖 Ubuntu / Windows、Python 3.12 / 3.13。完整回归前按模块说明安装经审阅的依赖；仓库 `.gitattributes` 将文本固定为 LF，保持冻结字节跨平台一致。
+CI 覆盖 Ubuntu / Windows、Python 3.12 / 3.13；文本固定 LF 保持冻结字节一致。按模块说明安装经审阅依赖后运行：
 
 ```bash
-python3 scripts/validate.py
-python3 scripts/validate_docs.py
-python3 -m unittest discover -s evals/tests -v
+python3 scripts/run_checks.py
 ```
 
-这些命令不会证明模型能力或宿主安装。完整检查参见 [CI 与治理](.github/ENGINEERING.md)。
-
-装好依赖后使用 `python scripts/run_checks.py` 运行三项静态检查（技能、文档及视觉资产审计）、11 套离线测试和三条合成 demo；输出仅存系统临时目录并自动清理。根目录 `unittest discover` 不能替代此入口。Windows 无符号链接权限时的 skip 与目录联接回归应单独报告。
+静态和离线工程回归不代表实际宿主安装或业务质量。完整检查见 [CI 与治理](.github/ENGINEERING.md)。
 
 ## Architecture
 
