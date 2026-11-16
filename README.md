@@ -318,6 +318,12 @@ flowchart TD
 
 [知识助手](applications/knowledge-assistant/README.md) 与 [内容助手](applications/content-assistant/README.md) 已有手工/离线 Draft，其他业务应用按价值规划，见 [应用目录](applications/README.md)。独立 Skill 与已注册应用不是同一概念。
 
+### Sales Assistant · 企业知识与 SOP 集成（Draft）
+
+![Sales enterprise knowledge integration](docs/assets/architecture/sales-enterprise-knowledge-integration.svg)
+
+[集成规范与手工候选](applications/sales-assistant/enterprise-knowledge-integration.md)：复用通用技能，按授权提供企业配置、SOP、行动指南及客户事实；未接入真实 SOP、ERP 或持久化记忆，未完成行为验收。
+
 ### Skill Library · 技能库
 
 截至 2026-11-15，注册表包含 **38 个 Draft Skills**，不表示已通过行为验收。

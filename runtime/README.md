@@ -18,3 +18,6 @@ flowchart TD
  H -.-> C[上下文交接与停止：协议]
 ```
 [核心能力与路由](../skills/core/README.md) · [Runtime 协议](../docs/skill-runtime-protocol.md) · [Composition 协议](../docs/skill-composition-protocol.md) · [组合注册表](../registry/compositions.json)。Domain/Enterprise 执行、自然语言自动分类、工具授权、状态机均未实现；三步上限为计划编译约束。
+
+## Sales knowledge selection reference (Draft)
+[sales_knowledge_plan.py](sales_knowledge_plan.py) filters caller-supplied resource metadata only for the isolated [enterprise sales pilot](../applications/sales-assistant/enterprise-knowledge-integration.md); no authorization, file loading, routing execution or production binding.

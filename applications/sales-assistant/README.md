@@ -79,3 +79,8 @@ flowchart TD
 
 ## Practice Mode · 实践模式（Draft 并行候选）
 [独立执行指令](practice-instructions.md) · [权限模型](../../docs/capability-permission-model.md) · [SP-001 验收](practice-validation.md)。入口 `$zhul-sales-assistant-practice`，版本 v0.1.0-practice.1；默认 Sandbox，仅明确任务授权后允许实际可用的公开读。复用冻结两项 Domain 与 HCQC，保持原离线入口；不读取私有资料、执行 Shell、写入/发送、不改变 v0.2 集成状态。尚无真实宿主行为证据。
+
+## Enterprise Knowledge & SOP Integration（Draft 并行候选）
+[集成规范](enterprise-knowledge-integration.md) · [手工试验](enterprise-knowledge-pilot.md) · [SEK-001](../../evals/sales-enterprise-knowledge-001/README.md)。仅授权材料与候选引用计划，不改变原冻结或正式集成门禁。
+
+![Enterprise Sales Knowledge Integration](../../docs/assets/architecture/sales-enterprise-knowledge-integration.svg)

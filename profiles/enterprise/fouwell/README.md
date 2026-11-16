@@ -17,3 +17,6 @@
 ## 营销策略候选（V2 主版本）
 
 [Marketing Strategy Candidate v2.0.0](marketing-strategy-candidate.md)：以 Fouwell 营销解决方案 V2 为主来源，供企业 Profile 和 K05 内容工厂研究；未验证、未自动执行、未发布。
+
+## 企业知识包（Draft，来源核对阻断）
+[知识包与本地核验说明](enterprise-knowledge-pack.md) · [候选清单](enterprise-knowledge-pack.json)。五套来源、35 阶段、八行动指南仅导航及映射候选，未启用运行绑定。
