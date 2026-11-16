@@ -35,11 +35,11 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 需要 Git、Python 3.12+（Windows 可用 `py -3`）及已安装/登录的 AI 宿主。仓库当前私有，须有 GitHub 读取权限；先审查可信源码。
 
 ```bash
-git clone -b feat/sales-four-host-quickstart https://github.com/zhul-cloud/zhul-ai-skills.git
+git clone https://github.com/zhul-cloud/zhul-ai-skills.git
 cd zhul-ai-skills
 ```
 
-已有 checkout 先保留本地改动，再获取该候选版本。分支进入 main 后改从 main 获取。
+已有 checkout 先保留本地改动，再从默认 main 分支获取可信最新版本。
 
 ### 2. 一次安装整个能力库
 
