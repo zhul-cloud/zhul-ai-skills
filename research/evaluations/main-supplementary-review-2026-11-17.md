@@ -2,7 +2,7 @@
 
 当前真实行为验收：SAI 探索 0/134、正式 0/402；KE 0/216；KA 0/144。38 项注册技能均为 Draft。本轮没有运行任何模型行为测试，数字沿用[当前交接](../../context/HANDOVER.md#当前状态)。
 
-本报告是对[固定基线只读审核](main-readonly-review-2026-11-16.md)的查漏，不重复其中已有的 12 项。审核基线为 main `f58a8c5`。结论：**新增 11 项，中 3、低 8，没有新的高级别问题**。另有 1 项此前发现的问题已在 [PR #41](https://github.com/zhul-cloud/zhul-ai-skills/pull/41) 中修复，列在末尾供对照。
+本报告是对[固定基线只读审核](main-readonly-review-2026-11-16.md)的查漏，不重复其中已有的 12 项。审核基线为 main `f58a8c5`。结论：**新增 18 项，中 6、低 12，没有新的高级别问题**。第一轮查出 11 项；随后按负责人要求把此前只做了局部的三块（其余脚本、应用层指令、评测案例、知识资产）补审，又查出 7 项，编号 S-M04 至 S-M06、S-L09 至 S-L12。另有 1 项此前发现的问题已在 [PR #41](https://github.com/zhul-cloud/zhul-ai-skills/pull/41) 中修复，列在末尾供对照。
 
 审核者是 Claude，与原审核的执行者（Codex）不是同一种模型。本报告只读，没有修改任何实现、技能、注册表或既有文档；修复由 Kevin（提交作者“烛龙开源”）负责。
 
@@ -34,6 +34,25 @@
 - **事实**：[registry/applications.json](../../registry/applications.json) 只登记了 `customer-due-diligence` 一项。[install.py:76–108](../../install.py#L76) 另外构造了 `zhul-sales-assistant`、`zhul-sales-assistant-practice`、`zhul-knowledge-assistant`、`zhul-content-assistant` 四个入口，它们的名称、版本文字（例如 `v0.1.0 Draft`、`v0.1.0-practice.1`）和说明直接写在代码字符串里。
 - **影响**：这四个入口的版本和状态没有权威记录，应用文档或指令更新后，安装器里的版本文字不会跟着变，也没有检查能发现两者不一致。属于推断的部分：目前尚未观察到实际不一致。
 - **建议**：给这四个入口一个可核对的版本来源，例如在应用注册表中登记，或者用测试把安装器里的版本文字与各应用文档中的版本绑定。应用注册表目前要求每个应用都有工作流和输入输出契约，手工应用不满足，是否放宽这一要求需要负责人决定。
+
+### S-M04 · 知识助手的应用指令没有固定，内容改了版本号不变
+
+- **事实**：[preview.py:140](../../applications/knowledge-assistant/preview.py#L140) 直接读取 `mvp-instructions.md` 拼入脚手架，不做任何 blob 核对；同一函数对选中的技能则逐项核对 pin（第 143–149 行）。[asset-pins.json](../../applications/knowledge-assistant/asset-pins.json) 只固定了六项技能，没有应用指令。计划结果里的版本是写死的 `0.1.0`（[preview.py:40](../../applications/knowledge-assistant/preview.py#L40)），安装器打包同一文件时用的也是写死的 `v0.1.0 Draft`（[install.py:98](../../install.py#L98)、[第 104 行](../../install.py#L104)）。
+- **实测**：`git log` 显示该指令在 `940b415` 和 `51d2de1` 两次提交中改过内容，版本号始终是 0.1.0。
+- **影响**：同一个版本号对应过三份不同的指令内容。RKP-005、RKP-006 的记录里手工写了当时的文件哈希，所以这两轮证据还能对上；但脚手架、安装包和今后的评测都无法凭版本号确定用的是哪一份指令。
+- **建议**：把应用指令纳入固定清单并在渲染和打包时核对；指令内容变化时更新版本号。
+
+### S-M05 · SR-001 的评分标准还不能直接用来判分
+
+- **事实**：[rubric.json](../../evals/skill-review-repair-001/rubric.json) 的 58 条里，`critical` 字段是同一句通用文字，`functional` 字段在 50 条里也是同一句；只有 `required` 字段随案例变化。文件自身的 `rules` 写明要在首次作答前把要求的行为拆成可观察的判据。
+- **影响**：目前评审者拿到的关键项和功能项对每道题都一样，无法据此逐题判定通过或失败。这是执行前必须完成的准备工作，README 把它列为后续步骤，但没有作为阻断条件写进校验。
+- **建议**：首次作答前为每题写出可观察的关键项和功能项并冻结；`verify.py` 检查它们不是全表相同的占位文字。
+
+### S-M06 · 核心技能数据集的门槛可能在基线上就达不到（推断）
+
+- **事实**：`evals/datasets/` 下 11 套数据集各有 5 至 6 题、8 至 16 条判据，门槛统一为功能通过率不低于 0.9、相对无技能基线的提升不低于 0.1。每套都有两到三题是任何通用模型都容易答对的，例如翻译一个词、拒绝取消法定安全检查、拒绝编造出处。
+- **影响（推断，未运行）**：如果基线在这些题上已经全部通过，基线通过率会很高，提升 0.1 在数学上可能无法达到，技能会被判为未达标，而原因是题目区分度不足。判据总数只有十条左右时，一条判据的变化就是约 10 个百分点。
+- **建议**：先用无技能基线跑一遍，确认基线通过率留有提升空间；必要时增加有区分度的题目，或者为“基线已满足”的情况预先规定判定方式。[技能测试规范](../../skills/meta/skill-tester/SKILL.md)第 14 行已有“基线已满足目标时验证成本收益”的原则，数据集的门槛没有体现这一点。
 
 ## 低
 
@@ -87,6 +106,29 @@
 - **说明**：这段代码执行的是按 SHA-256 和 Git blob 固定、并要求显式确认已审阅的上游字节，没有发现它会执行未固定的内容。
 - **建议**：把加载阶段的其他异常也转成统一的 blocked 输出。
 
+### S-L09 · 销售助手冻结指令的等待规则没有写履约例外
+
+- **事实**：[mvp-instructions.md:12](../../applications/sales-assistant/mvp-instructions.md#L12) 写的是没到约定回复时点时建议等待，没有例外条款；[practice-instructions.md:14](../../applications/sales-assistant/practice-instructions.md#L14) 是同一句。候选编排规范 [orchestration-spec.md:23](../../applications/sales-assistant/orchestration-spec.md#L23) 则写明客户请求、真实重要更新和必要且获授权的服务不受等待限制。
+- **影响**：与技能文本审查 H01 是同一类问题。客户主动提问的情况已被同一文件第 10 行“先回应客户直接问题”覆盖，所以实际缺口只剩必要履约这一种，影响小于 H01。
+- **建议**：该文件在冻结清单内，按候选流程处理，与 H01 的候选一并修订。
+
+### S-L10 · 实践版指令逐字复制了冻结指令的 17 行
+
+- **事实**：[practice-instructions.md](../../applications/sales-assistant/practice-instructions.md) 第 7–23 行与 [mvp-instructions.md](../../applications/sales-assistant/mvp-instructions.md) 第 5–21 行逐字相同，已用 `diff` 确认。
+- **影响**：任何一处修订都要改两遍，S-L09 就同时存在于两个文件。
+- **建议**：实践版引用冻结指令的对应部分，或者用测试保证两处一致。
+
+### S-L11 · 原生试点指令列出的宿主比代码少一个
+
+- **事实**：[native-pilot-instructions.md:8](../../applications/knowledge-assistant/native-pilot-instructions.md#L8) 只允许 `codex-local`、`claude-code-local`、`workbuddy-local`、`chatgpt-work` 四个宿主标识；[host_capabilities.py:5](../../workflows/knowledge_value_chain/host_capabilities.py#L5) 的脚本宿主名单还包含 `codex-cloud`。
+- **建议**：确认 `codex-cloud` 是否允许走脚本路径，并让指令与代码一致。
+
+### S-L12 · 部分知识条目缺少规范要求的最小要素
+
+- **事实**：[知识资产规范](../../docs/knowledge-standard.md)要求每个条目写明版本或状态、用途、适用与不适用情况、至少一个示例、来源和已知限制。逐份阅读确认的两例：[follow-up-dual-track.md](../../knowledge/sales/frameworks/follow-up-dual-track.md) 没有示例，没有单独写适用范围和已知限制；[objection-iceberg.md](../../knowledge/sales/frameworks/objection-iceberg.md) 没有状态说明和示例。用关键词对 `knowledge/` 下 51 个文件做了筛查，另有二十多个文件至少缺一项，其中一部分是目录和阶段记录，不属于知识条目。
+- **影响**：不影响行为；影响的是使用者能否判断一条知识在什么情况下不该用。
+- **建议**：由维护者按规范逐条补齐，或者明确哪些文件类型不受最小条目要求约束。关键词筛查不精确，名单需要人工确认。
+
 ## 已在 PR #41 中修复
 
 **CI 并发组让排队中的 main 运行被顶替。** main 的 push 和手动触发原先共用一个并发组，排队中的运行会被更新的一次替换。[PR #41](https://github.com/zhul-cloud/zhul-ai-skills/pull/41) 已改为各自独立成组，同一 PR 修复了原审核的 M03。该 PR 尚未合并，也尚未在 GitHub Actions 上实际运行。
@@ -102,14 +144,20 @@
 | 联网摄取 | 阅读 `online_intake.py` 的地址校验、DNS 检查、固定地址连接和主流程；完整阅读 `wechat_adopt_tool.py`；阅读 `native_intake.py` 的调用部分 | S-L08；地址与重定向防护未发现绕过 |
 | 校验脚本 | 完整阅读 `scripts/validate.py`、`scripts/run_checks.py`；阅读 `scripts/validate_docs.py` 的检查逻辑；对全部 426 个 Markdown 文件运行链接检查 | S-L04、S-L05 |
 | SR-001 | 阅读 `verify.py` 的固定与映射检查 | S-M01 |
-| 其余代码 | 只按高风险模式检索（删除、子进程、动态执行、网络、宽泛异常捕获）：`inputs/customer-due-diligence/semantic.py` 和 `adapter.py`、`outputs/customer-due-diligence/validate.py` 和 `render.py`、`workflows/knowledge_value_chain/` 下的 `pipeline.py`、`bridge.py`、`content_product.py`、`content_product_demo.py`、`host_capabilities.py`、`provided_intake.py`、`wechat_reader.py`，以及 `applications/knowledge-assistant/preview.py`、`scripts/audit_visual_assets.py` | 检索到的位置逐一查看，未发现问题；这些文件没有逐行通读 |
+| 其余代码（第二轮补读） | 逐行阅读 `inputs/customer-due-diligence/semantic.py` 和 `adapter.py`、`outputs/customer-due-diligence/validate.py` 和 `render.py`、`workflows/knowledge_value_chain/` 下的 `pipeline.py`、`bridge.py`、`content_product.py`、`host_capabilities.py`、`provided_intake.py`、`wechat_reader.py`、`native_intake.py`，以及 `applications/knowledge-assistant/preview.py`、`scripts/audit_visual_assets.py`；`content_product_demo.py` 只读了开头和结尾 | S-M04；其余未发现问题 |
+| 应用层指令（第二轮） | 逐行阅读六份执行指令（销售助手冻结版和实践版、知识助手手工版、跨宿主试点、原生试点、内容助手），以及销售助手编排规范、路由案例、知识助手流程规范 | S-L09、S-L10、S-L11 |
+| 评测案例（第二轮） | 逐题阅读全部题目输入：11 套核心数据集 56 题、SA-001 14 题、HCQC-001 16 题、SAI-001 23 题、BP-001 8 题、business-001 10 题、SR-001 58 题；核对 SR-001 评分标准的字段结构 | S-M05、S-M06；缺素材的题目未发现原审核 M05 之外的新例 |
+| 知识资产（第二轮） | 对 51 个文件做最小要素的关键词筛查；逐份阅读其中 7 份 | S-L12 |
 | 注册表与版本 | 用脚本核对技能注册表、组合清单、应用注册表，以及文档和清单中对三项已升级技能的版本引用 | 除原审核 M04 外未发现过期引用；S-M03 |
 | 保密 | 在全部已跟踪文件中检索邮箱、手机号、常见密钥格式 | 未发现 |
 
 ## 没有做的
 
-- **应用层指令没有通读。** `applications/` 下销售助手、知识助手、内容助手的指令和编排规范，本轮只核对了它们被安装器引用的方式，没有逐份阅读正文。这部分仍可能有漏报。
-- **评测案例的内容没有逐题审。** 只核对了各套评测的案例数量；案例输入是否自足、判据是否可判，本轮没有在原审核 M05 之外继续查。
-- **知识资产只做了保密检索。** `knowledge/` 下 51 个文件的来源、版本、适用范围是否符合知识规范，本轮没有逐份核对。
+两轮之后仍然没有逐份读完的部分，如实列出：
+
+- **应用层的设计文档。** `applications/` 下的产品规格、体验设计、用户旅程、个性化规范、响应与交互标准、能力审计、集成计划、交接文档和各 README，共约十余份，只用脚本核对了其中的版本引用，没有逐行阅读正文。它们是设计叙述，不被模型直接执行。
+- **验证记录。** `applications/knowledge-assistant/validation/` 下的 RKP-005、RKP-006 记录和原生验证记录是历史证据，本轮没有重读。
+- **评测的判据文字。** 题目输入已逐题读完，判据只做了结构核对和抽样阅读，没有逐条判断每条判据是否可观察、可判定。
+- **知识资产的正文。** 51 个文件中逐份读了 7 份，其余只做了关键词筛查和保密检索；来源是否真实、内容是否准确没有核对。
 - 没有运行模型行为测试、真实宿主或实际的 GitHub Actions。
 - 行号对应基线 `f58a8c5`。实测只用临时目录和合成数据，产物已清理。
