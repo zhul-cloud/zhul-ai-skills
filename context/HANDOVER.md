@@ -13,7 +13,7 @@
 - **本次范围/下一步**：[本轮技能文本修复](#技能文本修订--2026-11-16)已完成授权范围的原件修订及隔离候选准备，本轮整合范围与实际工程检查见 SR-001。行为验收起步方案及旧“下轮真实验收待命”继续等负责人通知，不执行。
 
 ## 企业销售知识集成 · 当前并行任务
-负责人认可企业知识、SOP、行动指南与客户上下文按需结合；[隔离候选规范](../applications/sales-assistant/enterprise-knowledge-integration.md) 与 [SEK-001](../evals/sales-enterprise-knowledge-001/README.md)。现有正式验收和冻结不变；原始五份 Excel 指纹本轮未复核、业务授权与行为证据待补。下一步在获授权本地环境核验 S4/S7 详细阶段及 AG 版本，固定合成对照和实际材料后独立测试；暂不接 ERP、多渠道、生产记忆或付费 API。
+负责人认可企业知识、SOP、行动指南与客户上下文按需结合；[隔离候选规范](../applications/sales-assistant/enterprise-knowledge-integration.md) 与 [SEK-001](../evals/sales-enterprise-knowledge-001/README.md)。现有正式验收和冻结不变；原始五份 Excel 指纹本轮未复核、业务授权与行为证据待补。[企业知识包候选](../profiles/enterprise/fouwell/enterprise-knowledge-pack.md) 已定位五份原件名称与八份 AG 的索引内容，原始字节读取受阻；下一步在获授权本地环境核验 S4/S7 详细阶段及 AG 版本，固定合成对照和实际材料后独立测试；暂不接 ERP、多渠道、生产记忆或付费 API。
 
 ## 技能文本修订 · 2026-11-16
 
