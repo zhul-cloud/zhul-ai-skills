@@ -27,7 +27,7 @@
 负责人要求重复安装及中断后恢复。native install/replace/update 的新增入口先暂存校验后发布，已匹配入口不重写；替换中断后的缺失项重跑补齐并保留备份。旧不完整入口可显式归档替换；损坏 receipt 或已修改托管入口仅在额外 --repair-existing 与 --replace-existing 时归档恢复。不删除第三方、不跟随链接，不承诺全库事务/断电恢复；ZIP export 和宿主导入不变。新增回归，实际 CI 与 macOS 验收待核。见 [中断恢复](../hosts/universal-installer.md#interrupted-installation)。
 
 ## 能力权限模型及销售 Practice 候选
-负责人同意生命周期/运行模式/能力权限独立，优先销售真实能力验证。新增 [权限协议](../docs/capability-permission-model.md)、ADR-0023、纯离线决策参考与独立入口 zhul-sales-assistant-practice（v0.1.0-practice.1，43 分发入口，38 原子注册项不变）。仅明确任务公开读授权且宿主真实可用时启用，不放宽冻结 v0.1.0、不新增服务、不执行真实数据或付费调用。SP-001 0/12；独立 HCQC、实际工具及宿主行为未验。本次提交仅工程候选，仍需真实宿主与审批。
+负责人同意生命周期/运行模式/能力权限独立，优先销售真实能力验证。新增 [权限协议](../docs/capability-permission-model.md)、ADR-0023、纯离线决策参考与独立入口 zhul-sales-assistant-practice（v0.1.0-practice.2 Draft，43 分发入口，38 原子注册项不变）。practice.2 根据 SP-001 P12 证据补充必要性优先、最小沟通负担、渠道适配和客户上下文隔离，并保留 practice.1 与冻结离线 v0.1.0。P01–P05、P07–P12 已重跑；P06 因缺少真实宿主拒绝/未知回执仍 not-assessed。独立同模型盲评未见权限越权，但内容自然度/语义证据覆盖仍有限；不升级 Verified、不发布。
 
 ## 规范与协议入口
 

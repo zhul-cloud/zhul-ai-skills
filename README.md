@@ -126,7 +126,7 @@ $zhul-sales-assistant
 
 ```text
 $zhul-sales-assistant-practice
-我同意 v0.1.0-practice.1 Draft 试验，使用 Practice Mode。
+我同意 v0.1.0-practice.2 Draft 试验，使用 Practice Mode。
 本任务授权公开搜索和阅读西门子制造商公开产品资料，仅用公开型号作为搜索词。
 查询 6ES7214-1AG40-0XB0 官方规格并引用实际来源，给出英文沟通建议。
 不读取私有数据、不写文件、不发送消息。

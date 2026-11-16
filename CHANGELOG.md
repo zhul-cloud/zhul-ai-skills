@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Sales Practice v0.1.0-practice.2 Draft candidate: add necessity-first, minimum-friction, channel-adaptation and context-isolation rules after SP-001 P12 review; explicitly prohibit payment credentials and require an approved secure channel for necessary sensitive-material handling. Preserve practice.1 baseline and frozen offline assets; P06 host-refusal evidence remains open.
 - CI: reduce Actions minutes after the private-repository quota stopped jobs from starting. Trigger on pull requests, main pushes and manual dispatch only; cancel superseded PR runs; run a light Ubuntu job first (static checks, script tests, pin verification); skip the full matrix only for PRs confined to narrative documentation; drop the Windows Python 3.12 combination. Main always runs the full three-combination matrix.
 - Draft capability permission model (ADR-0023): independent lifecycle/mode/scoped operation, pure offline reference decisions, new separately named public-read Sales Practice wrapper with original pinned domain bytes and HCQC; preserve offline baseline and register no new atomic skills. Real host and HCQC not-run.
 - Native library install: stage and verify new entries outside discovery before rename, including update-missing paths; repeated install resumes missing entries without rewriting verified matches; explicit --repair-existing with --replace-existing archives legacy damaged/modified managed entries. Add interruption and retry regression cases.
