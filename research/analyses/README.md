@@ -20,3 +20,5 @@
 [Customer Development 001](customer-development-001.md) — 客户画像、信号与初次接触的独立蒸馏。
 
 [Sales Coaching 001](sales-coaching-001.md) — 基于行为证据的复盘与陪练独立蒸馏。
+
+[Sales Channel Feasibility 001](sales-channel-feasibility-001.md) — preliminary public evidence and proposed PoC gates; no adoption or execution.
