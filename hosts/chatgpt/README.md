@@ -20,3 +20,5 @@ Wrapper contains one SKILL.md plus three exact frozen execution references; chec
 
 ## Build evidence (2026-11-15)
 CI [#1050](https://github.com/zhul-cloud/zhul-ai-skills/actions/runs/43676070303), job 132696392019, merge 66cc0ae of a08edb7f into main 8f597de39: 180 unit tests passed across 10 suites, including all three new native sales tests (pack/verify, opt-in, extra entry rejection). Six MVP pins matched GitHub metadata. A local user-facing ZIP was assembled from the wrapper text and three fetched references (all three reference Git blobs independently matched), four entries checked by readback and ZIP CRC; not a full local checkout execution. File zhul-sales-assistant-v0.1.0-draft.zip, 7,980 bytes, SHA256 014f21a0fca5312f73d73f2a8151f9eb6e5a870363c09a5c77fc4b980cbaea28. Archive delivered outside Git. No actual account installation/discovery, scan or model behavior verified. Next: eligible operator uploads and records UI result, then synthetic discovery/activation checks; if no entry, use Project/manual fallback. No release or v0.2 adoption.
+
+[统一销售助手快速开始](../sales-quickstart.md)；现有 native_sales.py ZIP 同样作为 WorkBuddy 待验收上传候选，不声明导入成功。
