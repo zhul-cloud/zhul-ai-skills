@@ -1,7 +1,7 @@
 """Offline metadata selection reference; NOT a loader, auth service, or Skill executor."""
 import re
 
-STAGES = frozenset(f"{group}{n}" for group in "DSFAG" for n in range(1, 8))
+FOUWELL_NAVIGATION_STAGES = frozenset(f"{group}{n}" for group in "DSFAG" for n in range(1, 8))
 SPECIALISTS = {
     "interpret": "customer-message-analysis",
     "conversation": "sales-conversation",
@@ -17,7 +17,8 @@ SPECIALISTS = {
 KINDS = ("knowledge", "profile", "policy", "sop", "guide")
 
 
-def plan(*, intent, enterprise=None, stage=None, resources=(), contact="allow"):
+def plan(*, intent, enterprise=None, stage=None, stage_catalog=None,
+         guide_trigger=None, resources=(), contact="unknown"):
     """Caller classifies intent and checks scope/permission/effective source applicability.
     Descriptors are declarations, never authentication or a grant. Output IDs only.
     """
@@ -27,15 +28,18 @@ def plan(*, intent, enterprise=None, stage=None, resources=(), contact="allow"):
     if contact not in ("allow", "hold", "stop", "unknown") or intent not in SPECIALISTS:
         return {"status": "needs-input", "specialist": None, "selected": {},
                 "missing": [], "conflicts": []}
-    if contact != "allow" and intent not in ("interpret", "service"):
+    if contact != "allow" and intent not in ("interpret", "service", "workflow"):
         return {"status": contact, "specialist": None, "selected": {},
                 "missing": [], "conflicts": []}
     if (enterprise is not None and (not isinstance(enterprise, str) or not enterprise.strip())
-            or stage is not None and (not isinstance(stage, str) or stage not in STAGES)):
+            or stage is not None and (not isinstance(stage, str) or not stage.strip()
+                                      or stage_catalog is not None and stage not in stage_catalog)):
         return {"status": "needs-input", "specialist": None, "selected": {},
                 "missing": [], "conflicts": []}
     requested = ("knowledge",) if enterprise is None else (
-        "knowledge", "profile", "policy", "sop", "guide")
+        "knowledge", "profile", "policy", "sop")
+    if enterprise is not None and isinstance(guide_trigger, str) and guide_trigger.strip():
+        requested += ("guide",)
     selected, missing, conflicts = {}, [], []
     for kind in requested:
         candidates = []
@@ -56,7 +60,8 @@ def plan(*, intent, enterprise=None, stage=None, resources=(), contact="allow"):
                 continue
             if kind == "sop" and (stage is None or item.get("stage") != stage):
                 continue
-            if kind == "guide" and item.get("stage") not in (None, stage):
+            if kind == "guide" and (item.get("stage") not in (None, stage)
+                                    or item.get("trigger") != guide_trigger):
                 continue
             if kind in ("profile", "policy") and item.get("stage") not in (None, stage):
                 continue
