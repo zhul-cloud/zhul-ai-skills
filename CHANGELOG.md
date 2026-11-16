@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- L01 (partial): critical-thinking and systems-thinking v0.1.1 Draft state their existing simple-task exclusions in the body; synchronize navigation and unexecuted cases. Contradiction-analysis remains at its pinned baseline; no composition pin or model behavior test changed.
 - M03: skill-reviewer v0.2.1 Draft and lifecycle guidance now reference the authoritative engineering principles, Skill specification and open capability strategy at their distinct levels; remove stale five-principle/three-strategy wording without changing reuse or release permissions. Behavior case added, not executed.
 - M02: skill-reviewer v0.2.0 Draft adds explicit review scope and separate engineering/release conclusions; missing behavior evidence keeps release NOT_READY, and pending owner approval never grants release permission. Update unexecuted behavior cases; no model retest authorized or performed.
 - M01: correct two SC-002 v0.1.0 baseline blob references against historical commit fbc449f; no Skill, frozen asset or behavior result change.
