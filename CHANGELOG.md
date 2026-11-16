@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- M02: skill-reviewer v0.2.0 Draft adds explicit review scope and separate engineering/release conclusions; missing behavior evidence keeps release NOT_READY, and pending owner approval never grants release permission. Update unexecuted behavior cases; no model retest authorized or performed.
 - M01: correct two SC-002 v0.1.0 baseline blob references against historical commit fbc449f; no Skill, frozen asset or behavior result change.
 - CI: reduce Actions minutes after the private-repository quota stopped jobs from starting. Trigger on pull requests, main pushes and manual dispatch only; cancel superseded PR runs; run a light Ubuntu job first (static checks, script tests, pin verification); skip the full matrix only for PRs confined to narrative documentation; drop the Windows Python 3.12 combination. Main always runs the full three-combination matrix.
 - Draft capability permission model (ADR-0023): independent lifecycle/mode/scoped operation, pure offline reference decisions, new separately named public-read Sales Practice wrapper with original pinned domain bytes and HCQC; preserve offline baseline and register no new atomic skills. Real host and HCQC not-run.
