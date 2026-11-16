@@ -58,3 +58,6 @@ flowchart TD
 [首批五类合成话术示例](playbooks/phrase-examples-001.md) v0.1.1：Draft，含中英示例与适用边界；PH-02 区分附件缺失和仍待核实，避免凭附件状态增添事实。独立内容评审范围见 [K03-R05](../phase4-k03-review.md#r05--话术索引与-hcqcpartial)，模型效果及来源权利仍未验收。
 
 [SR-001 审查修订候选](../../evals/skill-review-repair-001/README.md)：隔离 Draft 对照；既有注册版本、知识资产、冻结和运行规则不变，行为验收未执行。
+
+## 销售场景知识库 · 365 来源候选
+[场景知识复用索引](scenario-knowledge-365.md) · [来源审计](../../research/analyses/sales-scenario-365-audit.md)。365 文本场景扫描、12 候选分类、27 本地独立知识卡；338 待逐项语义评审。未批准运行，不替换既有 PH 或 Skill。

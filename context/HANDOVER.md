@@ -236,3 +236,6 @@
 <a id="windows-integrity-review"></a>[windows-integrity-review](archive/HANDOVER-2026-11-16-before-compaction.md#windows-integrity-review)
 
 </details>
+
+## 销售场景知识库 · 365 资料新接入
+负责人授权基于本次上传的通用工作簿研发并行候选。[来源审计](../research/analyses/sales-scenario-365-audit.md) · [场景知识索引](../knowledge/sales/scenario-knowledge-365.md)。365 场景文本扫描及12类初分，27个本地知识卡，338待逐项语义评审，66含绘图场景图像未审；本地12项结构检查通过，未知来源权利及独立行为门禁不变。原件及本地衍生包不入Git。独立研究分支基于当前 main，不改企业绑定 PR #44 / Practice 或冻结资产。
