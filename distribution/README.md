@@ -33,3 +33,6 @@ Claude Code 使用 claude-code 目标包和 host；ChatGPT 仍走手工 Project 
 显式项目和包根目录自身、以及项目内安装/归档路径与包内载荷，拒绝符号链接和 Windows Junction/重解析点；先检查组件再遍历，并核对解析后的包含关系。项目或包根以外的父目录别名可规范化（例如 macOS 的 `/tmp`），不扩大项目范围。Windows 回归在含空格的独立临时目录创建真实 Junction，检查安装、状态、更新和回滚阻断及外部合成文件不变；创建 Junction 受限时测试失败，须在获准的正常用户环境重跑。仅缺少 Windows 符号链接权限（错误 1314）的原有 symlink 测试可跳过；不替代 Junction 实测。仍限可信单操作者，不保证抵抗检查期间的恶意并发替换。
 
 ChatGPT native instruction-only pilot: [native sales packer](../hosts/chatgpt/README.md) is a separate manual upload route for eligible accounts, not manager installation or plugin release. Existing project export remains unchanged.
+
+## Unified library installer (separate Draft extension)
+See [one-install capability library](../hosts/universal-installer.md) / [ADR-0022](../docs/adr/0022-unified-library-installation.md). Root install.py offers explicit user/project library deployment to Codex and Claude Code, and per-entry ZIP export for ChatGPT/WorkBuddy. This extends the library delivery scope only; the old single-application manager remains project-scoped and unchanged. No automatic host activation or verified release.

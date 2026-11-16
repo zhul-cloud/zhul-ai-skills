@@ -11,6 +11,9 @@
 ## 四平台销售助手快速开始（Draft 候选）
 负责人要求开箱即用并准备 Codex 试用。基线 a46c8edf6ecf3b6da3eb078a127b5a3c5bfdce25；复用冻结 v0.1.0 native_sales payload 与既有路径校验，新增项目级首次 install/verify（Codex、Claude Code）及同 ZIP 手工试用说明（ChatGPT、WorkBuddy）。[四平台入口](../hosts/sales-quickstart.md)。新 CI 待核，真实安装和模型未运行；不改变冻结、v0.2 或正式验收门禁。不自动升级、发布或新增运行时。
 
+## 统一能力库安装器（PR #32 Draft）
+负责人明确一次安装全部能力、按需引用。新增根 install.py，覆盖 38 原子 Draft + 4 应用入口，用户/项目级 Codex/Claude Code install/update/list/verify/archival uninstall；ChatGPT/WorkBuddy export 单入口 ZIP 集合。复用冻结 payload、知识 pins 与路径守卫；无自动激活、无新运行时、无正式发布。GitHub CLI gh skill --all 已核官方文档，直接安装原仓不保证应用包装和冻结门禁；保留未来标准包采用路线。见 [安装器](../hosts/universal-installer.md)、[ADR-0022](../docs/adr/0022-unified-library-installation.md)。CI 与真实宿主验收分别待核。
+
 ## 规范与协议入口
 
 [协作规则](../AGENTS.md) · [研发协作](../docs/rd-collaboration-standard.md) · [路线图](../docs/roadmap.md) · [验收矩阵](../docs/phase4-integration-acceptance.md) · [SAI 协议](../evals/sales-integration-001/README.md) · [KE 协议](../evals/knowledge-engineering-001/README.md) · [KA 协议](../evals/knowledge-assistant-001/README.md)

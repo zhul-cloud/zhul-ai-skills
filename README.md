@@ -355,13 +355,13 @@ flowchart TD
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
     R["GitHub · 可信工程源码"]:::infra
-    P["Host Adapter · 导出 / 打包 / 校验"]:::app
+    P["Universal Installer · 全库收集 / 分发校验"]:::app
     R --> P
     P --> C["ChatGPT · Project 资源包"]:::infra
-    P --> N["ChatGPT · Native Skill ZIP"]:::infra
-    P --> D["Codex · 项目级 Skills"]:::infra
-    P --> L["Claude Code · 项目级 Skills"]:::infra
-    P --> W["WorkBuddy · ZIP"]:::infra
+    P --> N["ChatGPT · 独立 Skill ZIP 套件"]:::infra
+    P --> D["Codex · 用户级 / 项目级 Skills"]:::infra
+    P --> L["Claude Code · 用户级 / 项目级 Skills"]:::infra
+    P --> W["WorkBuddy · 独立 Skill ZIP 套件"]:::infra
     C -.-> G["人工确认 / 宿主验收"]:::gov
     N -.-> G
     D -.-> G
@@ -374,14 +374,14 @@ flowchart TD
 
 </details>
 
-实线表示仓库现有导出或打包路径（不同应用支持范围不同）；虚线表示需实际宿主确认。Codex / Claude Code 的本地管理工具仅负责受控项目目录文件部署。
+实线表示仓库现有导出或打包路径（不同应用支持范围不同）；虚线表示需实际宿主确认。统一安装器候选支持 Codex / Claude Code 用户级及显式项目级全库文件安装；ChatGPT / WorkBuddy 为逐入口 ZIP 导出，实际导入仍待验收。旧客户背调项目管理器契约不变。
 
 | 平台 | 分发入口 | 当前边界 |
 |---|---|---|
-| [ChatGPT](hosts/chatgpt/README.md) | 客户背调 Project 包；销售助手 v0.1 Native ZIP | ZIP 已构建，原生安装与全局发现待验收；账户须具备 Skills 权限 |
-| [Codex](hosts/codex/README.md) | 客户背调项目级包 | 本地管理工具，宿主发现与执行待验收 |
-| [Claude Code](hosts/claude-code/README.md) | 客户背调项目级包 | 本地管理工具，宿主发现与执行待验收 |
-| [WorkBuddy](hosts/workbuddy/README.md) | 客户背调 ZIP | 手工上传，实际宿主待验收 |
+| [ChatGPT](hosts/chatgpt/README.md) | 全库独立 ZIP 导出；Project 手工试用 | 原生安装与发现待验收；账户须具备 Skills 权限 |
+| [Codex](hosts/codex/README.md) | 统一安装器（用户/项目级） | 全库文件安装候选；宿主发现与执行待验收 |
+| [Claude Code](hosts/claude-code/README.md) | 统一安装器（用户/项目级） | 全库文件安装候选；宿主发现与执行待验收 |
+| [WorkBuddy](hosts/workbuddy/README.md) | 全库独立 ZIP 导出 | 手工上传，实际宿主待验收 |
 
 从可信 checkout 创建 ChatGPT 销售助手 Draft 安装包（输出路径须不存在）：
 
