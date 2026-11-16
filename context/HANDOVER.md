@@ -247,3 +247,6 @@ PR #44 remains Draft. [Fouwell pack](../profiles/enterprise/fouwell/enterprise-k
 [交接契约](../applications/sales-assistant/customer-context-handoff.md) · [负责人验收清单](../applications/sales-assistant/sales-acceptance-handoff.md)。23/23合成单元测试，未接入应用/ERP，未持久化；来源与授权及独立验收门禁仍开放。PR #44 Draft，PR #46知识精炼独立推进；不合并、不发布、不修改冻结。
 
 Developer final preflight：23/23目标单元测试的本地文件与Git blob一致，另11/11合成交接走查；SVG精确blob本地XML解析及实际渲染、自查完成；GitHub渲染/全仓校验/独立评审未执行。PR #46 来源复核候选独立保持Draft，不视为已批准引用。[验收交接](../applications/sales-assistant/sales-acceptance-handoff.md)。
+
+## Practice.2 跨分支验收更新
+远程 PR #47 Draft 已确认，两提交 0645721 / 7e97b61；六项销售冻结资产与固定指纹一致、SP-001预登记不变。负责人报告 jsonschema 已安全恢复、P12通过；P06真实回执、PDF依赖、人工/不同模型HCQC及批准仍开放。未读取本地完整报告，未独立重跑。与 #44/#46 公共文档存在重叠，整合前核对并保留各线证据。[最新交接](../applications/sales-assistant/sales-acceptance-handoff.md#practice2-cross-branch-checkpoint-owner-report--remote-inspection)。不合并、不升级。
