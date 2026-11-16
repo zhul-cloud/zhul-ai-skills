@@ -16,10 +16,10 @@ class UniversalInstallerTest(unittest.TestCase):
     def setUpClass(cls):
         cls.entries = lib.catalog(ROOT)
 
-    def test_catalog_covers_registry_and_four_apps(self):
+    def test_catalog_covers_registry_and_apps_with_practice_variant(self):
         rows = json.loads((ROOT / "registry/skills.json").read_text(encoding="utf-8"))["skills"]
         apps = {"zhul-sales-assistant", "zhul-knowledge-assistant",
-                "zhul-content-assistant", "zhul-customer-due-diligence"}
+                "zhul-content-assistant", "zhul-customer-due-diligence", "zhul-sales-assistant-practice"}
         self.assertEqual(set(self.entries), {r["name"] for r in rows} | apps)
         for row in rows:
             files = self.entries[row["name"]]
@@ -28,6 +28,16 @@ class UniversalInstallerTest(unittest.TestCase):
         for files in self.entries.values():
             self.assertIn("SKILL.md", files)
             self.assertTrue(all(k == "SKILL.md" or k.startswith("references/") for k in files))
+
+    def test_practice_payload_keeps_offline_frozen_and_three_gates(self):
+        practice = self.entries["zhul-sales-assistant-practice"]
+        offline = self.entries["zhul-sales-assistant"]
+        for name in ("customer-message-analysis.md", "business-english-reply.md"):
+            self.assertEqual(practice["references/" + name], offline["references/" + name])
+        self.assertIn(b"no network", offline["SKILL.md"])
+        self.assertIn(b"default Sandbox", practice["SKILL.md"])
+        self.assertIn(b"actual host tool permission", practice["SKILL.md"])
+        self.assertEqual(len(practice), 6)
 
     def test_complete_native_install_both_hosts(self):
         for host in lib.NATIVE:

@@ -61,3 +61,5 @@
 [烛龙知识产品设计规范 v1.0](knowledge-product-design-standard.md) · [多形态策略](knowledge-product-format-strategy.md) · [产品设计与验收模板](../templates/knowledge-product-design-template.md) — Draft，品牌与格式质量、证据、授权及实际用户反馈。
 
 [互联网原生视觉规范 v1.0](internet-visual-design-standard.md) — 负责人认可的统一视觉方向与首轮 SVG 迁移清单（Draft）。
+
+[Capability Permission Model v1.0 · 能力权限模型](capability-permission-model.md) · [ADR-0023](adr/0023-capability-permission-model.md) — Draft，生命周期/运行模式/能力权限独立，首个销售 Practice 候选。

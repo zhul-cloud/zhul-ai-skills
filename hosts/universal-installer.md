@@ -3,6 +3,7 @@ v0.1.0 Draft · [首页 Quickstart](../README.md#quickstart) · [实现](../inst
 
 ## One library, four hosts
 负责人要求一次安装、按需调用。当前候选覆盖 registry/skills.json 全部 38 项 Draft（原始 SKILL.md 逐字节保留在 references/source.md；生成独立入口以要求显式选择和 Draft 同意，附同目录现有 Markdown references），以及四个应用入口：zhul-customer-due-diligence（现有注册应用）、zhul-sales-assistant（冻结 v0.1.0）、zhul-knowledge-assistant（固定六项候选 pins）、zhul-content-assistant（现有手工 v0.1.0）。三个手工应用不是新注册项；不升级销售 v0.2，不改变任何原始 Skill 或冻结文件。
+另新增 zhul-sales-assistant-practice 独立 Draft 入口，复用原销售两项固定 Domain 字节并附权限协议、HCQC；全量分发共 43 个入口，注册技能仍为 38、应用仍为四个候选/入口类别。原离线销售包不变。见 [Practice 指令](../applications/sales-assistant/practice-instructions.md)。
 复用 native_sales payload、既有客户背调资产收集及 manager 路径守卫；背调包保留已有 Fouwell 未批准示例配置，不得将其作为批准政策。仅分发指令与现有明确参考；不复制整个企业知识库、原始业务/客户数据、执行脚本或 AGENTS.md，不自动加载所有能力。仓库级规范、外部知识等缺失时按原指令停止或降级，须显式提供适用材料。若注册项增加新状态、依赖或非现有参考格式，先评审分发支持。
 [Codex/Claude user scope](https://developers.openai.com/api/reference/cli) 支持 ~/.agents/skills 与 ~/.claude/skills，或显式项目路径。平台实际技能发现、同名冲突、引用访问和行为仍待验证；不能推断云端同步。ChatGPT [Skills 官方说明](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) 限符合条件的工作区（未默认支持 Plus）；[WorkBuddy 技能结构](https://open.workbuddy.cn/docs/skill) 支持单根技能格式。统一 export 每入口一个 ZIP，生成清单并校验内容；不假设一个 ZIP 可安装多个入口，不自动上传，真实导入待验。
 ## 按操作系统安装

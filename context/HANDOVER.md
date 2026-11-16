@@ -26,6 +26,9 @@
 ## 安装幂等与中断恢复
 负责人要求重复安装及中断后恢复。native install/replace/update 的新增入口先暂存校验后发布，已匹配入口不重写；替换中断后的缺失项重跑补齐并保留备份。旧不完整入口可显式归档替换；损坏 receipt 或已修改托管入口仅在额外 --repair-existing 与 --replace-existing 时归档恢复。不删除第三方、不跟随链接，不承诺全库事务/断电恢复；ZIP export 和宿主导入不变。新增回归，实际 CI 与 macOS 验收待核。见 [中断恢复](../hosts/universal-installer.md#interrupted-installation)。
 
+## 能力权限模型及销售 Practice 候选
+负责人同意生命周期/运行模式/能力权限独立，优先销售真实能力验证。新增 [权限协议](../docs/capability-permission-model.md)、ADR-0023、纯离线决策参考与独立入口 zhul-sales-assistant-practice（v0.1.0-practice.1，43 分发入口，38 原子注册项不变）。仅明确任务公开读授权且宿主真实可用时启用，不放宽冻结 v0.1.0、不新增服务、不执行真实数据或付费调用。SP-001 0/12；独立 HCQC、实际工具及宿主行为未验。本次提交仅工程候选，仍需真实宿主与审批。
+
 ## 规范与协议入口
 
 [协作规则](../AGENTS.md) · [研发协作](../docs/rd-collaboration-standard.md) · [路线图](../docs/roadmap.md) · [验收矩阵](../docs/phase4-integration-acceptance.md) · [SAI 协议](../evals/sales-integration-001/README.md) · [KE 协议](../evals/knowledge-engineering-001/README.md) · [KA 协议](../evals/knowledge-assistant-001/README.md)

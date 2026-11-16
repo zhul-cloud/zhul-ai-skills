@@ -74,6 +74,23 @@ def catalog(root=ROOT):
         need(name not in result, "duplicate skill")
         result[name] = atom(root, row)
     result[native_sales.NAME] = {k.split("/", 1)[1]: v for k, v in native_sales.payload(root).items()}
+    # Separate candidate: retain the offline frozen entry and reuse its exact domain bytes.
+    practice = "zhul-sales-assistant-practice"
+    offline = result[native_sales.NAME]
+    result[practice] = {
+        "SKILL.md": wrapper(practice, "ZHUL Sales Assistant Practice v0.1.0-practice.1 Draft; explicit selection and consent; scoped public research only if authorized.",
+            "# Sales Practice Draft\nSelect this entry explicitly and consent to Draft. "
+            "Read all five packaged references: references/practice-instructions.md, references/permission-model.md, "
+            "references/human-communication-standard.md, references/customer-message-analysis.md and references/business-english-reply.md. "
+            "Missing reference: stop and disclose. Follow the practice instructions; default Sandbox. "
+            "Public read only in explicitly authorized Practice task with actual host tool permission. "
+            "No shell, private reads, writes, external actions or sending. Never alter host permissions."),
+        "references/practice-instructions.md": read(root, "applications/sales-assistant/practice-instructions.md"),
+        "references/permission-model.md": read(root, "docs/capability-permission-model.md"),
+        "references/human-communication-standard.md": read(root, "docs/human-communication-standard.md"),
+        "references/customer-message-analysis.md": offline["references/customer-message-analysis.md"],
+        "references/business-english-reply.md": offline["references/business-english-reply.md"],
+    }
     pins = json.loads(read(root, "applications/knowledge-assistant/asset-pins.json"))
     need(pins["version"] == "0.1.0", "unexpected knowledge version")
     for app in ("knowledge-assistant", "content-assistant"):

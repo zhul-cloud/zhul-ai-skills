@@ -13,3 +13,6 @@ After reviewing the package, copy the whole .agents/skills/zhul-customer-due-dil
 
 ## OS-specific installation
 [macOS / Windows / Linux 快速开始](../../README.md#quickstart) · [分系统与路径说明](../universal-installer.md)。macOS/Linux 使用 python3，Windows PowerShell 使用 py -3（或已核实版本的 python）；实际客户端与账号可用性需单独确认。WSL 与 Windows 原生环境不共用技能发现路径。
+
+## Sales Practice Draft
+通过根安装器安装 `zhul-sales-assistant-practice` 后启动新会话，明确选择 `$zhul-sales-assistant-practice`、同意 Draft、选择 Practice 并授权本任务公开读。仅使用实际获准搜索/浏览，不更改宿主配置；若没有工具或被拒绝，停止并说明。原 `$zhul-sales-assistant` 离线基线不变。[执行指令](../../applications/sales-assistant/practice-instructions.md) · [验收](../../applications/sales-assistant/practice-validation.md)。不代表实际 Codex 已验收。

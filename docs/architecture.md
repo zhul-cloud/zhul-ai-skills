@@ -60,3 +60,6 @@ skills/core、skills/meta、skills/domain、skills/enterprise；docs 存规范�
 
 ## Open capability implementation · 能力定义与实现解耦（研发治理）
 [开放能力复用策略及架构图](open-capability-strategy.md) / [ADR-0019](adr/0019-open-capability-strategy.md)。稳定能力契约与可选实现分离；Adopt/Adapt/Distill/Build 由现有 Registry、模块清单、固定版本和评审显式绑定，不新建通用注册中心、动态执行引擎或 MCP。当前只是逻辑规范与首个实践记录，不代表运行时替换功能已实现。
+
+## Capability permission boundary · 能力权限逻辑视图
+[权限模型 v1.0](capability-permission-model.md) 独立定义生命周期、运行模式、操作授权；首个销售 Practice Draft 仅授权公开读，原冻结应用不变。离线参考决策不执行工具，不是强制权限系统，不新增服务；实际宿主权限仍由宿主控制。

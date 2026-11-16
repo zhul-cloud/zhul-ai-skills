@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Draft capability permission model (ADR-0023): independent lifecycle/mode/scoped operation, pure offline reference decisions, new separately named public-read Sales Practice wrapper with original pinned domain bytes and HCQC; preserve offline baseline and register no new atomic skills. Real host and HCQC not-run.
 - Native library install: stage and verify new entries outside discovery before rename, including update-missing paths; repeated install resumes missing entries without rewriting verified matches; explicit --repair-existing with --replace-existing archives legacy damaged/modified managed entries. Add interruption and retry regression cases.
 - Add explicit --replace-existing for native library install: stage verified current bytes, archive only colliding entry roots without following links, then verify all selected entries; preserve unrelated and modified managed entries.
 - Fix native library installation diagnostics for pre-existing linked/unmanaged selected skill names; explicit --skip-conflicts for install/verify preserves foreign entries and reports partial counts. Keep strict path and managed-content guards.
