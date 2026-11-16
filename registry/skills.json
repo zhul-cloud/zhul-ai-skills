@@ -36,7 +36,7 @@
     },
     {
       "name": "skill-reviewer",
-      "version": "0.1.0",
+      "version": "0.2.1",
       "layer": "meta",
       "path": "skills/meta/skill-reviewer/SKILL.md",
       "status": "draft",
@@ -109,7 +109,7 @@
     },
     {
       "name": "critical-thinking",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "layer": "core",
       "path": "skills/core/critical-thinking/SKILL.md",
       "status": "draft",
@@ -117,7 +117,7 @@
     },
     {
       "name": "systems-thinking",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "layer": "core",
       "path": "skills/core/systems-thinking/SKILL.md",
       "status": "draft",

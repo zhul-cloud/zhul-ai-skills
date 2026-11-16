@@ -20,3 +20,5 @@ flowchart TD
 
 ## 开放能力来源与实现选择
 沿用现有 skills/upstream/applications/compositions 与模块清单记录实际版本、来源及选择证据。遵循 [开放能力复用策略](../docs/open-capability-strategy.md)，候选不得冒充已注册/已安装能力；不新增运行时注册表或改变现有 schema、pin 与冻结资源。首例 [WeChat 实现选择](../workflows/knowledge_value_chain/wechat-implementation-selection.md) 是候选记录，非自动路由。
+
+未注册技能文本候选见[研究候选说明](../research/candidates/skills-text-fixes-20261116/README.md)，不属于安装目录。

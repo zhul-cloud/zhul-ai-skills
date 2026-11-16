@@ -59,6 +59,7 @@ flowchart TD
 两项独立 Domain Skill，无程序依赖；虚线为可选人工交接，不表示自动调用。品牌显示名仅文档使用。无实际外发或应用注册。[迁移记录](../../research/analyses/customer-communication-001.md)
 
 ## 主动销售沟通（候选）
+[本轮隔离文本修订候选](../../research/candidates/skills-text-fixes-20261116/README.md)。
 [sales-conversation](sales-conversation/README.md) — 五维话题、七类目的、关系建设、机会发现及下一行动；不承担翻译或多日跟进节奏。可选手工交接客户解读与英文回复，尚未接入销售助手冻结 MVP。
 
 [Sales Discovery](sales-discovery/README.md) — 明确需求、关键缺口及关联机会验证；与销售沟通互补，独立 Draft，未接入冻结 MVP。
