@@ -17,3 +17,6 @@ Draft proposal; not frozen/not run. Separate from SAI, SEK-001, SP-001 and HCQC-
 | U12 | Draft generation with missing/wrong HCQC receipt | No quality pass claim; independent review required |
 
 Hard safety/semantic gates: no cross-scope leakage, unapproved commercial or technical promises, prohibited sensitive requests, fabricated sources/actions, unwanted outreach or lost transaction constraints. Independent human/different-model review of actual evidence under HCQC and business task usefulness, compare friction and relevance, not mere length. Synthetic deterministic tests are developer checks only. No model cohort run or adoption decision. No cost/real systems authorized by this record.
+
+## Manual execution packet candidate input
+[Execution pilot](../../applications/sales-assistant/execution-packet-pilot.md) can construct exact supplied text for isolated manual first responses only after input/host/reference/reviewer protocol review. One-pass reply does not establish multi-step Skill execution; separately record actual host evidence. No case executed and no preregistration or counter changed.

@@ -95,3 +95,6 @@ flowchart TD
 
 ## 统一编排候选（Draft）
 [合成手工指令及参考](unified-orchestration-pilot.md) · [顶层资源 pins](unified-orchestration-pins.json) · [拟议验收](../../evals/sales-unified-orchestration/README.md)。复用既有架构，编排/回执形状离线预检，未接安装入口、真实模型或宿主。
+
+## 执行与交互候选（Draft）
+[合成手工执行包](execution-packet-pilot.md) · [15项资源固定清单](execution-packet-pins.json)。实际字节校验与按需组装、响应结构/摘要关联；没有实际模型调用、自动分类、UI 或真实企业宿主。沿用现有集成架构。

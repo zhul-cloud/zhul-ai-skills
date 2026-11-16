@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Add Draft synthetic manual sales execution packet with 15-file resource allowlist, actual supplied-byte verification, minimal request assembly and response association/shape check. 20 new / 100 targeted local tests and 3 actual-text smoke checks; no model, classifier, UI, distribution or production host activation.
 - Draft sales unified orchestration synthetic compiler, task-bound receipt shape check, unregistered manual candidate and top-level pin manifest; 26 new targeted tests, 80 total targeted checks. No model, actual semantic review, real host integration or distribution change.
 - Add synthetic integrated sales preflight bridging existing selector and packet checker with task scope, explicit requested kinds and fail-closed disagreement. 54 targeted tests in partial checkout; no actual model/host/ERP integration.
 - Composite Draft sales integration candidate: preserve main and reconcile explicit #44/#46/#47 changes; no source activation, merge or Verified promotion.

@@ -19,3 +19,5 @@ Synthetic trace shape check binds supplied receipt to plan digest, ordered step 
 ## Evidence and next gate
 
 [Candidate acceptance plan](../../evals/sales-unified-orchestration/README.md) proposes a separate comparison, not approved formal preregistration. Resolve source and host gates before actual resource binding; actual model trial requires exact pinned complete references, opt-in, isolated first replies and independent review. See [combined evidence](integration-candidate-checkpoint.md). No production deployment, release or Verified promotion.
+
+[执行包后续候选](execution-packet-pilot.md) 检查并组装选中的实际资源字节；与本文件的逻辑计划和独立回执检查分开，不把单次手工回答当多步执行。

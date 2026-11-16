@@ -27,3 +27,5 @@ flowchart TD
 [Sales integrated preflight](sales_integration_preflight.py): synthetic-only chain of context checker and planner with explicit requested kinds; no source retrieval, model, tool, or action. [Combined checkpoint](../applications/sales-assistant/integration-candidate-checkpoint.md).
 
 [Unified sales orchestration](sales_unified_orchestration.py): synthetic plan and receipt-shape reference only, reuses existing preflight; no model classification, executed skills, persistence or semantic HCQC. [Candidate contract](../applications/sales-assistant/unified-orchestration-pilot.md).
+
+[Sales execution packet](sales_execution_packet.py): caller-supplied synthetic-only exact asset bytes to a manual host packet; output shape and association, not execution or semantic/authorization proof. [Contract](../applications/sales-assistant/execution-packet-pilot.md).

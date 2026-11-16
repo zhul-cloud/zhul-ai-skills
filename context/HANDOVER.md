@@ -267,3 +267,6 @@ PR #46：365卡重新核对原件，1331既有字段指纹全部一致，补记1
 
 ## 销售助手统一编排候选
 PR #48 继续推进：[合成手工候选](../applications/sales-assistant/unified-orchestration-pilot.md) · [综合证据](../applications/sales-assistant/integration-candidate-checkpoint.md)。调用方分类，复用选择器/上下文预检，最多三步并独立 HCQC 形状检查；新增26个测试，总80个针对性测试通过。模型调用、实际资源加载、完整引用固定、独立行为与真实宿主仍待验收；冻结、注册、安装与既有 cohort 不变。无新架构/基础设施。
+
+## 销售执行与体验候选
+PR #48：[手工执行包](../applications/sales-assistant/execution-packet-pilot.md) · [固定清单](../applications/sales-assistant/execution-packet-pins.json)。9项Skill+5配套引用+HCQC；20新增单元测试、100累计针对性（部分重构目录），额外3项实际固定文本组装走查；无真实模型响应/语义验收或自动分类。下一步固定完整试验条件，真实宿主合成首答与独立评审；原有来源、P06、PDF、全仓与生产门禁不变。

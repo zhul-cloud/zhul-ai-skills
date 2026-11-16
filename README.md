@@ -326,6 +326,8 @@ flowchart TD
 
 [统一编排独立候选（Draft）](applications/sales-assistant/unified-orchestration-pilot.md)：复用既有集成视图；合成计划与回执结构预检，无实际模型执行或宿主权限实现。
 
+[执行与交互手工候选（Draft）](applications/sales-assistant/execution-packet-pilot.md)：15项资源固定清单、按需字节校验及合成提示包；未接实际模型、分类器或ERP，仍采用上方集成视图。
+
 ### Sales Assistant · 客户记忆与 ERP 交接（Draft）
 
 ![Sales customer context handoff](docs/assets/architecture/sales-customer-context-handoff.svg)
