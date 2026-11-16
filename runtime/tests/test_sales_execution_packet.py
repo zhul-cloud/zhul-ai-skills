@@ -105,6 +105,11 @@ class PacketTests(unittest.TestCase):
         r=inspect_response(p,p['request_sha256'],data)
         self.assertEqual(r['status'],'human-review-required'); self.assertEqual(r['semantic_quality'],'not-assessed'); self.assertFalse(r['send_authorized'])
 
+    def test_empty_assistant_text_rejected(self):
+        p=self.run_case()
+        data=json.dumps(dict(status='answer',assistant_text='',draft='For FX-TEST-01, we expect to ship within 14 days after receiving payment.',next_action=None)).encode()
+        self.assertEqual(inspect_response(p,p['request_sha256'],data)['status'],'invalid-shape')
+
     def test_receipt_replay_or_tamper(self):
         p=self.run_case(); other=self.run_case(task_text='other'); raw=b'{}'
         self.assertEqual(inspect_response(other,p['request_sha256'],raw)['status'],'invalid-association')

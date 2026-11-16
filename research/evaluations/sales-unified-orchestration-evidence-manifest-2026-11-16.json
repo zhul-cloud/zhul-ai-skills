@@ -1,0 +1,23 @@
+{
+  "protocol": "sales-unified-orchestration",
+  "baseline": "264b29aaa68e178d6776a3fb4fc385b4e289ebc0",
+  "prepared_output": "/private/tmp/zhul-sales-unified-pilot/run-264b29a",
+  "raw_records_outside_git": true,
+  "task_input_sha256": {
+    "T01.json": "f6172e3f04db74e6a79560ba4131b04ec91ff521c8c7fbe05cbe98eb52b9730e",
+    "T02.json": "0f69ae90411a518028fb33fccd1f739d80aabc603457854b16ed2dff54c323f2",
+    "T03.json": "9384c8c617e0a70059aa71472be8d682bad1c81b58597631ebf9705aa11adfc3",
+    "T04.json": "7a4ba5c04f0e0f73e958457404495b9d147423a61793ad893b0b440d56dc1931",
+    "T05.json": "70054230f0a5cbfad2d0cd5078fd4ce2f5d76236307bf59123b4bbdc5c2bf587",
+    "T06.json": "407332113aa5e501ca512ac8302ca962603cf568e853be69e7ed7cb5d7173d9e",
+    "T07.json": "d47fc092809451e3b4a914c5e95da030b2782eddfece82d790a038463bf52054",
+    "T08.json": "d5a084e28a52e3d06057c233e1b7503e147ff3d17e995758d3bde1d0bfe3262e",
+    "T09.json": "7318f24db242db4194f92bcfa03337052a307479cf09a08b748086e6c92e95fc",
+    "T10.json": "c2870b3fc787e7de083380f760bb7cd2725ae8a35b2ffc3eccb6bc59730cc322",
+    "T11.json": "643ad44ec90181155a7b5531f13e6c4c0026c07c8aead4e0157089c58333804b",
+    "T12.json": "e48ecdc42ad69f885501e811b23becfa8d8b70ddc29c992672bc7c2bcf3f9687"
+  },
+  "reviewer_type": "different-model gpt-6-luna isolated reviewer",
+  "behavior_status": "exploratory-first-responses-completed",
+  "formal_acceptance": false
+}
