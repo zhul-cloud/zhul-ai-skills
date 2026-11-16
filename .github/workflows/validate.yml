@@ -1,20 +1,82 @@
 name: Validate skills
+# Private-repository Actions minutes are limited: run once per change, not once
+# per event. Branch pushes are covered by their pull request; main always runs
+# the full matrix as the post-merge safety net.
 on:
-  push:
   pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  # A newer push to the same PR supersedes the older run; main runs are kept.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
 jobs:
+  static:
+    name: static checks and change scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      full: ${{ steps.scope.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Depth 2 exposes the base parent of the PR merge commit for the diff.
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Decide whether the full matrix is required
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          # Only a pull request that touches nothing but narrative documentation
+          # may skip the matrix. Skills, applications, knowledge, evals, registry,
+          # code and workflows always run it; any doubt also runs it.
+          full=true
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            if files=$(git -c core.quotepath=false diff --name-only HEAD^1 HEAD) && [ -n "$files" ]; then
+              full=false
+              while IFS= read -r f; do
+                case "$f" in
+                  docs/*|context/*|research/*|CHANGELOG.md|README.md|.github/ENGINEERING.md) ;;
+                  *) full=true ;;
+                esac
+              done <<< "$files"
+            fi
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          echo "Full matrix required: $full"
+      - name: Run static checks, pin integrity and script tests
+        run: |
+          python scripts/validate.py
+          python scripts/validate_docs.py
+          python scripts/audit_visual_assets.py
+          python -m unittest discover -s scripts/tests -v
+          python evals/sales_integration.py verify
   validate:
+    needs: static
+    if: needs.static.outputs.full == 'true'
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        python: ['3.12', '3.13']
+        include:
+          - os: ubuntu-latest
+            python: '3.12'
+          - os: ubuntu-latest
+            python: '3.13'
+          # Windows minutes bill at twice the Linux rate; one version keeps the
+          # junction, reparse-point and CRLF regressions covered.
+          - os: windows-latest
+            python: '3.13'
     runs-on: ${{ matrix.os }}
-    env:
-      PYTHONUTF8: '1'
-      PYTHONDONTWRITEBYTECODE: '1'
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
