@@ -70,3 +70,5 @@ flowchart TD
 [SR-001 审查修订候选](skill-review-repair-001/README.md)：隔离 Draft 对照；既有注册版本、知识资产、冻结和运行规则不变，行为验收未执行。
 
 [SEK-001](sales-enterprise-knowledge-001/README.md) — proposed enterprise sales knowledge/SOP comparison; not-run, separate from SAI/HCQC.
+
+[Unified sales orchestration comparison candidate](sales-unified-orchestration/README.md): 12 proposed synthetic contrast cases; not frozen or run; separate SAI/SEK/SP/HCQC counts.

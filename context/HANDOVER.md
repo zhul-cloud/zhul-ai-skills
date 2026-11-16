@@ -264,3 +264,6 @@ PR #46：365卡重新核对原件，1331既有字段指纹全部一致，补记1
 [三线综合集成记录](../applications/sales-assistant/integration-candidate-checkpoint.md)：隔离分支以 main 固定版本为基线，只移植 #44/#46/#47 明确变更，保留 SR-001 与所有既有主干文件、冻结及历史证据；实际工程回归与独立评审另记。未批准来源、P06、实际宿主与生产仍阻断；无 main 合并、无 Verified 晋升。
 
 综合候选已建立最小合成离线预检，合计54项针对性测试通过（不等于全仓/行为）；[验收证据](../applications/sales-assistant/integration-candidate-checkpoint.md)。真实宿主、企业来源批准及独立评审待补。
+
+## 销售助手统一编排候选
+PR #48 继续推进：[合成手工候选](../applications/sales-assistant/unified-orchestration-pilot.md) · [综合证据](../applications/sales-assistant/integration-candidate-checkpoint.md)。调用方分类，复用选择器/上下文预检，最多三步并独立 HCQC 形状检查；新增26个测试，总80个针对性测试通过。模型调用、实际资源加载、完整引用固定、独立行为与真实宿主仍待验收；冻结、注册、安装与既有 cohort 不变。无新架构/基础设施。

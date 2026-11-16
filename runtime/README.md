@@ -25,3 +25,5 @@ flowchart TD
 [Context handoff reference](sales_context_handoff.py): synthetic-only supplied packet filtering, not authenticated host or production. See [contract](../applications/sales-assistant/customer-context-handoff.md).
 
 [Sales integrated preflight](sales_integration_preflight.py): synthetic-only chain of context checker and planner with explicit requested kinds; no source retrieval, model, tool, or action. [Combined checkpoint](../applications/sales-assistant/integration-candidate-checkpoint.md).
+
+[Unified sales orchestration](sales_unified_orchestration.py): synthetic plan and receipt-shape reference only, reuses existing preflight; no model classification, executed skills, persistence or semantic HCQC. [Candidate contract](../applications/sales-assistant/unified-orchestration-pilot.md).

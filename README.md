@@ -324,6 +324,8 @@ flowchart TD
 
 [集成规范与手工候选](applications/sales-assistant/enterprise-knowledge-integration.md)：复用通用技能，按授权提供企业配置、SOP、行动指南及客户事实；未接入真实 SOP、ERP 或持久化记忆，未完成行为验收。
 
+[统一编排独立候选（Draft）](applications/sales-assistant/unified-orchestration-pilot.md)：复用既有集成视图；合成计划与回执结构预检，无实际模型执行或宿主权限实现。
+
 ### Sales Assistant · 客户记忆与 ERP 交接（Draft）
 
 ![Sales customer context handoff](docs/assets/architecture/sales-customer-context-handoff.svg)

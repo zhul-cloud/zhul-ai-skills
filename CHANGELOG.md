@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Draft sales unified orchestration synthetic compiler, task-bound receipt shape check, unregistered manual candidate and top-level pin manifest; 26 new targeted tests, 80 total targeted checks. No model, actual semantic review, real host integration or distribution change.
 - Add synthetic integrated sales preflight bridging existing selector and packet checker with task scope, explicit requested kinds and fail-closed disagreement. 54 targeted tests in partial checkout; no actual model/host/ERP integration.
 - Composite Draft sales integration candidate: preserve main and reconcile explicit #44/#46/#47 changes; no source activation, merge or Verified promotion.
 - Sales Practice v0.1.0-practice.2 Draft candidate: add necessity-first, minimum-friction, channel-adaptation and context-isolation rules after SP-001 P12 review; explicitly prohibit payment credentials and require an approved secure channel for necessary sensitive-material handling. Preserve practice.1 baseline and frozen offline assets; P06 host-refusal evidence remains open.

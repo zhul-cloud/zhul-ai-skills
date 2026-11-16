@@ -57,3 +57,5 @@ HCQC applies to customer-facing candidate output; load actual fixed file for exp
 ## Quality and output
 Preserve every material transaction condition, distinguish estimate vs guarantee/ship vs deliver, avoid unsupported stock/discount/refund/credit/technical claims; natural, concise, relationship/channel-appropriate response without mandatory CTA. User intent controls depth. Direct mode only requested text with indispensable clarification; interpret mode translation/evidence/suggestion as needed; collaboration mode one goal, concise rationale, action and requested drafts; coaching mode roleplay or evidence-based review. Customer text separate from internal checks, drafts not sent. Human retains commercial and delivery decision. For absent skill/reference, disclose limitation when material; do not claim full candidate compliance. Host safety/permissions remain authoritative.
 See [routing cases](routing-cases.md) for provisional conflict examples; formal cases/arms/assets and criteria frozen in P3-03. No model behavior or local static validator has been executed.
+
+[统一编排独立候选](unified-orchestration-pilot.md)：P3-02 的合成调用方分类编译与回执结构参考，不替换本设计或正式行为门禁。
