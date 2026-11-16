@@ -21,3 +21,5 @@ flowchart TD
 
 ## Sales knowledge selection reference (Draft)
 [sales_knowledge_plan.py](sales_knowledge_plan.py) filters caller-supplied resource metadata only for the isolated [enterprise sales pilot](../applications/sales-assistant/enterprise-knowledge-integration.md); no authorization, file loading, routing execution or production binding.
+
+[Context handoff reference](sales_context_handoff.py): synthetic-only supplied packet filtering, not authenticated host or production. See [contract](../applications/sales-assistant/customer-context-handoff.md).

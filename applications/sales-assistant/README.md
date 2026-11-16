@@ -84,3 +84,8 @@ flowchart TD
 [集成规范](enterprise-knowledge-integration.md) · [手工试验](enterprise-knowledge-pilot.md) · [SEK-001](../../evals/sales-enterprise-knowledge-001/README.md)。仅授权材料与候选引用计划，不改变原冻结或正式集成门禁。
 
 ![Enterprise Sales Knowledge Integration](../../docs/assets/architecture/sales-enterprise-knowledge-integration.svg)
+
+## Customer Context / ERP Handoff（Draft）
+[交接契约](customer-context-handoff.md) · [负责人验收清单](sales-acceptance-handoff.md)。仅合成数据的离线候选，未持久化、未调用模型或 ERP。
+
+![Sales customer context handoff](../../docs/assets/architecture/sales-customer-context-handoff.svg)

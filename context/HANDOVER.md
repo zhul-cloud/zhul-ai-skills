@@ -242,3 +242,6 @@
 
 ## Fouwell enterprise binding candidate checkpoint
 PR #44 remains Draft. [Fouwell pack](../profiles/enterprise/fouwell/enterprise-knowledge-pack.md): actual hashes for eight AGs and v1.1 index, section/tool locators, local-only draft excerpts (8 hashes matched; 25 tool IDs); no runtime approvals; all five detailed SOP bytes inaccessible, AG-01 source priority unresolved. [Practice.2 alignment candidate](../applications/sales-assistant/enterprise-practice2-acceptance-candidate.md) uses owner report only; no Practice modification or gate closure. Next: authorized local source verification and independent evaluation; no ERP/persistent memory rollout.
+
+## 客户上下文与 ERP 交接候选
+[交接契约](../applications/sales-assistant/customer-context-handoff.md) · [负责人验收清单](../applications/sales-assistant/sales-acceptance-handoff.md)。23/23合成单元测试，未接入应用/ERP，未持久化；来源与授权及独立验收门禁仍开放。PR #44 Draft，PR #46知识精炼独立推进；不合并、不发布、不修改冻结。

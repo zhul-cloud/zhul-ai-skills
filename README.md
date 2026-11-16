@@ -324,6 +324,12 @@ flowchart TD
 
 [集成规范与手工候选](applications/sales-assistant/enterprise-knowledge-integration.md)：复用通用技能，按授权提供企业配置、SOP、行动指南及客户事实；未接入真实 SOP、ERP 或持久化记忆，未完成行为验收。
 
+### Sales Assistant · 客户记忆与 ERP 交接（Draft）
+
+![Sales customer context handoff](docs/assets/architecture/sales-customer-context-handoff.svg)
+
+[客户记忆与 ERP 交接契约](applications/sales-assistant/customer-context-handoff.md)：宿主保留业务数据、权限和持久化；烛龙提供有界上下文分析及草稿。仅合成离线参考，未实现真实宿主或生产。
+
 ### Skill Library · 技能库
 
 截至 2026-11-15，注册表包含 **38 个 Draft Skills**，不表示已通过行为验收。
