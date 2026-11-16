@@ -18,3 +18,5 @@ flowchart TD
 | [skill-publisher](skill-publisher/README.md) | 发布准备 |
 | [skill-evolver](skill-evolver/README.md) | 反馈与进化 |
 [生命周期](../../docs/skill-lifecycle.md) · [研究协议](../../docs/research-protocol.md) · [评估协议](../../docs/evaluation-protocol.md) · [发布协议](../../docs/release-protocol.md)。非自动多 Agent 执行流程；CI 不代表正式验收。
+
+[SR-001 审查修订候选](../../evals/skill-review-repair-001/README.md)：隔离 Draft 对照；既有注册版本、知识资产、冻结和运行规则不变，行为验收未执行。

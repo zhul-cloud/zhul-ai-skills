@@ -70,3 +70,5 @@ flowchart TD
 组合为 Draft 编排计划，planner 不执行暂停、恢复或模型调用；其他组合仍是建议。
 ## 5. 来源与验证
 [Thinking Pack](../../docs/thinking-skills-pack.md) · [毛选方法论包](../../docs/mao-methodology-pack.md) · [历史研究记录](../../research/analyses/mao-methodology-001.md) · [组合注册表](../../registry/compositions.json)。现代企业应用与历史原著分开，不套用政治动员或军事敌我逻辑。CI 不代表独立行为、宿主测试或发布通过。
+
+[SR-001 审查修订候选](../../evals/skill-review-repair-001/README.md)：隔离 Draft 对照；既有注册版本、知识资产、冻结和运行规则不变，行为验收未执行。
