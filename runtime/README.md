@@ -23,3 +23,5 @@ flowchart TD
 [sales_knowledge_plan.py](sales_knowledge_plan.py) filters caller-supplied resource metadata only for the isolated [enterprise sales pilot](../applications/sales-assistant/enterprise-knowledge-integration.md); no authorization, file loading, routing execution or production binding.
 
 [Context handoff reference](sales_context_handoff.py): synthetic-only supplied packet filtering, not authenticated host or production. See [contract](../applications/sales-assistant/customer-context-handoff.md).
+
+[Sales integrated preflight](sales_integration_preflight.py): synthetic-only chain of context checker and planner with explicit requested kinds; no source retrieval, model, tool, or action. [Combined checkpoint](../applications/sales-assistant/integration-candidate-checkpoint.md).

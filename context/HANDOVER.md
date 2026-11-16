@@ -262,3 +262,5 @@ PR #46：365卡重新核对原件，1331既有字段指纹全部一致，补记1
 
 ## 综合集成候选 · 2026-11-16
 [三线综合集成记录](../applications/sales-assistant/integration-candidate-checkpoint.md)：隔离分支以 main 固定版本为基线，只移植 #44/#46/#47 明确变更，保留 SR-001 与所有既有主干文件、冻结及历史证据；实际工程回归与独立评审另记。未批准来源、P06、实际宿主与生产仍阻断；无 main 合并、无 Verified 晋升。
+
+综合候选已建立最小合成离线预检，合计54项针对性测试通过（不等于全仓/行为）；[验收证据](../applications/sales-assistant/integration-candidate-checkpoint.md)。真实宿主、企业来源批准及独立评审待补。

@@ -89,3 +89,6 @@ flowchart TD
 [交接契约](customer-context-handoff.md) · [负责人验收清单](sales-acceptance-handoff.md)。仅合成数据的离线候选，未持久化、未调用模型或 ERP。
 
 ![Sales customer context handoff](../../docs/assets/architecture/sales-customer-context-handoff.svg)
+
+## 综合集成候选（Draft）
+[三线整合与预检证据](integration-candidate-checkpoint.md)：合成离线查验，不接入已安装入口、真实知识或 ERP，未执行模型行为。

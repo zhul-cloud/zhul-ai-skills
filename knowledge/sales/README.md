@@ -64,4 +64,3 @@ flowchart TD
 
 ## Practice.2 后续集成候选
 销售 Practice.2 的 Necessity First、Minimum Friction、Channel Adaptation、Context Isolation 仅作为后续企业知识与客户记忆验收候选。企业知识必须保留版本、来源、适用范围和批准状态；客户记忆必须限定当前客户/商机、可追溯、可清理，不默认持久化付款凭据或跨客户事实。候选验收见 [PX-03](../../applications/sales-assistant/personalization-spec.md#81-practice2-principles-for-future-enterprisememory-acceptance)，未启用运行时集成。
-销售 Practice.2 的 Necessity First、Minimum Friction、Channel Adaptation、Context Isolation 仅作为后续企业知识与客户记忆验收候选。企业知识必须保留版本、来源、适用范围和批准状态；客户记忆必须限定当前客户/商机、可追溯、可清理，不默认持久化付款凭据或跨客户事实。候选验收见 [PX-03](../../applications/sales-assistant/personalization-spec.md#81-practice2-principles-for-future-enterprisememory-acceptance)，未启用运行时集成。
