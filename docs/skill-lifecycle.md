@@ -1,6 +1,6 @@
 # ZHUL Skill Development Lifecycle v2.0
 ## 研发策略
-Research First；Distill, Not Copy；Evidence Driven。五项工程原则继续有效。
+九项强制原则以[工程原则](engineering-principles.md)为准；研发要求以[技能规范](skill-specification.md)为准；实施策略及 Adopt/Adapt/Distill/Build 选择以[开放能力复用策略](open-capability-strategy.md)为准。三者分别约束工程质量、研发要求与复用实施，不以蒸馏替代全部合法复用路径。
 | 阶段 | 交付物 | Gate |
 |---|---|---|
 | Discovery | 需求、能力边界、成功指标 | 证明有复用需求 |
