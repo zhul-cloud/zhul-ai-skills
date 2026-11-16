@@ -108,7 +108,7 @@ py -3 install.py export --host workbuddy --all --out zhul-workbuddy --allow-draf
 
 仅选择需要的平台。每个入口一个 ZIP 与 SHA256 清单；不保证批量导入，实际客户端/账号可用性待验。ChatGPT 符合条件的工作区由 Skills 上传，无入口用手工/Project；WorkBuddy 通过支持技能上传的客户端导入。不自动上传或发布。
 
-若已有同名第三方 Skill（含符号链接），默认停止并显示冲突路径；可明确使用 `--skip-conflicts` 重跑 install 和 verify（Windows 同样支持），保留原技能，仅安装/校验其他入口，输出 `*-partial` 与 skipped 清单，不代表全量成功。参见 [冲突处理](hosts/universal-installer.md#existing-skill-conflicts)。退出旧宿主会话，在独立业务试验目录重新打开宿主，确认实际 Skill 来源。选择安装用重复 `--select NAME` 替代 `--all`，项目级使用 `--scope project --project "现有项目目录"`。详见 [分系统安装及故障处理](hosts/universal-installer.md)。
+若已存在同名 Skill（含符号链接），默认停止并显示冲突路径。为统一试验版本，关闭宿主后可明确在 install 命令末尾添加 `--replace-existing`（先归档旧入口，再安装烛龙版本；不修改链接目标），随后正常 verify 全量。若希望保留原入口，使用 `--skip-conflicts` 安装及校验其他项，partial 不代表全量成功。参见 [冲突处理](hosts/universal-installer.md#existing-skill-conflicts)。退出旧宿主会话，在独立业务试验目录重新打开宿主，确认实际 Skill 来源。选择安装用重复 `--select NAME` 替代 `--all`，项目级使用 `--scope project --project "现有项目目录"`。详见 [分系统安装及故障处理](hosts/universal-installer.md)。
 
 ### 3. 直接调用
 
