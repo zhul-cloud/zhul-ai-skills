@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "asset_id": "K-SALES-SCENARIO-365",
   "target_version": "1.0",
-  "candidate_version": "0.1.0-draft",
+  "candidate_version": "0.2.0-draft",
   "status": "draft-blocked",
   "source": {
     "name": "业务365话术汇总.xlsx",
@@ -151,5 +151,48 @@
       "sha256": "b54b74673dfff59dcba400328857bff6d75c0eafe682f2ec2a33e4d7e387faf8"
     }
   ],
-  "approved_descriptors": []
+  "approved_descriptors": [],
+  "latest_checkpoint": {
+    "candidate_version": "0.2.0-draft",
+    "previous_candidate_version": "0.1.0-draft",
+    "date": "2026-11-16",
+    "original_cards_preserved": 27,
+    "new_individually_drafted_cards": 338,
+    "total_cards": 365,
+    "pending_individual_draft": 0,
+    "pending_full_source_detail_review_new_cards": 338,
+    "pending_independent_review_all_cards": 365,
+    "english_examples_total": 39,
+    "new_english_examples": 12,
+    "new_cards_cn_guidance_only": 326,
+    "category_counts_unchanged": true,
+    "unreviewed_drawing_sheets": 66,
+    "explicit_new_policy_safety_escalation_flags": 15,
+    "approved_descriptors": 0,
+    "behavior": "not-run",
+    "engineering": {
+      "local_developer_structure_checks_passed": 15,
+      "total": 15,
+      "full_repo_ci": "not-run",
+      "independent_semantic_review": "not-run"
+    },
+    "local_artifacts": [
+      {
+        "name": "ZHUL-Sales-Scenario-Knowledge-v0.2.0-Draft.json",
+        "sha256": "5c382ccb0d3b2c0f118851b9175e34fe761f701dbde083f52e52e6d4560035bc",
+        "size_bytes": 1484846
+      },
+      {
+        "name": "ZHUL-Sales-Scenario-Knowledge-v0.2.0-Review.md",
+        "sha256": "09d147d3defb8a000531bd44cb6dd8b0e1ebe70c28ce0cd2510b40e672e7c8a6",
+        "size_bytes": 496676
+      }
+    ],
+    "status": "draft-blocked",
+    "notes": [
+      "Individually authored scene titles, diagnosis, strategy and anti-patterns; reuse category methods and provisional stage hints; source text fields and hashes rechecked, not full line-by-line review of all long templates or images.",
+      "Source #102 index title confirms target-price objection; scene field empty; reply concerns weight-basis price. No invented source facts.",
+      "Source #100 missing; both #175 subscenes present; #113/#139 normalized reply duplicate linked, semantic dedup pending."
+    ]
+  }
 }
