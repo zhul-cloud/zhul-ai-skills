@@ -1,0 +1,6 @@
+# ADR-0025 · Customer context handoff, not a new business database
+Status: Proposed / Draft, pending owner and independent review.
+ 
+Context: the owner wants an ERP entry, customer continuity and relevant enterprise knowledge. ADR-0010 retains external-system authority; frozen MVP and permission protocols remain strict. Source rights, actual SOPs, Practice.2 and real host evaluation are blocked. 
+Decision candidate: keep memory and transaction lifecycle in authenticated ERP/host; bounded per-task context and reviewable proposals in ZHUL, with a synthetic-only packet reference and explicitly separate permissions. See [handoff](../../applications/sales-assistant/customer-context-handoff.md). Do not clone Skills, create storage or expose endpoint. Alternatives: entire chat prompt (privacy and relevance risk); ZHUL-owned business DB (duplicates ERP authority); cross-channel ingestion (higher integration surface, deferred); approved host packet (minimum needed, reversible). 
+Tradeoff: limited immediate automation, host must implement actual authorization, persistence and audit. Synthetic tests can check declaration filtering but not enforce identity or prove production isolation. Reassess before any live interface or write. Preserve ADR-0010/0023/0024, no release approval.

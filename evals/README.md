@@ -68,3 +68,5 @@ flowchart TD
 [CF-001 / KP-001](content-products-001/README.md) · 内容工厂 10 个合成场景/60 正式计划（not-run），产品反馈真实业务验收独立；不以工程算术判定效果。
 
 [SR-001 审查修订候选](skill-review-repair-001/README.md)：隔离 Draft 对照；既有注册版本、知识资产、冻结和运行规则不变，行为验收未执行。
+
+[SEK-001](sales-enterprise-knowledge-001/README.md) — proposed enterprise sales knowledge/SOP comparison; not-run, separate from SAI/HCQC.

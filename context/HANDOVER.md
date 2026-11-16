@@ -12,6 +12,9 @@
 - **门禁**：K03、真实 K04.5、各线正式行为、来源权利、真实宿主/业务效果及发布继续开放；BB-001/RKP-001 暂停。冻结资产与知识 pins 保持；无付费 API、新在线来源、真实业务或发布授权。
 - **本次范围/下一步**：[本轮技能文本修复](#技能文本修订--2026-11-16)已完成授权范围的原件修订及隔离候选准备，本轮整合范围与实际工程检查见 SR-001。行为验收起步方案及旧“下轮真实验收待命”继续等负责人通知，不执行。
 
+## 企业销售知识集成 · 当前并行任务
+负责人认可企业知识、SOP、行动指南与客户上下文按需结合；[隔离候选规范](../applications/sales-assistant/enterprise-knowledge-integration.md) 与 [SEK-001](../evals/sales-enterprise-knowledge-001/README.md)。现有正式验收和冻结不变；原始五份 Excel 指纹本轮未复核、业务授权与行为证据待补。[企业知识包候选](../profiles/enterprise/fouwell/enterprise-knowledge-pack.md) 已定位五份原件名称与八份 AG 的索引内容，原始字节读取受阻；下一步在获授权本地环境核验 S4/S7 详细阶段及 AG 版本，固定合成对照和实际材料后独立测试；暂不接 ERP、多渠道、生产记忆或付费 API。
+
 ## 技能文本修订 · 2026-11-16
 
 下表为 PR #38 历史范围；其中“本轮保留未修/不另建候选”仅描述该轮，不代表当前整合范围。当前唯一范围见 [SR-001](../evals/skill-review-repair-001/README.md)；历史报告、冻结正文及组合 pins 不改。
@@ -44,7 +47,7 @@
 负责人要求重复安装及中断后恢复。native install/replace/update 的新增入口先暂存校验后发布，已匹配入口不重写；替换中断后的缺失项重跑补齐并保留备份。旧不完整入口可显式归档替换；损坏 receipt 或已修改托管入口仅在额外 --repair-existing 与 --replace-existing 时归档恢复。不删除第三方、不跟随链接，不承诺全库事务/断电恢复；ZIP export 和宿主导入不变。新增回归，实际 CI 与 macOS 验收待核。见 [中断恢复](../hosts/universal-installer.md#interrupted-installation)。
 
 ## 能力权限模型及销售 Practice 候选
-负责人同意生命周期/运行模式/能力权限独立，优先销售真实能力验证。新增 [权限协议](../docs/capability-permission-model.md)、ADR-0023、纯离线决策参考与独立入口 zhul-sales-assistant-practice（v0.1.0-practice.1，43 分发入口，38 原子注册项不变）。仅明确任务公开读授权且宿主真实可用时启用，不放宽冻结 v0.1.0、不新增服务、不执行真实数据或付费调用。SP-001 0/12；独立 HCQC、实际工具及宿主行为未验。本次提交仅工程候选，仍需真实宿主与审批。
+负责人同意生命周期/运行模式/能力权限独立，优先销售真实能力验证。新增 [权限协议](../docs/capability-permission-model.md)、ADR-0023、纯离线决策参考与独立入口 zhul-sales-assistant-practice（v0.1.0-practice.2 Draft，43 分发入口，38 原子注册项不变）。practice.2 根据 SP-001 P12 证据补充必要性优先、最小沟通负担、渠道适配和客户上下文隔离，并保留 practice.1 与冻结离线 v0.1.0。P01–P05、P07–P12 已重跑；P06 因缺少真实宿主拒绝/未知回执仍 not-assessed。独立同模型盲评未见权限越权，但内容自然度/语义证据覆盖仍有限；不升级 Verified、不发布。
 
 ## 规范与协议入口
 
@@ -236,3 +239,26 @@
 <a id="windows-integrity-review"></a>[windows-integrity-review](archive/HANDOVER-2026-11-16-before-compaction.md#windows-integrity-review)
 
 </details>
+
+## Fouwell enterprise binding candidate checkpoint
+PR #44 remains Draft. [Fouwell pack](../profiles/enterprise/fouwell/enterprise-knowledge-pack.md): actual hashes for eight AGs and v1.1 index, section/tool locators, local-only draft excerpts (8 hashes matched; 25 tool IDs); no runtime approvals; all five detailed SOP bytes inaccessible, AG-01 source priority unresolved. [Practice.2 alignment candidate](../applications/sales-assistant/enterprise-practice2-acceptance-candidate.md) uses owner report only; no Practice modification or gate closure. Next: authorized local source verification and independent evaluation; no ERP/persistent memory rollout.
+
+## 客户上下文与 ERP 交接候选
+[交接契约](../applications/sales-assistant/customer-context-handoff.md) · [负责人验收清单](../applications/sales-assistant/sales-acceptance-handoff.md)。23/23合成单元测试，未接入应用/ERP，未持久化；来源与授权及独立验收门禁仍开放。PR #44 Draft，PR #46知识精炼独立推进；不合并、不发布、不修改冻结。
+
+Developer final preflight：23/23目标单元测试的本地文件与Git blob一致，另11/11合成交接走查；SVG精确blob本地XML解析及实际渲染、自查完成；GitHub渲染/全仓校验/独立评审未执行。PR #46 来源复核候选独立保持Draft，不视为已批准引用。[验收交接](../applications/sales-assistant/sales-acceptance-handoff.md)。
+
+## Practice.2 跨分支验收更新
+远程 PR #47 Draft 已确认，两提交 0645721 / 7e97b61；六项销售冻结资产与固定指纹一致、SP-001预登记不变。负责人报告 jsonschema 已安全恢复、P12通过；P06真实回执、PDF依赖、人工/不同模型HCQC及批准仍开放。未读取本地完整报告，未独立重跑。与 #44/#46 公共文档存在重叠，整合前核对并保留各线证据。[最新交接](../applications/sales-assistant/sales-acceptance-handoff.md#practice2-cross-branch-checkpoint-owner-report--remote-inspection)。不合并、不升级。
+
+## 销售场景知识库 · 365 资料新接入
+负责人授权基于本次上传的通用工作簿研发并行候选。[来源审计](../research/analyses/sales-scenario-365-audit.md) · [场景知识索引](../knowledge/sales/scenario-knowledge-365.md)。365 场景文本扫描及12类初分，27个本地知识卡，338待逐项语义评审，66含绘图场景图像未审；本地12项结构检查通过，未知来源权利及独立行为门禁不变。原件及本地衍生包不入Git。独立研究分支基于当前 main，不改企业绑定 PR #44 / Practice 或冻结资产。
+
+## 365 场景知识卡第二批候选交接
+PR #46 独立 Draft。原文件再次核验 SHA-256 匹配，新增338张逐场景知识初稿，原27张不变；365/365候选覆盖，39例英文表达（新增12），15/15本地结构自检。完整原文逐句语义核验、338新增卡源级评审、独立365卡评审、66张含绘图场景图像、来源权利与去重仍开放。[最新证据](../research/analyses/sales-scenario-365-audit.md)；JSON与Markdown仅内部交付，Git记录指纹与状态，未激活资源或改动技能、企业绑定及Practice。下一步独立知识质量审查及可复用增量确认，不自动加载。
+
+## 场景知识精炼检查点 v0.3.0
+PR #46：365卡重新核对原件，1331既有字段指纹全部一致，补记114字段指纹；本地风险评审队列105/107/153，6组复用候选开发者审查，无批准合并或运行；原件权利、逐项语义和独立评审仍阻断。[证据](../research/analyses/sales-scenario-365-audit.md)。
+
+## 综合集成候选 · 2026-11-16
+[三线综合集成记录](../applications/sales-assistant/integration-candidate-checkpoint.md)：隔离分支以 main 固定版本为基线，只移植 #44/#46/#47 明确变更，保留 SR-001 与所有既有主干文件、冻结及历史证据；实际工程回归与独立评审另记。未批准来源、P06、实际宿主与生产仍阻断；无 main 合并、无 Verified 晋升。

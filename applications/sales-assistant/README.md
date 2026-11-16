@@ -78,4 +78,14 @@ flowchart TD
 [Codex Engineering Handover](codex-handover.md)：产品候选、冻结资源、工程证据、C01–C08 执行顺序及阻断条件。仅接管设计，未授权付费模型、集成、合并或发布。
 
 ## Practice Mode · 实践模式（Draft 并行候选）
-[独立执行指令](practice-instructions.md) · [权限模型](../../docs/capability-permission-model.md) · [SP-001 验收](practice-validation.md)。入口 `$zhul-sales-assistant-practice`，版本 v0.1.0-practice.1；默认 Sandbox，仅明确任务授权后允许实际可用的公开读。复用冻结两项 Domain 与 HCQC，保持原离线入口；不读取私有资料、执行 Shell、写入/发送、不改变 v0.2 集成状态。尚无真实宿主行为证据。
+[独立执行指令](practice-instructions.md) · [权限模型](../../docs/capability-permission-model.md) · [SP-001 验收](practice-validation.md)。入口 `$zhul-sales-assistant-practice`，版本 v0.1.0-practice.2；默认 Sandbox，仅明确任务授权后允许实际可用的公开读。复用冻结两项 Domain 与 HCQC，新增必要性优先、渠道适配、最小沟通负担及客户上下文隔离规则；保持原离线入口；不读取私有资料、执行 Shell、写入/发送、不改变 v0.2 集成状态。practice.1 的行为证据与冻结资产保持不变。
+
+## Enterprise Knowledge & SOP Integration（Draft 并行候选）
+[集成规范](enterprise-knowledge-integration.md) · [手工试验](enterprise-knowledge-pilot.md) · [SEK-001](../../evals/sales-enterprise-knowledge-001/README.md)。仅授权材料与候选引用计划，不改变原冻结或正式集成门禁。
+
+![Enterprise Sales Knowledge Integration](../../docs/assets/architecture/sales-enterprise-knowledge-integration.svg)
+
+## Customer Context / ERP Handoff（Draft）
+[交接契约](customer-context-handoff.md) · [负责人验收清单](sales-acceptance-handoff.md)。仅合成数据的离线候选，未持久化、未调用模型或 ERP。
+
+![Sales customer context handoff](../../docs/assets/architecture/sales-customer-context-handoff.svg)
