@@ -16,5 +16,14 @@ WSL 应在 WSL 内用 Linux 命令，并在该环境运行宿主；Windows 和 W
 - update：从显式审核的新 checkout 比对内容摘要；只更新完整且托管的项，增加缺失项，先归档旧内容再置换。不是自动更新；内容版本不是 SemVer 强制升级，旧注册项不自动删除。已删除的注册项须人工另查，不自动覆盖。单操作者，逐项操作，不提供跨全库事务或恶意并发防护。
 - uninstall：先核全部选择项的完整性，再将目录移至发现路径外的 .zhul-library-backups 下，不永久删除任何文件；部分安装用 --select。保留旧内容与 receipt；恢复前人工核验相应归档，关闭宿主，把完整目录移回不存在的原路径，并以相应可信旧 checkout verify。无自动 rollback，勿用覆盖恢复。若错误或部分处理，保留现场与备份，不盲目重试，不提交本地备份到 Git。
 - 旧 distribution/manager.py 和 sales_quickstart.py 单应用入口仍兼容、各自的托管格式不混用。现有手工或托管第三方目录不接管。没有网络访问、模型调用、生产动作、安装账号权限或自动发布。全库安装与每个入口的明确同意独立。
+## Existing skill conflicts
+既有技能目录中可以存在第三方符号链接。仅检查选定名称；无关链接不影响安装。默认同名非托管目录、文件或链接停止并报告具体路径；不要删除、移动或覆盖原技能。确认保留原技能时，可显式使用：
+
+```bash
+python3 install.py install --host codex --all --allow-draft --confirm --skip-conflicts
+python3 install.py verify --host codex --all --skip-conflicts
+```
+
+Windows 将 python3 替换为 py -3。输出 count 为实际选择并校验的数量，requested 为原请求数量，skipped 为未安装/未校验的冲突项；partial 不是全量成功。此选项仅限 native install/verify；存在 receipt 的非链接托管项仍须完整性验证，修改或损坏继续阻断。不会跟随冲突链接、放宽根路径/内部链接守卫、接管第三方技能或删除内容。若需同时使用烛龙同名版本，可在独立项目中安装该项并确认实际宿主发现来源；全局名称重命名不是本次修复。
 ## 验收
 离线回归覆盖全量目录、两个宿主临时用户路径、重复安装、冲突拒绝、内容改动阻断、升级及归档卸载、各 ZIP。实际 CI 以对应提交为准；真实宿主至少记录可见入口、明确选择、实际参考加载、首次合成回答、非触发/无授权条件、工具边界。先 Codex 销售助手虚构案例，不混入正式行为评估，后续逐宿主验收。未执行真实安装/发布。
