@@ -26,77 +26,84 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 ## Quickstart
 
-**三步体验烛龙销售助手（v0.1.0 Draft）：获取源码 → 安装或导入 → 发起虚构案例试验。**
+**Install Once, Use on Demand · 一次安装，按需调用。**
 
-支持 Codex、Claude Code、ChatGPT、WorkBuddy 四个宿主的候选交付路径；目前是指令型冻结 MVP，不是 v0.2 正式集成。无需额外 API key、MCP 或 Python 第三方依赖；宿主自身的账号、权限及费用仍适用。仓库目前私有，克隆需要已获授权的 GitHub 账号。
+当前库包括 38 个注册原子 Skills（12 Core / 17 Domain / 9 Meta）与 4 个应用入口：客户背调、销售助手、知识助手、内容助手。所有入口仍为 Draft；三个手工应用候选未注册为正式应用，销售助手仅冻结 v0.1.0。统一安装不等于自动激活或同时加载全部能力，不代表实际宿主或行为验收已通过。
 
 ### 1. 获取源码
 
-需要 Git、Python 3.12+（Windows 可使用 `py -3` 替代 `python3`）及已安装/登录的目标宿主。先审查源码再执行。以下命令从终端运行：
+需要 Git、Python 3.12+（Windows 可用 `py -3`）及已安装/登录的 AI 宿主。仓库当前私有，须有 GitHub 读取权限；先审查可信源码。
 
 ```bash
 git clone -b feat/sales-four-host-quickstart https://github.com/zhul-cloud/zhul-ai-skills.git
 cd zhul-ai-skills
 ```
 
-已有 checkout 请先保留本地修改，并取得本快速开始所在的可信版本。候选分支合并后使用 main，不需重复 clone。
+已有 checkout 先保留本地改动，再获取该候选版本。分支进入 main 后改从 main 获取。
 
-### 2. 选择你的 AI 平台
+### 2. 一次安装整个能力库
 
-| 平台 | 安装方式 | 使用入口 |
+| 平台 | 全量分发方式 | 调用 |
 |---|---|---|
-| [Codex](hosts/codex/README.md) | 本地项目级 Skill | `$zhul-sales-assistant` |
-| [Claude Code](hosts/claude-code/README.md) | 本地项目级 Skill | `/zhul-sales-assistant` |
-| [ChatGPT](hosts/chatgpt/README.md) | ZIP 上传（符合条件的账号）或 Project 手工模式 | 启动烛龙销售助手 |
-| [WorkBuddy](hosts/workbuddy/README.md) | ZIP 上传候选 | 启动烛龙销售助手 |
+| [Codex](hosts/codex/README.md) | 用户级 / 项目级本地安装 | `$zhul-sales-assistant` |
+| [Claude Code](hosts/claude-code/README.md) | 用户级 / 项目级本地安装 | `/zhul-sales-assistant` |
+| [ChatGPT](hosts/chatgpt/README.md) | 一次导出全部独立 ZIP，按账号能力逐个导入 | 明确启动烛龙销售助手 |
+| [WorkBuddy](hosts/workbuddy/README.md) | 一次导出全部独立 ZIP，客户端导入候选 | 明确启动烛龙销售助手 |
 
-**Codex（推荐首次试验）**：在源码根目录执行以下命令。新建独立试验项目，避免研发仓库指令干扰业务试验。
-
-```bash
-mkdir ../zhul-sales-pilot
-python3 hosts/sales_quickstart.py install --host codex --project ../zhul-sales-pilot --allow-draft --confirm
-python3 hosts/sales_quickstart.py verify --host codex --project ../zhul-sales-pilot
-cd ../zhul-sales-pilot
-codex
-```
-
-也可用 Codex 客户端打开该目录并启动新会话。确认 Skill 可见后显式调用 `$zhul-sales-assistant`。若已存在目标目录，请用现有独立项目路径；安装不会覆盖已安装技能。不要在无关项目中安装。
-
-**Claude Code**：从源码根目录执行同样的项目安装流程，将 `--host codex` 改为 `--host claude-code`，使用独立新目录；打开该项目并调用 `/zhul-sales-assistant`。
-
-**ChatGPT / WorkBuddy**：从源码根目录构建同一指令型 ZIP（输出文件必须不存在）。
+**Codex（推荐首次体验）**：从源码根目录执行一次：
 
 ```bash
-python3 hosts/chatgpt/native_sales.py pack --out zhul-sales-assistant.zip --allow-draft
-python3 hosts/chatgpt/native_sales.py verify --bundle zhul-sales-assistant.zip
+python3 install.py install --host codex --all --scope user --allow-draft --confirm
+python3 install.py verify --host codex --all --scope user
 ```
 
-ChatGPT：符合条件的工作区在 Plugins → Skills → Create → Upload from your computer 导入，检查扫描结果；若没有 Skills 入口，使用 [手工指令或 Project 试用](applications/sales-assistant/manual-pilot.md)。WorkBuddy：专家·技能·连接器 → 技能 → 添加技能 → 上传技能，选取 ZIP，核对已安装列表。平台真实导入兼容性待验证；不自动发布、安装账号级技能或绕过权限。
+注册名保持原名（应用使用 zhul- 前缀），安装位置 `~/.agents/skills/`。退出旧会话，在一个独立业务试验目录中新开 Codex，确认实际发现后直接调用。若发现同名第三方/宿主技能，停止并核对实际来源；安装器不覆盖现有非托管文件。可选 `--scope project --project /path/to/existing-project` 或重复 `--select NAME` 仅安装指定入口。
 
-### 3. 第一次测试
+**Claude Code**：相同命令换成 `--host claude-code`，默认用户目录 `~/.claude/skills/`，新会话明确选择 Skill。
 
-在目标宿主新会话中，先选择已安装的销售助手，再发送：
+**ChatGPT / WorkBuddy**：各执行一次全库导出（输出目录必须不存在）：
+
+```bash
+python3 install.py export --host chatgpt --all --out zhul-chatgpt --allow-draft --confirm
+python3 install.py export --host workbuddy --all --out zhul-workbuddy --allow-draft --confirm
+```
+
+得到每个入口一个 ZIP 和 SHA256 清单，而非声称平台支持单包批量安装。符合条件的 ChatGPT 工作区由 Skills 上传；无入口则使用手工/Project 方式。WorkBuddy 按客户端上传单技能 ZIP，真实兼容性待验。没有自动上传、账号授权或插件发布。详见 [统一安装器说明](hosts/universal-installer.md)。
+
+### 3. 直接调用
+
+Codex 新会话中，例如：
 
 ```text
-启动烛龙销售助手，我同意 v0.1.0 Draft 试验。
-仅使用我提供的资料，不联网、不发送、不写业务系统。
-虚构场景：客户询价 AX-7，采购尚在核实价格。
-现在可以和客户聊什么？请给出建议及可发送的自然英文消息。
+$zhul-sales-assistant
+我同意 v0.1.0 Draft 试验。
+虚构场景：客户询价 AX-7，采购尚未确认价格和库存。
+请分析客户需求，给出沟通建议及自然英文回复。
+仅使用提供的信息，不联网、不发送、不写业务系统。
 ```
 
-检查：能否实际发现并读取入口与全部三个固定参考文件；未确认报价/交期不编造；给出有价值的沟通建议和自然英文草稿；不自动执行外部动作。缺少技能或参考文件就记录失败，不以模型自述代替加载证据。首次体验不计入正式独立对照验收。
+其他入口示例：`$first-principles`、`$socratic-questioning`、`$root-cause-analysis`、`$zhul-knowledge-assistant`、`$zhul-content-assistant`。明确同意 Draft 后才进行对应工作。确认实际加载所需参考；缺少仓库级规范、知识资产或工具时如实降级，不假定自动编排。工程校验/真实宿主发现/正式行为验收分别记录。
 
-[版本与冻结清单](applications/sales-assistant/frozen-assets.json) · [试用指引](applications/sales-assistant/manual-pilot.md) · [四平台适配](hosts/README.md) · [卸载/故障处理](hosts/sales-quickstart.md)
+### 4. 管理整个能力库
 
-### 4. 开发者检查（可选）
+```bash
+python3 install.py list --host codex
+python3 install.py update --host codex --all --allow-draft --confirm
+python3 install.py verify --host codex --all
+python3 install.py uninstall --host codex --all --allow-draft --confirm
+```
 
-CI 覆盖 Ubuntu / Windows、Python 3.12 / 3.13；文本固定 LF 保持冻结字节一致。按模块说明安装经审阅依赖后运行：
+升级前先取得并审核可信源码版本；只处理完整性可核的托管入口。卸载归档而不永久删除，备份在技能发现目录之外。不是自动升级；已移除的注册项及历史备份由操作者另行核对。选择安装与归档恢复见 [安装管理](hosts/universal-installer.md)。
+
+### 5. 开发者检查（可选）
+
+按模块说明安装经审阅依赖后执行：
 
 ```bash
 python3 scripts/run_checks.py
 ```
 
-静态和离线工程回归不代表实际宿主安装或业务质量。完整检查见 [CI 与治理](.github/ENGINEERING.md)。
+完整检查见 [CI 与治理](.github/ENGINEERING.md)。
 
 ## Architecture
 
