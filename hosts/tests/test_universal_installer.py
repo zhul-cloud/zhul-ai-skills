@@ -97,6 +97,54 @@ class UniversalInstallerTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 lib.verify(dest, usable)
 
+    def test_replace_existing_link_and_foreign_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            dest = lib.location("codex", "user", home=base)
+            dest.mkdir(parents=True)
+            outside = base / "external"
+            outside.mkdir()
+            (outside / "SKILL.md").write_bytes(b"original")
+            link = dest / "socratic-questioning"
+            try:
+                link.symlink_to(outside, target_is_directory=True)
+            except OSError as exc:
+                if os.name == "nt" and getattr(exc, "winerror", None) == 1314:
+                    self.skipTest("Windows symlink permission unavailable")
+                raise
+            foreign = dest / "first-principles"
+            foreign.mkdir()
+            (foreign / "SKILL.md").write_bytes(b"foreign")
+            unrelated = dest / "unrelated"
+            unrelated.mkdir()
+            (unrelated / "SKILL.md").write_bytes(b"keep")
+            result = lib.replace_conflicts(dest, self.entries)
+            backup = Path(result["archive"])
+            self.assertEqual(set(result["replaced"]), {"socratic-questioning", "first-principles"})
+            self.assertTrue((backup / "socratic-questioning").is_symlink())
+            self.assertEqual((outside / "SKILL.md").read_bytes(), b"original")
+            self.assertEqual((backup / "first-principles/SKILL.md").read_bytes(), b"foreign")
+            self.assertEqual((unrelated / "SKILL.md").read_bytes(), b"keep")
+            self.assertFalse(link.is_symlink())
+            lib.verify(dest, self.entries)
+            self.assertEqual(lib.replace_conflicts(dest, self.entries)["replaced"], [])
+
+    def test_replace_regular_conflict_and_old_managed_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = lib.location("claude-code", "project", project=Path(tmp))
+            lib.install(dest, {"one": {"SKILL.md": b"old"}})
+            (dest / "two").write_bytes(b"foreign file")
+            new = {"one": {"SKILL.md": b"new"}, "two": {"SKILL.md": b"new"}}
+            result = lib.replace_conflicts(dest, new)
+            archive = Path(result["archive"])
+            self.assertEqual((archive / "one/SKILL.md").read_bytes(), b"old")
+            self.assertEqual((archive / "two").read_bytes(), b"foreign file")
+            lib.verify(dest, new)
+            (dest / "one/SKILL.md").write_bytes(b"edited")
+            with self.assertRaises(ValueError):
+                lib.replace_conflicts(dest, new)
+            self.assertEqual((dest / "one/SKILL.md").read_bytes(), b"edited")
+
     def test_update_and_archival_uninstall(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = lib.location("claude-code", "project", project=Path(tmp))
