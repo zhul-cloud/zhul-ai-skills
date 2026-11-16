@@ -12,3 +12,6 @@ ZIP 含单独技能根目录、SKILL.md 和 references；ZHUL manifest 保留在
 
 ## Sales Assistant v0.1.0 Draft
 [统一销售助手快速开始](../sales-quickstart.md)；复用 hosts/chatgpt/native_sales.py 的指令型单根 ZIP，实际导入兼容性待验，不修改原客户背调打包。
+
+## OS-specific installation
+[macOS / Windows / Linux 快速开始](../../README.md#quickstart) · [分系统与路径说明](../universal-installer.md)。macOS/Linux 使用 python3，Windows PowerShell 使用 py -3（或已核实版本的 python）；实际客户端与账号可用性需单独确认。WSL 与 Windows 原生环境不共用技能发现路径。

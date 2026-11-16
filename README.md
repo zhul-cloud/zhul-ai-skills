@@ -30,45 +30,85 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 当前库包括 38 个注册原子 Skills（12 Core / 17 Domain / 9 Meta）与 4 个应用入口：客户背调、销售助手、知识助手、内容助手。所有入口仍为 Draft；三个手工应用候选未注册为正式应用，销售助手仅冻结 v0.1.0。统一安装不等于自动激活或同时加载全部能力，不代表实际宿主或行为验收已通过。
 
-### 1. 获取源码
+### 1. 选择系统与准备环境
 
-需要 Git、Python 3.12+（Windows 可用 `py -3`）及已安装/登录的 AI 宿主。仓库当前私有，须有 GitHub 读取权限；先审查可信源码。
+需要 Git、Python 3.12 或 3.13（当前 CI 覆盖版本），以及已安装/登录的目标 AI 宿主。仓库当前私有，须有 GitHub 读取权限。普通用户权限即可；先审查可信源码，不需要 sudo 或管理员终端。
 
-```bash
-git clone https://github.com/zhul-cloud/zhul-ai-skills.git
-cd zhul-ai-skills
-```
+| 系统 | 终端 | Python 命令 | 安装路径（Codex / Claude Code） |
+|---|---|---|---|
+| macOS（Apple Silicon / Intel） | Terminal | `python3` | `~/.agents/skills` / `~/.claude/skills` |
+| Windows 10/11 | PowerShell | `py -3` | `$HOME/.agents/skills` / `$HOME/.claude/skills` |
+| Linux | Bash | `python3` | `~/.agents/skills` / `~/.claude/skills` |
 
-已有 checkout 先保留本地改动，再从默认 main 分支获取可信最新版本。
+路径表示安装器使用的当前 Python 用户主目录；实际宿主必须运行在同一用户、同一文件系统中。WSL 使用下方 Linux 命令，不能假设 Windows 宿主会发现 WSL 内安装的技能。实际宿主平台可用性及发现须分别确认；Linux/macOS/Windows 的安装命令不等于四个平台客户端均支持这些系统。
 
 ### 2. 一次安装整个能力库
 
-| 平台 | 全量分发方式 | 调用 |
-|---|---|---|
-| [Codex](hosts/codex/README.md) | 用户级 / 项目级本地安装 | `$zhul-sales-assistant` |
-| [Claude Code](hosts/claude-code/README.md) | 用户级 / 项目级本地安装 | `/zhul-sales-assistant` |
-| [ChatGPT](hosts/chatgpt/README.md) | 一次导出全部独立 ZIP，按账号能力逐个导入 | 明确启动烛龙销售助手 |
-| [WorkBuddy](hosts/workbuddy/README.md) | 一次导出全部独立 ZIP，客户端导入候选 | 明确启动烛龙销售助手 |
-
-**Codex（推荐首次体验）**：从源码根目录执行一次：
+#### macOS · Terminal
 
 ```bash
+git --version
+python3 --version
+git clone https://github.com/zhul-cloud/zhul-ai-skills.git
+cd zhul-ai-skills
 python3 install.py install --host codex --all --scope user --allow-draft --confirm
 python3 install.py verify --host codex --all --scope user
 ```
 
-注册名保持原名（应用使用 zhul- 前缀），安装位置 `~/.agents/skills/`。退出旧会话，在一个独立业务试验目录中新开 Codex，确认实际发现后直接调用。若发现同名第三方/宿主技能，停止并核对实际来源；安装器不覆盖现有非托管文件。可选 `--scope project --project /path/to/existing-project` 或重复 `--select NAME` 仅安装指定入口。
+#### Windows · PowerShell
 
-**Claude Code**：相同命令换成 `--host claude-code`，默认用户目录 `~/.claude/skills/`，新会话明确选择 Skill。
+```powershell
+git --version
+py -3 --version
+git clone https://github.com/zhul-cloud/zhul-ai-skills.git
+Set-Location zhul-ai-skills
+py -3 install.py install --host codex --all --scope user --allow-draft --confirm
+py -3 install.py verify --host codex --all --scope user
+```
 
-**ChatGPT / WorkBuddy**：各执行一次全库导出（输出目录必须不存在）：
+若无 Python launcher 但已安装合适版本，可在 PowerShell 将 `py -3` 替换为 `python`（先核对版本）。不要在命令失败后继续下一步；若缺 Git/Python，从官方来源安装后重开终端。
+
+#### Linux / WSL · Bash
+
+```bash
+git --version
+python3 --version
+git clone https://github.com/zhul-cloud/zhul-ai-skills.git
+cd zhul-ai-skills
+python3 install.py install --host codex --all --scope user --allow-draft --confirm
+python3 install.py verify --host codex --all --scope user
+```
+
+上方三个系统各选一组即可；已有 checkout 不重复 clone，先保留本地改动并审核 main 最新版本。确认 Python 版本后再执行安装。
+
+#### 其他 AI 平台
+
+| 平台 | 全量交付方式 | 调用 |
+|---|---|---|
+| [Codex](hosts/codex/README.md) | 用户级 / 项目级本地安装（上方命令） | `$zhul-sales-assistant` |
+| [Claude Code](hosts/claude-code/README.md) | 将上方两条 install/verify 命令的 `--host codex` 改为 `--host claude-code` | `/zhul-sales-assistant` |
+| [ChatGPT](hosts/chatgpt/README.md) | 一次导出全部独立 ZIP，按账号能力逐个导入 | 明确启动烛龙销售助手 |
+| [WorkBuddy](hosts/workbuddy/README.md) | 一次导出全部独立 ZIP，客户端导入候选 | 明确启动烛龙销售助手 |
+
+ChatGPT / WorkBuddy：从源码根目录执行相应命令（输出目录必须不存在）。
+
+macOS / Linux：
 
 ```bash
 python3 install.py export --host chatgpt --all --out zhul-chatgpt --allow-draft --confirm
 python3 install.py export --host workbuddy --all --out zhul-workbuddy --allow-draft --confirm
 ```
 
-得到每个入口一个 ZIP 和 SHA256 清单，而非声称平台支持单包批量安装。符合条件的 ChatGPT 工作区由 Skills 上传；无入口则使用手工/Project 方式。WorkBuddy 按客户端上传单技能 ZIP，真实兼容性待验。没有自动上传、账号授权或插件发布。详见 [统一安装器说明](hosts/universal-installer.md)。
+Windows：
+
+```powershell
+py -3 install.py export --host chatgpt --all --out zhul-chatgpt --allow-draft --confirm
+py -3 install.py export --host workbuddy --all --out zhul-workbuddy --allow-draft --confirm
+```
+
+仅选择需要的平台。每个入口一个 ZIP 与 SHA256 清单；不保证批量导入，实际客户端/账号可用性待验。ChatGPT 符合条件的工作区由 Skills 上传，无入口用手工/Project；WorkBuddy 通过支持技能上传的客户端导入。不自动上传或发布。
+
+退出旧宿主会话，在独立业务试验目录重新打开宿主，确认实际 Skill 来源；同名冲突须停止核对。选择安装用重复 `--select NAME` 替代 `--all`，项目级使用 `--scope project --project "现有项目目录"`。详见 [分系统安装及故障处理](hosts/universal-installer.md)。
 
 ### 3. 直接调用
 
@@ -86,6 +126,8 @@ $zhul-sales-assistant
 
 ### 4. 管理整个能力库
 
+macOS / Linux：
+
 ```bash
 python3 install.py list --host codex
 python3 install.py update --host codex --all --allow-draft --confirm
@@ -93,7 +135,16 @@ python3 install.py verify --host codex --all
 python3 install.py uninstall --host codex --all --allow-draft --confirm
 ```
 
-升级前先取得并审核可信源码版本；只处理完整性可核的托管入口。卸载归档而不永久删除，备份在技能发现目录之外。不是自动升级；已移除的注册项及历史备份由操作者另行核对。选择安装与归档恢复见 [安装管理](hosts/universal-installer.md)。
+Windows PowerShell：
+
+```powershell
+py -3 install.py list --host codex
+py -3 install.py update --host codex --all --allow-draft --confirm
+py -3 install.py verify --host codex --all
+py -3 install.py uninstall --host codex --all --allow-draft --confirm
+```
+
+上述是各项独立操作示例，不要连续执行卸载。升级前先取得并审核可信源码版本；只处理完整性可核的托管入口。卸载归档而不永久删除，备份在技能发现目录之外。不是自动升级；已移除的注册项及历史备份由操作者另行核对。选择安装与归档恢复见 [安装管理](hosts/universal-installer.md)。
 
 ### 5. 开发者检查（可选）
 
@@ -103,7 +154,7 @@ python3 install.py uninstall --host codex --all --allow-draft --confirm
 python3 scripts/run_checks.py
 ```
 
-完整检查见 [CI 与治理](.github/ENGINEERING.md)。
+Windows 使用 `py -3 scripts/run_checks.py`。完整检查见 [CI 与治理](.github/ENGINEERING.md)。
 
 ## Architecture
 

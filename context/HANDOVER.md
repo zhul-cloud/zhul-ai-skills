@@ -14,6 +14,9 @@
 ## 统一能力库安装器（PR #32 Draft）
 负责人明确一次安装全部能力、按需引用。新增根 install.py，覆盖 38 原子 Draft + 4 应用入口，用户/项目级 Codex/Claude Code install/update/list/verify/archival uninstall；ChatGPT/WorkBuddy export 单入口 ZIP 集合。复用冻结 payload、知识 pins 与路径守卫；无自动激活、无新运行时、无正式发布。GitHub CLI gh skill --all 已核官方文档，直接安装原仓不保证应用包装和冻结门禁；保留未来标准包采用路线。见 [安装器](../hosts/universal-installer.md)、[ADR-0022](../docs/adr/0022-unified-library-installation.md)。CI 与真实宿主验收分别待核。
 
+## 跨系统 Quickstart
+负责人要求 macOS/Windows/Linux 分系统安装。首页及各宿主入口同步，默认 clone main；Windows PowerShell 使用 py -3，macOS/Linux 使用 python3，WSL 与 Windows 用户目录分离。仅文档更新，无安装器变更或新增宿主验收。PR #32 已合并；实际宿主发现与行为验收仍开放。
+
 ## 规范与协议入口
 
 [协作规则](../AGENTS.md) · [研发协作](../docs/rd-collaboration-standard.md) · [路线图](../docs/roadmap.md) · [验收矩阵](../docs/phase4-integration-acceptance.md) · [SAI 协议](../evals/sales-integration-001/README.md) · [KE 协议](../evals/knowledge-engineering-001/README.md) · [KA 协议](../evals/knowledge-assistant-001/README.md)

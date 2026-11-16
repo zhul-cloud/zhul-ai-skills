@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Docs: split default-main Quickstart by macOS Terminal, Windows PowerShell and Linux/WSL Bash; document Python commands, user paths and actual platform limitations without changing the installer.
 - Draft unified library installer: registry-based 38 atomic entries plus four application wrappers; explicit user/project Codex/Claude Code installation, managed integrity, update and archival uninstall, per-entry ZIP exports for ChatGPT/WorkBuddy; update root quickstart and distribution diagram. Preserve frozen sources and independent acceptance.
 - Draft sales quickstart: reuse frozen native sales package for explicit project-local Codex/Claude Code install and verify, plus ChatGPT/WorkBuddy manual ZIP candidate; document four-host first-use test. No frozen change or runtime release.
 - Handover: distinguish the fixed acceptance baseline from live main, link delivery/merge state to PR #31 and Git, and keep behavior-start work awaiting owner notice.
