@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import tempfile
 import sys
 from pathlib import Path
@@ -134,6 +135,38 @@ def write_entry(dest, name, files):
         json.dump({"protocol":"zhul-library-v1","name":name,"files":hashes(files)}, f, sort_keys=True)
     need(installed(dest) == hashes(files), "install verification failed")
 
+def filter_conflicts(directory, entries, skip=False):
+    """Inspect only selected entry roots; never follow foreign links."""
+    directory = manager.checked_path(directory)
+    usable, conflicts = {}, {}
+    for name, files in entries.items():
+        dest = directory / name
+        try:
+            info = dest.lstat()
+        except FileNotFoundError:
+            usable[name] = files
+            continue
+        linked = stat.S_ISLNK(info.st_mode) or bool(
+            getattr(info, "st_file_attributes", 0) &
+            getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400))
+        if linked:
+            conflicts[name] = "linked existing entry"
+        elif not stat.S_ISDIR(info.st_mode):
+            conflicts[name] = "non-directory existing entry"
+        else:
+            manager.checked_path(dest, directory)
+            try:
+                (dest / RECEIPT).lstat()
+            except FileNotFoundError:
+                conflicts[name] = "unmanaged existing entry"
+            else:
+                # A present receipt is never skipped, even if corrupt or modified.
+                usable[name] = files
+    if conflicts and not skip:
+        raise ValueError("existing skill conflicts: " + "; ".join(
+            str(directory / name) + " (" + reason + ")" for name, reason in conflicts.items()))
+    return usable, conflicts
+
 def install(directory, entries):
     # Preflight every selected entry before writing any. Identical managed entries are idempotent.
     for name in entries:
@@ -225,11 +258,16 @@ def main():
     choice = p.add_mutually_exclusive_group()
     choice.add_argument("--select", action="append", default=[])
     choice.add_argument("--all", action="store_true", help="all catalog entries (default)")
+    p.add_argument("--skip-conflicts", action="store_true", help="install/verify only: preserve and report unmanaged or linked existing entry roots")
     p.add_argument("--allow-draft", action="store_true")
     p.add_argument("--confirm", action="store_true")
     a = p.parse_args()
     try:
         entries = selected(catalog(), a.select)
+        conflicts = {}
+        requested = len(entries)
+        need(not a.skip_conflicts or (a.host in NATIVE and a.command in ("install", "verify")),
+             "--skip-conflicts only supports native install/verify")
         if a.command in ("install","update","uninstall","export"):
             need(a.allow_draft and a.confirm, "explicit Draft opt-in and confirmation required")
         if a.command == "export":
@@ -237,6 +275,8 @@ def main():
             export(a.out, entries)
         elif a.host in NATIVE:
             directory = location(a.host, a.scope, a.project)
+            if a.command in ("install", "verify"):
+                entries, conflicts = filter_conflicts(directory, entries, a.skip_conflicts)
             if a.command == "install":
                 install(directory, entries)
             elif a.command in ("update", "uninstall"):
@@ -248,7 +288,9 @@ def main():
                 print(json.dumps({"installed":inventory(directory, entries)}, ensure_ascii=False))
         else:
             need(a.command == "list", "upload hosts support export/list only")
-        print(json.dumps({"status":a.command,"entries":list(entries),"count":len(entries),
+        print(json.dumps({"status":a.command if not conflicts else a.command + "-partial",
+                          "entries":list(entries),"count":len(entries),"requested":requested,
+                          "skipped":conflicts,
                           "host_validation":"not-run"}, ensure_ascii=False))
         return 0
     except (ValueError, OSError, KeyError) as e:
