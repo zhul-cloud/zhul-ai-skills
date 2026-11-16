@@ -135,6 +135,22 @@ def write_entry(dest, name, files):
         json.dump({"protocol":"zhul-library-v1","name":name,"files":hashes(files)}, f, sort_keys=True)
     need(installed(dest) == hashes(files), "install verification failed")
 
+def publish_new(directory, name, files):
+    """Publish only a complete verified entry; interrupted staging is not discoverable."""
+    directory = manager.checked_path(directory)
+    need(NAME.fullmatch(name) and len(name) <= 64, "invalid entry name")
+    dest = manager.checked_path(directory / name, directory)
+    need(not dest.exists(), "existing entry: " + name)
+    archive_base = manager.checked_path(directory.parent / ".zhul-library-backups", directory.parent)
+    archive_base.mkdir(exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix="stage-", dir=archive_base))
+    # Preserve a failed stage for inspection; a retry builds a fresh stage.
+    write_entry(stage / name, name, files)
+    manager.checked_path(dest, directory)
+    need(not dest.exists(), "existing entry: " + name)
+    os.rename(stage / name, dest)
+    stage.rmdir()
+
 def filter_conflicts(directory, entries, skip=False):
     """Inspect only selected entry roots; never follow foreign links."""
     directory = manager.checked_path(directory)
@@ -177,9 +193,9 @@ def install(directory, entries):
     for name, files in entries.items():
         dest = manager.checked_path(directory / name, directory)
         if not dest.exists():
-            write_entry(dest, name, files)
+            publish_new(directory, name, files)
 
-def replace_conflicts(directory, entries):
+def replace_conflicts(directory, entries, repair=False):
     """Explicit replacement: move the old entry itself, never its link target."""
     directory = manager.checked_path(directory)
     _, conflicts = filter_conflicts(directory, entries, True)
@@ -193,7 +209,14 @@ def replace_conflicts(directory, entries):
             changes.append(name)
         elif dest.exists():
             manager.checked_path(dest, directory)
-            if installed(dest) != hashes(files):
+            try:
+                current = installed(dest)
+            except (ValueError, OSError, KeyError):
+                if not repair:
+                    raise
+                # Explicit repair archives the opaque entry, never traverses or deletes it.
+                current = None
+            if current != hashes(files):
                 changes.append(name)
     directory.mkdir(parents=True, exist_ok=True)
     backup = None
@@ -215,7 +238,7 @@ def replace_conflicts(directory, entries):
             os.rename(dest, old)
             try:
                 os.rename(stage / name, dest)
-            except OSError:
+            except (OSError, KeyboardInterrupt):
                 os.rename(old, dest)
                 raise
         stage.rmdir()
@@ -305,6 +328,7 @@ def main():
     conflict_policy = p.add_mutually_exclusive_group()
     conflict_policy.add_argument("--skip-conflicts", action="store_true", help="install/verify only: preserve and report unmanaged or linked existing entry roots")
     conflict_policy.add_argument("--replace-existing", action="store_true", help="install only: archive same-name existing entries and install trusted ZHUL version")
+    p.add_argument("--repair-existing", action="store_true", help="with --replace-existing: also archive damaged or locally modified managed entries")
     p.add_argument("--allow-draft", action="store_true")
     p.add_argument("--confirm", action="store_true")
     a = p.parse_args()
@@ -313,6 +337,8 @@ def main():
         conflicts = {}
         requested = len(entries)
         replacement = {}
+        need(not a.repair_existing or a.replace_existing,
+             "--repair-existing requires --replace-existing")
         need(not a.replace_existing or (a.host in NATIVE and a.command == "install"),
              "--replace-existing only supports native install")
         need(not a.skip_conflicts or (a.host in NATIVE and a.command in ("install", "verify")),
@@ -328,7 +354,7 @@ def main():
                 entries, conflicts = filter_conflicts(directory, entries, a.skip_conflicts)
             if a.command == "install":
                 if a.replace_existing:
-                    replacement = replace_conflicts(directory, entries)
+                    replacement = replace_conflicts(directory, entries, repair=a.repair_existing)
                 else:
                     install(directory, entries)
             elif a.command in ("update", "uninstall"):
