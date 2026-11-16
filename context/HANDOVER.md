@@ -23,6 +23,9 @@
 ## 同名入口统一试验版本
 负责人要求覆盖同名旧技能以避免测试版本偏差。新增显式 --replace-existing，先校验托管内容、暂存新入口、归档旧入口本身（不跟随链接），再替换及全量校验；无关技能不动、保留备份，修改过的托管项仍停止。新增合成回归；实际 macOS 复测与独立评审未完成。
 
+## 安装幂等与中断恢复
+负责人要求重复安装及中断后恢复。native install/replace/update 的新增入口先暂存校验后发布，已匹配入口不重写；替换中断后的缺失项重跑补齐并保留备份。旧不完整入口可显式归档替换；损坏 receipt 或已修改托管入口仅在额外 --repair-existing 与 --replace-existing 时归档恢复。不删除第三方、不跟随链接，不承诺全库事务/断电恢复；ZIP export 和宿主导入不变。新增回归，实际 CI 与 macOS 验收待核。见 [中断恢复](../hosts/universal-installer.md#interrupted-installation)。
+
 ## 规范与协议入口
 
 [协作规则](../AGENTS.md) · [研发协作](../docs/rd-collaboration-standard.md) · [路线图](../docs/roadmap.md) · [验收矩阵](../docs/phase4-integration-acceptance.md) · [SAI 协议](../evals/sales-integration-001/README.md) · [KE 协议](../evals/knowledge-engineering-001/README.md) · [KA 协议](../evals/knowledge-assistant-001/README.md)

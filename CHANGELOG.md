@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Native library install: stage and verify new entries outside discovery before rename, including update-missing paths; repeated install resumes missing entries without rewriting verified matches; explicit --repair-existing with --replace-existing archives legacy damaged/modified managed entries. Add interruption and retry regression cases.
 - Add explicit --replace-existing for native library install: stage verified current bytes, archive only colliding entry roots without following links, then verify all selected entries; preserve unrelated and modified managed entries.
 - Fix native library installation diagnostics for pre-existing linked/unmanaged selected skill names; explicit --skip-conflicts for install/verify preserves foreign entries and reports partial counts. Keep strict path and managed-content guards.
 - Docs: split default-main Quickstart by macOS Terminal, Windows PowerShell and Linux/WSL Bash; document Python commands, user paths and actual platform limitations without changing the installer.
