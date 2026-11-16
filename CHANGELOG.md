@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Sales scenario refinement v0.3.0: 1,331 source-cell pins matched, 114 newly observed; 365-card review queue and six provisional reuse pairs. No approved merge, source rights, independent review or runtime.
 - Sales scenario intake v0.2.0: 338 additional local individual Draft knowledge cards; 365 source-to-card coverage, 39 conditional English examples, 15 structural self-checks. Source-detail review, images, rights, semantic deduplication and independent acceptance open; no runtime/Skill/frozen changes or local candidate content in Git.
 - Add Draft 365 sales scenario source audit, aggregate manifest and knowledge reuse/acceptance index; 365 text-scanned, 27 local cards, 338 pending individual review, source rights and model evaluation open. No original or derived local pack in Git, no activation or frozen change.
 - CI: start only the jobs a change needs. Draft pull requests run nothing until marked ready. On ready pull requests the scope script now returns the matrix itself: no matrix job for narrative documentation, one Ubuntu job for content assets (skills, instructions, knowledge, cases, manifests), Ubuntu plus Windows for code and configuration. Ubuntu Python 3.13 runs on main only; main and manual runs always use the full three-combination matrix.

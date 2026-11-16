@@ -194,5 +194,31 @@
       "Source #102 index title confirms target-price objection; scene field empty; reply concerns weight-basis price. No invented source facts.",
       "Source #100 missing; both #175 subscenes present; #113/#139 normalized reply duplicate linked, semantic dedup pending."
     ]
+  },
+  "refinement_checkpoint": {
+    "version": "0.3.0-refinement-draft",
+    "status": "blocked",
+    "source_sha256": "34c1c107c9e354e70bb4e6dd6e8821e983fa83c2d152ab0c9ee4699787b02ba9",
+    "input_pack_sha256": "5c382ccb0d3b2c0f118851b9175e34fe761f701dbde083f52e52e6d4560035bc",
+    "source_cards": 365,
+    "prior_field_pins_checked": 1331,
+    "field_pin_mismatches": 0,
+    "newly_observed_fields": 114,
+    "review_priority": {
+      "P0": 105,
+      "P1": 107,
+      "P2": 153
+    },
+    "lexical_similarity_pairs": 5,
+    "exact_reply_pairs": 1,
+    "developer_pair_reviewed": 6,
+    "method_reuse_candidates": 6,
+    "approved_semantic_merges": 0,
+    "independent_reviewed": 0,
+    "approved_resources": 0,
+    "drawing_reviewed": 0,
+    "queue_sha256": "27df853785b0378916ba4c44f9db7c68211c35f5bd2144b4aa9935b84b12b6bc",
+    "queue_filename": "scenario-refinement-review-queue.json",
+    "note": "Local-only audit queue; no raw fields exported; not semantic or independent acceptance."
   }
 }

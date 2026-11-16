@@ -25,3 +25,5 @@ Compare same pinned baseline vs baseline with one approved relevant reference in
 
 ## Updated source checkpoint · v0.2.0
 [Second intake evidence](../../research/analyses/sales-scenario-365-audit.md#second-distillation-checkpoint--v020-2026-11-16) records completed individual Draft card authoring (365/365, 27 preserved and 338 new), 39 actual conditional English examples, 326 new Chinese-guidance-only cards and 15/15 local structural checks. Full source-detail review of the 338 new cards, 66 drawing sheets, rights, semantic deduplication and independent review all remain open. Both local packages remain outside Git. No approved reference or runtime binding yet. Use the machine-readable manifest latest_checkpoint for current status; preserve the first-batch record.
+
+Refinement candidate v0.3.0: see [source audit](../../research/analyses/sales-scenario-365-audit.md) and manifest.refinement_checkpoint. All 1,331 prior source-cell pins matched; 114 additional pins observed; 6 candidate reuse pairs self-reviewed, zero approved merges/active references. This is no claim of exhaustive semantic deduplication.
