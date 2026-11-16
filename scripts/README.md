@@ -13,4 +13,4 @@ python3 -m unittest discover -s runtime/tests -v
 
 仓库 `.gitattributes` 为自动识别的文本固定 LF，二进制不转换；旧 checkout 的换行修复须先确认没有既有内容变化，只恢复与 HEAD 对象完全相同的文本，不能重算或替换冻结哈希。CI 矩阵、触发条件与权限覆盖说明见 [工程治理](../.github/ENGINEERING.md)。
 
-[ci_change_scope.py](ci_change_scope.py) 判断一个 PR 是否需要完整 CI 矩阵：从标准输入读取改动文件列表（每行一个路径），输出 `true` 或 `false`；不读写文件、不访问网络或 Git，无副作用。只有叙述文档可以跳过矩阵；被代码读取、打包或固定的文档登记在脚本的 `RUNTIME_DOCS` 中，[回归测试](tests/test_ci_change_scope.py)保证名单不遗漏。
+[ci_change_scope.py](ci_change_scope.py) 决定一次改动需要启动哪些 CI 矩阵作业：从标准输入读取改动文件列表（每行一个路径），用 `--event` 传入 GitHub 事件名，输出一个 JSON 数组，每项是一个 `os` 和 `python` 的组合，空数组表示只需轻量作业；不读写文件、不访问网络或 Git，无副作用。PR 上叙述文档不启动矩阵，内容资产只启动一个 Ubuntu 作业，代码和配置再加 Windows；其他事件始终输出完整矩阵。被代码读取、打包或固定的文档登记在脚本的 `RUNTIME_DOCS` 中，[回归测试](tests/test_ci_change_scope.py)保证名单不遗漏。

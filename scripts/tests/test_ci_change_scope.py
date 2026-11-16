@@ -1,4 +1,4 @@
-"""The CI scope decision must never skip the matrix for files that code reads."""
+"""The CI scope decision must never drop a job that a change could break."""
 import json
 from pathlib import Path
 import re
@@ -22,36 +22,64 @@ def tracked(*patterns):
 
 
 class ChangeScopeTests(unittest.TestCase):
-    def test_narrative_only_changes_skip_the_matrix(self):
-        self.assertFalse(scope.full_matrix(["docs/roadmap.md", "context/HANDOVER.md", "CHANGELOG.md",
-                                            "research/evaluations/report.md",
-                                            "docs/assets/architecture/target-architecture.svg"]))
+    def test_narrative_only_changes_need_no_matrix(self):
+        paths = ["docs/roadmap.md", "context/HANDOVER.md", "CHANGELOG.md", "research/evaluations/report.md",
+                 "docs/assets/architecture/target-architecture.svg"]
+        self.assertEqual(scope.level(paths), "none")
+        self.assertEqual(scope.plan(paths, "pull_request"), [])
 
-    def test_packaged_or_pinned_documentation_runs_the_matrix(self):
-        for path in sorted(scope.RUNTIME_DOCS):
-            with self.subTest(path=path):
-                self.assertTrue(scope.full_matrix([path]))
-                self.assertTrue(scope.full_matrix(["docs/roadmap.md", path]))
-
-    def test_non_documentation_runs_the_matrix(self):
+    def test_content_changes_run_one_linux_job(self):
         for path in ("skills/core/first-principles/SKILL.md", "applications/sales-assistant/README.md",
-                     "knowledge/sales/README.md", "registry/skills.json", "install.py",
-                     ".github/workflows/validate.yml", "scripts/ci_change_scope.py",
-                     "docs/new-script.py", "docs/data.json", "research/tool.sh", "context/x.txt",
-                     "README.md.bak", "evals/README.md"):
+                     "knowledge/sales/README.md", "registry/skills.json", "evals/datasets/first-principles.json",
+                     "evals/README.md", "docs/data.json", *sorted(scope.RUNTIME_DOCS)):
             with self.subTest(path=path):
-                self.assertTrue(scope.full_matrix([path]))
+                self.assertEqual(scope.level([path]), "linux")
+                self.assertEqual(scope.level(["docs/roadmap.md", path]), "linux")
+                self.assertEqual(scope.plan([path], "pull_request"), [scope.LINUX_PRIMARY])
 
-    def test_unknown_change_list_runs_the_matrix(self):
-        self.assertTrue(scope.full_matrix([]))
-        self.assertTrue(scope.full_matrix(["", "  "]))
+    def test_code_and_configuration_changes_also_run_windows(self):
+        for path in ("install.py", "distribution/manager.py", "scripts/ci_change_scope.py",
+                     ".github/workflows/validate.yml", ".gitattributes", ".gitignore",
+                     "inputs/customer-due-diligence/requirements.txt", "docs/new-script.py",
+                     "research/tool.sh", "context/x.txt", "README.md.bak", "VERSION",
+                     ".github/dependabot.json"):
+            with self.subTest(path=path):
+                self.assertEqual(scope.level([path]), "all")
+                self.assertEqual(scope.level(["skills/core/first-principles/SKILL.md", path]), "all")
+                self.assertEqual(scope.plan([path], "pull_request"), [scope.LINUX_PRIMARY, scope.WINDOWS])
 
-    def test_command_line_matches_function(self):
-        for stdin, expected in (("docs/roadmap.md\n", "false"), ("docs/roadmap.md\ninstall.py\n", "true"), ("", "true")):
-            with self.subTest(stdin=stdin):
-                done = subprocess.run([sys.executable, str(ROOT / "scripts/ci_change_scope.py")], input=stdin,
-                                      capture_output=True, text=True, encoding="utf-8", timeout=30)
-                self.assertEqual((done.returncode, done.stdout.strip()), (0, expected))
+    def test_unknown_change_list_is_treated_as_code(self):
+        for paths in ([], ["", "  "]):
+            with self.subTest(paths=paths):
+                self.assertEqual(scope.level(paths), "all")
+                self.assertEqual(scope.plan(paths, "pull_request"), [scope.LINUX_PRIMARY, scope.WINDOWS])
+
+    def test_main_and_manual_runs_are_never_reduced(self):
+        for event in ("push", "workflow_dispatch", "schedule", ""):
+            for paths in ([], ["docs/roadmap.md"], ["install.py"]):
+                with self.subTest(event=event, paths=paths):
+                    self.assertEqual(scope.plan(paths, event), scope.FULL)
+        self.assertEqual({(x["os"], x["python"]) for x in scope.FULL},
+                         {("ubuntu-latest", "3.12"), ("ubuntu-latest", "3.13"), ("windows-latest", "3.13")})
+
+    def test_command_line_prints_the_matrix_as_json(self):
+        cases = (("docs/roadmap.md\n", "pull_request", []),
+                 ("skills/core/first-principles/SKILL.md\n", "pull_request", [scope.LINUX_PRIMARY]),
+                 ("docs/roadmap.md\ninstall.py\n", "pull_request", [scope.LINUX_PRIMARY, scope.WINDOWS]),
+                 ("", "pull_request", [scope.LINUX_PRIMARY, scope.WINDOWS]),
+                 ("docs/roadmap.md\n", "push", scope.FULL))
+        for stdin, event, expected in cases:
+            with self.subTest(stdin=stdin, event=event):
+                done = subprocess.run([sys.executable, str(ROOT / "scripts/ci_change_scope.py"), "--event", event],
+                                      input=stdin, capture_output=True, text=True, encoding="utf-8", timeout=30)
+                self.assertEqual(done.returncode, 0, done.stderr)
+                self.assertEqual(json.loads(done.stdout), expected)
+                self.assertTrue(done.stdout.strip().startswith("[") and done.stdout.strip().endswith("]"))
+
+    def test_missing_event_is_an_error(self):
+        done = subprocess.run([sys.executable, str(ROOT / "scripts/ci_change_scope.py")], input="docs/roadmap.md\n",
+                              capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertNotEqual(done.returncode, 0)
 
     def test_every_documentation_path_read_by_code_is_listed(self):
         referenced = set()

@@ -1,9 +1,12 @@
 name: Validate skills
-# Private-repository Actions minutes are limited: run once per change, not once
-# per event. Branch pushes are covered by their pull request; main always runs
-# the full matrix as the post-merge safety net.
+# Private-repository Actions minutes are limited. Every job is billed by the
+# started minute and Windows at twice the Linux rate, so this workflow starts as
+# few jobs as a change needs. Main always runs the full matrix as the
+# post-merge safety net.
 on:
   pull_request:
+    # ready_for_review starts the first run when a draft is marked ready.
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
   workflow_dispatch:
@@ -21,10 +24,13 @@ env:
 jobs:
   static:
     name: static checks and change scope
+    # Draft pull requests start no job at all; marking one ready starts a run.
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
-      full: ${{ steps.scope.outputs.full }}
+      run: ${{ steps.scope.outputs.run }}
+      matrix: ${{ steps.scope.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,26 +39,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Decide whether the full matrix is required
+      - name: Decide which matrix jobs this change needs
         id: scope
         env:
           EVENT_NAME: ${{ github.event_name }}
         run: |
-          # Only a pull request that touches nothing but narrative documentation
-          # may skip the matrix; scripts/ci_change_scope.py holds the rule and its
-          # tests. Any doubt runs the matrix: a failed diff, an empty diff, a
-          # failed or unexpected decision, or a change to the decision itself.
-          full=true
+          # scripts/ci_change_scope.py holds the rule and its tests. Any doubt
+          # runs the full matrix: a failed diff, a failed or malformed decision,
+          # or a change to the decision or to this workflow.
+          full='[{"os":"ubuntu-latest","python":"3.12"},{"os":"ubuntu-latest","python":"3.13"},{"os":"windows-latest","python":"3.13"}]'
+          matrix=$full
           if [ "$EVENT_NAME" = "pull_request" ]; then
             if files=$(git -c core.quotepath=false diff --name-only HEAD^1 HEAD) \
                && ! grep -qxF -e scripts/ci_change_scope.py -e .github/workflows/validate.yml <<< "$files" \
-               && decision=$(python scripts/ci_change_scope.py <<< "$files") \
-               && [ "$decision" = "false" ]; then
-              full=false
+               && decision=$(python scripts/ci_change_scope.py --event "$EVENT_NAME" <<< "$files") \
+               && python -c 'import json,sys; d=json.loads(sys.argv[1]); assert isinstance(d,list) and all(set(x)=={"os","python"} for x in d)' "$decision"; then
+              matrix=$decision
             fi
           fi
-          echo "full=$full" >> "$GITHUB_OUTPUT"
-          echo "Full matrix required: $full"
+          if [ "$matrix" = "[]" ]; then run=false; else run=true; fi
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "Matrix jobs: $matrix"
       - name: Run static checks, pin integrity and script tests
         run: |
           python scripts/validate.py
@@ -62,19 +70,14 @@ jobs:
           python evals/sales_integration.py verify
   validate:
     needs: static
-    if: needs.static.outputs.full == 'true'
+    if: needs.static.outputs.run == 'true'
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            python: '3.12'
-          - os: ubuntu-latest
-            python: '3.13'
-          # Windows minutes bill at twice the Linux rate; one version keeps the
-          # junction, reparse-point and CRLF regressions covered.
-          - os: windows-latest
-            python: '3.13'
+        # Chosen by the static job. Pull requests run one Linux job for content
+        # changes and add Windows for code or configuration changes; the second
+        # Linux Python version runs on main.
+        include: ${{ fromJSON(needs.static.outputs.matrix) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
