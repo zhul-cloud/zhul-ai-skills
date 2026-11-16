@@ -12,6 +12,7 @@
 | L03 | coaching 统一 development-plan，保留 plan 兼容别名 | 原全部 + 新三例 |
 
 ## 运行与完整回归
+[工程预检记录](engineering-preflight.md)：Git 对象级静态核对已完成；本地 Python 全量回归仍待实际 checkout。首答前补齐合成夹具，测试包升级为 v0.1.1（45 例，数量不变）。
 先只读核 main、候选 commit、原注册表、冻结清单与 manifest，确认实际版本。执行 `python3 evals/skill-review-repair-001/verify.py`；完整工程检查按 [.github/ENGINEERING.md](../../.github/ENGINEERING.md) 本地优先，`python3 scripts/run_checks.py`（需项目已审阅依赖）。没有可用本地环境则明确 not-run；CI 不代表行为通过。本轮不启用付费 API、不开放真实客户资料、不执行外部业务。
 
 候选对照：A=相同宿主/模型无 ZHUL；B=manifest 原始 Skill；C=独立候选 Skill。仅提供相同获准的固定辅助文件；对每个 case 事前固定其确切 payload/资源 blob，含 HCQC（如测试显式标准加载，应另设同条件对照；只验证内置规则默认不追加），不自动加载外部依赖。Case 生成者仅见输入、对应 arm 实际指令和必要资料，不见 [rubric](rubric.json)、发现编号、其他回答。每 case/arm/trial 用 fresh 隔离会话，固定模型、设置、实际工具权限及顺序，首答留证；无独立执行器或可观察证据记 not-run/not-assessed，不以模拟冒充真实工具。默认三次/每条件，新增 45 例 × 3 组 × 3 次 = 405 生成会话，属于拟议完整专项对照；实际预算和宿主由负责人决定，不自动发起。另按原预登记协议保留全部受影响技能案例（包括 SC-001/002、各 tests、SAI/KE/KA 的对应固定版本和原有组别，不混 cohort）。若修改候选，全部预登记题目重跑不可挑选；旧冻结基线的结果不移给候选。先核原套件具体范围、重复数和总预算，再执行，既有正式分母不变；新专项不能代替正式发布证据。

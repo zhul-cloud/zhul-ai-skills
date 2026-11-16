@@ -2,7 +2,7 @@
 
 ## 当前状态
 
-- **未经全量复测（SR-001 修订分支）**：[审查候选与验收](../evals/skill-review-repair-001/README.md)。报告覆盖38项，19项候选修订、8项发现映射；现行原技能/注册/冻结/安装不变。本轮候选实际行为 not-run，独立评审与采纳待批准；未触发 CI。不可当作修复已验收。
+- **未经全量复测（SR-001 修订分支）**：[审查候选与验收](../evals/skill-review-repair-001/README.md)。报告覆盖38项，19项候选修订、8项发现映射；现行原技能/注册/冻结/安装不变。[工程预检](../evals/skill-review-repair-001/engineering-preflight.md)完成远程对象检查与合成夹具补齐；候选实际行为 not-run，本地全量回归、独立评审与采纳待批准；未触发 CI。不可当作修复已验收。
 
 - **行为验收**：SAI 探索 **0/134**、正式 **0/402**；KE **0/216**；KA **0/144**。CF 0/60、KP not-run、NS 0/8；38 项 Skill 仍为 Draft。
 - **验收基线**：[`d72cbdd68149f2ee90427680ecdc2f629e21cb15`](https://github.com/zhul-cloud/zhul-ai-skills/commit/d72cbdd68149f2ee90427680ecdc2f629e21cb15)。合并与 CI 状态查 [PR #31](https://github.com/zhul-cloud/zhul-ai-skills/pull/31) / [Git main](https://github.com/zhul-cloud/zhul-ai-skills/tree/main)，不用历史分支名接管。
