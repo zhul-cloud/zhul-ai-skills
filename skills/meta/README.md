@@ -14,7 +14,7 @@ flowchart TD
 | [skill-distiller](skill-distiller/README.md) | 方法蒸馏 |
 | [skill-creator](skill-creator/README.md) | 工程化 |
 | [skill-tester](skill-tester/README.md) | 测试 |
-| [skill-reviewer](skill-reviewer/README.md) | 评审 |
+| [skill-reviewer](skill-reviewer/README.md) | 依据现行规范分范围审查工程与发布资格 |
 | [skill-publisher](skill-publisher/README.md) | 发布准备 |
 | [skill-evolver](skill-evolver/README.md) | 反馈与进化 |
 [生命周期](../../docs/skill-lifecycle.md) · [研究协议](../../docs/research-protocol.md) · [评估协议](../../docs/evaluation-protocol.md) · [发布协议](../../docs/release-protocol.md)。非自动多 Agent 执行流程；CI 不代表正式验收。

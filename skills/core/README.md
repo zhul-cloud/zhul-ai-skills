@@ -49,7 +49,7 @@ flowchart TD
  F -->|真实结果| G["自我纠偏"]
  G -.->|另行发起| A
 ```
-这是概念互补图，不是固定依赖或自动调用链。仅选必要技能。
+这是概念互补图，不是固定依赖或自动调用链。仅选必要技能；批判性思维与系统思维的正文明确简单执行/局部任务边界。
 ## 4. 已注册组合
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%

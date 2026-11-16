@@ -9,6 +9,7 @@ v0.1.0，负责人授权建设，内容为初始知识沉淀，未经过独立�
 | Playbook | [行动指南索引](playbooks/README.md) | 不同场景如何行动 |
 | Case Library | [合成案例库](cases/README.md) | 学习与复盘 |
 | Skill | [销售能力地图](../../skills/domain/README.md) | 执行规则，不复制到知识库 |
+| Reuse | [HCQC](../../docs/human-communication-standard.md) / [既有等待与例外规则](../../skills/domain/sales-follow-up/SKILL.md) / [隔离修订候选](../../research/candidates/skills-text-fixes-20261116/README.md) | 复用现有质量与接触边界，无新增领域知识，避免重复维护规则 |
 ## 协作关系
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
