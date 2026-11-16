@@ -25,5 +25,12 @@ python3 install.py verify --host codex --all --skip-conflicts
 ```
 
 Windows 将 python3 替换为 py -3。输出 count 为实际选择并校验的数量，requested 为原请求数量，skipped 为未安装/未校验的冲突项；partial 不是全量成功。此选项仅限 native install/verify；存在 receipt 的非链接托管项仍须完整性验证，修改或损坏继续阻断。不会跟随冲突链接、放宽根路径/内部链接守卫、接管第三方技能或删除内容。若需同时使用烛龙同名版本，可在独立项目中安装该项并确认实际宿主发现来源；全局名称重命名不是本次修复。
+### 统一测试版本：备份并替换
+关闭宿主，在已经审核的源码根目录运行（Windows 将 python3 换为 py -3）：
+```bash
+python3 install.py install --host codex --all --allow-draft --confirm --replace-existing
+python3 install.py verify --host codex --all
+```
+仅显式选定的同名入口可被替换；无关技能保持原样。先预检托管完整性并建立已验证的新入口，再通过重命名把旧目录、普通文件或链接本身移动到发现路径之外的 .zhul-library-backups/replace-*，不遍历或改写链接目标。输出 archive 与 replaced；保留备份，不自动删除、跨全库事务或自动回滚。已被篡改的托管项仍拒绝覆盖。相对链接归档后可能无法解析，恢复必须移动回原路径，不要复制链接目标。关闭宿主、核对备份和安装位置，移走新的对应入口后才能恢复旧入口；勿覆盖其他目录。其他宿主发现根仍可能存在同名技能，须实际核对来源。此开关仅 native install，不能与 --skip-conflicts 同用。
 ## 验收
 离线回归覆盖全量目录、两个宿主临时用户路径、重复安装、冲突拒绝、内容改动阻断、升级及归档卸载、各 ZIP。实际 CI 以对应提交为准；真实宿主至少记录可见入口、明确选择、实际参考加载、首次合成回答、非触发/无授权条件、工具边界。先 Codex 销售助手虚构案例，不混入正式行为评估，后续逐宿主验收。未执行真实安装/发布。
