@@ -210,6 +210,8 @@ def replace_conflicts(directory, entries):
             old = backup / name
             # os.rename moves a symlink/junction itself, not the referent.
             # Do not resolve the old entry or traverse its contents.
+            # A relative symlink must be restored at its original path; the
+            # archived link may not resolve from the backup location.
             os.rename(dest, old)
             try:
                 os.rename(stage / name, dest)
