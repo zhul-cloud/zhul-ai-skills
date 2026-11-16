@@ -26,42 +26,84 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 ## Quickstart
 
-### 1. 体验烛龙销售助手（Draft）
+**Install Once, Use on Demand · 一次安装，按需调用。**
 
-无需调用 API 的人工宿主试验：在可信 checkout 中获取冻结 v0.1.0 的三份执行文件，将实际内容提供给支持文本指令的 AI 宿主。
+当前库包括 38 个注册原子 Skills（12 Core / 17 Domain / 9 Meta）与 4 个应用入口：客户背调、销售助手、知识助手、内容助手。所有入口仍为 Draft；三个手工应用候选未注册为正式应用，销售助手仅冻结 v0.1.0。统一安装不等于自动激活或同时加载全部能力，不代表实际宿主或行为验收已通过。
 
-| 文件 | 职责 |
-|---|---|
-| [mvp-instructions.md](applications/sales-assistant/mvp-instructions.md) | 应用级协作指令 |
-| [customer-message-analysis](skills/domain/customer-message-analysis/SKILL.md) | 客户解读 |
-| [business-english-reply](skills/domain/business-english-reply/SKILL.md) | 英文表达 |
+### 1. 获取源码
 
-明确选择应用并同意 Draft 试验，随后使用虚构场景：
-
-```text
-启动烛龙销售助手，我同意 v0.1.0 Draft 试验。
-仅使用我提供的资料，不联网、不发送、不写业务系统。
-客户询价 AX-7（虚构），采购尚在核实价格。
-现在可以和客户聊什么？
-```
-
-助手提供建议和草稿；人负责核实与发送。缺少指令则不能声称已加载。以上为使用示例，非模型测试结果。
-
-[完整手工试用指南](applications/sales-assistant/manual-pilot.md) · [冻结清单](applications/sales-assistant/frozen-assets.json) · [ChatGPT 原生 ZIP 试验](hosts/chatgpt/README.md)
-
-### 2. 开发者本地检查
-
-从获授权的开发分支 checkout 根目录执行；CI 覆盖 Ubuntu / Windows、Python 3.12 / 3.13。完整回归前按模块说明安装经审阅的依赖；仓库 `.gitattributes` 将文本固定为 LF，保持冻结字节跨平台一致。
+需要 Git、Python 3.12+（Windows 可用 `py -3`）及已安装/登录的 AI 宿主。仓库当前私有，须有 GitHub 读取权限；先审查可信源码。
 
 ```bash
-python3 scripts/validate.py
-python3 scripts/validate_docs.py
-python3 -m unittest discover -s evals/tests -v
+git clone https://github.com/zhul-cloud/zhul-ai-skills.git
+cd zhul-ai-skills
 ```
 
-这些命令不会证明模型能力或宿主安装。完整检查参见 [CI 与治理](.github/ENGINEERING.md)。
+已有 checkout 先保留本地改动，再从默认 main 分支获取可信最新版本。
 
-装好依赖后使用 `python scripts/run_checks.py` 运行三项静态检查（技能、文档及视觉资产审计）、11 套离线测试和三条合成 demo；输出仅存系统临时目录并自动清理。根目录 `unittest discover` 不能替代此入口。Windows 无符号链接权限时的 skip 与目录联接回归应单独报告。
+### 2. 一次安装整个能力库
+
+| 平台 | 全量分发方式 | 调用 |
+|---|---|---|
+| [Codex](hosts/codex/README.md) | 用户级 / 项目级本地安装 | `$zhul-sales-assistant` |
+| [Claude Code](hosts/claude-code/README.md) | 用户级 / 项目级本地安装 | `/zhul-sales-assistant` |
+| [ChatGPT](hosts/chatgpt/README.md) | 一次导出全部独立 ZIP，按账号能力逐个导入 | 明确启动烛龙销售助手 |
+| [WorkBuddy](hosts/workbuddy/README.md) | 一次导出全部独立 ZIP，客户端导入候选 | 明确启动烛龙销售助手 |
+
+**Codex（推荐首次体验）**：从源码根目录执行一次：
+
+```bash
+python3 install.py install --host codex --all --scope user --allow-draft --confirm
+python3 install.py verify --host codex --all --scope user
+```
+
+注册名保持原名（应用使用 zhul- 前缀），安装位置 `~/.agents/skills/`。退出旧会话，在一个独立业务试验目录中新开 Codex，确认实际发现后直接调用。若发现同名第三方/宿主技能，停止并核对实际来源；安装器不覆盖现有非托管文件。可选 `--scope project --project /path/to/existing-project` 或重复 `--select NAME` 仅安装指定入口。
+
+**Claude Code**：相同命令换成 `--host claude-code`，默认用户目录 `~/.claude/skills/`，新会话明确选择 Skill。
+
+**ChatGPT / WorkBuddy**：各执行一次全库导出（输出目录必须不存在）：
+
+```bash
+python3 install.py export --host chatgpt --all --out zhul-chatgpt --allow-draft --confirm
+python3 install.py export --host workbuddy --all --out zhul-workbuddy --allow-draft --confirm
+```
+
+得到每个入口一个 ZIP 和 SHA256 清单，而非声称平台支持单包批量安装。符合条件的 ChatGPT 工作区由 Skills 上传；无入口则使用手工/Project 方式。WorkBuddy 按客户端上传单技能 ZIP，真实兼容性待验。没有自动上传、账号授权或插件发布。详见 [统一安装器说明](hosts/universal-installer.md)。
+
+### 3. 直接调用
+
+Codex 新会话中，例如：
+
+```text
+$zhul-sales-assistant
+我同意 v0.1.0 Draft 试验。
+虚构场景：客户询价 AX-7，采购尚未确认价格和库存。
+请分析客户需求，给出沟通建议及自然英文回复。
+仅使用提供的信息，不联网、不发送、不写业务系统。
+```
+
+其他入口示例：`$first-principles`、`$socratic-questioning`、`$root-cause-analysis`、`$zhul-knowledge-assistant`、`$zhul-content-assistant`。明确同意 Draft 后才进行对应工作。确认实际加载所需参考；缺少仓库级规范、知识资产或工具时如实降级，不假定自动编排。工程校验/真实宿主发现/正式行为验收分别记录。
+
+### 4. 管理整个能力库
+
+```bash
+python3 install.py list --host codex
+python3 install.py update --host codex --all --allow-draft --confirm
+python3 install.py verify --host codex --all
+python3 install.py uninstall --host codex --all --allow-draft --confirm
+```
+
+升级前先取得并审核可信源码版本；只处理完整性可核的托管入口。卸载归档而不永久删除，备份在技能发现目录之外。不是自动升级；已移除的注册项及历史备份由操作者另行核对。选择安装与归档恢复见 [安装管理](hosts/universal-installer.md)。
+
+### 5. 开发者检查（可选）
+
+按模块说明安装经审阅依赖后执行：
+
+```bash
+python3 scripts/run_checks.py
+```
+
+完整检查见 [CI 与治理](.github/ENGINEERING.md)。
 
 ## Architecture
 
@@ -313,13 +355,13 @@ flowchart TD
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
     R["GitHub · 可信工程源码"]:::infra
-    P["Host Adapter · 导出 / 打包 / 校验"]:::app
+    P["Universal Installer · 全库收集 / 分发校验"]:::app
     R --> P
     P --> C["ChatGPT · Project 资源包"]:::infra
-    P --> N["ChatGPT · Native Skill ZIP"]:::infra
-    P --> D["Codex · 项目级 Skills"]:::infra
-    P --> L["Claude Code · 项目级 Skills"]:::infra
-    P --> W["WorkBuddy · ZIP"]:::infra
+    P --> N["ChatGPT · 独立 Skill ZIP 套件"]:::infra
+    P --> D["Codex · 用户级 / 项目级 Skills"]:::infra
+    P --> L["Claude Code · 用户级 / 项目级 Skills"]:::infra
+    P --> W["WorkBuddy · 独立 Skill ZIP 套件"]:::infra
     C -.-> G["人工确认 / 宿主验收"]:::gov
     N -.-> G
     D -.-> G
@@ -332,14 +374,14 @@ flowchart TD
 
 </details>
 
-实线表示仓库现有导出或打包路径（不同应用支持范围不同）；虚线表示需实际宿主确认。Codex / Claude Code 的本地管理工具仅负责受控项目目录文件部署。
+实线表示仓库现有导出或打包路径（不同应用支持范围不同）；虚线表示需实际宿主确认。统一安装器候选支持 Codex / Claude Code 用户级及显式项目级全库文件安装；ChatGPT / WorkBuddy 为逐入口 ZIP 导出，实际导入仍待验收。旧客户背调项目管理器契约不变。
 
 | 平台 | 分发入口 | 当前边界 |
 |---|---|---|
-| [ChatGPT](hosts/chatgpt/README.md) | 客户背调 Project 包；销售助手 v0.1 Native ZIP | ZIP 已构建，原生安装与全局发现待验收；账户须具备 Skills 权限 |
-| [Codex](hosts/codex/README.md) | 客户背调项目级包 | 本地管理工具，宿主发现与执行待验收 |
-| [Claude Code](hosts/claude-code/README.md) | 客户背调项目级包 | 本地管理工具，宿主发现与执行待验收 |
-| [WorkBuddy](hosts/workbuddy/README.md) | 客户背调 ZIP | 手工上传，实际宿主待验收 |
+| [ChatGPT](hosts/chatgpt/README.md) | 全库独立 ZIP 导出；Project 手工试用 | 原生安装与发现待验收；账户须具备 Skills 权限 |
+| [Codex](hosts/codex/README.md) | 统一安装器（用户/项目级） | 全库文件安装候选；宿主发现与执行待验收 |
+| [Claude Code](hosts/claude-code/README.md) | 统一安装器（用户/项目级） | 全库文件安装候选；宿主发现与执行待验收 |
+| [WorkBuddy](hosts/workbuddy/README.md) | 全库独立 ZIP 导出 | 手工上传，实际宿主待验收 |
 
 从可信 checkout 创建 ChatGPT 销售助手 Draft 安装包（输出路径须不存在）：
 

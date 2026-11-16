@@ -11,3 +11,6 @@ Offline temporary-directory install/update/rollback, integrity and negative test
 
 ## WorkBuddy
 Manual client upload of reviewed candidate ZIP only; shared universal export plus [pack/verify](../hosts/workbuddy/README.md). No managed client install/update/rollback. Keep trusted prior ZIP for operator-directed recovery; actual import format and recovery behavior require host validation.
+
+## Unified library installer (separate Draft extension)
+See [one-install capability library](../hosts/universal-installer.md) / [ADR-0022](adr/0022-unified-library-installation.md). Root install.py offers explicit user/project library deployment to Codex and Claude Code, and per-entry ZIP export for ChatGPT/WorkBuddy. This extends the library delivery scope only; the old single-application manager remains project-scoped and unchanged. No automatic host activation or verified release.

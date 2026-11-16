@@ -34,3 +34,4 @@
 | [0020 评估证据关联与 HCQC 评审完整性](0020-evaluation-review-integrity.md) | Authorized repair candidate（独立代码评审已完成，集成复核/真实行为及发布验收仍开放） |
 
 | [0021 阅读范围内的价值评估](0021-read-scoped-value-evaluation.md) | Authorized contract refinement candidate（独立代码复核至445dc38完成；不批准衍生或发布） |
+| [0022 统一能力库安装](0022-unified-library-installation.md) | 负责人认可方向，Draft 待评审与真实宿主验收 |

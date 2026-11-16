@@ -1,0 +1,91 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+import install as lib
+
+class UniversalInstallerTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.entries = lib.catalog(ROOT)
+
+    def test_catalog_covers_registry_and_four_apps(self):
+        rows = json.loads((ROOT / "registry/skills.json").read_text(encoding="utf-8"))["skills"]
+        apps = {"zhul-sales-assistant", "zhul-knowledge-assistant",
+                "zhul-content-assistant", "zhul-customer-due-diligence"}
+        self.assertEqual(set(self.entries), {r["name"] for r in rows} | apps)
+        for row in rows:
+            files = self.entries[row["name"]]
+            self.assertEqual(files["references/source.md"], (ROOT / row["path"]).read_bytes())
+            self.assertIn(b"Draft consent", files["SKILL.md"])
+        for files in self.entries.values():
+            self.assertIn("SKILL.md", files)
+            self.assertTrue(all(k == "SKILL.md" or k.startswith("references/") for k in files))
+
+    def test_complete_native_install_both_hosts(self):
+        for host in lib.NATIVE:
+            with self.subTest(host=host), tempfile.TemporaryDirectory(prefix="zhul user ") as tmp:
+                base = Path(tmp)
+                dest = lib.location(host, "user", home=base)
+                lib.install(dest, self.entries)
+                lib.verify(dest, self.entries)
+                lib.install(dest, self.entries)
+                self.assertEqual(set(lib.inventory(dest, self.entries).values()), {"current"})
+                self.assertEqual(len(list(dest.iterdir())), len(self.entries))
+
+    def test_conflict_aborts_before_first_install(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = lib.location("codex", "project", project=Path(tmp))
+            conflict = dest / "zhul-sales-assistant"
+            conflict.mkdir(parents=True)
+            (conflict / "SKILL.md").write_text("user-owned", encoding="utf-8")
+            with self.assertRaises((ValueError, OSError)):
+                lib.install(dest, self.entries)
+            self.assertEqual(list(dest.iterdir()), [conflict])
+            self.assertEqual((conflict / "SKILL.md").read_text(encoding="utf-8"), "user-owned")
+
+    def test_update_and_archival_uninstall(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = lib.location("claude-code", "project", project=Path(tmp))
+            entries = {"one":{"SKILL.md":b"old"}}
+            lib.install(dest, entries)
+            new = {"one":{"SKILL.md":b"new"}, "two":{"SKILL.md":b"added"}}
+            archive = Path(lib.replace_or_remove(dest, new))
+            self.assertEqual((archive / "one/SKILL.md").read_bytes(), b"old")
+            lib.verify(dest, new)
+            retired = Path(lib.replace_or_remove(dest, new, remove=True))
+            self.assertFalse((dest / "one").exists())
+            self.assertFalse((dest / "two").exists())
+            self.assertEqual((retired / "one/SKILL.md").read_bytes(), b"new")
+
+    def test_tamper_stops_update_and_uninstall(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = lib.location("codex", "user", home=Path(tmp))
+            entries = lib.selected(self.entries, ["zhul-sales-assistant"])
+            lib.install(dest, entries)
+            path = dest / "zhul-sales-assistant/SKILL.md"
+            path.write_bytes(b"locally edited")
+            for remove in (False, True):
+                with self.assertRaises(ValueError):
+                    lib.replace_or_remove(dest, entries, remove=remove)
+            self.assertEqual(path.read_bytes(), b"locally edited")
+
+    def test_upload_all_entries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "packages"
+            lib.export(out, self.entries)
+            manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(set(manifest), set(self.entries))
+            for name, files in self.entries.items():
+                path = out / (name + ".zip")
+                self.assertEqual(lib.sha(path.read_bytes()), manifest[name])
+                with ZipFile(path) as z:
+                    self.assertEqual(set(z.namelist()), {name + "/" + p for p in files})
+
+if __name__ == "__main__":
+    unittest.main()

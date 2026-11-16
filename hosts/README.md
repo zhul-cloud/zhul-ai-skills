@@ -40,3 +40,9 @@ python3 hosts/universal.py verify --bundle /tmp/zhul-codex
 
 ## Native knowledge capability routing (separate Draft)
 [Four-platform host capability adapter](../docs/host-capability-adapter.md) · [cross-host pilot](../applications/knowledge-assistant/host-pilot-instructions.md). Complements existing distribution, not a new exporter or install claim. Actual permission, shell/Python, checkout/network or native browser observations are required. No MCP or automatic fallback after denial.
+
+## Sales Assistant quickstart
+[四平台统一快速开始](sales-quickstart.md)：冻结 v0.1.0 MVP 独立指令型入口；Codex/Claude Code 由 sales_quickstart.py 首次本地安装和校验，ChatGPT/WorkBuddy 复用现有 ZIP 生成器。非 manager 托管升级，实际宿主未验证。
+
+## Unified library installer (separate Draft extension)
+See [one-install capability library](universal-installer.md) / [ADR-0022](../docs/adr/0022-unified-library-installation.md). Root install.py offers explicit user/project library deployment to Codex and Claude Code, and per-entry ZIP export for ChatGPT/WorkBuddy. This extends the library delivery scope only; the old single-application manager remains project-scoped and unchanged. No automatic host activation or verified release.
