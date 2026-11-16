@@ -10,8 +10,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: validate-${{ github.event.pull_request.number || github.ref }}
-  # A newer push to the same PR supersedes the older run; main runs are kept.
+  # Pull requests share one group per PR so a newer push supersedes the older
+  # run. Every other run gets its own group: a shared group would let a queued
+  # main run be replaced by a newer one and leave a merge commit untested.
+  group: validate-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 env:
   PYTHONUTF8: '1'
@@ -37,18 +39,16 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           # Only a pull request that touches nothing but narrative documentation
-          # may skip the matrix. Skills, applications, knowledge, evals, registry,
-          # code and workflows always run it; any doubt also runs it.
+          # may skip the matrix; scripts/ci_change_scope.py holds the rule and its
+          # tests. Any doubt runs the matrix: a failed diff, an empty diff, a
+          # failed or unexpected decision, or a change to the decision itself.
           full=true
           if [ "$EVENT_NAME" = "pull_request" ]; then
-            if files=$(git -c core.quotepath=false diff --name-only HEAD^1 HEAD) && [ -n "$files" ]; then
+            if files=$(git -c core.quotepath=false diff --name-only HEAD^1 HEAD) \
+               && ! grep -qxF -e scripts/ci_change_scope.py -e .github/workflows/validate.yml <<< "$files" \
+               && decision=$(python scripts/ci_change_scope.py <<< "$files") \
+               && [ "$decision" = "false" ]; then
               full=false
-              while IFS= read -r f; do
-                case "$f" in
-                  docs/*|context/*|research/*|CHANGELOG.md|README.md|.github/ENGINEERING.md) ;;
-                  *) full=true ;;
-                esac
-              done <<< "$files"
             fi
           fi
           echo "full=$full" >> "$GITHUB_OUTPUT"

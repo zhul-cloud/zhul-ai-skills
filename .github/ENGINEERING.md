@@ -19,9 +19,10 @@ Demo 只写入 `RUNNER_TEMP` 下独立临时目录，成功或失败均清理；
 ## Actions 用量控制
 私有仓库的 Actions 分钟数有月度上限，每个作业不足一分钟按一分钟计，Windows 按两倍计。为此：
 
-- 同一 PR 有新推送时取消尚未完成的旧运行；main 的运行不取消。
+- 同一 PR 有新推送时取消尚未完成的旧运行。main 的 push 和手动触发各自独立成组，既不取消也不互相顶替，每个合并提交都有自己的运行。
 - 每次运行先执行一个 Ubuntu 轻量作业：三项静态检查、`scripts/tests`（含冻结 pin 的 checkout 回归）和 `evals/sales_integration.py verify`。它失败时不再启动完整矩阵。
-- 仅当 PR 的全部改动都位于 `docs/`、`context/`、`research/`、根 `CHANGELOG.md`、根 `README.md` 或本文件时，跳过完整矩阵。技能、应用、知识、评测、注册表、代码和工作流的任何改动都运行完整矩阵；无法判定改动范围时也运行。
+- 仅当 PR 的全部改动都是叙述文档时跳过完整矩阵。规则在 [ci_change_scope.py](../scripts/ci_change_scope.py)：`docs/`、`context/`、`research/` 下的 `.md` 文件和 `docs/assets/` 下的图，以及根 `CHANGELOG.md`、根 `README.md` 和本文件。技能、应用、知识、评测、注册表、代码和工作流的任何改动都运行完整矩阵；无法判定改动范围、或改动了判断规则本身时也运行。
+- 被代码读取、打包进安装入口或被清单按 Git blob 固定的文档不算叙述文档，即使位于 `docs/` 下也运行完整矩阵，名单是该脚本里的 `RUNTIME_DOCS`。[回归测试](../scripts/tests/test_ci_change_scope.py)会扫描代码和各 JSON 清单：新增了对文档路径的引用而没有登记进名单时，测试失败。
 - main 的 push 和手动触发始终运行完整矩阵，作为合并后的兜底。
 
 被跳过的完整矩阵不是通过：只改叙述文档的 PR 在合并前没有运行 11 套 unittest 和合成 demo，汇报时应写明“完整矩阵未运行”，以 main 的运行结果为准。
