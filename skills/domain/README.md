@@ -87,3 +87,5 @@ flowchart TD
 [Knowledge Publisher · 知识资产登记](knowledge-publisher/README.md) — 单独使用或手工交接；无自动调用。
 
 [KE-001](../../evals/knowledge-engineering-001/README.md) · 真实独立测试未执行，登记不等于采用/发布。
+
+[SR-001 审查修订候选](../../evals/skill-review-repair-001/README.md)：隔离 Draft 对照；既有注册版本、知识资产、冻结和运行规则不变，行为验收未执行。

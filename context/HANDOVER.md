@@ -2,6 +2,8 @@
 
 ## 当前状态
 
+- **未经全量复测（SR-001 修订分支）**：[审查候选与验收](../evals/skill-review-repair-001/README.md)。报告覆盖38项，19项候选修订、8项发现映射；现行原技能/注册/冻结/安装不变。本轮候选实际行为 not-run，独立评审与采纳待批准；未触发 CI。不可当作修复已验收。
+
 - **行为验收**：SAI 探索 **0/134**、正式 **0/402**；KE **0/216**；KA **0/144**。CF 0/60、KP not-run、NS 0/8；38 项 Skill 仍为 Draft。
 - **验收基线**：[`d72cbdd68149f2ee90427680ecdc2f629e21cb15`](https://github.com/zhul-cloud/zhul-ai-skills/commit/d72cbdd68149f2ee90427680ecdc2f629e21cb15)。合并与 CI 状态查 [PR #31](https://github.com/zhul-cloud/zhul-ai-skills/pull/31) / [Git main](https://github.com/zhul-cloud/zhul-ai-skills/tree/main)，不用历史分支名接管。
 - **真实已验与缺口**：[RKP-006 唯一证据](../applications/knowledge-assistant/validation/rkp-006-manual-chain.md#authorized-full-retest-of-the-current-application--2026-11-16)记录当前固定指令的全部六题一次首答与全新、未见旧评分的同模型隔离子代理复核：可见文本功能项均通过，未见文本关键失败。实际动作/后台停止 not-assessed，实用性/用户验收待负责人决定；不等于全面或正式行为验收。

@@ -29,3 +29,5 @@
 [离线知识价值链 MVP](../workflows/knowledge_value_chain/README.md) · K04–K06 合成工程试验；K03 原始资料/独立验收仍开放，未发布或真实变现。
 
 [在线知识工程架构](../docs/online-knowledge-engineering.md) · 统一输入/来源适配及知识助手方向。当前仅 URL 契约和通用 HTTPS 候选，未自动入库、未真实平台验证。
+
+[SR-001 审查修订候选](../evals/skill-review-repair-001/README.md)：隔离 Draft 对照；既有注册版本、知识资产、冻结和运行规则不变，行为验收未执行。

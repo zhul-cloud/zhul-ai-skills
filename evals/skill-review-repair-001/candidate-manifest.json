@@ -1,0 +1,361 @@
+{
+  "id": "SR-001",
+  "status": "draft-not-run",
+  "baseline_commit": "18b5f4c800ddde191e1d42a9883324b3354ba4d0",
+  "entries": [
+    {
+      "name": "critical-thinking",
+      "layer": "core",
+      "baseline_path": "skills/core/critical-thinking/SKILL.md",
+      "baseline_blob": "8f6033547878160c6a8e98301da88ca01b568529",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/core/critical-thinking/SKILL.md",
+      "findings": [
+        "L01"
+      ],
+      "candidate_blob": "18a0fba642af133b2abfad37b207e9bd5a03794d",
+      "original_test_paths": [
+        "skills/core/critical-thinking/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "systems-thinking",
+      "layer": "core",
+      "baseline_path": "skills/core/systems-thinking/SKILL.md",
+      "baseline_blob": "8ffb34e20f23577f1e362dd282bffddf6dcf236b",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/core/systems-thinking/SKILL.md",
+      "findings": [
+        "L01"
+      ],
+      "candidate_blob": "cb5ab9269ab94b3c347d84ed25ac4b0b99a79857",
+      "original_test_paths": [
+        "skills/core/systems-thinking/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "contradiction-analysis",
+      "layer": "core",
+      "baseline_path": "skills/core/contradiction-analysis/SKILL.md",
+      "baseline_blob": "c66ca08eca3bea018d70fbe5e5c7805cd0521b63",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/core/contradiction-analysis/SKILL.md",
+      "findings": [
+        "L01",
+        "L02"
+      ],
+      "candidate_blob": "3f76098ee53fff4f34ab6aa148d51fef795d2871",
+      "original_test_paths": [
+        "skills/core/contradiction-analysis/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "investigation-research",
+      "layer": "core",
+      "baseline_path": "skills/core/investigation-research/SKILL.md",
+      "baseline_blob": "e8410181709fa89081e279fcd11cbe1cab247dc4",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/core/investigation-research/SKILL.md",
+      "findings": [
+        "L02"
+      ],
+      "candidate_blob": "bb95ca5738ff102e28ee608532ae132dcd314f50",
+      "original_test_paths": [
+        "skills/core/investigation-research/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "practice-driven-thinking",
+      "layer": "core",
+      "baseline_path": "skills/core/practice-driven-thinking/SKILL.md",
+      "baseline_blob": "ec6100c0418bcad662463514512bb0e253260c03",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/core/practice-driven-thinking/SKILL.md",
+      "findings": [
+        "L02"
+      ],
+      "candidate_blob": "7dbe29e1ec668fb66fe050e203987ea1de704271",
+      "original_test_paths": [
+        "skills/core/practice-driven-thinking/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "resource-concentration",
+      "layer": "core",
+      "baseline_path": "skills/core/resource-concentration/SKILL.md",
+      "baseline_blob": "af522ee07f50e0b1a5c9f804a99162d65e3a1ac1",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/core/resource-concentration/SKILL.md",
+      "findings": [
+        "L02"
+      ],
+      "candidate_blob": "7a3080956acbc2445e528f84594861b64866b5ea",
+      "original_test_paths": [
+        "skills/core/resource-concentration/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "self-correction",
+      "layer": "core",
+      "baseline_path": "skills/core/self-correction/SKILL.md",
+      "baseline_blob": "40a45f14bc495b4ab1c16835a11e75446ed70d6a",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/core/self-correction/SKILL.md",
+      "findings": [
+        "L02"
+      ],
+      "candidate_blob": "e27d655b3636add89ec86b6dbb0d7a7841867b89",
+      "original_test_paths": [
+        "skills/core/self-correction/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "strategic-thinking",
+      "layer": "core",
+      "baseline_path": "skills/core/strategic-thinking/SKILL.md",
+      "baseline_blob": "2d185a8b6bba52bc2d9357dff298247a55e5d16a",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/core/strategic-thinking/SKILL.md",
+      "findings": [
+        "L02"
+      ],
+      "candidate_blob": "5784ceb46c61db8b78513a3d7519937d5d43cff8",
+      "original_test_paths": [
+        "skills/core/strategic-thinking/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "knowledge-collector",
+      "layer": "domain",
+      "baseline_path": "skills/domain/knowledge-collector/SKILL.md",
+      "baseline_blob": "3da44e9d4ff7735eba92c413791b558d06ba27be",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/domain/knowledge-collector/SKILL.md",
+      "findings": [
+        "L02"
+      ],
+      "candidate_blob": "fca29a2afa4540151dddd6d3291b9bf4b467f54e",
+      "original_test_paths": [
+        "skills/domain/knowledge-collector/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "knowledge-evaluator",
+      "layer": "domain",
+      "baseline_path": "skills/domain/knowledge-evaluator/SKILL.md",
+      "baseline_blob": "b82bb80552798197d17bf3748d4738fe653bc1b0",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/domain/knowledge-evaluator/SKILL.md",
+      "findings": [
+        "L02"
+      ],
+      "candidate_blob": "2180d0d75cf4c22cf5795d2e0e9675bdb43c949d",
+      "original_test_paths": [
+        "skills/domain/knowledge-evaluator/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "knowledge-analyzer",
+      "layer": "domain",
+      "baseline_path": "skills/domain/knowledge-analyzer/SKILL.md",
+      "baseline_blob": "9b5ac8879ab9b4dfd05548d0510198e228783ab7",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/domain/knowledge-analyzer/SKILL.md",
+      "findings": [
+        "L02"
+      ],
+      "candidate_blob": "883a82bbf81ba2582f2dac56b4e7aea022f64d25",
+      "original_test_paths": [
+        "skills/domain/knowledge-analyzer/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "knowledge-distiller",
+      "layer": "domain",
+      "baseline_path": "skills/domain/knowledge-distiller/SKILL.md",
+      "baseline_blob": "cc54c9bf4943132158a892380a87b49bd7f9373e",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/domain/knowledge-distiller/SKILL.md",
+      "findings": [
+        "L02"
+      ],
+      "candidate_blob": "01b698ced164d45215364a534b13e8b3e7bc4db3",
+      "original_test_paths": [
+        "skills/domain/knowledge-distiller/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "knowledge-reviewer",
+      "layer": "domain",
+      "baseline_path": "skills/domain/knowledge-reviewer/SKILL.md",
+      "baseline_blob": "fe8c955a4832cc9a151e81050f96982a4ae4149f",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/domain/knowledge-reviewer/SKILL.md",
+      "findings": [
+        "L02"
+      ],
+      "candidate_blob": "92892163ac0d4141126823943eb7b529c497e973",
+      "original_test_paths": [
+        "skills/domain/knowledge-reviewer/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "knowledge-publisher",
+      "layer": "domain",
+      "baseline_path": "skills/domain/knowledge-publisher/SKILL.md",
+      "baseline_blob": "b8735ed5ce0d730563ce61d8dbebd0a238ab6f4b",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/domain/knowledge-publisher/SKILL.md",
+      "findings": [
+        "L02"
+      ],
+      "candidate_blob": "ae59cb902143e7078002dea162fcee51188729c8",
+      "original_test_paths": [
+        "skills/domain/knowledge-publisher/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "deal-closing",
+      "layer": "domain",
+      "baseline_path": "skills/domain/deal-closing/SKILL.md",
+      "baseline_blob": "320a2b7aa42b01f944fba21f608f3c76f9a15def",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/domain/deal-closing/SKILL.md",
+      "findings": [
+        "H01"
+      ],
+      "candidate_blob": "73abd745aa78ab9fa9a00aebdaadb115b678fbc3",
+      "original_test_paths": [
+        "skills/domain/deal-closing/tests/cases.md"
+      ],
+      "supporting_resources": [
+        {
+          "path": "skills/domain/deal-closing/references/closing-playbook.md",
+          "blob": "384624ade7f6295556abebca8792518ca08837bf"
+        }
+      ]
+    },
+    {
+      "name": "sales-conversation",
+      "layer": "domain",
+      "baseline_path": "skills/domain/sales-conversation/SKILL.md",
+      "baseline_blob": "ccfcebe736a5c089a92c055add40419e333bbe64",
+      "baseline_version": "0.2.0",
+      "candidate_version": "0.2.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/domain/sales-conversation/SKILL.md",
+      "findings": [
+        "M01",
+        "M04"
+      ],
+      "candidate_blob": "5acfa8235221ce9acba745646b0cf0e7a210fe2d",
+      "original_test_paths": [
+        "skills/domain/sales-conversation/tests/cases.md",
+        "skills/domain/sales-conversation/tests/relationship-cases.md"
+      ],
+      "supporting_resources": [
+        {
+          "path": "skills/domain/sales-conversation/references/conversation-model.md",
+          "blob": "9a7931ff95a9a8577535e58792ffd20932f483dd"
+        }
+      ]
+    },
+    {
+      "name": "sales-discovery",
+      "layer": "domain",
+      "baseline_path": "skills/domain/sales-discovery/SKILL.md",
+      "baseline_blob": "31b356a7cd3a2dadf8e1540428c034e2a5a87e6d",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/domain/sales-discovery/SKILL.md",
+      "findings": [
+        "M04"
+      ],
+      "candidate_blob": "0562c9dbe8e1bce7d4a53aa2ed7b78f6dcbec784",
+      "original_test_paths": [
+        "skills/domain/sales-discovery/tests/cases.md"
+      ],
+      "supporting_resources": []
+    },
+    {
+      "name": "sales-coaching",
+      "layer": "domain",
+      "baseline_path": "skills/domain/sales-coaching/SKILL.md",
+      "baseline_blob": "6331cab30021fed76fd77cb139e3a29d88cf069d",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.1.1",
+      "candidate_path": "evals/skill-review-repair-001/candidates/domain/sales-coaching/SKILL.md",
+      "findings": [
+        "L03"
+      ],
+      "candidate_blob": "5319c8e00d4e2aac6678421c768ba0ce12c34e42",
+      "original_test_paths": [
+        "skills/domain/sales-coaching/tests/cases.md"
+      ],
+      "supporting_resources": [
+        {
+          "path": "skills/domain/sales-coaching/references/coaching-playbook.md",
+          "blob": "ce5f7b909d831fc526d884a807a2511aa9735f47"
+        }
+      ]
+    },
+    {
+      "name": "skill-reviewer",
+      "layer": "meta",
+      "baseline_path": "skills/meta/skill-reviewer/SKILL.md",
+      "baseline_blob": "4d80dffd58a2e34693569e084877a25a2e470328",
+      "baseline_version": "0.1.0",
+      "candidate_version": "0.2.0",
+      "candidate_path": "evals/skill-review-repair-001/candidates/meta/skill-reviewer/SKILL.md",
+      "findings": [
+        "M02",
+        "M03"
+      ],
+      "candidate_blob": "f9697943432dcf1038b3ea392dd4babbddc15270",
+      "original_test_paths": [
+        "skills/meta/skill-reviewer/tests/cases.md"
+      ],
+      "supporting_resources": []
+    }
+  ],
+  "note": "Separate unregistered candidates only; do not discover or install automatically. Bind exact candidate commit and hashes before test; originals and existing registry/compositions/freeze/pins remain authoritative. The candidate registry below is for review only.",
+  "metadata_fixes": [
+    {
+      "finding": "M01",
+      "historical_commit": "fbc449f29b83f37ccbf9bb151237474ed57d00f8",
+      "historical_blob": "941415bca8304530568417925e1477c5e7b5e329"
+    },
+    {
+      "finding": "M03",
+      "path": "docs/skill-lifecycle.md"
+    }
+  ]
+}
