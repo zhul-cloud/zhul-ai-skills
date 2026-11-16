@@ -5,3 +5,5 @@ ID sales-conversation，Domain v0.2.0 Draft。解决“不知道和客户聊什�
 [执行规则](SKILL.md) · [双轴参考](references/conversation-model.md) · [SC-001 原回归](tests/cases.md) · [SC-002 扩展](tests/relationship-cases.md) · [专项调研](../../../research/analyses/sales-conversation-001.md) · [v0.2 设计记录](../../../research/analyses/sales-conversation-002.md)。未纳入销售助手冻结MVP，尚未验证增益或宿主安装。
 
 SC-002 的 v0.1.0 对照引用已核对历史提交中的 Git blob；仅纠正基线元数据，原技能正文、案例判据与冻结版本不变，行为比较仍未执行。
+
+[本轮隔离候选差异与限制](../../../research/candidates/skills-text-fixes-20261116/sales-conversation/README.md)。
