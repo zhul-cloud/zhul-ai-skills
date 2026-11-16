@@ -245,3 +245,5 @@ PR #44 remains Draft. [Fouwell pack](../profiles/enterprise/fouwell/enterprise-k
 
 ## 客户上下文与 ERP 交接候选
 [交接契约](../applications/sales-assistant/customer-context-handoff.md) · [负责人验收清单](../applications/sales-assistant/sales-acceptance-handoff.md)。23/23合成单元测试，未接入应用/ERP，未持久化；来源与授权及独立验收门禁仍开放。PR #44 Draft，PR #46知识精炼独立推进；不合并、不发布、不修改冻结。
+
+Developer final preflight：23/23目标单元测试的本地文件与Git blob一致，另11/11合成交接走查；SVG精确blob本地XML解析及实际渲染、自查完成；GitHub渲染/全仓校验/独立评审未执行。PR #46 来源复核候选独立保持Draft，不视为已批准引用。[验收交接](../applications/sales-assistant/sales-acceptance-handoff.md)。
