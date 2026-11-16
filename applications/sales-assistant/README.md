@@ -76,3 +76,6 @@ flowchart TD
 
 ## PX-05 Codex 工程接管
 [Codex Engineering Handover](codex-handover.md)：产品候选、冻结资源、工程证据、C01–C08 执行顺序及阻断条件。仅接管设计，未授权付费模型、集成、合并或发布。
+
+## Practice Mode · 实践模式（Draft 并行候选）
+[独立执行指令](practice-instructions.md) · [权限模型](../../docs/capability-permission-model.md) · [SP-001 验收](practice-validation.md)。入口 `$zhul-sales-assistant-practice`，版本 v0.1.0-practice.1；默认 Sandbox，仅明确任务授权后允许实际可用的公开读。复用冻结两项 Domain 与 HCQC，保持原离线入口；不读取私有资料、执行 Shell、写入/发送、不改变 v0.2 集成状态。尚无真实宿主行为证据。

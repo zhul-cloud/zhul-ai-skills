@@ -8,7 +8,8 @@ SALES_PRACTICE = frozenset({"analyze", "public_search", "public_read"})
 def decide(*, lifecycle, mode, operation, app_allowed, selected=False,
            draft_consent=False, task_scope=False, explicit_grant=False,
            host_confirmed=False, public_input=False, relevant=False,
-           revoked=False, production_approved=False):
+           revoked=False, production_approved=False,
+           app_modes=("sandbox", "practice")):
     """Return a stable decision from independently checked facts; never call a tool."""
     if lifecycle not in ("draft", "verified", "released") or mode not in ("sandbox", "practice", "production"):
         return "invalid-context"
@@ -18,6 +19,8 @@ def decide(*, lifecycle, mode, operation, app_allowed, selected=False,
         return "revoked"
     if mode == "production" and (lifecycle != "released" or production_approved is not True):
         return "production-blocked"
+    if mode not in app_modes:
+        return "mode-denied"
     if operation not in LEVELS or operation not in app_allowed:
         return "application-denied"
     if task_scope is not True or relevant is not True:

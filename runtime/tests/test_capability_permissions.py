@@ -42,6 +42,7 @@ class PermissionPolicyTest(unittest.TestCase):
             self.assertEqual(self.policy(lifecycle=lifecycle, host_confirmed=False), "host-not-confirmed")
         self.assertEqual(self.policy(lifecycle="verified", explicit_grant=False), "allow")
         self.assertEqual(self.policy(lifecycle="released", mode="production"), "production-blocked")
+        self.assertEqual(self.policy(lifecycle="released", mode="production", production_approved=True), "mode-denied")
 
     def test_l0_sandbox_and_generic_explicit_action(self):
         self.assertEqual(self.policy(operation="analyze", mode="sandbox", host_confirmed=False), "allow")

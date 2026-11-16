@@ -28,7 +28,7 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 **Install Once, Use on Demand · 一次安装，按需调用。**
 
-当前库包括 38 个注册原子 Skills（12 Core / 17 Domain / 9 Meta）与 4 个应用入口：客户背调、销售助手、知识助手、内容助手。所有入口仍为 Draft；三个手工应用候选未注册为正式应用，销售助手仅冻结 v0.1.0。统一安装不等于自动激活或同时加载全部能力，不代表实际宿主或行为验收已通过。
+当前库包括 38 个注册原子 Skills（12 Core / 17 Domain / 9 Meta）与 4 个应用入口：客户背调、销售助手、知识助手、内容助手。所有入口仍为 Draft；三个手工应用候选未注册为正式应用，原销售助手冻结 v0.1.0，另有独立 Practice Draft 入口（共 43 个分发入口，非 43 个注册 Skill）。统一安装不等于自动激活或同时加载全部能力，不代表实际宿主或行为验收已通过。
 
 ### 1. 选择系统与准备环境
 
@@ -121,6 +121,18 @@ $zhul-sales-assistant
 请分析客户需求，给出沟通建议及自然英文回复。
 仅使用提供的信息，不联网、不发送、不写业务系统。
 ```
+
+**销售助手联网实践试验（独立候选）**：安装全库后，在新会话明确调用：
+
+```text
+$zhul-sales-assistant-practice
+我同意 v0.1.0-practice.1 Draft 试验，使用 Practice Mode。
+本任务授权公开搜索和阅读西门子制造商公开产品资料，仅用公开型号作为搜索词。
+查询 6ES7214-1AG40-0XB0 官方规格并引用实际来源，给出英文沟通建议。
+不读取私有数据、不写文件、不发送消息。
+```
+
+仅真实宿主读工具可用且已授权时研究；缺工具、拒绝或访问受限时停止，不使用 Shell 绕过。原 `$zhul-sales-assistant` 仍是固定离线基线。见 [权限模型](docs/capability-permission-model.md) 和 [实践验收](applications/sales-assistant/practice-validation.md)。
 
 其他入口示例：`$first-principles`、`$socratic-questioning`、`$root-cause-analysis`、`$zhul-knowledge-assistant`、`$zhul-content-assistant`。明确同意 Draft 后才进行对应工作。确认实际加载所需参考；缺少仓库级规范、知识资产或工具时如实降级，不假定自动编排。工程校验/真实宿主发现/正式行为验收分别记录。
 
@@ -285,6 +297,12 @@ flowchart TD
 实线为允许的技能依赖方向，并非所有技能已经存在依赖；虚线为研发或显式参考关系。通用技能不硬编码企业政策，知识不替代执行规则，Meta 负责研发而非业务运行。
 
 [完整架构](docs/architecture.md) · [技能规范](docs/skill-specification.md) · [组合协议](docs/skill-composition-protocol.md) · [知识规范](docs/knowledge-standard.md)
+
+### 3. Capability Permissions · 能力权限与运行模式
+
+![烛龙能力权限模型](docs/assets/architecture/capability-permission-model.svg)
+
+[权限协议 v1.0](docs/capability-permission-model.md) · [ADR-0023](docs/adr/0023-capability-permission-model.md)。生命周期与模式、操作授权独立；首个独立销售 Practice Draft 支持授权公开读。离线参考决策函数与手工宿主指令不是强制权限控制器，真实联网及行为验收待执行。
 
 ## Capabilities
 
