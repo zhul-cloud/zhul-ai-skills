@@ -36,3 +36,5 @@
 | [0021 阅读范围内的价值评估](0021-read-scoped-value-evaluation.md) | Authorized contract refinement candidate（独立代码复核至445dc38完成；不批准衍生或发布） |
 | [0022 统一能力库安装](0022-unified-library-installation.md) | 负责人认可方向，Draft 待评审与真实宿主验收 |
 | [0023 生命周期与能力授权分离](0023-capability-permission-model.md) | 负责人认可方向，Draft，真实宿主与评审待完成 |
+
+| [0024 企业销售知识与 SOP 绑定](0024-sales-enterprise-knowledge-binding.md) | Proposed（候选；实际材料与验收待核） |

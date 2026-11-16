@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Isolated Draft sales enterprise knowledge/SOP pilot: versioned metadata selector, manual instructions, synthetic structural cases, proposed SEK-001 behavioral comparison, ADR and SVG. No active Fouwell binding, frozen/distribution change, model execution or ERP integration.
 - SR-001 consolidation: use the current main baseline and one evaluation framework; merge three sales candidate boundaries and all 16 supplemental case coverages (three deduplicated), retire three redundant candidates in favor of current registered regressions, and migrate research candidate navigation. Keep 13 remaining candidate directories byte-identical; packet v0.2.0 has 16 candidates, three registered regressions and 58 cases, with 474 proposed first-response sessions unrun. Preserve registered originals, lifecycle, frozen assets and distribution; no adoption or behavioral acceptance.
 - SR-001: isolate 19 review-repair skill candidates for all 8 findings; correct SC-002 historical reference and lifecycle governance wording; preserve 38 registered originals, freezes, application pins and distribution. Candidate manifest and preregistration prepared; no full behavioral retest or independent review, no adoption.
 - M04: prepare isolated sales-conversation 0.2.1 and sales-discovery 0.1.1 Draft research candidates with explicit HCQC links, standalone minimum rules and unexecuted independent naturalness/semantic-fidelity review plans; preserve original Skill, registry, distribution and frozen versions.
