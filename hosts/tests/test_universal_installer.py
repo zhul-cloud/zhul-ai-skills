@@ -3,6 +3,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -144,6 +145,64 @@ class UniversalInstallerTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 lib.replace_conflicts(dest, new)
             self.assertEqual((dest / "one/SKILL.md").read_bytes(), b"edited")
+
+    def test_interrupted_stage_and_retry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = lib.location("codex", "user", home=Path(tmp))
+            entries = {"one": {"SKILL.md": b"one"}, "two": {"SKILL.md": b"two"}}
+            original = lib.write_entry
+            def interrupted(path, name, files):
+                if name == "two":
+                    path.mkdir()
+                    (path / "SKILL.md").write_bytes(b"partial")
+                    raise KeyboardInterrupt()
+                original(path, name, files)
+            with patch.object(lib, "write_entry", side_effect=interrupted):
+                with self.assertRaises(KeyboardInterrupt):
+                    lib.install(dest, entries)
+            self.assertTrue((dest / "one/SKILL.md").is_file())
+            self.assertFalse((dest / "two").exists())
+            first = (dest / "one/SKILL.md").stat().st_mtime_ns
+            lib.install(dest, entries)
+            lib.verify(dest, entries)
+            self.assertEqual((dest / "one/SKILL.md").stat().st_mtime_ns, first)
+
+    def test_interrupted_replacement_retry_preserves_backup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = lib.location("codex", "user", home=Path(tmp))
+            lib.install(dest, {"one": {"SKILL.md": b"old"}})
+            entries = {"one": {"SKILL.md": b"new"}, "two": {"SKILL.md": b"new"}}
+            original = lib.os.rename
+            def interrupt_after_move(src, dst):
+                original(src, dst)
+                if Path(src) == dest / "one":
+                    raise KeyboardInterrupt()
+            with patch.object(lib.os, "rename", side_effect=interrupt_after_move):
+                with self.assertRaises(KeyboardInterrupt):
+                    lib.replace_conflicts(dest, entries)
+            self.assertFalse((dest / "one").exists())
+            lib.replace_conflicts(dest, entries)
+            lib.verify(dest, entries)
+            backups = list((dest.parent / ".zhul-library-backups").glob("replace-*/one/SKILL.md"))
+            self.assertEqual([p.read_bytes() for p in backups], [b"old"])
+
+    def test_legacy_incomplete_and_corrupt_receipt_repair(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = lib.location("codex", "user", home=Path(tmp))
+            dest.mkdir(parents=True)
+            (dest / "one").mkdir()
+            (dest / "one/SKILL.md").write_bytes(b"partial")
+            (dest / "two").mkdir()
+            (dest / "two/SKILL.md").write_bytes(b"partial")
+            (dest / "two" / lib.RECEIPT).write_bytes(b"{")
+            entries = {"one": {"SKILL.md": b"complete"}, "two": {"SKILL.md": b"complete"}}
+            with self.assertRaises(ValueError):
+                lib.replace_conflicts(dest, entries)
+            result = lib.replace_conflicts(dest, entries, repair=True)
+            lib.verify(dest, entries)
+            backup = Path(result["archive"])
+            self.assertEqual((backup / "one/SKILL.md").read_bytes(), b"partial")
+            self.assertEqual((backup / "two" / lib.RECEIPT).read_bytes(), b"{")
 
     def test_update_and_archival_uninstall(self):
         with tempfile.TemporaryDirectory() as tmp:
