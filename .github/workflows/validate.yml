@@ -1,6 +1,6 @@
 name: Validate skills
 # Private-repository Actions minutes are limited. Every job is billed by the
-# started minute and Windows at twice the Linux rate, so this workflow starts as
+# started minute and Windows costs more per minute than Linux, so this workflow starts as
 # few jobs as a change needs. Main always runs the full matrix as the
 # post-merge safety net.
 on:
