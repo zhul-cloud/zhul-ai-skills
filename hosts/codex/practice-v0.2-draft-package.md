@@ -9,11 +9,11 @@ From the exact integration checkout, use the versioned builder. It refuses an ex
 ```sh
 python3 hosts/codex/build_practice_v0_2_package.py \
   --source-root "$PWD" \
-  --expected-commit 3e56d63d2db53f0ba71a2f6a550a1bda6c7f4c6e \
-  --output /private/tmp/zhul-sales-assistant-practice-v0.2-draft.zip
+  --expected-commit c6c61375130865b17e30bf08ee9f5746b42c52cd \
+  --output /private/tmp/zhul-sales-v0.2-c6c6137.zip
 ```
 
-Current generated SHA-256 from the versioned builder at the owner-acceptance baseline (`0ae5b08f28511d83232ee255ec55f30732603fd1`): `7d6093122acccf10f28b9c71f589d9f75a19394490019eb7ec13c18c5b48bf4c`.
+Current generated SHA-256 from the versioned builder at commit `c6c61375130865b17e30bf08ee9f5746b42c52cd`: `fc2cee46ed90db986087264d61b496055a1e58608472a8a4a5e03d3fd17475d3`.
 
 ## Manual load and acceptance
 
