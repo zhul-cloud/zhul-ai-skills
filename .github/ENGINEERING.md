@@ -17,7 +17,7 @@ Validate skills 同时执行文档静态检查和对应离线单元测试，人�
 Demo 只写入 `RUNNER_TEMP` 下独立临时目录，成功或失败均清理；本地未设置该变量时使用系统临时目录。[checkout 回归](../scripts/tests/test_checkout_integrity.py) 在隔离小型 Git 仓库中以 `core.autocrlf=true` 实际 checkout，核对冻结字节、二进制保真及 SAI verify、销售 ZIP、知识 scaffold 和 FP phone 入口；不修改用户 Git 配置。`.gitattributes` 保持文本 LF，冻结哈希不因平台改变。Windows 目录联接与符号链接覆盖、权限导致的 skip 应逐项记录，不能将 skip 写成通过。CI 配置提交不等于各组合已经运行，实际 Actions 结果按受测 revision 单独核对。
 
 ## Actions 用量控制
-私有仓库的 Actions 分钟数有月度上限，每个作业不足一分钟按一分钟计，Windows 按两倍计。为此：
+私有仓库的 Actions 用量有月度包含额度。每个作业的用时向上取整到整分钟；Windows 标准 runner 的每分钟单价高于 Linux，按 2026-11-17 查阅的 [GitHub 官方定价](https://docs.github.com/en/billing/reference/actions-runner-pricing)为 0.010 美元对 0.006 美元，约 1.67 倍。个人账户的包含额度以金额计，GitHub Free 为每月 12 美元，全部用于 Linux 标准 runner 时约合 2000 分钟；定价以官方页面为准。为此：
 
 - 同一 PR 有新推送时取消尚未完成的旧运行。main 的 push 和手动触发各自独立成组，既不取消也不互相顶替，每个合并提交都有自己的运行。
 - 每次运行先执行一个 Ubuntu 轻量作业：三项静态检查、`scripts/tests`（含冻结 pin 的 checkout 回归）和 `evals/sales_integration.py verify`。它失败时不再启动完整矩阵。
