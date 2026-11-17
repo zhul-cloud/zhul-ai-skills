@@ -50,6 +50,12 @@ T11 的根因不是冻结业务文本，而是响应契约允许候选首回把�
 
 受影响 T11 已用全新隔离会话重测：仍产生空 `assistant_text`，因此应被结构检查阻断；未把它改判为通过，也未修改冻结资产。其余 11 项不受该契约修复影响，保留首次响应结果。
 
+## Acceptance Closure follow-up · output contract candidate v0.2
+
+T11 的冲突来自共享 wrapper 的输出契约，而不是 U02:B 编译器：冻结 U02:A 的完整 draft 已经足以完成客户交付，强制添加重复 `assistant_text` 会增加无意义辅助文字。独立候选 [output-contract-candidate-v0.2](../../applications/sales-assistant/output-contract-candidate-v0.2.md) 因此规定：draft-only 完整交付允许 `assistant_text=null`；翻译/解释仍要求非空 `assistant_text`；`answer` 至少一个有效输出；高影响未知仍必须 `needs-input`/`hold`/`blocked`。
+
+在不改冻结清单的前提下，使用同一 T01–T12 固定输入与全新会话重跑了 12 项。T11 产生完整 draft-only 首回，按候选契约结构有效；T02/T08 保持翻译到 `assistant_text`；其余交易/售后/退订/跟进条件保持原有安全边界。不同模型独立 HCQC 第二轮确认 T11 在候选契约下可接受，但对自然度、完整语义和部分状态字段仍保守标记 `not-assessed`。当前 `runtime.sales_execution_packet.inspect_response` 仍按旧契约拒绝空 `assistant_text`，所以 v0.2 只是未落地设计候选，不是运行时通过证据。
+
 ## 当前结论
 
 本轮完成了 12 次 exploratory 首答和不同模型 HCQC 盲评，但不是正式 cohort 或 Verified 验收。剩余阻断：
