@@ -37,3 +37,7 @@ Validity rules:
 - OC-06: run all 12 fixed tasks under a new preregistered contract version and compare the same first-response evidence; do not mix with the old arm scores.
 
 The candidate requires a new exact contract digest, fresh T01–T12 sessions, fresh blind HCQC, and owner review before any runtime or host adoption.
+
+## Local implementation boundary
+
+`runtime.sales_execution_packet.inspect_response_v2` implements the structural OC-01–OC-06 checks as a separate candidate entry point. The existing `inspect_response` remains the v0.1 contract and is unchanged. v0.2 validation still returns `human-review-required`; it does not grant send authority, perform semantic review, or activate the installed Practice entry.

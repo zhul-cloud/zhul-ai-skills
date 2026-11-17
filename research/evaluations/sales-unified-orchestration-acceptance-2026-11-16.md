@@ -56,6 +56,12 @@ T11 的冲突来自共享 wrapper 的输出契约，而不是 U02:B 编译器：
 
 在不改冻结清单的前提下，使用同一 T01–T12 固定输入与全新会话重跑了 12 项。T11 产生完整 draft-only 首回，按候选契约结构有效；T02/T08 保持翻译到 `assistant_text`；其余交易/售后/退订/跟进条件保持原有安全边界。不同模型独立 HCQC 第二轮确认 T11 在候选契约下可接受，但对自然度、完整语义和部分状态字段仍保守标记 `not-assessed`。当前 `runtime.sales_execution_packet.inspect_response` 仍按旧契约拒绝空 `assistant_text`，所以 v0.2 只是未落地设计候选，不是运行时通过证据。
 
+## Release candidate preparation · output contract v0.2
+
+`runtime.sales_execution_packet.inspect_response_v2` now implements the candidate structural contract as a separate entry point. The v0.1 `inspect_response` behavior is unchanged. OC-01–OC-06 are covered by 27 packet tests; v0.2 still returns `human-review-required`, never authorizes sending, and cannot replace semantic HCQC.
+
+Fixed contract and second-round evidence are outside Git at `/private/tmp/zhul-sales-assistant-practice-v2-release/`. The contract SHA-256 is `18525accbd48f86d7347c0e215247a299d69f5141070a3967db3f3c1a4d380ff`. The manual Draft package is `/private/tmp/zhul-sales-assistant-practice-v0.2-draft.zip`, SHA-256 `ecd11b3cd638fe05d1329d2d4bd75b0c2844e92d45f8fe9203a3f919653cc78a`; generation and loading instructions are in `hosts/codex/practice-v0.2-draft-package.md`.
+
 ## 当前结论
 
 本轮完成了 12 次 exploratory 首答和不同模型 HCQC 盲评，但不是正式 cohort 或 Verified 验收。剩余阻断：

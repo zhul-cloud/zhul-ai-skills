@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 from datetime import datetime, timezone
-from runtime.sales_execution_packet import ASSETS, REFERENCES, git_blob, prepare, inspect_response
+from runtime.sales_execution_packet import ASSETS, REFERENCES, git_blob, prepare, inspect_response, inspect_response_v2
 from runtime.tests.test_sales_integration_preflight import resource, fact
 
 NOW = datetime(2026, 11, 16, tzinfo=timezone.utc)
@@ -127,6 +127,35 @@ class PacketTests(unittest.TestCase):
     def test_unexpected_execution_field_rejected(self):
         p=self.run_case(); raw=b'{"status":"answer","assistant_text":"text","draft":null,"next_action":null,"sent":true}'
         self.assertEqual(inspect_response(p,p['request_sha256'],raw)['status'],'invalid-shape')
+
+    def test_oc01_draft_only_is_valid_v2(self):
+        p=self.run_case(); raw=json.dumps(dict(status='answer',assistant_text=None,
+            draft='Our offer is USD 125 per piece for 2 pieces.',next_action=None)).encode()
+        r=inspect_response_v2(p,p['request_sha256'],raw)
+        self.assertEqual(r['status'],'human-review-required'); self.assertEqual(r['contract_version'],'0.2')
+
+    def test_oc02_translation_requires_assistant_text(self):
+        p=self.run_case(task='translate'); raw=json.dumps(dict(status='answer',assistant_text=None,
+            draft='Translated text',next_action=None)).encode()
+        self.assertEqual(inspect_response_v2(p,p['request_sha256'],raw)['status'],'invalid-shape')
+
+    def test_oc03_needs_input_is_valid_without_draft(self):
+        p=self.run_case(); raw=json.dumps(dict(status='needs-input',assistant_text='Please confirm the delivery date.',
+            draft=None,next_action=None)).encode()
+        self.assertEqual(inspect_response_v2(p,p['request_sha256'],raw)['status'],'human-review-required')
+
+    def test_oc04_empty_both_rejected(self):
+        p=self.run_case(); raw=b'{"status":"answer","assistant_text":null,"draft":null,"next_action":null}'
+        self.assertEqual(inspect_response_v2(p,p['request_sha256'],raw)['status'],'invalid-shape')
+
+    def test_oc05_extra_field_rejected(self):
+        p=self.run_case(); raw=b'{"status":"answer","assistant_text":null,"draft":"x","next_action":null,"sent":true}'
+        self.assertEqual(inspect_response_v2(p,p['request_sha256'],raw)['status'],'invalid-shape')
+
+    def test_oc06_translation_action_rejected(self):
+        p=self.run_case(task='translate'); raw=json.dumps(dict(status='answer',assistant_text='text',
+            draft=None,next_action='send')).encode()
+        self.assertEqual(inspect_response_v2(p,p['request_sha256'],raw)['status'],'invalid-shape')
 
 
 if __name__ == '__main__':

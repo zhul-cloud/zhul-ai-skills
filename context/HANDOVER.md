@@ -278,3 +278,4 @@ PR #48：[手工执行包](../applications/sales-assistant/execution-packet-pilo
 [Codex 报告](../research/evaluations/sales-unified-orchestration-acceptance-2026-11-16.md)：12/12 首答已采集，异模型盲评；T11（U02:A）结构缺陷未闭合。原冻结指纹冲突源于本集成分支 edc347a 的导航追加，恢复精确原始 blob；[复核与下一步](../applications/sales-assistant/integration-candidate-checkpoint.md#post-pilot-repository-review-2026-11-17)。全仓复跑、真实宿主回执、人工/正式验收仍待完成；不改原评分、不合并、不升级。
 
 Output contract candidate v0.2 已独立设计：允许完整 draft-only 客户交付省略重复 `assistant_text`，翻译/解释仍要求 `assistant_text`，高影响未知仍停在 needs-input/hold/blocked。相同 T01–T12 已重新执行并由不同模型盲评；T11 在候选契约下结构有效，但当前运行时仍是旧契约，故候选未落地、不计为正式通过。原始输入和响应仍在仓库外，冻结清单与既有计数不变。
+候选已实现为独立 `inspect_response_v2`，保留旧入口；OC-01～OC-06 和 27 项 packet tests 通过。Practice v0.2 Draft 手工包与 T01–T12 v2 证据在仓库外，未自动安装或激活。PDF 渲染依赖仍阻断全仓 runner 的单个输出套件；不升级 Verified、不合并 main。

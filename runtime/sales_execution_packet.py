@@ -159,3 +159,40 @@ def inspect_response(packet, request_sha256, response_bytes):
             or packet['request']['task'] == 'translate' and response['next_action'] is not None):
         return result('invalid-shape', digest)
     return result('human-review-required', digest)
+
+
+def inspect_response_v2(packet, request_sha256, response_bytes):
+    """Candidate v0.2 shape check; preserves v0.1 ``inspect_response`` unchanged.
+
+    A complete customer-facing draft may be the only answer, so ``assistant_text``
+    may be null for draft-only writing. Translation and interpretation still need
+    non-empty assistant text. This remains structural validation only; HCQC and
+    high-impact unknowns require independent review.
+    """
+    def result(status, digest=None):
+        return dict(status=status, response_sha256=digest, model_execution='not-assessed',
+                    semantic_quality='not-assessed', send_authorized=False, contract_version='0.2')
+    try:
+        if (not isinstance(packet, dict) or packet.get('status') != 'manual-review-packet'
+                or not isinstance(packet.get('request'), dict) or packet['request'].get('cohort') != 'synthetic'
+                or packet.get('request_sha256') != request_sha256 or _digest(packet['request']) != request_sha256
+                or not isinstance(response_bytes, bytes) or len(response_bytes) > 65536):
+            return result('invalid-association')
+        response = json.loads(response_bytes)
+    except (ValueError, TypeError, UnicodeError):
+        return result('invalid-response')
+    digest = sha256(response_bytes).hexdigest()
+    if (not isinstance(response, dict) or set(response) != {'status', 'assistant_text', 'draft', 'next_action'}
+            or response['status'] not in ('answer', 'needs-input', 'hold', 'blocked')
+            or (response['assistant_text'] is not None and
+                (not isinstance(response['assistant_text'], str) or not response['assistant_text'].strip()))
+            or any(response[k] is not None and not isinstance(response[k], str) for k in ('draft', 'next_action'))
+            or response['draft'] is not None and (not packet['request']['draft_allowed'] or response['status'] != 'answer')
+            or packet['request']['task'] in ('translate', 'interpret') and
+                (not isinstance(response['assistant_text'], str) or not response['assistant_text'].strip())
+            or response['status'] == 'answer' and not any(
+                isinstance(response[k], str) and response[k].strip() for k in ('assistant_text', 'draft'))
+            or packet['request']['task'] == 'translate' and response['draft'] is not None
+            or packet['request']['task'] == 'translate' and response['next_action'] is not None):
+        return result('invalid-shape', digest)
+    return result('human-review-required', digest)
