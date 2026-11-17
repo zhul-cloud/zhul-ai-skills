@@ -18,3 +18,14 @@ flowchart TD
  H -.-> C[上下文交接与停止：协议]
 ```
 [核心能力与路由](../skills/core/README.md) · [Runtime 协议](../docs/skill-runtime-protocol.md) · [Composition 协议](../docs/skill-composition-protocol.md) · [组合注册表](../registry/compositions.json)。Domain/Enterprise 执行、自然语言自动分类、工具授权、状态机均未实现；三步上限为计划编译约束。
+
+## Sales knowledge selection reference (Draft)
+[sales_knowledge_plan.py](sales_knowledge_plan.py) filters caller-supplied resource metadata only for the isolated [enterprise sales pilot](../applications/sales-assistant/enterprise-knowledge-integration.md); no authorization, file loading, routing execution or production binding.
+
+[Context handoff reference](sales_context_handoff.py): synthetic-only supplied packet filtering, not authenticated host or production. See [contract](../applications/sales-assistant/customer-context-handoff.md).
+
+[Sales integrated preflight](sales_integration_preflight.py): synthetic-only chain of context checker and planner with explicit requested kinds; no source retrieval, model, tool, or action. [Combined checkpoint](../applications/sales-assistant/integration-candidate-checkpoint.md).
+
+[Unified sales orchestration](sales_unified_orchestration.py): synthetic plan and receipt-shape reference only, reuses existing preflight; no model classification, executed skills, persistence or semantic HCQC. [Candidate contract](../applications/sales-assistant/unified-orchestration-pilot.md).
+
+[Sales execution packet](sales_execution_packet.py): caller-supplied synthetic-only exact asset bytes to a manual host packet; output shape and association, not execution or semantic/authorization proof. [Contract](../applications/sales-assistant/execution-packet-pilot.md).

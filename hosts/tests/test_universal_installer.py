@@ -39,6 +39,20 @@ class UniversalInstallerTest(unittest.TestCase):
         self.assertIn(b"actual host tool permission", practice["SKILL.md"])
         self.assertEqual(len(practice), 6)
 
+    def test_practice_payload_requires_necessity_channel_and_context_gates(self):
+        instructions = self.entries["zhul-sales-assistant-practice"]["references/practice-instructions.md"].decode("utf-8")
+        for marker in (
+            "v0.1.0-practice.2",
+            "Necessity First",
+            "Minimum Friction",
+            "Channel Adaptation",
+            "Context Isolation",
+            "approved secure channel",
+            "never request payment credentials",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, instructions)
+
     def test_complete_native_install_both_hosts(self):
         for host in lib.NATIVE:
             with self.subTest(host=host), tempfile.TemporaryDirectory(prefix="zhul user ") as tmp:

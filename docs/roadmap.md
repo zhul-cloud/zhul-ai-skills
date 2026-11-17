@@ -103,3 +103,6 @@ D3 候选：[sales-coaching](../skills/domain/sales-coaching/README.md) v0.1.0 D
 
 ## K06 · Knowledge Product Design Standard v1.0 (Draft)
 Owner approved creation of [design standard](knowledge-product-design-standard.md) and [acceptance template](../templates/knowledge-product-design-template.md). RKP-002/003 manual image/PDF prototype series inform initial visual defaults, content structure and G1–G7 checks; no independent business validation, unverified source/derived content or artifacts in Git. Next prioritize actual internal user feedback and rights/independent review, not new infrastructure. Existing K06 CLI/checklist and Phase 4/frozen gates unchanged.
+
+## 企业销售知识集成 · 并行 Draft
+负责人认可方向；先以[企业知识与 SOP 候选](../applications/sales-assistant/enterprise-knowledge-integration.md)复用已有知识及阶段索引，隔离预研，保持原 SAI/K03 行为与来源门禁。客户记忆和 ERP 接入是后续候选，不新增基础设施。

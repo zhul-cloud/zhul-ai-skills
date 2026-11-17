@@ -126,7 +126,7 @@ $zhul-sales-assistant
 
 ```text
 $zhul-sales-assistant-practice
-我同意 v0.1.0-practice.1 Draft 试验，使用 Practice Mode。
+我同意 v0.1.0-practice.2 Draft 试验，使用 Practice Mode。
 本任务授权公开搜索和阅读西门子制造商公开产品资料，仅用公开型号作为搜索词。
 查询 6ES7214-1AG40-0XB0 官方规格并引用实际来源，给出英文沟通建议。
 不读取私有数据、不写文件、不发送消息。
@@ -317,6 +317,22 @@ flowchart TD
 | [烛龙内容助手](applications/content-assistant/README.md) | 基于获准知识的内容创作与产品交接 | 手工 Draft；未注册，真实创作与商业验收待完成 |
 
 [知识助手](applications/knowledge-assistant/README.md) 与 [内容助手](applications/content-assistant/README.md) 已有手工/离线 Draft，其他业务应用按价值规划，见 [应用目录](applications/README.md)。独立 Skill 与已注册应用不是同一概念。
+
+### Sales Assistant · 企业知识与 SOP 集成（Draft）
+
+![Sales enterprise knowledge integration](docs/assets/architecture/sales-enterprise-knowledge-integration.svg)
+
+[集成规范与手工候选](applications/sales-assistant/enterprise-knowledge-integration.md)：复用通用技能，按授权提供企业配置、SOP、行动指南及客户事实；未接入真实 SOP、ERP 或持久化记忆，未完成行为验收。
+
+[统一编排独立候选（Draft）](applications/sales-assistant/unified-orchestration-pilot.md)：复用既有集成视图；合成计划与回执结构预检，无实际模型执行或宿主权限实现。
+
+[执行与交互手工候选（Draft）](applications/sales-assistant/execution-packet-pilot.md)：15项资源固定清单、按需字节校验及合成提示包；未接实际模型、分类器或ERP，仍采用上方集成视图。
+
+### Sales Assistant · 客户记忆与 ERP 交接（Draft）
+
+![Sales customer context handoff](docs/assets/architecture/sales-customer-context-handoff.svg)
+
+[客户记忆与 ERP 交接契约](applications/sales-assistant/customer-context-handoff.md)：宿主保留业务数据、权限和持久化；烛龙提供有界上下文分析及草稿。仅合成离线参考，未实现真实宿主或生产。
 
 ### Skill Library · 技能库
 

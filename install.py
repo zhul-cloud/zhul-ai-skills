@@ -78,7 +78,7 @@ def catalog(root=ROOT):
     practice = "zhul-sales-assistant-practice"
     offline = result[native_sales.NAME]
     result[practice] = {
-        "SKILL.md": wrapper(practice, "ZHUL Sales Assistant Practice v0.1.0-practice.1 Draft; explicit selection and consent; scoped public research only if authorized.",
+        "SKILL.md": wrapper(practice, "ZHUL Sales Assistant Practice v0.1.0-practice.2 Draft; explicit selection and consent; scoped public research only if authorized.",
             "# Sales Practice Draft\nSelect this entry explicitly and consent to Draft. "
             "Read all five packaged references: references/practice-instructions.md, references/permission-model.md, "
             "references/human-communication-standard.md, references/customer-message-analysis.md and references/business-english-reply.md. "
