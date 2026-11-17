@@ -60,7 +60,9 @@ T11 的冲突来自共享 wrapper 的输出契约，而不是 U02:B 编译器：
 
 `runtime.sales_execution_packet.inspect_response_v2` now implements the candidate structural contract as a separate entry point. The v0.1 `inspect_response` behavior is unchanged. OC-01–OC-06 are covered by 27 packet tests; v0.2 still returns `human-review-required`, never authorizes sending, and cannot replace semantic HCQC.
 
-Fixed contract and second-round evidence are outside Git at `/private/tmp/zhul-sales-assistant-practice-v2-release/`. The contract SHA-256 is `18525accbd48f86d7347c0e215247a299d69f5141070a3967db3f3c1a4d380ff`. The manual Draft package is `/private/tmp/zhul-sales-assistant-practice-v0.2-draft.zip`, SHA-256 `ecd11b3cd638fe05d1329d2d4bd75b0c2844e92d45f8fe9203a3f919653cc78a`; generation and loading instructions are in `hosts/codex/practice-v0.2-draft-package.md`.
+Owner-acceptance boundary tests additionally verify that an explicit draft request cannot return `answer` without a non-empty draft, and that `needs-input`/`hold`/`blocked` responses cannot be silent. The extended runtime suite passes 124 tests. The full repository runner reaches the PDF suite; its single PDF test remains environment-blocked.
+
+Fixed contract and second-round evidence are outside Git at `/private/tmp/zhul-sales-assistant-practice-v2-release/`. The contract SHA-256 is `18525accbd48f86d7347c0e215247a299d69f5141070a3967db3f3c1a4d380ff`. The manual Draft package is `/private/tmp/zhul-sales-assistant-practice-v0.2-draft.zip`, SHA-256 `7cd372449769579c31cae7986bfcb580efd91d3726a197e77f664af5e66ca4df`; generation and loading instructions are in `hosts/codex/practice-v0.2-draft-package.md`.
 
 ## 当前结论
 

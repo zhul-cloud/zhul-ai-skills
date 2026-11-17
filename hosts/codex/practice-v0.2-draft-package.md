@@ -19,7 +19,7 @@ cp applications/sales-assistant/output-contract-candidate-v0.2.md "$PKG/referenc
 shasum -a 256 /private/tmp/zhul-sales-assistant-practice-v0.2-draft.zip
 ```
 
-Current generated SHA-256: `ecd11b3cd638fe05d1329d2d4bd75b0c2844e92d45f8fe9203a3f919653cc78a`.
+Current generated SHA-256: `7cd372449769579c31cae7986bfcb580efd91d3726a197e77f664af5e66ca4df`.
 
 ## Manual load and acceptance
 

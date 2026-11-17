@@ -125,7 +125,9 @@ def prepare(*, scope, task, task_text, customer_text='', channel='unknown', lang
                scope={k: scope.get(k) for k in ('enterprise', 'customer', 'opportunity', 'task_id', 'purpose')},
                task=task, route=plan['route'], contact=signals.get('contact', 'unknown'),
                channel=channel, language=language, instructions=HOST_RULES,
-               task_text=task_text, customer_text=customer_text, draft_allowed=plan.get('quality') is not None,
+               task_text=task_text, customer_text=customer_text,
+               draft_allowed=plan.get('quality') is not None,
+               draft_requested=bool(signals.get('draft_requested')),
                planned_steps=plan['steps'], plan_sha256=plan.get('plan_sha256'),
                references=loaded, context_packet=plan['packet'], missing=plan['missing'])
     try:
@@ -188,6 +190,10 @@ def inspect_response_v2(packet, request_sha256, response_bytes):
                 (not isinstance(response['assistant_text'], str) or not response['assistant_text'].strip()))
             or any(response[k] is not None and not isinstance(response[k], str) for k in ('draft', 'next_action'))
             or response['draft'] is not None and (not packet['request']['draft_allowed'] or response['status'] != 'answer')
+            or response['status'] != 'answer' and
+                (not isinstance(response['assistant_text'], str) or not response['assistant_text'].strip())
+            or response['status'] == 'answer' and packet['request'].get('draft_requested') is True and
+                (not isinstance(response['draft'], str) or not response['draft'].strip())
             or packet['request']['task'] in ('translate', 'interpret') and
                 (not isinstance(response['assistant_text'], str) or not response['assistant_text'].strip())
             or response['status'] == 'answer' and not any(

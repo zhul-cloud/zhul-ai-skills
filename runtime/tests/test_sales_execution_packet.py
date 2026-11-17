@@ -157,6 +157,19 @@ class PacketTests(unittest.TestCase):
             draft=None,next_action='send')).encode()
         self.assertEqual(inspect_response_v2(p,p['request_sha256'],raw)['status'],'invalid-shape')
 
+    def test_oc01_explicit_draft_request_requires_draft(self):
+        p=self.run_case(signals={'contact':'allow','draft_requested':True})
+        raw=json.dumps(dict(status='answer',assistant_text='I can prepare this.',draft=None,next_action=None)).encode()
+        self.assertEqual(inspect_response_v2(p,p['request_sha256'],raw)['status'],'invalid-shape')
+
+    def test_oc04_blocked_requires_explanation(self):
+        p=self.run_case(); raw=json.dumps(dict(status='blocked',assistant_text=None,draft=None,next_action=None)).encode()
+        self.assertEqual(inspect_response_v2(p,p['request_sha256'],raw)['status'],'invalid-shape')
+
+    def test_oc04_blocked_explanation_is_valid(self):
+        p=self.run_case(); raw=json.dumps(dict(status='blocked',assistant_text='I need an approved policy first.',draft=None,next_action=None)).encode()
+        self.assertEqual(inspect_response_v2(p,p['request_sha256'],raw)['status'],'human-review-required')
+
 
 if __name__ == '__main__':
     unittest.main()

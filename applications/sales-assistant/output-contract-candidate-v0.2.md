@@ -26,6 +26,8 @@ Validity rules:
 5. `next_action` remains optional and is emitted only when it changes the user's next decision. It never authorizes sending, CRM writes, transactions, or persistence.
 6. Translation-only tasks keep `draft=null` and require the translation in `assistant_text`.
 7. Internal rationale and customer-facing draft remain separate. A draft-only response must not hide an unresolved high-impact unknown; such a case is `needs-input`, `hold`, or `blocked`.
+8. If the caller explicitly requested a customer-facing draft, `status=answer` requires a non-empty `draft`; a missing draft is `invalid-shape` even when `assistant_text` is present.
+9. `needs-input`, `hold`, and `blocked` responses require a non-empty `assistant_text` explaining the reason or next condition; a silent blocked response is `invalid-shape`.
 
 ## Acceptance candidates
 
