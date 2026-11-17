@@ -273,3 +273,6 @@ PR #48：[手工执行包](../applications/sales-assistant/execution-packet-pilo
 
 ## 销售端到端验收准备
 [固定试验材料与执行入口](../evals/sales-unified-orchestration/README.md)；15项实际文本指纹匹配，100项针对性复测通过，新增题库/组装脚本用2实际+13占位文本通过结构走查，非全真CLI组装；12独立首答0/12、真实P06与独立评审未运行。[详细证据](../applications/sales-assistant/integration-candidate-checkpoint.md)。下一步可信完整checkout生成固定输入后开展现有宿主探索，不新增API费用或架构；源权利、生产与负责人审批仍开放。
+
+## 端到端探索结果与冻结修复（2026-11-17）
+[Codex 报告](../research/evaluations/sales-unified-orchestration-acceptance-2026-11-16.md)：12/12 首答已采集，异模型盲评；T11（U02:A）结构缺陷未闭合。原冻结指纹冲突源于本集成分支 edc347a 的导航追加，恢复精确原始 blob；[复核与下一步](../applications/sales-assistant/integration-candidate-checkpoint.md#post-pilot-repository-review-2026-11-17)。全仓复跑、真实宿主回执、人工/正式验收仍待完成；不改原评分、不合并、不升级。
