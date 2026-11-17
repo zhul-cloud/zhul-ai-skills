@@ -66,7 +66,7 @@ Fixed contract and second-round evidence are outside Git at `/private/tmp/zhul-s
 
 ## Owner pilot delivery
 
-The versioned builder `hosts/codex/build_practice_v0_2_package.py` generates a deterministic manifest-pinned package from an exact commit, verifies all tracked references and produces a reproducible ZIP. The current generated package is `/private/tmp/practice-v02-generated.zip`, SHA-256 `35fa53bf84e8befefd3d344a02af1046837347e66dbee4b6f018ae078d04cfeb`.
+The versioned builder `hosts/codex/build_practice_v0_2_package.py` generates a deterministic manifest-pinned package from an exact commit, verifies all tracked references and produces a reproducible ZIP. The current generated package is `/private/tmp/practice-v02-final.zip`, SHA-256 `7d6093122acccf10f28b9c71f589d9f75a19394490019eb7ec13c18c5b48bf4c`, from commit `0ae5b08f28511d83232ee255ec55f30732603fd1`.
 
 The package template, Chinese owner guide and five synthetic business scenarios are versioned under `hosts/codex/practice-v0.2-package-template/`. Independent extraction verified the manifest and isolated candidate install path. No existing Practice entry is overwritten; rollback removes only the explicitly named candidate directory.
 

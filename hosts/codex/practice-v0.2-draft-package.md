@@ -13,7 +13,7 @@ python3 hosts/codex/build_practice_v0_2_package.py \
   --output /private/tmp/zhul-sales-assistant-practice-v0.2-draft.zip
 ```
 
-Current generated SHA-256 from the versioned builder at the owner-acceptance baseline: `35fa53bf84e8befefd3d344a02af1046837347e66dbee4b6f018ae078d04cfeb`.
+Current generated SHA-256 from the versioned builder at the owner-acceptance baseline (`0ae5b08f28511d83232ee255ec55f30732603fd1`): `7d6093122acccf10f28b9c71f589d9f75a19394490019eb7ec13c18c5b48bf4c`.
 
 ## Manual load and acceptance
 
