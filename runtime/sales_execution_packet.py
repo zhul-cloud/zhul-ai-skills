@@ -194,6 +194,8 @@ def inspect_response_v2(packet, request_sha256, response_bytes):
                 (not isinstance(response['assistant_text'], str) or not response['assistant_text'].strip())
             or response['status'] == 'answer' and packet['request'].get('draft_requested') is True and
                 (not isinstance(response['draft'], str) or not response['draft'].strip())
+            or response['status'] == 'answer' and packet['request'].get('task') == 'write' and
+                (not isinstance(response['draft'], str) or not response['draft'].strip())
             or packet['request']['task'] in ('translate', 'interpret') and
                 (not isinstance(response['assistant_text'], str) or not response['assistant_text'].strip())
             or response['status'] == 'answer' and not any(

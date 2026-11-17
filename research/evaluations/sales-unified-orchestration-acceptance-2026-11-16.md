@@ -64,6 +64,14 @@ Owner-acceptance boundary tests additionally verify that an explicit draft reque
 
 Fixed contract and second-round evidence are outside Git at `/private/tmp/zhul-sales-assistant-practice-v2-release/`. The contract SHA-256 is `18525accbd48f86d7347c0e215247a299d69f5141070a3967db3f3c1a4d380ff`. The manual Draft package is `/private/tmp/zhul-sales-assistant-practice-v0.2-draft.zip`, SHA-256 `7cd372449769579c31cae7986bfcb580efd91d3726a197e77f664af5e66ca4df`; generation and loading instructions are in `hosts/codex/practice-v0.2-draft-package.md`.
 
+## Owner pilot delivery
+
+The versioned builder `hosts/codex/build_practice_v0_2_package.py` generates a deterministic manifest-pinned package from an exact commit, verifies all tracked references and produces a reproducible ZIP. The current generated package is `/private/tmp/practice-v02-generated.zip`, SHA-256 `35fa53bf84e8befefd3d344a02af1046837347e66dbee4b6f018ae078d04cfeb`.
+
+The package template, Chinese owner guide and five synthetic business scenarios are versioned under `hosts/codex/practice-v0.2-package-template/`. Independent extraction verified the manifest and isolated candidate install path. No existing Practice entry is overwritten; rollback removes only the explicitly named candidate directory.
+
+Owner boundary regression: runtime 126/126 and host/package tests 35/35 pass. The full runner reaches the PDF suite; its single PDF test remains environment-blocked. No model input instructions or Skill text changed, so existing T01–T12 and independent HCQC evidence is reused.
+
 ## 当前结论
 
 本轮完成了 12 次 exploratory 首答和不同模型 HCQC 盲评，但不是正式 cohort 或 Verified 验收。剩余阻断：

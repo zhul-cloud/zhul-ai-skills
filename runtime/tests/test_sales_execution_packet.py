@@ -162,6 +162,16 @@ class PacketTests(unittest.TestCase):
         raw=json.dumps(dict(status='answer',assistant_text='I can prepare this.',draft=None,next_action=None)).encode()
         self.assertEqual(inspect_response_v2(p,p['request_sha256'],raw)['status'],'invalid-shape')
 
+    def test_write_answer_requires_draft_without_flag(self):
+        p=self.run_case(signals={'contact':'allow'})
+        raw=json.dumps(dict(status='answer',assistant_text='I can prepare this.',draft=None,next_action=None)).encode()
+        self.assertEqual(inspect_response_v2(p,p['request_sha256'],raw)['status'],'invalid-shape')
+
+    def test_write_answer_with_draft_is_valid_without_flag(self):
+        p=self.run_case(signals={'contact':'allow'})
+        raw=json.dumps(dict(status='answer',assistant_text=None,draft='I will check the shipping date.',next_action=None)).encode()
+        self.assertEqual(inspect_response_v2(p,p['request_sha256'],raw)['status'],'human-review-required')
+
     def test_oc04_blocked_requires_explanation(self):
         p=self.run_case(); raw=json.dumps(dict(status='blocked',assistant_text=None,draft=None,next_action=None)).encode()
         self.assertEqual(inspect_response_v2(p,p['request_sha256'],raw)['status'],'invalid-shape')
