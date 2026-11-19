@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Evaluation design: freeze a paired v0.2-versus-vNext six-scenario synthetic comparison plan (participant-only cases, isolated trial overlay, reviewer-side gates), document Phase 1 static review, defer all Phase 3 implementation until independent model/HCQC evidence; Fouwell training PR #51 paused as Draft.
 - Draft vNext sales fusion design: unify fact→stage→goal→conflict→strategy→next action→feedback with the existing five conversation dimensions, seven purposes and evidence-card checks. Add application design, ADR-0026, layered sales knowledge assets, standalone editable/SVG architecture, and six synthetic preregistered cases. No v0.2 Skill, frozen asset, runtime, permission, formal acceptance count or Verified status changed; model behavior not assessed.
 - Prepare isolated six-pair sales end-to-end exploratory pilot, fixed task deck, reviewer-only rubric and exact-pin local preparation. No actual model responses or independent review; targeted fixture and source identity checks only.
 - Add Draft synthetic manual sales execution packet with 15-file resource allowlist, actual supplied-byte verification, minimal request assembly and response association/shape check. 20 new / 100 targeted local tests and 3 actual-text smoke checks; no model, classifier, UI, distribution or production host activation.

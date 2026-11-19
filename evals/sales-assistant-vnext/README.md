@@ -20,3 +20,7 @@
 ## 评审维度
 
 独立 HCQC 评审检查事实保真、主要矛盾证据、必要性、渠道适配、自然度、非强推、隐私与权限。结构检查与模型行为、业务效果分开记录；未执行事项保持 `not-assessed`。
+
+## Phase 1 → Phase 2 对照试验准备（2026-11-19）
+
+负责人暂停新人培训 SOP；当前回到 vNext 三阶段主线。[第一阶段审查和研发门禁](phase1-review-and-phase2-plan.md) · [A/B 比较协议](comparison-protocol.md) · [参与者侧固定合成输入](participant-cases.json) · [仅限 B 臂的试验性叠加指令](trial-overlay.md)。以上仅为研究准备，不影响 PR #48、PR #50、v0.2 安装或 SAI-001 计数；exploratory 0/12，formal 0/36，独立 HCQC not-assessed。正式结果和第三阶段最小改动均须等真实独立测试证据。
