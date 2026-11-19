@@ -1,5 +1,9 @@
 # ZHUL 研发上下文交接 | 2026-11-16
 
+## vNext 研发优先级与 Phase 2 试验准备（2026-11-19）
+
+负责人暂停 Fouwell 新人培训 SOP（PR #51 继续 Draft，不再推进）。优先执行三阶段：Phase 1 架构候选 PR #50（静态审查已完成、最终企业审批待定）、Phase 2 v0.2/vNext 同条件业务比较（固定六案例与试验叠加指令已经编制，**探索 0/12、正式 0/36、独立评审未执行**）、Phase 3 经有效行为证据发现缺口后再最小增量开发（**blocked**）。隔离试验材料见 [VNX 对照方案](../evals/sales-assistant-vnext/phase1-review-and-phase2-plan.md)，PR #48 和已安装 v0.2 不动。
+
 ## 当前 vNext 设计分支（2026-11-19）
 
 分支 `sales-assistant-vnext-fusion` 基于 PR #48 验收候选 `ca4f5b5`，仅沉淀统一销售决策与行动教练的 Draft 设计、知识分层、架构图和六类合成验收预登记。它融合事实→阶段→目标→主要矛盾→战略→下一步→反馈、sales-conversation 五维/七类目的和 Evidence Card 检查；不修改已安装 v0.2、冻结资产、注册、权限或正式验收计数。模型行为、独立 HCQC、企业知识/客户记忆运行时集成均 `not-assessed`，待负责人审批后再决定最小研发任务。
