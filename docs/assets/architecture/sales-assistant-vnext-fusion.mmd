@@ -1,0 +1,12 @@
+flowchart LR
+  U[业务员目标与当前消息] --> C[可信客户上下文\n事实·时间线·权限·未知]
+  C --> D[NBA 决策模块候选\n阶段→目标→主要矛盾→战略→行动]
+  D --> T[话题/目的选择\nProduct People Company Customer Relationship\n× 七类沟通目的]
+  D --> E[Evidence Card 检查\n来源·口径·可比性·授权·限制]
+  T --> S[按需复用现有 Skill\n解读·需求·跟进·会话·教练·英文]
+  E --> S
+  S --> O[DecisionPacket\n目标·证据·行动·反馈分支·成长建议]
+  O --> H[人工审核与手工执行]
+  H --> F[客户反馈/业务员确认]
+  F --> C
+  X[外部 ERP/CRM/发送\n不在本候选运行链] -.-> H

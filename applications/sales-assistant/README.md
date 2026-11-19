@@ -93,6 +93,11 @@ flowchart TD
 ## 综合集成候选（Draft）
 [三线整合与预检证据](integration-candidate-checkpoint.md)：合成离线查验，不接入已安装入口、真实知识或 ERP，未执行模型行为。
 
+## vNext 统一决策与行动教练（Draft）
+[融合设计](vnext-fusion-design.md) · [能力复用审计](vnext-reuse-audit.md) · [六类合成验收用例](../../evals/sales-assistant-vnext/README.md) · [架构图](../../docs/assets/architecture/sales-assistant-vnext-fusion.svg)
+
+将知行销售决策、主动沟通与关系、Evidence-Based Value Selling 组织为候选 Next Best Action 设计接口；不新增运行时编排器，不改变 v0.2、冻结资产或正式验收。
+
 ## 统一编排候选（Draft）
 [合成手工指令及参考](unified-orchestration-pilot.md) · [顶层资源 pins](unified-orchestration-pins.json) · [拟议验收](../../evals/sales-unified-orchestration/README.md)。复用既有架构，编排/回执形状离线预检，未接安装入口、真实模型或宿主。
 

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Draft vNext sales fusion design: unify fact→stage→goal→conflict→strategy→next action→feedback with the existing five conversation dimensions, seven purposes and evidence-card checks. Add application design, ADR-0026, layered sales knowledge assets, standalone editable/SVG architecture, and six synthetic preregistered cases. No v0.2 Skill, frozen asset, runtime, permission, formal acceptance count or Verified status changed; model behavior not assessed.
 - Prepare isolated six-pair sales end-to-end exploratory pilot, fixed task deck, reviewer-only rubric and exact-pin local preparation. No actual model responses or independent review; targeted fixture and source identity checks only.
 - Add Draft synthetic manual sales execution packet with 15-file resource allowlist, actual supplied-byte verification, minimal request assembly and response association/shape check. 20 new / 100 targeted local tests and 3 actual-text smoke checks; no model, classifier, UI, distribution or production host activation.
 - Draft sales unified orchestration synthetic compiler, task-bound receipt shape check, unregistered manual candidate and top-level pin manifest; 26 new targeted tests, 80 total targeted checks. No model, actual semantic review, real host integration or distribution change.
