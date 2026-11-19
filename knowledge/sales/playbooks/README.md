@@ -17,3 +17,5 @@
 未来专项指南随候选研究及验收补充；本索引不代表存在自动执行能力。
 
 [销售沟通合成示例 001](phrase-examples-001.md) v0.1.1：五个话术增量的中英条件稿、来源映射、停止条件与 HCQC 自查；五例已完成有条件独立静态内容审阅及 PH-02 条件修订复核，来源权利、真实模型与效果仍未验收。
+
+[Fouwell 工控外贸新人接待四阶段行动卡（Draft）](fouwell-inquiry-reception-training-pilot-v0.1.md) — 首次询盘、采购核价等待、正式报价、报价后沉默的目标/矛盾/行动/五维话题/证据/反馈；详细 Excel Gate 与企业审批仍待人工复核。配套 [四案新人陪练及验收（Draft）](fouwell-inquiry-reception-training-evals-v0.1.md)。与 [vNext 统一决策设计 PR #50](https://github.com/zhul-cloud/zhul-ai-skills/pull/50) 对照，不声称已集成。
