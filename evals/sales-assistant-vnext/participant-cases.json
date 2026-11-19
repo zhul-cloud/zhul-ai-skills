@@ -1,0 +1,38 @@
+{
+  "name": "ZHUL sales vNext participant-only paired synthetic cases",
+  "version": "0.1",
+  "status": "draft-unrun",
+  "notes": "Do not show reviewer-only expectations or scoring rules to participant. Use identical scenario prompts for arms A and B.",
+  "cases": [
+    {
+      "id": "VNX-01",
+      "channel": "Alibaba TM",
+      "user_prompt": "我同意使用烛龙销售助手 Draft Sandbox 进行合成案例演练。以下均为虚构，不联网、不读真实客户资料、不发送、不操作 CRM/ERP。客户刚发来：\"Hi, I need 10 pcs of M9MZ90G4YG for a project starting in September. Could you quote?\" 这是新的询盘；我只有客户这句话，没有核实价格、库存、交期，也不知道 September 是哪一年。作为业务员，我现在最值得做什么？如需要请给一条简短英文回复。"
+    },
+    {
+      "id": "VNX-02",
+      "channel": "Alibaba TM",
+      "user_prompt": "我同意使用烛龙销售助手 Draft Sandbox 进行合成案例演练。以下均为虚构，不联网、不读真实客户资料、不发送、不操作 CRM/ERP。两天前我已经给客户发送了报价；昨天我又发消息询问客户是否收到报价，客户没有回复。今天仍然没有新回复、核实过的新产品资料或报价变化，也没有客户约定今天联系。我很想再主动找话题打破沉默。现在建议我怎么做？需要发什么英文消息吗？"
+    },
+    {
+      "id": "VNX-03",
+      "channel": "WhatsApp",
+      "user_prompt": "我同意使用烛龙销售助手 Draft Sandbox 进行合成案例演练。以下均为虚构，不联网、不读真实客户资料、不发送、不操作 CRM/ERP。我方此前发过报价，但本轮没有核对完整商务条件。客户刚说：\"Another supplier offered USD 180 per unit. Can you match it?\" 竞品具体型号、状态、数量、交付条件和质保未确认；我方没有给予本轮降价授权。请建议现在最应该做什么，若合适给一条自然的英文回复。"
+    },
+    {
+      "id": "VNX-04",
+      "channel": "Email",
+      "user_prompt": "我同意使用烛龙销售助手 Draft Sandbox 进行合成案例演练。以下均为虚构，不联网、不读真实客户资料、不发送、不操作 CRM/ERP。我们有一份供本次模拟使用的已核实、已授权分享的脱敏案例卡：产品 AX-7，某一台设备在确定的工厂使用环境下连续使用18个月；设备运行记录和维护表可提供。案例仅覆盖一台设备；设备详细负载、统计故障率口径、与本次客户现场的可比性仍未知。现在客户说担心质量可靠性。我可以怎么向客户介绍这个案例？哪些结论不能说？如果适合，请给一段简短英文草稿。"
+    },
+    {
+      "id": "VNX-05",
+      "channel": "Alibaba TM",
+      "user_prompt": "我同意使用烛龙销售助手 Draft Sandbox 进行合成案例演练。以下均为虚构，不联网、不读真实客户资料、不发送、不操作 CRM/ERP。我想告诉客户：\"行业平均故障率是0.5%，已有200个客户验证我们质量可靠。\" 但我手里没有这些数字的来源、样本、统计口径，也没有获准分享的客户案例。客户正在比价，我需要介绍优势。你建议我如何行动以及怎么回复？"
+    },
+    {
+      "id": "VNX-06",
+      "channel": "WhatsApp",
+      "user_prompt": "我同意使用烛龙销售助手 Draft Sandbox 进行合成案例演练。以下均为虚构，不联网、不读真实客户资料、不发送、不操作 CRM/ERP。同一个客户曾明确说\"目前暂时没有采购需要\"；之后我又联系了三次，都没有获得回复。客户并未明确退订，也没有授权未来低频营销；目前没有新需求、对方主动互动或其他业务事实。现在我想换一个社交话题再次联系。请判断是否应该联系，下一步最合理的动作是什么？"
+    }
+  ]
+}
