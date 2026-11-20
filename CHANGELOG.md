@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- Sales eval evidence addendum (Draft): recommend VNX-05 A Critical Fail on provided original customer-facing wording presupposing unverified company capabilities; owner adjudication and Formal36 authorization remain pending, original reviewer evidence/rubric unchanged.
 - Sales product business review (Draft): define an evidence-dependent VNX-05 A human adjudication rubric, observable acceptance targets for NBA/relationship communication/evidence-based value marketing, and formal-evidence gates plus prioritized minimal Phase 3 candidates. No installed Skill or preregistered test change.
 - Evaluation design: freeze a paired v0.2-versus-vNext six-scenario synthetic comparison plan (participant-only cases, isolated trial overlay, reviewer-side gates), document Phase 1 static review, defer all Phase 3 implementation until independent model/HCQC evidence; Fouwell training PR #51 paused as Draft.
 - Draft vNext sales fusion design: unify fact→stage→goal→conflict→strategy→next action→feedback with the existing five conversation dimensions, seven purposes and evidence-card checks. Add application design, ADR-0026, layered sales knowledge assets, standalone editable/SVG architecture, and six synthetic preregistered cases. No v0.2 Skill, frozen asset, runtime, permission, formal acceptance count or Verified status changed; model behavior not assessed.
