@@ -103,3 +103,7 @@ flowchart TD
 
 ## 执行与交互候选（Draft）
 [合成手工执行包](execution-packet-pilot.md) · [15项资源固定清单](execution-packet-pins.json)。实际字节校验与按需组装、响应结构/摘要关联；没有实际模型调用、自动分类、UI 或真实企业宿主。沿用现有集成架构。
+
+## vNext 产品业务评审（2026-11-20，Draft）
+
+[业务 A/B/C 评审：VNX-05 A 裁决规则、三大能力验收目标和 Phase 3 准入门禁](vnext-business-acceptance-review-20261120.md)。基于 PR #52 的完整 12 格探索测试摘要；VNX-05 A 原始回复仅在授权本地证据目录、人工最终裁决待补。该评审不改变冻结试验 rubric、已安装 v0.2 或正式测试计数。
