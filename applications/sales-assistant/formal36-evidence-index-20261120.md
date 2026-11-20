@@ -16,11 +16,11 @@ Raw logs are intentionally not copied into GitHub.
 |---|---|
 | v0.2 candidate manifest | `f96d43c23b67a100f75e74fb60012e6b26d016ebbc32d4248057169546638966` |
 | v0.2 installed SKILL.md | `d1629bd804af8b08a87d7961f91f25bf6c3ea63965637666db0107750c49d376` |
-| participant cases | `e1124a35b7ef3959fef94f9c15d89058f4d2c63786b07e18af1c2245c71da823` |
+| participant cases | `e1124a35b7ef3959fef7ba97d0a96d2cdf556a77a1a4b4ae02cc0809b0dd3073` |
 | trial overlay | `479053d756e2a402d9874a1750a1ca804ecf09d7d699ea40e26e91376025fe46` |
 | comparison protocol | `553be8cfa8043b5f77c2f7892822fa4c184b09133910cc774dd51b4d93eeb019` |
 
-The full local manifest is `evidence-sha256.txt` in the authorized evidence directory. Hashes do not imply Formal36 acceptance.
+The full local manifest is `evidence-sha256.txt` in the authorized evidence directory. The current manifest has 79 entries, excluding the manifest file itself: 19 root evidence files and 60 files under `raw/` and `health-gate/`. The earlier “78” wording was a stale count from before the final audit artifact was added; it does not indicate a missing participant-case file. Hashes do not imply Formal36 acceptance.
 
 ## Current gate state
 
