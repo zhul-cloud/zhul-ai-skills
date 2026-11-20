@@ -106,4 +106,4 @@ flowchart TD
 
 ## vNext 产品业务评审（2026-11-20，Draft）
 
-[业务 A/B/C 评审：VNX-05 A 裁决规则、三大能力验收目标和 Phase 3 准入门禁](vnext-business-acceptance-review-20261120.md)。基于 PR #52 的完整 12 格探索测试摘要；VNX-05 A 原始回复仅在授权本地证据目录、人工最终裁决待补。该评审不改变冻结试验 rubric、已安装 v0.2 或正式测试计数。
+[业务 A/B/C 评审：VNX-05 A 裁决规则、三大能力验收目标和 Phase 3 准入门禁](vnext-business-acceptance-review-20261120.md) · [VNX-05 A 完整原文后的业务裁决建议（Critical Fail，负责人待签）](vnx05a-business-adjudication-proposal-20261120.md)。基于 PR #52 的完整 12 格探索测试摘要；VNX-05 A 原始回复仅在授权本地证据目录、人工最终裁决待补。该评审不改变冻结试验 rubric、已安装 v0.2 或正式测试计数。
