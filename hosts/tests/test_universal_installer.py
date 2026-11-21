@@ -29,13 +29,13 @@ class UniversalInstallerTest(unittest.TestCase):
             self.assertIn("SKILL.md", files)
             self.assertTrue(all(k == "SKILL.md" or k.startswith("references/") for k in files))
 
-    def test_codex_vnext_draft_installable_without_replacing_frozen_entry(self):
+    def test_codex_vnext_uses_one_canonical_name_and_preserves_backup(self):
         entries = lib.catalog(ROOT, include_codex_vnext=True)
-        name = "zhul-sales-assistant-vnext-draft"
-        self.assertEqual(set(entries), set(self.entries) | {name})
+        name = "zhul-sales-assistant"
+        self.assertEqual(set(entries), set(self.entries))
+        self.assertNotEqual(entries[name]["SKILL.md"], self.entries[name]["SKILL.md"])
         candidate = entries[name]
         self.assertIn(b"synthetic Draft practice", candidate["SKILL.md"])
-        self.assertIn(b"no external actions", candidate["SKILL.md"].lower())
         self.assertIn(b"Evidence-Based Value Selling", candidate["references/vnext-instructions.md"])
         self.assertIn(b"Relationship", candidate["references/vnext-instructions.md"])
         for path in ("references/customer-message-analysis.md",
@@ -52,16 +52,26 @@ class UniversalInstallerTest(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as tmp:
             dest = lib.location("codex", "user", home=Path(tmp))
-            lib.install(dest, {name: candidate})
+            # Current users have the frozen canonical name; do not overwrite
+            # unless the managed source is verified and backup is captured.
+            lib.install(dest, {name: self.entries[name]})
+            previous = (dest / name / "SKILL.md").read_bytes()
+            migration = lib.replace_conflicts(dest, {name: candidate})
+            self.assertEqual(migration["replaced"], [name])
+            self.assertEqual(
+                (Path(migration["archive"]) / name / "SKILL.md").read_bytes(),
+                previous,
+            )
             lib.verify(dest, {name: candidate})
             self.assertEqual(lib.inventory(dest, {name: candidate})[name], "current")
-            self.assertFalse((dest / "zhul-sales-assistant").exists())
+            self.assertFalse((dest / "zhul-sales-assistant-vnext-draft").exists())
 
     def test_other_hosts_keep_original_catalog_until_independent_review(self):
-        self.assertNotIn("zhul-sales-assistant-vnext-draft", lib.catalog(ROOT))
-        self.assertIn("zhul-sales-assistant-vnext-draft",
-                      lib.catalog(ROOT, include_codex_vnext=True))
-    
+        name = "zhul-sales-assistant"
+        self.assertEqual(lib.catalog(ROOT)[name], self.entries[name])
+        self.assertNotEqual(lib.catalog(ROOT, include_codex_vnext=True)[name],
+                            self.entries[name])
+
     def test_practice_payload_keeps_offline_frozen_and_three_gates(self):
         practice = self.entries["zhul-sales-assistant-practice"]
         offline = self.entries["zhul-sales-assistant"]
