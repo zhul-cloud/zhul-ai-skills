@@ -28,10 +28,32 @@
 
     python3 -m unittest runtime.tests.test_sales_vnext_draft_candidate -v
 
+## 第二批 · Codex 本地模型执行桥（明确授权才运行）
+
+已新增 [vnext_codex_host.py](vnext_codex_host.py)。此模块可以在明确授权后调用真实 Codex CLI，但在本 PR 中**没有实际执行模型**。它与 Formal36 不共用测试预算或用例；仅允许合成输入。
+
+预览入口（默认**不调用模型**）：
+
+    python3 applications/sales-assistant/vnext_codex_host.py --input applications/sales-assistant/vnext-draft-synthetic-example.json
+
+只在本机确认使用现有额度、没有额外付费，并且明确同意**单次** Draft 调用后，才能执行：
+
+    python3 applications/sales-assistant/vnext_codex_host.py --input applications/sales-assistant/vnext-draft-synthetic-example.json --run --acknowledge I_AUTHORIZE_ONE_LOCAL_DRAFT_MODEL_CALL --out-dir /private/tmp/zhul-vnext-first-run-01
+
+要求输出目录尚不存在；不会覆盖已有证据。固定允许模型 `gpt-6.1-sol`，CLI 使用只读、ephemeral、ignore-user-config、隔离临时工作目录，禁止未经批准的模型替换、API Key 自动付费回退和自动重试。**但调用可能消耗订阅额度，代码无法证明额度充足或零现金支出**。若出现额外收费或模型不可用，禁止继续。
+
+本地回执包括原始 `host-events.jsonl`、`host-stderr.txt`、`model-first-response.json`（仅完成时）和 `receipt.json`，默认不得上传到 Git。程序检查工具事件与输出结构；即使显示 `human-review-required`，仍不意味着独立 HCQC 通过、销售内容正确或可以发送。
+
+Fake runner 的纯工程测试（不调用真实模型）：
+
+    python3 -m unittest runtime.tests.test_sales_vnext_codex_host -v
+
+**真实 Mac Codex 宿主验收尚未执行**。此实现不连接 ERP/CRM、不读取真实客户资料、不发送消息、不自动审批企业证据。
+
 ## 明确缺口和边界
 
 - **已实现**：单入口生成固定资源请求包、Skill 按需加入、五维与 NBA 应用指令、合成证据卡准入、手工结果结构检查。
-- **未实现**：实际模型自动调用、真实企业授权认证、Evidence Card 真实企业绑定、持久化客户记忆、ERP/CRM、对外发送、多渠道采集、宿主独立 HCQC 自动运行。
+- **未完成实际验证**：模型调用桥的真实执行、真实企业授权认证、Evidence Card 真实企业绑定、持久化客户记忆、ERP/CRM、对外发送、多渠道采集、宿主独立 HCQC 自动运行。
 - 该脚本中 synthetic-only 的权限和批准标志都不是现实授权凭据。实际来源、审批人身份、实际模型和企业权限需由后续获批宿主独立认证，不能靠 JSON 里自称 approved。
 - 后续可优先追加最薄宿主执行接线，而不是另建微服务或重新开发专业 Skill。模型额度/权限需要单独授权，不能从“已登录 ChatGPT”推断零成本。
 
