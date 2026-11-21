@@ -116,6 +116,12 @@ def run_synthetic(spec: dict, *, approval=None, out_dir: Path,
         return {"status": "unsupported-model-or-prompt", "model_called": False}
     out_dir = _safe_target(out_dir)
     out_dir.mkdir(mode=0o700)
+    # Persist the exact request before invocation, including failed/timeout turns.
+    (out_dir / "input.json").write_text(json.dumps(spec, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    (out_dir / "prompt.txt").write_bytes(bundle["prompt"].encode("utf-8"))
+    (out_dir / "request.json").write_text(json.dumps(
+        bundle["_packet"]["request"], ensure_ascii=False, sort_keys=True,
+        separators=(",", ":")), encoding="utf-8")
     receipt = {
         "status": "host-not-run", "model_called": False,
         "host_invocation_attempted": False,
@@ -124,6 +130,12 @@ def run_synthetic(spec: dict, *, approval=None, out_dir: Path,
         "prompt_sha256": bundle["prompt_sha256"],
         "candidate_sha256": bundle["candidate_sha256"],
         "loaded_references": bundle["loaded_references"],
+        "loaded_files": [
+            {"path": path, "sha256": candidate.digest((ROOT / path).read_bytes())}
+            for path in dict.fromkeys([candidate.MANIFEST, *candidate.BASELINE,
+                                      candidate.CANDIDATE,
+                                      *(r["path"] for r in bundle["loaded_references"])])
+        ],
         "evidence": bundle["evidence"],
         "cost": "unknown", "billing_verified": False,
         "sent_to_customer": False, "semantic_quality": "not-assessed",
@@ -165,11 +177,30 @@ def run_synthetic(spec: dict, *, approval=None, out_dir: Path,
                 receipt["response_check"] = shape
                 receipt["status"] = "human-review-required" if shape["status"] == "human-review-required" else "invalid-model-response"
                 receipt["actual_response_sha256"] = candidate.digest(raw)
-        except subprocess.TimeoutExpired:
+        except subprocess.TimeoutExpired as exc:
             receipt["status"] = "host-timeout"
-        except (OSError, ValueError, TypeError):
+            for filename, partial in (("host-events.jsonl", exc.stdout),
+                                      ("host-stderr.txt", exc.stderr)):
+                raw = partial if isinstance(partial, bytes) else (partial or "").encode("utf-8")
+                (out_dir / filename).write_bytes(raw)
+            events = (out_dir / "host-events.jsonl").read_bytes()
+            receipt["host_events_sha256"] = candidate.digest(events)
+            receipt["host_audit"] = audit_events(events.decode("utf-8", errors="replace"))
+        except (OSError, ValueError, TypeError) as exc:
             receipt["status"] = "host-execution-error"
+            receipt["error_type"] = type(exc).__name__
+        # Preserve any first response even when host audit or execution fails.
+        if response_path.is_file():
+            raw = response_path.read_bytes()
+            (out_dir / "model-first-response.json").write_bytes(raw)
+            receipt["actual_response_sha256"] = candidate.digest(raw)
     receipt["recorded_at_utc"] = datetime.now(timezone.utc).isoformat()
+    (out_dir / "human-review.json").write_text(json.dumps({
+        "status": "pending", "reviewer_type": "human", "reviewer": None,
+        "prompt_sha256": receipt["prompt_sha256"],
+        "response_sha256": receipt.get("actual_response_sha256"),
+        "decision": None, "notes": None,
+    }, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     (out_dir / "receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     return receipt
 

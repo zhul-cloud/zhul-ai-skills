@@ -79,6 +79,14 @@ class HostAdapterTests(unittest.TestCase):
             self.assertEqual(r["semantic_quality"], "not-assessed")
             self.assertFalse(r["sent_to_customer"])
             self.assertTrue((out/"receipt.json").is_file())
+            self.assertEqual(host.candidate.digest((out/"prompt.txt").read_bytes()), r["prompt_sha256"])
+            self.assertEqual(host.candidate.digest((out/"request.json").read_bytes()), r["request_sha256"])
+            self.assertEqual(json.loads((out/"input.json").read_text()), sample())
+            review = json.loads((out/"human-review.json").read_text())
+            self.assertEqual(review["status"], "pending")
+            self.assertEqual(review["response_sha256"], r["actual_response_sha256"])
+            for entry in r["loaded_files"]:
+                self.assertEqual(host.candidate.digest((ROOT/entry["path"]).read_bytes()), entry["sha256"])
             self.assertTrue((out/"model-first-response.json").is_file())
             self.assertTrue(fake.calls)
             self.assertNotEqual(fake.calls[0]["cwd"], host.ROOT)
@@ -121,6 +129,29 @@ class HostAdapterTests(unittest.TestCase):
         self.assertEqual(r["status"], "blocked-scope")
         self.assertFalse(r["model_called"])
         self.assertEqual(fake.calls, [])
+
+    def test_timeout_preserves_partial_events_and_first_response(self):
+        def timeout_runner(args, **kwargs):
+            Path(args[args.index("--output-last-message")+1]).write_bytes(b'{"partial":true}')
+            raise subprocess.TimeoutExpired(args, 1, output=b'{"type":"turn.started"}\n', stderr=b'timed out')
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)/"case"
+            r = host.run_synthetic(sample(), out_dir=out, acknowledged=True, runner=timeout_runner)
+            self.assertEqual(r["status"], "host-timeout")
+            self.assertFalse(r["model_called"])
+            self.assertEqual((out/"host-events.jsonl").read_bytes(), b'{"type":"turn.started"}\n')
+            self.assertEqual((out/"host-stderr.txt").read_bytes(), b'timed out')
+            self.assertEqual((out/"model-first-response.json").read_bytes(), b'{"partial":true}')
+            self.assertTrue((out/"prompt.txt").is_file())
+
+    def test_failed_tool_audit_still_preserves_first_response(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)/"case"
+            r = host.run_synthetic(sample(), out_dir=out, acknowledged=True,
+                                   runner=FakeRunner(tool_type="mcp_tool_call"))
+            self.assertEqual(r["status"], "unexpected-tool-use")
+            self.assertEqual(host.candidate.digest((out/"model-first-response.json").read_bytes()),
+                             r["actual_response_sha256"])
 
     def test_bad_jsonl_never_accepted(self):
         bad = host.audit_events('{"type":"thread.started","thread_id":"a"}\nnot-json')

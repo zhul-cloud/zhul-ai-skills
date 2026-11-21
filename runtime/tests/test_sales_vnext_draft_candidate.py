@@ -73,7 +73,9 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(r["status"], "manual-model-input-ready", r)
         self.assertIn("sales-conversation", [x["asset"] for x in r["loaded_references"]])
         self.assertIn("Relationship", r["prompt"])
-        self.assertIn("source", r["prompt"])
+        self.assertIn("## Evidence authorization decision", r["prompt"])
+        ref = next(x for x in r["loaded_references"] if x["asset"] == "sales-conversation")
+        self.assertEqual(candidate.git_blob((ROOT / ref["path"]).read_bytes()), ref["blob"])
 
     def test_hold_prevents_draft_pipeline(self):
         r = candidate.build(sample("advise", {"contact": "hold", "goal": "follow-up"}))

@@ -6,6 +6,7 @@
 - Add separate vNext app instructions for NBA, five-dimension/seven-purpose conversation, evidence-bounded value claims; retain direct translation/writing path.
 - Add synthetic evidence-card gating (source digest, detached test approval, usage/recipient, effective date, revocation, comparability) and standalone regression fixtures/tests.
 - Add opt-in local Codex CLI Draft host bridge with fixed model/read-only/ephemeral flags, machine-event provenance and first-response structural receipt; fake-runner unit tests. This code has not executed a real model in this PR and is not a zero-cost guarantee.
+- Preserve exact input/request/prompt, selected resource SHA-256, partial timeout logs and any first response even on failed host audit; create linked pending human review. Replace incidental source-word test with actual pinned Skill verification. Local macOS CLI 0.167.0 flags checked; 148 runtime tests pass, real model call awaits separate subscription-only cost authorization.
 - Existing installed Practice v0.2, Formal36 input/overlay/rubric, existing Domain Skills, registrations, main and ERP remain unchanged. Model execution, real enterprise authorization and independent HCQC not performed.
 
 

@@ -42,13 +42,13 @@
 
 要求输出目录尚不存在；不会覆盖已有证据。固定允许模型 `gpt-6.1-sol`，CLI 使用只读、ephemeral、ignore-user-config、隔离临时工作目录，禁止未经批准的模型替换、API Key 自动付费回退和自动重试。**但调用可能消耗订阅额度，代码无法证明额度充足或零现金支出**。若出现额外收费或模型不可用，禁止继续。
 
-本地回执包括原始 `host-events.jsonl`、`host-stderr.txt`、`model-first-response.json`（仅完成时）和 `receipt.json`，默认不得上传到 Git。程序检查工具事件与输出结构；即使显示 `human-review-required`，仍不意味着独立 HCQC 通过、销售内容正确或可以发送。
+本地回执包括完整 `input.json`、`request.json`、实际 `prompt.txt`、原始 `host-events.jsonl`、`host-stderr.txt`、`model-first-response.json`（宿主产生时，失败也保留）、`receipt.json` 和关联回复指纹的 `human-review.json`。超时保留已捕获的日志，不自动重跑。默认不得上传到 Git。`loaded_files` 记录加入请求的实际文件 SHA-256；这是正文打包加载，不等于宿主自动发现了新 Skill。程序检查工具事件与输出结构；即使显示 `human-review-required`，仍不意味着独立 HCQC 通过、销售内容正确或可以发送。
 
 Fake runner 的纯工程测试（不调用真实模型）：
 
     python3 -m unittest runtime.tests.test_sales_vnext_codex_host -v
 
-**真实 Mac Codex 宿主验收尚未执行**。此实现不连接 ERP/CRM、不读取真实客户资料、不发送消息、不自动审批企业证据。
+**本地工程核验（2026-11-21）**：macOS Codex CLI 0.167.0 的 `exec --help` 支持本桥接使用的全部参数，登录状态为 ChatGPT；148 项 runtime 测试及文档静态检查通过。合成示例预览成功，选中客户解读、sales-conversation 及其参考、英文回复、HCQC；Evidence Card 为 no-evidence，禁止相应价值主张。上述是编译和 CLI 参数兼容性检查，**真实 Mac Codex 模型运行尚未执行**，模型权限及额外支出上限 0 的单独确认待负责人回复。此实现不连接 ERP/CRM、不读取真实客户资料、不发送消息、不自动审批企业证据。
 
 ## 明确缺口和边界
 
