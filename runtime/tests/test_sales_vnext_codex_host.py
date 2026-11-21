@@ -81,7 +81,7 @@ class HostAdapterTests(unittest.TestCase):
             self.assertTrue((out/"receipt.json").is_file())
             self.assertTrue((out/"model-first-response.json").is_file())
             self.assertTrue(fake.calls)
-            self.assertEqual(fake.calls[0]["cwd"].parent, Path(fake.calls[0]["cwd"]).parent)
+            self.assertNotEqual(fake.calls[0]["cwd"], host.ROOT)
             self.assertNotIn("OPENAI_API_KEY", fake.calls[0]["env"])
             self.assertNotIn("CODEX_API_KEY", fake.calls[0]["env"])
 
