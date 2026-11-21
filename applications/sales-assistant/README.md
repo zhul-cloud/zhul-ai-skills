@@ -109,3 +109,9 @@ flowchart TD
 [可运行手工入口与回滚说明](vnext-draft-candidate.md) · [应用指令](vnext-draft-instructions.md) · [Python 请求包编译器](vnext_draft_candidate.py) · [Codex 本地模型执行桥](vnext_codex_host.py) · [合成使用示例](vnext-draft-synthetic-example.json)。
 
 这是在现有 v0.2 基线旁新增的候选实现，复用原固定资源及 compile_turn/prepare，已包含 NBA + 五维/七目的 + 合成证据卡准入；可以生成给独立模型宿主的合成 Prompt 并验证人工取得的四字段回复结构。**已完成一次真实合成首答及结构检查；人工/独立 HCQC 待审，没有真实企业授权验证或 ERP 接口；不改变 PR #52 Formal36 或已安装 v0.2。** 业务员单命令手工入口、原始首答、宿主限制与证据索引统一见上方运行说明。
+
+## 唯一名称的 Beta 分发候选
+
+业务员仅用 `$zhul-sales-assistant`。 [安装、暂停、固定与回滚](../../hosts/codex/sales-beta.md) · [实际验证及未关闭门禁](beta-delivery.md)。复用现有三能力与知识，不新增专业 Skill；冻结及正式行为计数不变。
+
+![Beta updater Draft](../../docs/assets/architecture/sales-beta-update.svg)

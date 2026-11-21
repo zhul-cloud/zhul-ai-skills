@@ -406,6 +406,9 @@ def export(out, entries):
         json.dump(manifest, f, indent=2, sort_keys=True)
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "beta":
+        import sales_beta
+        return sales_beta.main(sys.argv[2:])
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("command", choices=("install","update","uninstall","verify","list","export"))
     p.add_argument("--host", choices=tuple(NATIVE)+UPLOAD, required=True)
@@ -442,6 +445,11 @@ def main():
             directory = location(a.host, a.scope, a.project)
             if a.command in ("install", "verify") and not a.replace_existing:
                 entries, conflicts = filter_conflicts(directory, entries, a.skip_conflicts)
+            if a.command in ("install", "update", "uninstall") and "zhul-sales-assistant" in entries:
+                beta_receipt = directory / "zhul-sales-assistant" / RECEIPT
+                if beta_receipt.exists():
+                    need(not manager.read_json(beta_receipt).get("beta"),
+                         "Beta-enrolled sales entry: use install.py beta controls; do not overwrite via library update")
             if a.command == "install":
                 if a.replace_existing:
                     replacement = replace_conflicts(directory, entries, repair=a.repair_existing)

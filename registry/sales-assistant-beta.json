@@ -1,0 +1,13 @@
+{
+  "protocol": "zhul-sales-beta-v1",
+  "installed_name": "zhul-sales-assistant",
+  "version": "v0.1.0-beta.1",
+  "lifecycle": "draft",
+  "distribution": "internal-beta-candidate-awaiting-owner-approval",
+  "scope": "synthetic-only/no-external-actions/v1",
+  "builder": "distribution/build_sales_beta.py",
+  "updater": "distribution/sales_beta.py",
+  "release_repository": "zhul-cloud/zhul-ai-skills",
+  "approval_actor": "zhul-cloud",
+  "notes": "Application distribution metadata only; no new atomic Skill or Verified promotion."
+}

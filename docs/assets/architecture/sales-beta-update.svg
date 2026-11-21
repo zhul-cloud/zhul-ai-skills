@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="940" viewBox="0 0 940 940">
+<title>ZHUL Sales Assistant Beta local updater · Draft</title>
+<desc>Owner approval binds a private Release manifest. The local opt-in scheduler verifies hashes, stages and backs up files, and publishes for the next new session. Failure retains or restores old files. Windows and real approved-release end-to-end validation remain not-assessed.</desc>
+<rect id="zhul-v1-canvas" width="940" height="940" fill="#F6F8FF"/>
+<text x="30" y="35" font-size="20" font-family="Arial, sans-serif" fill="#17233E">ZHUL Sales Assistant · Beta 本地更新 / Draft candidate</text>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#6376C9"/></marker></defs>
+<rect x="30" y="85" width="270" height="85" rx="10" fill="#EAF0FF" stroke="#2455D6"/>
+<text x="42" y="114" font-size="14" font-family="Arial, sans-serif" fill="#17233E">Owner approval · 负责人审批</text>
+<text x="42" y="142" font-size="12" font-family="Arial, sans-serif" fill="#475569">Private Release + Manifest SHA</text>
+<rect x="335" y="85" width="270" height="85" rx="10" fill="#EAF0FF" stroke="#2455D6"/>
+<text x="347" y="114" font-size="14" font-family="Arial, sans-serif" fill="#17233E">Local scheduler · 用户级定时</text>
+<text x="347" y="142" font-size="12" font-family="Arial, sans-serif" fill="#475569">launchd / Task Scheduler</text>
+<rect x="640" y="85" width="270" height="85" rx="10" fill="#EAF0FF" stroke="#2455D6"/>
+<text x="652" y="114" font-size="14" font-family="Arial, sans-serif" fill="#17233E">Validate · 固定通道校验</text>
+<text x="652" y="142" font-size="12" font-family="Arial, sans-serif" fill="#475569">SHA256 / scope / compatibility</text>
+<rect x="640" y="240" width="270" height="85" rx="10" fill="#EAF0FF" stroke="#2455D6"/>
+<text x="652" y="269" font-size="14" font-family="Arial, sans-serif" fill="#17233E">Stage + backup · 暂存备份</text>
+<text x="652" y="297" font-size="12" font-family="Arial, sans-serif" fill="#475569">Journal + rename publication</text>
+<rect x="335" y="240" width="270" height="85" rx="10" fill="#EAF0FF" stroke="#2455D6"/>
+<text x="347" y="269" font-size="14" font-family="Arial, sans-serif" fill="#17233E">Next session · 下一新会话</text>
+<text x="347" y="297" font-size="12" font-family="Arial, sans-serif" fill="#475569">唯一名称 zhul-sales-assistant</text>
+<rect x="30" y="240" width="270" height="85" rx="10" fill="#EAF0FF" stroke="#2455D6"/>
+<text x="42" y="269" font-size="14" font-family="Arial, sans-serif" fill="#17233E">Failure / rollback · 恢复</text>
+<text x="42" y="297" font-size="12" font-family="Arial, sans-serif" fill="#475569">Preserve old files + receipts</text>
+<path d="M300 128 H330" fill="none" stroke="#6376C9" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M605 128 H635" fill="none" stroke="#6376C9" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M775 170 V235" fill="none" stroke="#6376C9" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M640 283 H610" fill="none" stroke="#6376C9" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M775 325 V345 H165 V330" fill="none" stroke="#6376C9" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="30" y="365" font-size="13" font-family="Arial, sans-serif" fill="#475569">Data-only packages; no remote scripts / 不执行远程脚本；下一新会话生效目标仍需宿主验收</text>
+<text x="30" y="388" font-size="12" font-family="Arial, sans-serif" fill="#475569">macOS scheduler smoke verified; Windows / approved-release E2E / discovery not-assessed</text>
+</svg>
