@@ -93,7 +93,7 @@ def audit_events(raw: str) -> dict:
 
 def _safe_target(out: Path):
     """Avoid repository writes and existing output destinations."""
-    out = out.absolute()
+    out = out.expanduser().resolve()
     if ROOT == out or ROOT in out.parents:
         raise ValueError("output-must-be-outside-repository")
     if out.exists():
@@ -118,6 +118,7 @@ def run_synthetic(spec: dict, *, approval=None, out_dir: Path,
     out_dir.mkdir(mode=0o700)
     receipt = {
         "status": "host-not-run", "model_called": False,
+        "host_invocation_attempted": False,
         "requested_model": model, "observed_model": "unknown",
         "request_sha256": bundle["request_sha256"],
         "prompt_sha256": bundle["prompt_sha256"],
@@ -138,7 +139,7 @@ def run_synthetic(spec: dict, *, approval=None, out_dir: Path,
         env = os.environ.copy()
         for key in ("OPENAI_API_KEY", "CODEX_API_KEY", "CODEX_ACCESS_TOKEN"):
             env.pop(key, None)
-        receipt["model_called"] = True
+        receipt["host_invocation_attempted"] = True
         try:
             completed = runner(args, input=bundle["prompt"], text=True,
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -149,6 +150,7 @@ def run_synthetic(spec: dict, *, approval=None, out_dir: Path,
             receipt["host_events_sha256"] = candidate.digest(completed.stdout.encode("utf-8"))
             audit = audit_events(completed.stdout)
             receipt["host_audit"] = audit
+            receipt["model_called"] = completed.returncode == 0 and audit["status"] == "host-turn-reported"
             if completed.returncode != 0:
                 receipt["status"] = "host-error"
             elif audit["status"] != "host-turn-reported":
