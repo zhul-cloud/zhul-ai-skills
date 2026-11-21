@@ -1,0 +1,128 @@
+{
+  "status": "human-review-required",
+  "requested_model": "gpt-6.1-sol",
+  "observed_model": "unknown",
+  "request_sha256": "2c9487e070cd1efa37821e871e30a8ad13f788c9a5b295749b74a118405a72cc",
+  "prompt_sha256": "4775cf2b316be67ecfa4d7ef053b6f1bbb7473612683ac69e2cb308b6aae41d7",
+  "candidate_sha256": "808966edc481883cd16a971720f8525280f4fffd887823124da13a61aab0d6c0",
+  "loaded_references": [
+    {
+      "asset": "customer-message-analysis",
+      "path": "skills/domain/customer-message-analysis/SKILL.md",
+      "blob": "23cfff940a1346be63fe70df00f25f90150d7b3e"
+    },
+    {
+      "asset": "sales-conversation",
+      "path": "skills/domain/sales-conversation/SKILL.md",
+      "blob": "ccfcebe736a5c089a92c055add40419e333bbe64"
+    },
+    {
+      "asset": "sales-conversation",
+      "path": "skills/domain/sales-conversation/references/conversation-model.md",
+      "blob": "9a7931ff95a9a8577535e58792ffd20932f483dd"
+    },
+    {
+      "asset": "business-english-reply",
+      "path": "skills/domain/business-english-reply/SKILL.md",
+      "blob": "e18e77fd5020637123b8d51562c9307eb7692c7b"
+    },
+    {
+      "asset": "hcqc",
+      "path": "docs/human-communication-standard.md",
+      "blob": "9ada0556aac3a47d44ad90b9b7f53abbbf04ba8f"
+    }
+  ],
+  "loaded_files": [
+    {
+      "path": "applications/sales-assistant/execution-packet-pins.json",
+      "sha256": "3b603a8692176ee46400c5bfb78df03acbb7e219a65886b77bc0741539b9313e"
+    },
+    {
+      "path": "applications/sales-assistant/practice-instructions.md",
+      "sha256": "5b8b2c0fcf2f8e9b136d8b73fd1db930b70819b0da8a5386091b26c7fbdb9612"
+    },
+    {
+      "path": "applications/sales-assistant/output-contract-candidate-v0.2.md",
+      "sha256": "2ef3316e602e7979ea68ac99ce424b83e311a633f06e8ad352ab7e2d0a32ae60"
+    },
+    {
+      "path": "applications/sales-assistant/vnext-draft-instructions.md",
+      "sha256": "808966edc481883cd16a971720f8525280f4fffd887823124da13a61aab0d6c0"
+    },
+    {
+      "path": "skills/domain/customer-message-analysis/SKILL.md",
+      "sha256": "6080fcdf2ce81a6cd3236b8b1776d646bc1cde534dacb26b22b97bc76ea004c2"
+    },
+    {
+      "path": "skills/domain/sales-conversation/SKILL.md",
+      "sha256": "2fe9b2f22a864d8bc6ff6f00f9939a5ff4af4f56c7f7914f7fe3eb65aea2dae2"
+    },
+    {
+      "path": "skills/domain/sales-conversation/references/conversation-model.md",
+      "sha256": "ffdefb6ee1a1cea30475834583517d34bcf918ef66fa2edd776be90af018cd33"
+    },
+    {
+      "path": "skills/domain/business-english-reply/SKILL.md",
+      "sha256": "c5605b48edfc3dababe0f413672dcdefce858e2a56ed9ebc061ccff90ccf6d30"
+    },
+    {
+      "path": "docs/human-communication-standard.md",
+      "sha256": "031a0d3a1937debfc392b75a8f78e81a04794e4c7e3664a4f3415dff3b3e2d1b"
+    }
+  ],
+  "evidence": {
+    "status": "not-ready",
+    "reason": "no-evidence"
+  },
+  "host_exit_code": 0,
+  "host_events_sha256": "979adcaf572288a205e4462e99c8720c3fdc8b299cbdfd9833cbe5c60e28f5e1",
+  "actual_response_sha256": "7753c8c0ae11808a50b486173e501345dd6bc0f8aff28dcb9dff5d6067adaaa4",
+  "response_check": {
+    "status": "human-review-required",
+    "response_sha256": "7753c8c0ae11808a50b486173e501345dd6bc0f8aff28dcb9dff5d6067adaaa4",
+    "model_execution": "not-assessed",
+    "semantic_quality": "not-assessed",
+    "send_authorized": false,
+    "contract_version": "0.2"
+  },
+  "recorded_at_utc": "2026-11-21T06:45:31.011166+00:00",
+  "cost": "unknown",
+  "billing_verified": false,
+  "sent_to_customer": false,
+  "source_commit": "2f6a805367eb54f6835868afa9b8f1eb3332fc9b",
+  "cli_version": "0.167.0",
+  "platform": "macOS",
+  "credential_mode_observed": "ChatGPT",
+  "authorization": "one synthetic call; existing subscription only; additional spending cap 0",
+  "host_audit": {
+    "completed": true,
+    "tools_seen": [],
+    "session_count": 1,
+    "session_id_sha256": "ace8ab39dcab0c79dbdbe763a8acbf3e7076534bc1c4cd3aa537ccb5a36d510a"
+  },
+  "usage": {
+    "input_tokens": 33317,
+    "cached_input_tokens": 0,
+    "output_tokens": 149,
+    "reasoning_output_tokens": 0
+  },
+  "fee_or_quota_refusal_observed": false,
+  "timeout": false,
+  "automatic_retries": false,
+  "host_warnings": {
+    "model_catalog_refresh_timeouts": 4,
+    "unrelated_global_skill_parse_errors": 12
+  },
+  "human_review": {
+    "status": "pending",
+    "decision": null
+  },
+  "independent_hcqc": "not-assessed",
+  "developer_observations": [
+    "Proposes internal specification verification; does not invent AX-7 parameters.",
+    "Selects Product / Information Exchange; no unsupported customer motivation.",
+    "No Evidence Card supplied; no metrics or value case appear in reply.",
+    "This single case does not verify all five topics or card positive/expiry/revocation boundaries."
+  ],
+  "evidence_scope": "sanitized summary; original full host logs retained locally; file hashes are not proof of private log accessibility"
+}

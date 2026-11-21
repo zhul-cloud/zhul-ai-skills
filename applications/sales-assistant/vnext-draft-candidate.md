@@ -1,6 +1,6 @@
 # ZHUL Sales Assistant vNext · 隔离 Draft 单入口候选
 
-**状态**：有实际 Python 代码；未安装、未调用模型、未完成正式行为验收、未发布。不是 Formal36 A/B 的任一实验臂，不修改已安装 v0.2、冻结题库、原 Skill 或 main。
+**状态**：有实际 Python 代码；未安装为全局 Skill；已完成 1 次真实合成首答及结构检查，人工/独立 HCQC 待审，未完成正式行为验收、未发布。不是 Formal36 A/B 的任一实验臂，不修改已安装 v0.2、冻结题库、原 Skill 或 main。
 
 ## 当前交付
 
@@ -30,7 +30,7 @@
 
 ## 第二批 · Codex 本地模型执行桥（明确授权才运行）
 
-已新增 [vnext_codex_host.py](vnext_codex_host.py)。此模块可以在明确授权后调用真实 Codex CLI，但在本 PR 中**没有实际执行模型**。它与 Formal36 不共用测试预算或用例；仅允许合成输入。
+已新增 [vnext_codex_host.py](vnext_codex_host.py)。此模块可以在明确授权后调用真实 Codex CLI，已在 macOS Codex CLI 0.167.0 上完成 **1 次真实合成首答**；[首次响应与脱敏回执](../../evals/sales-unified-orchestration/vnext-product-smoke-20261121/receipt-summary.json)。它与 Formal36 不共用测试预算或用例；仅允许合成输入。
 
 预览入口（默认**不调用模型**）：
 
@@ -48,14 +48,27 @@ Fake runner 的纯工程测试（不调用真实模型）：
 
     python3 -m unittest runtime.tests.test_sales_vnext_codex_host -v
 
-**本地工程核验（2026-11-21）**：macOS Codex CLI 0.167.0 的 `exec --help` 支持本桥接使用的全部参数，登录状态为 ChatGPT；148 项 runtime 测试及文档静态检查通过。合成示例预览成功，选中客户解读、sales-conversation 及其参考、英文回复、HCQC；Evidence Card 为 no-evidence，禁止相应价值主张。上述是编译和 CLI 参数兼容性检查，**真实 Mac Codex 模型运行尚未执行**，模型权限及额外支出上限 0 的单独确认待负责人回复。此实现不连接 ERP/CRM、不读取真实客户资料、不发送消息、不自动审批企业证据。
+**本地工程核验（2026-11-21）**：macOS Codex CLI 0.167.0 的 `exec --help` 支持本桥接使用的全部参数，登录状态为 ChatGPT；148 项 runtime 测试及文档静态检查通过。合成示例预览成功，选中客户解读、sales-conversation 及其参考、英文回复、HCQC；Evidence Card 为 no-evidence，禁止相应价值主张。上述是编译和 CLI 参数兼容性检查，真实模型执行及四字段结构检查已完成 1/1（非业务验收通过）。负责人单独批准现有订阅、额外支出上限 0 的一次调用；未观察到收费或额度拒绝，账单与服务端模型身份仍 unknown。此实现不连接 ERP/CRM、不读取真实客户资料、不发送消息、不自动审批企业证据。
+
+## 业务员手工使用（独立 vNext Draft 入口）
+
+这是仓库中的单命令入口，不需要手动拼接专业 Skill，也没有安装覆盖 v0.2。仅限合成资料；本次单次额度授权已使用完，后续模型调用需要相应授权。
+
+1. 复制 [合成示例](vnext-draft-synthetic-example.json) 为自己的本地 JSON，修改 `customer_text`（客户原话）、`task_text`（本轮要求）与 `channel`；仍使用合成客户和商机标识。`now` 使用当前含时区时间；不放真实客户资料或企业案例。不确定分类时暂用示例的建议模式。
+2. 用上面的预览命令将 `--input` 指向本地 JSON。翻译/直接写作分别用 `task: translate/write`，无需手动添加其他 Skill；建议模式的 `signals.goal` 当前仅支持 conversation/discovery/follow-up，分类仍由调用方提供。
+3. 在授权范围内使用同一宿主命令加 `--run` 和单次确认值，并选择一个全新 `--out-dir`。这是显式激活，默认预览不会调用模型；一次调用后即退出，没有后台会话。
+4. 打开输出目录的 `model-first-response.json`：`assistant_text` 是内部判断，`draft` 是人工待审英文稿，`next_action` 是下一步。没有可用首答或状态为错误/超时就停止，不补写、不择优重跑。
+5. 人工对照客户原话检查事实、承诺、必要性与渠道；在本地 `human-review.json` 填写真实审核人和意见，保留关联哈希并重新生成本地校验清单。当前审核状态仍 pending。初次试用只审稿，不发送。
+6. 停用就是不执行 `--run`；如在运行中可按 Ctrl-C 退出（中断证据完整性未实测）。回滚使用原 v0.2 入口；本入口未覆盖或激活任何已安装 Skill，无安装卸载步骤。
+
+本次完整首答见 [原始 JSON](../../evals/sales-unified-orchestration/vnext-product-smoke-20261121/first-response.json)。证据卡为 no-evidence，不能支持相应价值主张；这一题未验证真实卡授权、过期/撤回的模型行为或五维全覆盖。原始请求、宿主 JSONL/stderr、人工待审文件与 SHA 索引保留在本地授权目录；Git 只保存合成首答、脱敏摘要和本地证据指纹索引。
 
 ## 明确缺口和边界
 
 - **已实现**：单入口生成固定资源请求包、Skill 按需加入、五维与 NBA 应用指令、合成证据卡准入、手工结果结构检查。
-- **未完成实际验证**：模型调用桥的真实执行、真实企业授权认证、Evidence Card 真实企业绑定、持久化客户记忆、ERP/CRM、对外发送、多渠道采集、宿主独立 HCQC 自动运行。
+- **未完成实际验证**：独立 HCQC/负责人业务验收、宿主长期稳定性、真实企业授权认证、Evidence Card 真实企业绑定、持久化客户记忆、ERP/CRM、对外发送、多渠道采集、宿主独立 HCQC 自动运行。
 - 该脚本中 synthetic-only 的权限和批准标志都不是现实授权凭据。实际来源、审批人身份、实际模型和企业权限需由后续获批宿主独立认证，不能靠 JSON 里自称 approved。
-- 后续可优先追加最薄宿主执行接线，而不是另建微服务或重新开发专业 Skill。模型额度/权限需要单独授权，不能从“已登录 ChatGPT”推断零成本。
+- 本次仍出现 4 条模型目录刷新超时和 12 条其他全局 Skill 解析错误，但本请求成功完成。`--ignore-user-config` 未禁止宿主发现全局 Skill；本应用固定加载的正文清单不代表宿主完全隔离。未修改外部 Skill 或宿主权限，完整无工具隔离仍未证明。模型额度/权限需单独授权，不能从“已登录 ChatGPT”推断零成本。
 
 ## 项目资料
 
