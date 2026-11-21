@@ -42,6 +42,12 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 路径表示安装器使用的当前 Python 用户主目录；实际宿主必须运行在同一用户、同一文件系统中。WSL 使用下方 Linux 命令，不能假设 Windows 宿主会发现 WSL 内安装的技能。实际宿主平台可用性及发现须分别确认；Linux/macOS/Windows 的安装命令不等于四个平台客户端均支持这些系统。
 
+### 第一阶段销售助手分发 · Codex Skill（独立开发候选）
+
+第一阶段交付不是另建业务员界面：**Codex 安装 ZHUL AI Skills 后直接使用烛龙销售助手**；ERP 中的统一业务员入口属于后续独立 ERP 项目。PR #58 正在将三能力 vNext 封装为独立 Codex Draft Skill `$zhul-sales-assistant-vnext-draft`，不替换历史冻结 `$zhul-sales-assistant` 或 Practice v0.2，也不把研发 CLI 当作业务员使用界面。
+
+在经过评审的 PR #58 分支可执行 `python3 install.py install --host codex --scope user --select zhul-sales-assistant-vnext-draft --allow-draft --confirm`，然后用相同 `--select` 执行 `verify`；重开 Codex 会话并显式选用该候选。正式发布前该入口**不在 main**，真实客户数据尚未获批输入，当前仅限合成 Draft。原有 main 安装说明适用于历史分发候选；详见 [Codex 分发边界](hosts/universal-installer.md#第一阶段codex-中直接调用-vnextpr-58-隔离-draft-候选)。
+
 ### 2. 一次安装整个能力库
 
 #### macOS · Terminal
