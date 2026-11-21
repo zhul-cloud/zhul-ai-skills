@@ -36,3 +36,7 @@ ChatGPT native instruction-only pilot: [native sales packer](../hosts/chatgpt/RE
 
 ## Unified library installer (separate Draft extension)
 See [one-install capability library](../hosts/universal-installer.md) / [ADR-0022](../docs/adr/0022-unified-library-installation.md). Root install.py offers explicit user/project library deployment to Codex and Claude Code, and per-entry ZIP export for ChatGPT/WorkBuddy. This extends the library delivery scope only; the old single-application manager remains project-scoped and unchanged. No automatic host activation or verified release.
+
+## 销售助手内部 Beta 更新候选
+
+[install.py beta / 操作说明](../hosts/codex/sales-beta.md) 复用本地校验/收据，并增加获批私有 Release、用户级调度、锁与恢复日志；仅对同名销售助手，原 manager 客户背调协议不变。实际验证、限制及最终审批见 [Beta 交付](../applications/sales-assistant/beta-delivery.md)。

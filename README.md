@@ -42,6 +42,16 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 路径表示安装器使用的当前 Python 用户主目录；实际宿主必须运行在同一用户、同一文件系统中。WSL 使用下方 Linux 命令，不能假设 Windows 宿主会发现 WSL 内安装的技能。实际宿主平台可用性及发现须分别确认；Linux/macOS/Windows 的安装命令不等于四个平台客户端均支持这些系统。
 
+### 第一阶段销售助手：统一调用名 `zhul-sales-assistant`
+
+第一阶段不开发独立 UI；业务员使用 Codex 安装 ZHUL AI Skills 后，统一调用 **`$zhul-sales-assistant`**。PR #58 正将 vNext 三能力封装到此固定名称，**不新增 `*-vnext-draft` 等对外名称**。旧冻结源文件及可恢复安装备份继续保留。当前仅为开发分支的合成 Draft，尚未批准真实客户数据输入或正式 Release。
+
+Beta 候选已新增 `install.py beta`：首次明确启用后，由本地计划任务检查负责人审批绑定的私有 Pre-release，校验 Manifest/包摘要后备份并切换；下一新会话生效，不远程执行脚本。macOS 定时进程已做暂停路径实测，项目级原生发现已验，Windows/真实获批 Release 升级/用户级新对话及参考读取仍待验。**尚未创建 Release，不等于 Verified。** [一次安装与更新控制](hosts/codex/sales-beta.md) · [验证及发行门禁](applications/sales-assistant/beta-delivery.md)。
+
+![Sales Beta local updater · Draft](docs/assets/architecture/sales-beta-update.svg)
+
+[可编辑图源](docs/assets/architecture/sales-beta-update.mmd)；图为 Beta 分发机制，不重画三能力架构。
+
 ### 2. 一次安装整个能力库
 
 #### macOS · Terminal

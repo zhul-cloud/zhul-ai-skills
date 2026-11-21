@@ -2,6 +2,14 @@
 
 **本轮技能文本修订：未经全量复测。** 本轮按负责人要求不运行模型行为测试；[修订范围与工程检查](#技能文本修订--2026-11-16)见下方，所有技能仍为 Draft。
 
+## PR #58 Beta 一次安装候选 · 2026-11-21
+
+负责人批准唯一名称 `zhul-sales-assistant` 与受控自动更新开发。新增 `install.py beta`、离线可重建包、本地 bootstrap 与获批私有 Release 检查；不更改冻结或销售指令原件。macOS 临时 launchd 进程已实际运行并退出，Windows/真实获批远程升级/新会话发现/新包装行为与独立 HCQC 仍 not-assessed；无模型调用、无正式发行。固定产物及检查统一见 [Beta 交付](../applications/sales-assistant/beta-delivery.md)，等负责人批准包/范围后才能创建私有 Pre-release。
+
+## PR #58 本地接管 · 2026-11-21
+
+唯一融合分支以 b2f21c1 为基线，修复请求/超时/失败首答证据留存与一个不可靠断言；未改模型输入、v0.2 或冻结资源。148 项 runtime 测试、文档静态检查通过；CLI 0.167.0 参数支持已核验，负责人随后单独批准一次现有订阅调用，真实合成首答 1/1 完成、无工具事件、结构有效；人工/独立 HCQC pending，账单及服务端模型身份 unknown。原始首答和脱敏回执已保留，业务员手工入口说明已补充。[入口与真实状态](../applications/sales-assistant/vnext-draft-candidate.md)。Formal36 与其负责人门禁保持不变。
+
 ## 当前状态
 
 - **未经全量复测（SR-001整合）**：[统一候选/注册回归与计划](../evals/skill-review-repair-001/README.md)。16隔离候选、3现行注册技能回归；58题/474拟议首答均未运行，原件/冻结/安装保持 main。工程证据见[预检](../evals/skill-review-repair-001/engineering-preflight.md)，独立行为、采纳与发布待负责人决定。

@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.1.0-beta.1 · Sales Assistant internal Beta candidate (unreleased)
+
+- Keep the sole installed name zhul-sales-assistant; preserve frozen sources and legacy receipts. Reuse existing pinned professional resources, no new sales methodology.
+- Add reviewed-local bootstrap and opt-in macOS launchd / Windows Task Scheduler updater through install.py beta. Authenticate owner approval on fixed private Releases, validate Manifest/package/files, reject permission expansion and remote code.
+- Add staging, reference retention, complete backups, recovery journal, update lock, pause/pin/rollback, and deterministic instruction/bootstrap ZIP builder. Runtime code does not auto-update.
+- Targeted updater/installer checks and macOS paused-scheduler smoke recorded in the Beta delivery note; Windows native, approved-release E2E, new-session discovery and revised-wrapper HCQC remain not-assessed. No release, real customer authorization or Verified promotion.
+
+
+## 2026-11-21 · ZHUL Sales Assistant vNext isolated Draft candidate (unreleased)
+
+- Add applications/sales-assistant/vnext_draft_candidate.py: pinned synthetic single-entry request packaging using existing prepare/compile_turn/preflight, with explicit selected Skill content receipt and optional v0.2 structural review of externally supplied response.
+- Add separate vNext app instructions for NBA, five-dimension/seven-purpose conversation, evidence-bounded value claims; retain direct translation/writing path.
+- Add synthetic evidence-card gating (source digest, detached test approval, usage/recipient, effective date, revocation, comparability) and standalone regression fixtures/tests.
+- Add a Codex-only vNext candidate delivered under the sole canonical `zhul-sales-assistant` name; installer supports explicit old-managed-version archival replacement. Frozen source files remain intact; the requested approved-release auto-updater is not yet implemented. Candidate remains synthetic Draft, not released for real customer use.\n- Add opt-in local Codex CLI Draft host bridge with fixed model/read-only/ephemeral flags, machine-event provenance and first-response structural receipt; fake-runner unit tests. One authorized synthetic first answer now completed on macOS CLI 0.167.0, with no tool events and valid output structure; human/independent HCQC pending, billing and backend model attestation unknown.
+- Preserve exact input/request/prompt, selected resource SHA-256, partial timeout logs and any first response even on failed host audit; create linked pending human review. Replace incidental source-word test with actual pinned Skill verification. Local macOS CLI 0.167.0 flags checked; 148 runtime tests pass, one subscription-authorized synthetic call completed; preserve first answer and sanitized provenance with manual single-entry usage instructions.
+- Existing installed Practice v0.2, Formal36 input/overlay/rubric, existing Domain Skills, registrations, main and ERP remain unchanged. Real enterprise authorization and independent HCQC not performed; no formal acceptance claimed.
+
+
 ## Unreleased (target 0.2.0)
 - Prepare isolated six-pair sales end-to-end exploratory pilot, fixed task deck, reviewer-only rubric and exact-pin local preparation. No actual model responses or independent review; targeted fixture and source identity checks only.
 - Add Draft synthetic manual sales execution packet with 15-file resource allowlist, actual supplied-byte verification, minimal request assembly and response association/shape check. 20 new / 100 targeted local tests and 3 actual-text smoke checks; no model, classifier, UI, distribution or production host activation.
