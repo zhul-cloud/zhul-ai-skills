@@ -81,7 +81,7 @@ def codex_vnext_draft_entry(root):
              "sales-follow-up", "business-english-reply")
     need(len(catalog_by_name) == len(pins["assets"]) and
          all(name in catalog_by_name for name in names), "missing or duplicate vNext specialist")
-    name = "zhul-sales-assistant-vnext-draft"
+    name = "zhul-sales-assistant"
     body = (
         "# ZHUL Sales Assistant vNext · Codex Draft candidate\n"
         "Only when the user explicitly invokes this candidate and consents to "
@@ -158,7 +158,13 @@ def catalog(root=ROOT, *, include_codex_vnext=False):
         "references/customer-message-analysis.md": offline["references/customer-message-analysis.md"],
         "references/business-english-reply.md": offline["references/business-english-reply.md"],
     }
-    if include_codex_vnext:\n        vnext_name, vnext_files = codex_vnext_draft_entry(root)\n        need(vnext_name not in result, "duplicate vNext application entry")\n        result[vnext_name] = vnext_files\n    pins = json.loads(read(root, "applications/knowledge-assistant/asset-pins.json"))
+    if include_codex_vnext:
+        vnext_name, vnext_files = codex_vnext_draft_entry(root)
+        # Canonical Codex skill; preserve frozen original bytes in source.
+        # Installed managed entries require backed-up, approved replacement.
+        need(vnext_name == native_sales.NAME, "unexpected vNext entry name")
+        result[vnext_name] = vnext_files
+    pins = json.loads(read(root, "applications/knowledge-assistant/asset-pins.json"))
     need(pins["version"] == "0.1.0", "unexpected knowledge version")
     for app in ("knowledge-assistant", "content-assistant"):
         name = "zhul-" + app
