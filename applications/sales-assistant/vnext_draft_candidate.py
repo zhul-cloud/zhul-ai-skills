@@ -136,8 +136,22 @@ def build(spec: dict, *, root: Path = ROOT, approval: dict | None = None) -> dic
             manifest_bytes=raw_manifest, manifest_blob=MANIFEST_BLOB,
             asset_bytes=asset_bytes, now=now, signals=spec.get("signals", {}))
         if packet["status"] != "manual-review-packet":
-            return {"status": packet["status"], "missing": packet.get("missing", []),
-                    "model_called": False}
+            result = {"status": packet["status"], "missing": packet.get("missing", []),
+                      "model_called": False}
+            # A stopped outreach route must remain stopped, but the salesperson
+            # still needs a clear next step without fabricating an outgoing draft.
+            noncontact = {
+                "contact-hold": ("hold", "等待约定时点或真实新信息，不主动催促客户"),
+                "contact-stop": ("stop", "尊重客户拒绝或退订，不绕开限制主动触达"),
+                "contact-unknown": ("internal-check", "先核实是否允许联系及实际跟进状态"),
+            }
+            if spec["task"] == "advise" and packet["status"] in noncontact:
+                state, action = noncontact[packet["status"]]
+                result["local_decision"] = {
+                    "status": state, "action": action,
+                    "draft": None, "basis": "caller-declared-contact-status",
+                }
+            return result
         refs = packet["request"]["references"]
         if any(ref["asset"] not in PROFESSIONAL for ref in refs):
             return {"status": "unexpected-specialist", "model_called": False}
