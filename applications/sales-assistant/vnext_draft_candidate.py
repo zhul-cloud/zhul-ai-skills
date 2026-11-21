@@ -80,7 +80,9 @@ def evidence_gate(card, record, approval, *, now, product, conditions, recipient
     if not all(isinstance(approval.get(k), str) and approval[k].strip()
                for k in ("approved_by", "approved_at")):
         return blocked("unsigned-fixture")
-    if recipient not in approval.get("recipients", ()) or purpose not in approval.get("purposes", ()):
+    if (not isinstance(approval.get("recipients"), list)
+            or not isinstance(approval.get("purposes"), list)
+            or recipient not in approval["recipients"] or purpose not in approval["purposes"]):
         return blocked("sharing-scope-not-approved")
     if card["product"] != product or card["conditions"] != conditions:
         return blocked("not-comparable")
@@ -107,10 +109,10 @@ def build(spec: dict, *, root: Path = ROOT, approval: dict | None = None) -> dic
         return {"status": "blocked-scope", "model_called": False}
     if spec.get("task") not in TASKS:
         return {"status": "unsupported-task", "model_called": False}
-    if spec["task"] == "advise" and spec.get("signals", {}).get("goal") not in GOALS:
-        return {"status": "unsupported-goal", "model_called": False}
     if not isinstance(spec.get("signals", {}), dict):
         return {"status": "invalid-signals", "model_called": False}
+    if spec["task"] == "advise" and spec.get("signals", {}).get("goal") not in GOALS:
+        return {"status": "unsupported-goal", "model_called": False}
     try:
         now = datetime.fromisoformat(spec["now"].replace("Z", "+00:00"))
         if now.utcoffset() is None:
