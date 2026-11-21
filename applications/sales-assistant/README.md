@@ -100,9 +100,9 @@ flowchart TD
 [合成手工执行包](execution-packet-pilot.md) · [15项资源固定清单](execution-packet-pins.json)。实际字节校验与按需组装、响应结构/摘要关联；没有实际模型调用、自动分类、UI 或真实企业宿主。沿用现有集成架构。
 
 
-## 第一阶段产品载体：Codex 中的 ZHUL Sales Assistant Skill
+## 第一阶段产品载体：Codex 中唯一的 `zhul-sales-assistant`
 
-负责人明确：业务员统一 Web UI 不在此仓库开发；第一阶段业务员安装 ZHUL AI Skills 后在 Codex 直接调用销售助手；后续 ERP 项目另行构建客户跟进页面入口。当前 PR #58 在现有统一安装器中增加隔离 `$zhul-sales-assistant-vnext-draft`，复用已固定的 NBA、沟通五维/七目的、证据驱动价值规则及五项 Domain Skill，不改已有旧销售入口。它是合成 Draft 候选；真实企业资料权限与正式业务员发布仍待审批。安装说明见 [统一分发](../../hosts/universal-installer.md)。
+负责人最新决策：第一阶段仅用 Codex 直接调用 **`$zhul-sales-assistant`**；不开发单独销售助手 UI，ERP 界面另由 ERP 项目建设；不对业务员显示 `-vnext`、`-draft` 或其他销售助手名称。PR #58 的 Codex 安装器选择包正在使用该固定名称、替换新一版候选内容；旧版源文件不变，受管理旧安装通过备份/原子迁移而非直接覆盖。升级目标是**自动发现已批准 Beta 更新并安全切换，下一新会话生效**；当前自动更新器尚未实现。仅可供合成 Draft，不获真实客户数据授权。参见 [分发与升级](../../hosts/universal-installer.md)。
 
 ## vNext 三能力隔离 Draft 首批产品实现（未安装）
 
