@@ -80,7 +80,7 @@ class GitHub:
         self.executable = executable
 
     def get(self, endpoint, binary=False):
-        need(endpoint.startswith('repos/' + REPO + '/'), 'untrusted endpoint')
+        need(endpoint == 'repos/' + REPO or endpoint.startswith('repos/' + REPO + '/'), 'untrusted endpoint')
         args = [self.executable, 'api', '--hostname', 'github.com', endpoint]
         if binary:
             args += ['-H', 'Accept: application/octet-stream']
@@ -91,7 +91,7 @@ class GitHub:
         return result.stdout if binary else read_json(result.stdout)
 
     def approved_release(self):
-        repo = self.get('repos/' + REPO + '/')
+        repo = self.get('repos/' + REPO)
         need(repo.get('private') is True, 'private repository required')
         releases = self.get('repos/' + REPO + '/releases?per_page=100')
         candidates = []

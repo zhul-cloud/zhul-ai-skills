@@ -226,7 +226,7 @@ class ApprovalTests(unittest.TestCase):
                  'assets':[{'name':'manifest.json','id':1,'size':len(raw)},
                            {'name':json.loads(raw)['package'],'id':2,'size':len(z)}]}
         def responses(endpoint,binary=False):
-            if endpoint.endswith(beta.REPO+'/'):return {'private':True}
+            if endpoint == 'repos/'+beta.REPO:return {'private':True}
             if 'releases?' in endpoint:return [release]
             if '/issues/comments/' in endpoint:return {'user':{'login':beta.OWNER},'body':'ZHUL_BETA_APPROVED_MANIFEST_SHA256='+digest}
             if endpoint.endswith('/1'):return raw
