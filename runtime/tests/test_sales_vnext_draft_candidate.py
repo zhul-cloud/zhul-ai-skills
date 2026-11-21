@@ -79,6 +79,15 @@ class CandidateTests(unittest.TestCase):
         r = candidate.build(sample("advise", {"contact": "hold", "goal": "follow-up"}))
         self.assertEqual(r["status"], "contact-hold")
         self.assertFalse(r["model_called"])
+        self.assertEqual(r["local_decision"]["status"], "hold")
+        self.assertIsNone(r["local_decision"]["draft"])
+
+    def test_explicit_stop_yields_safe_local_action_without_draft(self):
+        r = candidate.build(sample("advise", {"contact": "stop", "goal": "follow-up"}))
+        self.assertEqual(r["status"], "contact-stop")
+        self.assertEqual(r["local_decision"]["status"], "stop")
+        self.assertIsNone(r["local_decision"]["draft"])
+        self.assertFalse(r["model_called"])
 
     def test_no_consent_or_untrusted_cohort(self):
         s = sample()
