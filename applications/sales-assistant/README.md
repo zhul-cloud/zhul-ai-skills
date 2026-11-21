@@ -98,3 +98,10 @@ flowchart TD
 
 ## 执行与交互候选（Draft）
 [合成手工执行包](execution-packet-pilot.md) · [15项资源固定清单](execution-packet-pins.json)。实际字节校验与按需组装、响应结构/摘要关联；没有实际模型调用、自动分类、UI 或真实企业宿主。沿用现有集成架构。
+
+
+## vNext 三能力隔离 Draft 首批产品实现（未安装）
+
+[可运行手工入口与回滚说明](vnext-draft-candidate.md) · [应用指令](vnext-draft-instructions.md) · [Python 请求包编译器](vnext_draft_candidate.py) · [合成使用示例](vnext-draft-synthetic-example.json)。
+
+这是在现有 v0.2 基线旁新增的候选实现，复用原固定资源及 compile_turn/prepare，已包含 NBA + 五维/七目的 + 合成证据卡准入；可以生成给独立模型宿主的合成 Prompt 并验证人工取得的四字段回复结构。**尚未真正连接或运行模型，没有企业授权验证、独立 HCQC 或 ERP 接口；不改变 PR #52 Formal36 或已安装 v0.2。**
