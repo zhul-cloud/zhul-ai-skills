@@ -14,7 +14,7 @@ python3 install.py beta install --manifest manifest.json --package zhul-sales-as
 
 安装到 `~/.agents/skills/zhul-sales-assistant`，更新器到 `~/.zhul-sales-assistant-updater`。首次命令明确同意内部 Beta 自动更新。受管理旧版先验收据，再备份；非托管或被本地修改的同名目录默认拒绝，核对原因并同意保留备份后才附加 `--consent-migration`。符号链接/Windows reparse point 不接管。其他 Skill 不动。
 
-重新打开 Codex，选择 `$zhul-sales-assistant`，明确“同意 Beta/Draft，Sandbox，仅合成资料，不联网、不发送”。输入客户原话、业务目标和渠道。**新包装的实际 Codex 新会话发现/参考读取尚未验收**，不以文件复制替代。当前运行的旧会话不主动刷新；若要确保使用新版本，请新开会话。
+重新打开 Codex，选择 `$zhul-sales-assistant`，明确“同意 Beta/Draft，Sandbox，仅合成资料，不联网、不发送”。输入客户原话、业务目标和渠道。新 app-server 的项目级 skills/list 已实际发现包内 Beta（准确路径、enabled=true）；**用户级新对话及模型实际参考读取尚未验收**，不以项目发现替代完整升级验收。当前运行的旧会话不主动刷新；若要确保使用新版本，请新开会话。
 
 ## 更新控制（不再需要 Git checkout）
 
