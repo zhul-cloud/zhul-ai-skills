@@ -83,7 +83,7 @@ def codex_vnext_draft_entry(root):
          all(name in catalog_by_name for name in names), "missing or duplicate vNext specialist")
     name = "zhul-sales-assistant-vnext-draft"
     body = (
-        "# ZHUL Sales Assistant vNext · Codex Draft candidate\\n"
+        "# ZHUL Sales Assistant vNext · Codex Draft candidate\n"
         "Only when the user explicitly invokes this candidate and consents to "
         "synthetic Draft practice, read references/vnext-instructions.md, "
         "references/permission-model.md and references/output-contract.md. "
@@ -106,7 +106,7 @@ def codex_vnext_draft_entry(root):
         "unsupported case/metric claims. A salesperson must review every draft "
         "and send it manually. If a required source is missing or permissions "
         "are uncertain, stop and disclose the limitation."
-    ).replace("\\\\n", "\\n")
+    )
     files = {
         "SKILL.md": wrapper(name,
             "ZHUL Sales Assistant vNext three-ability synthetic Draft for Codex; "
