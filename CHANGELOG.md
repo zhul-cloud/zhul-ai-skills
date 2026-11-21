@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-21 · ZHUL Sales Assistant vNext isolated Draft candidate (unreleased)
+
+- Add applications/sales-assistant/vnext_draft_candidate.py: pinned synthetic single-entry request packaging using existing prepare/compile_turn/preflight, with explicit selected Skill content receipt and optional v0.2 structural review of externally supplied response.
+- Add separate vNext app instructions for NBA, five-dimension/seven-purpose conversation, evidence-bounded value claims; retain direct translation/writing path.
+- Add synthetic evidence-card gating (source digest, detached test approval, usage/recipient, effective date, revocation, comparability) and standalone regression fixtures/tests.
+- Existing installed Practice v0.2, Formal36 input/overlay/rubric, existing Domain Skills, registrations, main and ERP remain unchanged. Model execution, real enterprise authorization and independent HCQC not performed.
+
+
 ## Unreleased (target 0.2.0)
 - Prepare isolated six-pair sales end-to-end exploratory pilot, fixed task deck, reviewer-only rubric and exact-pin local preparation. No actual model responses or independent review; targeted fixture and source identity checks only.
 - Add Draft synthetic manual sales execution packet with 15-file resource allowlist, actual supplied-byte verification, minimal request assembly and response association/shape check. 20 new / 100 targeted local tests and 3 actual-text smoke checks; no model, classifier, UI, distribution or production host activation.
