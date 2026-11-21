@@ -5,6 +5,7 @@
 - Add applications/sales-assistant/vnext_draft_candidate.py: pinned synthetic single-entry request packaging using existing prepare/compile_turn/preflight, with explicit selected Skill content receipt and optional v0.2 structural review of externally supplied response.
 - Add separate vNext app instructions for NBA, five-dimension/seven-purpose conversation, evidence-bounded value claims; retain direct translation/writing path.
 - Add synthetic evidence-card gating (source digest, detached test approval, usage/recipient, effective date, revocation, comparability) and standalone regression fixtures/tests.
+- Add opt-in local Codex CLI Draft host bridge with fixed model/read-only/ephemeral flags, machine-event provenance and first-response structural receipt; fake-runner unit tests. This code has not executed a real model in this PR and is not a zero-cost guarantee.
 - Existing installed Practice v0.2, Formal36 input/overlay/rubric, existing Domain Skills, registrations, main and ERP remain unchanged. Model execution, real enterprise authorization and independent HCQC not performed.
 
 
