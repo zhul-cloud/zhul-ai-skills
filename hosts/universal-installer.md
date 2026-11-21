@@ -1,6 +1,25 @@
 # ZHUL Universal Installer · 烛龙统一安装器
 v0.1.0 Draft · [首页 Quickstart](../README.md#quickstart) · [实现](../install.py) · [回归用例](tests/test_universal_installer.py).
 
+## 第一阶段：Codex 中直接调用 vNext（PR #58 隔离 Draft 候选）
+
+负责人已明确第一阶段不建设独立业务员 Web UI、不连接 ERP。业务员使用 **Codex + ZHUL AI Skills**；ERP 客户跟进页入口留在 ERP 项目单独实现。
+
+在 PR #58 分支可信 checkout 中，保留原有 43 项分发入口，Codex 另提供一个 **独立、未发布的** `zhul-sales-assistant-vnext-draft` 候选。仅 Codex 的安装器目录包含它（使用 `--all --host codex` 时为44项；其他宿主的原目录保持43项）。不能把这个分支候选称为 main 已安装或可向全员发布。
+
+macOS Codex 验证安装（关闭旧 Codex 会话；需先审查 PR #58 并在可信工作区切换到该分支）：
+
+```sh
+python3 install.py install --host codex --scope user --select zhul-sales-assistant-vnext-draft --allow-draft --confirm
+python3 install.py verify --host codex --scope user --select zhul-sales-assistant-vnext-draft
+```
+
+启动 **新的** Codex 会话，明确输入 `$zhul-sales-assistant-vnext-draft` 并同意合成 Draft；直接用自然语言给出虚构客户消息，宿主按需读取应用指令与五项已固定专业 Skill 的内置引用。**无需业务员手工编辑 JSON、运行 Python 编排脚本或逐个选择 Skill**。不要声称每项参考均已加载，实际是否载入须以宿主记录为准。
+
+当前**仅合成训练场景**：这不是业务员真实客户使用授权。分享真实客户 TM/WhatsApp/邮件/采购记录前，须独立审批企业数据的收集、模型处理、用途、隐私、访问和保存权限；真实 Evidence Card 的来源及分享授权仍未接通。默认不搜索、不读取本地私有文件、不发送、不写 ERP/CRM，人工审稿后自行决定后续动作。安装完成不能替代真正的 Codex Skill 发现与行为验证。
+
+从当前 main 安装的旧 `$zhul-sales-assistant` / `$zhul-sales-assistant-practice` 仍是历史入口，**不是三能力 vNext**。旧包与其收据不被新候选覆盖。停止使用新入口即可回退，必要时经校验后单独归档卸载，不清除第三方或旧版内容。
+
 ## One library, four hosts
 负责人要求一次安装、按需调用。当前候选覆盖 registry/skills.json 全部 38 项 Draft（原始 SKILL.md 逐字节保留在 references/source.md；生成独立入口以要求显式选择和 Draft 同意，附同目录现有 Markdown references），以及四个应用入口：zhul-customer-due-diligence（现有注册应用）、zhul-sales-assistant（冻结 v0.1.0）、zhul-knowledge-assistant（固定六项候选 pins）、zhul-content-assistant（现有手工 v0.1.0）。三个手工应用不是新注册项；不升级销售 v0.2，不改变任何原始 Skill 或冻结文件。
 另新增 zhul-sales-assistant-practice 独立 Draft 入口，复用原销售两项固定 Domain 字节并附权限协议、HCQC；全量分发共 43 个入口，注册技能仍为 38、应用仍为四个候选/入口类别。原离线销售包不变。见 [Practice 指令](../applications/sales-assistant/practice-instructions.md)。
