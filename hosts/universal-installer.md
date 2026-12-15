@@ -2,7 +2,7 @@
 v0.1.0 Draft · [首页 Quickstart](../README.md#quickstart) · [实现](../install.py) · [回归用例](tests/test_universal_installer.py).
 
 ## One library, four hosts
-负责人要求一次安装、按需调用。当前候选覆盖 registry/skills.json 全部 38 项 Draft（原始 SKILL.md 逐字节保留在 references/source.md；生成独立入口以要求显式选择和 Draft 同意，附同目录现有 Markdown references），以及四个应用入口：zhul-customer-due-diligence（现有注册应用）、zhul-sales-assistant（冻结 v0.1.0）、zhul-knowledge-assistant（固定六项候选 pins）、zhul-content-assistant（现有手工 v0.1.0）。三个手工应用不是新注册项；不升级销售 v0.2，不改变任何原始 Skill 或冻结文件。
+负责人要求一次安装、按需调用。当前候选覆盖 registry/skills.json 全部 38 项 Draft（原始 SKILL.md 逐字节保留在 references/source.md；生成独立入口，明确调用即用，按需主动查询公开资料，附同目录现有 Markdown references），以及四个应用入口：zhul-customer-due-diligence（现有注册应用）、zhul-sales-assistant（冻结 v0.1.0）、zhul-knowledge-assistant（固定六项候选 pins）、zhul-content-assistant（现有手工 v0.1.0）。三个手工应用不是新注册项；不升级销售 v0.2，不改变任何原始 Skill 或冻结文件。
 另新增 zhul-sales-assistant-practice 独立 Draft 入口，复用原销售两项固定 Domain 字节并附权限协议、HCQC；全量分发共 43 个入口，注册技能仍为 38、应用仍为四个候选/入口类别。原离线销售包不变。见 [Practice 指令](../applications/sales-assistant/practice-instructions.md)。
 复用 native_sales payload、既有客户背调资产收集及 manager 路径守卫；背调包保留已有 Fouwell 未批准示例配置，不得将其作为批准政策。仅分发指令与现有明确参考；不复制整个企业知识库、原始业务/客户数据、执行脚本或 AGENTS.md，不自动加载所有能力。仓库级规范、外部知识等缺失时按原指令停止或降级，须显式提供适用材料。若注册项增加新状态、依赖或非现有参考格式，先评审分发支持。
 [Codex/Claude user scope](https://developers.openai.com/api/reference/cli) 支持 ~/.agents/skills 与 ~/.claude/skills，或显式项目路径。平台实际技能发现、同名冲突、引用访问和行为仍待验证；不能推断云端同步。ChatGPT [Skills 官方说明](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) 限符合条件的工作区（未默认支持 Plus）；[WorkBuddy 技能结构](https://open.workbuddy.cn/docs/skill) 支持单根技能格式。统一 export 每入口一个 ZIP，生成清单并校验内容；不假设一个 ZIP 可安装多个入口，不自动上传，真实导入待验。
@@ -11,17 +11,17 @@ v0.1.0 Draft · [首页 Quickstart](../README.md#quickstart) · [实现](../inst
 WSL 应在 WSL 内用 Linux 命令，并在该环境运行宿主；Windows 和 WSL 的安装互不假定可见。安装器不更改 PowerShell 执行策略、系统 PATH、权限或宿主配置。路径包含空格时引用整个 --project 参数。遇到同名/权限/路径问题停止，不覆盖非托管技能、不绕过链接防护。
 当前工程 CI 历史覆盖 Ubuntu 与 Windows（Python 3.12/3.13）；macOS 原生、WSL 及具体客户端尚未实际验收。平台客户端或账号不支持时，不承诺可安装；ZIP 可在获准的 Python 环境构建，导入按客户端能力处理。
 ## 命令与安全
-从获准的可信 checkout 根目录运行（Python 3.12+，无需第三方依赖），关闭目标宿主会话。示例在首页；默认 all/user，--select NAME 可重复；--all 与 --select 互斥。install/verify/list/update/uninstall 仅 Codex/Claude Code；ChatGPT/WorkBuddy 仅 export/list（list 是候选目录，不是账户已安装列表）。install/update/uninstall/export 均需 --confirm --allow-draft。先审查可信源码，不能把不可信 repo 的 Python 当作安全沙箱。
+从获准的可信 checkout 根目录运行（Python 3.12+，无需第三方依赖），关闭目标宿主会话。示例在首页；默认 all/user，--select NAME 可重复；--all 与 --select 互斥。install/verify/list/update/uninstall 仅 Codex/Claude Code；ChatGPT/WorkBuddy 仅 export/list（list 是候选目录，不是账户已安装列表）。install/update/uninstall/export 均需 --confirm，旧参数 --allow-draft 仅为兼容保留。先审查可信源码，不能把不可信 repo 的 Python 当作安全沙箱。
 - install：预检全部选择项；相同且完整的已托管入口可重跑，非托管/被改动/不同版本须停止；不覆盖冲突。若宿主其他发现根存在同名系统 Skill（如 skill-creator），须检查真实来源，不以名称证明已加载烛龙版本。可先用独立项目 scope 或明确选择入口。
 - list / verify：根据本地 receipt 与 SHA256 判断选定入口当前、其他内容版本、缺失或未托管/修改；不表示签名、真实发现、行为或资格。
 - update：从显式审核的新 checkout 比对内容摘要；只更新完整且托管的项，增加缺失项，先归档旧内容再置换。不是自动更新；内容版本不是 SemVer 强制升级，旧注册项不自动删除。已删除的注册项须人工另查，不自动覆盖。单操作者，逐项操作，不提供跨全库事务或恶意并发防护。
 - uninstall：先核全部选择项的完整性，再将目录移至发现路径外的 .zhul-library-backups 下，不永久删除任何文件；部分安装用 --select。保留旧内容与 receipt；恢复前人工核验相应归档，关闭宿主，把完整目录移回不存在的原路径，并以相应可信旧 checkout verify。无自动 rollback，勿用覆盖恢复。若错误或部分处理，保留现场与备份，不盲目重试，不提交本地备份到 Git。
-- 旧 distribution/manager.py 和 sales_quickstart.py 单应用入口仍兼容、各自的托管格式不混用。现有手工或托管第三方目录不接管。没有网络访问、模型调用、生产动作、安装账号权限或自动发布。全库安装与每个入口的明确同意独立。
+- 旧 distribution/manager.py 和 sales_quickstart.py 单应用入口仍兼容、各自的托管格式不混用。现有手工或托管第三方目录不接管。没有网络访问、模型调用、生产动作、安装账号权限或自动发布。安装器本身不联网。日常调用遵循[公开读规则](../docs/capability-permission-model.md)，旧版独立工具仍按原规则运行。
 ## Existing skill conflicts
 既有技能目录中可以存在第三方符号链接。仅检查选定名称；无关链接不影响安装。默认同名非托管目录、文件或链接停止并报告具体路径；不要删除、移动或覆盖原技能。确认保留原技能时，可显式使用：
 
 ```bash
-python3 install.py install --host codex --all --allow-draft --confirm --skip-conflicts
+python3 install.py install --host codex --all --confirm --skip-conflicts
 python3 install.py verify --host codex --all --skip-conflicts
 ```
 
@@ -29,7 +29,7 @@ Windows 将 python3 替换为 py -3。输出 count 为实际选择并校验的�
 ### 统一测试版本：备份并替换
 关闭宿主，在已经审核的源码根目录运行（Windows 将 python3 换为 py -3）：
 ```bash
-python3 install.py install --host codex --all --allow-draft --confirm --replace-existing
+python3 install.py install --host codex --all --confirm --replace-existing
 python3 install.py verify --host codex --all
 ```
 仅显式选定的同名入口可被替换；无关技能保持原样。先预检托管完整性并建立已验证的新入口，再通过重命名把旧目录、普通文件或链接本身移动到发现路径之外的 .zhul-library-backups/replace-*，不遍历或改写链接目标。输出 archive 与 replaced；保留备份，不自动删除、跨全库事务或自动回滚。已被篡改的托管项仍拒绝覆盖。相对链接归档后可能无法解析，恢复必须移动回原路径，不要复制链接目标。关闭宿主、核对备份和安装位置，移走新的对应入口后才能恢复旧入口；勿覆盖其他目录。其他宿主发现根仍可能存在同名技能，须实际核对来源。此开关仅 native install，不能与 --skip-conflicts 同用。
@@ -37,7 +37,7 @@ python3 install.py verify --host codex --all
 安装本身完全离线；网络中断若发生在 git clone/pull，先恢复可信 checkout，再执行安装。关闭宿主，单操作者运行。新入口与 update 缺失入口均先在发现路径之外的 .zhul-library-backups/stage-* 完整写入及校验，再以同文件系统目录重命名发布；已验证且匹配的入口不重写。替换过程中旧入口归档后若进程中断，重跑会补齐缺失入口并保留原备份。暂存失败不发布；残留 stage 仅留作排查，不自动执行或清除。此为逐入口恢复，不承诺全库事务、断电持久性或恶意并发安全。
 重跑与首次相同的命令即可：
 ```bash
-python3 install.py install --host codex --all --allow-draft --confirm --replace-existing
+python3 install.py install --host codex --all --confirm --replace-existing
 python3 install.py verify --host codex --all
 ```
 旧版可能留下没有 receipt 的不完整目录，显式 replace-existing 会将其归档。若旧 receipt 损坏、内容不一致或人为修改，默认停止；确认要以可信仓库内容恢复后额外使用 --repair-existing（必须与 --replace-existing 同用）。这同样仅归档选中同名入口本身，不跟随链接目标，不删除无关技能；包含用户修改的旧内容也保留。Windows 使用 py -3。普通重试不需要 repair，也不需要先卸载。旧备份、暂存目录需要人工核对后处理。ZIP export 的既有新输出目录约束不变；账号导入由宿主控制。

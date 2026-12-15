@@ -13,7 +13,8 @@ def decide(*, lifecycle, mode, operation, app_allowed, selected=False,
     """Return a stable decision from independently checked facts; never call a tool."""
     if lifecycle not in ("draft", "verified", "released") or mode not in ("sandbox", "practice", "production"):
         return "invalid-context"
-    if selected is not True or (lifecycle == "draft" and draft_consent is not True):
+    # draft_consent remains accepted for existing callers.
+    if selected is not True:
         return "activation-required"
     if revoked is not False:
         return "revoked"
@@ -34,9 +35,6 @@ def decide(*, lifecycle, mode, operation, app_allowed, selected=False,
     if operation in ("public_search", "public_read"):
         if public_input is not True:
             return "egress-denied"
-        if lifecycle == "draft" and explicit_grant is not True:
-            return "grant-required"
-        # For verified/released, task_scope is the user's actual relevant research request.
         return "allow"
     if explicit_grant is not True:
         return "grant-required"

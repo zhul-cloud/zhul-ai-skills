@@ -9,7 +9,7 @@
 
 [快速开始](#quickstart) · [总体架构](#architecture) · [知识工程](#knowledge-engineering) · [能力地图](#capabilities) · [平台分发](#distribution) · [研发与验证](#engineering) · [路线图](docs/roadmap.md)
 
-> 当前处于研发与业务验证阶段。仓库现为私有，开放是长期方向；Draft 资产仅供明确授权试验。安装包构建与 CI 通过不代表实际宿主或业务效果已验证。
+> 当前处于研发与业务验证阶段。仓库现为私有，开放是长期方向；统一安装入口明确调用即用，按需主动查阅公开资料。Draft 仅标记验收进度。安装包构建与 CI 通过不代表实际宿主或业务效果已验证。
 
 ## Overview · 项目介绍
 
@@ -51,7 +51,7 @@ git --version
 python3 --version
 git clone https://github.com/zhul-cloud/zhul-ai-skills.git
 cd zhul-ai-skills
-python3 install.py install --host codex --all --scope user --allow-draft --confirm
+python3 install.py install --host codex --all --scope user --confirm
 python3 install.py verify --host codex --all --scope user
 ```
 
@@ -62,7 +62,7 @@ git --version
 py -3 --version
 git clone https://github.com/zhul-cloud/zhul-ai-skills.git
 Set-Location zhul-ai-skills
-py -3 install.py install --host codex --all --scope user --allow-draft --confirm
+py -3 install.py install --host codex --all --scope user --confirm
 py -3 install.py verify --host codex --all --scope user
 ```
 
@@ -75,7 +75,7 @@ git --version
 python3 --version
 git clone https://github.com/zhul-cloud/zhul-ai-skills.git
 cd zhul-ai-skills
-python3 install.py install --host codex --all --scope user --allow-draft --confirm
+python3 install.py install --host codex --all --scope user --confirm
 python3 install.py verify --host codex --all --scope user
 ```
 
@@ -95,15 +95,15 @@ ChatGPT / WorkBuddy：从源码根目录执行相应命令（输出目录必须�
 macOS / Linux：
 
 ```bash
-python3 install.py export --host chatgpt --all --out zhul-chatgpt --allow-draft --confirm
-python3 install.py export --host workbuddy --all --out zhul-workbuddy --allow-draft --confirm
+python3 install.py export --host chatgpt --all --out zhul-chatgpt --confirm
+python3 install.py export --host workbuddy --all --out zhul-workbuddy --confirm
 ```
 
 Windows：
 
 ```powershell
-py -3 install.py export --host chatgpt --all --out zhul-chatgpt --allow-draft --confirm
-py -3 install.py export --host workbuddy --all --out zhul-workbuddy --allow-draft --confirm
+py -3 install.py export --host chatgpt --all --out zhul-chatgpt --confirm
+py -3 install.py export --host workbuddy --all --out zhul-workbuddy --confirm
 ```
 
 仅选择需要的平台。每个入口一个 ZIP 与 SHA256 清单；不保证批量导入，实际客户端/账号可用性待验。ChatGPT 符合条件的工作区由 Skills 上传，无入口用手工/Project；WorkBuddy 通过支持技能上传的客户端导入。不自动上传或发布。
@@ -116,7 +116,6 @@ Codex 新会话中，例如：
 
 ```text
 $zhul-sales-assistant
-我同意 v0.1.0 Draft 试验。
 虚构场景：客户询价 AX-7，采购尚未确认价格和库存。
 请分析客户需求，给出沟通建议及自然英文回复。
 仅使用提供的信息，不联网、不发送、不写业务系统。
@@ -126,15 +125,13 @@ $zhul-sales-assistant
 
 ```text
 $zhul-sales-assistant-practice
-我同意 v0.1.0-practice.1 Draft 试验，使用 Practice Mode。
-本任务授权公开搜索和阅读西门子制造商公开产品资料，仅用公开型号作为搜索词。
 查询 6ES7214-1AG40-0XB0 官方规格并引用实际来源，给出英文沟通建议。
 不读取私有数据、不写文件、不发送消息。
 ```
 
-仅真实宿主读工具可用且已授权时研究；缺工具、拒绝或访问受限时停止，不使用 Shell 绕过。原 `$zhul-sales-assistant` 仍是固定离线基线。见 [权限模型](docs/capability-permission-model.md) 和 [实践验收](applications/sales-assistant/practice-validation.md)。
+统一安装的 43 个入口按任务需要主动搜索和阅读公开资料，无需另选模式。纯翻译、指定离线或限定材料时不联网。宿主拒绝或工具不可用时说明限制。独立旧版销售包仍离线。见 [权限模型](docs/capability-permission-model.md) 和 [实践验收](applications/sales-assistant/practice-validation.md)。
 
-其他入口示例：`$first-principles`、`$socratic-questioning`、`$root-cause-analysis`、`$zhul-knowledge-assistant`、`$zhul-content-assistant`。明确同意 Draft 后才进行对应工作。确认实际加载所需参考；缺少仓库级规范、知识资产或工具时如实降级，不假定自动编排。工程校验/真实宿主发现/正式行为验收分别记录。
+其他入口示例：`$first-principles`、`$socratic-questioning`、`$root-cause-analysis`、`$zhul-knowledge-assistant`、`$zhul-content-assistant`。直接说明任务即可。确认实际加载所需参考；缺少仓库级规范、知识资产或工具时如实降级，不假定自动编排。工程校验/真实宿主发现/正式行为验收分别记录。
 
 ### 4. 管理整个能力库
 
@@ -142,18 +139,18 @@ macOS / Linux：
 
 ```bash
 python3 install.py list --host codex
-python3 install.py update --host codex --all --allow-draft --confirm
+python3 install.py update --host codex --all --confirm
 python3 install.py verify --host codex --all
-python3 install.py uninstall --host codex --all --allow-draft --confirm
+python3 install.py uninstall --host codex --all --confirm
 ```
 
 Windows PowerShell：
 
 ```powershell
 py -3 install.py list --host codex
-py -3 install.py update --host codex --all --allow-draft --confirm
+py -3 install.py update --host codex --all --confirm
 py -3 install.py verify --host codex --all
-py -3 install.py uninstall --host codex --all --allow-draft --confirm
+py -3 install.py uninstall --host codex --all --confirm
 ```
 
 上述是各项独立操作示例，不要连续执行卸载。升级前先取得并审核可信源码版本；只处理完整性可核的托管入口。卸载归档而不永久删除，备份在技能发现目录之外。不是自动升级；已移除的注册项及历史备份由操作者另行核对。选择安装与归档恢复见 [安装管理](hosts/universal-installer.md)。
@@ -259,7 +256,7 @@ flowchart TD
 
 **业务交付边界**：复杂业务资料经 [输入适配](inputs/README.md) → 确定性清洗/校验与人工确认 → 场景路由计划、Skill 人工交接 → [输出契约](outputs/README.md) 的校验、必要渲染和人工复核；简单对话无需强制结构化。现有参考实现限具体场景，语义自动提取、外部业务连接与通用执行器未实现。
 
-**研发供给边界**：评估结果不得直接触发部署；Draft 试验须显式许可，正式发布须同版本证据、独立评审、安全/许可检查和负责人批准。真实业务反馈经授权及脱敏复核后进入研究与回归，不自动写回运行指令。
+**研发供给边界**：评估结果不得直接触发部署；统一入口按用户明确调用启动，正式发布须同版本证据、独立评审、安全/许可检查和负责人批准。真实业务反馈经授权及脱敏复核后进入研究与回归，不自动写回运行指令。
 
 蓝色：应用；紫色：编排；青色：原子能力；琥珀色：研发与进化；灰色：共享支撑。实线表达逻辑职责或参考实现关系，不是生产调用链；虚线表示人工接入、参考、研发协作、反馈或规划集成。Meta Skills 不进入业务运行依赖；评估和发布仍遵守独立验证与人工授权门禁。现有 Runtime 仅编译计划，工作流采用人工交接；不存在已经完成的通用自动模型执行、自动多 Agent 研发流水线或生产外部系统接口。
 
@@ -302,7 +299,7 @@ flowchart TD
 
 ![烛龙能力权限模型](docs/assets/architecture/capability-permission-model.svg)
 
-[权限协议 v1.0](docs/capability-permission-model.md) · [ADR-0023](docs/adr/0023-capability-permission-model.md)。生命周期与模式、操作授权独立；首个独立销售 Practice Draft 支持授权公开读。离线参考决策函数与手工宿主指令不是强制权限控制器，真实联网及行为验收待执行。
+[权限协议 v1.0](docs/capability-permission-model.md) · [ADR-0023](docs/adr/0023-capability-permission-model.md)。生命周期与模式、操作授权独立；统一入口按[日常调用规则](docs/adr/0024-daily-public-read.md)按需公开读。离线参考决策函数与手工宿主指令不是强制权限控制器，真实联网及行为验收待执行。
 
 ## Capabilities
 

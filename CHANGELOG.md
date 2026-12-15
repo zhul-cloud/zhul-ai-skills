@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (target 0.2.0)
+- 统一安装器和计划编译器取消 Draft 二次确认。43 个日常入口按任务需要主动核实公开资料，保留离线要求、宿主权限、敏感信息限制和原始验收状态。
 - Docs: correct two errors in earlier CI and audit records. Windows standard runners are not billed at twice the Linux rate; per the GitHub pricing reference checked on 2026-11-17 they cost $0.010 versus $0.006 per minute (about 1.67x), and the included allowance for personal accounts is a monthly dollar amount. The supplementary audit report was written on 2026-11-16, so its file name and title are corrected from 2026-11-17; findings are unchanged.
 - CI: start only the jobs a change needs. Draft pull requests run nothing until marked ready. On ready pull requests the scope script now returns the matrix itself: no matrix job for narrative documentation, one Ubuntu job for content assets (skills, instructions, knowledge, cases, manifests), Ubuntu plus Windows for code and configuration. Ubuntu Python 3.13 runs on main only; main and manual runs always use the full three-combination matrix.
 - CI: stop treating packaged or pinned documentation as narrative. The scope decision moves to a tested script (`scripts/ci_change_scope.py`) that exempts only Markdown and architecture assets under docs/context/research, always runs the matrix for documentation that code reads, packages or pins, and is guarded by a test that fails when a new reference is not registered. Main and manual runs no longer share a concurrency group, so a queued main run is never replaced.

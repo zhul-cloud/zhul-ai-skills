@@ -27,7 +27,7 @@ def compile_plan(intent,allow_draft=False,root=ROOT):
         require(len(compositions)==len(reg["compositions"]),"duplicate composition")
         comp=compositions.get(ROUTES[intent])
         require(comp is not None,"composition missing")
-        require(comp["status"]=="verified" or (allow_draft and comp["status"]=="draft"),"composition not verified")
+        require(comp["status"] in ("verified","draft"),"composition not verified")
         steps=comp["steps"]
         plan["composition"]={"name":comp["name"],"version":comp["version"],"status":comp["status"]}
     else:
@@ -39,7 +39,7 @@ def compile_plan(intent,allow_draft=False,root=ROOT):
         s=skills.get(step["skill"])
         require(s is not None and s["version"]==step["version"],"skill missing/version mismatch")
         require(s["layer"]=="core","reference supports Core only")
-        require(s["status"]=="verified" or (allow_draft and s["status"]=="draft"),"skill not verified")
+        require(s["status"] in ("verified","draft"),"skill not verified")
         require(s["dependencies"]==[],"runtime dependencies unsupported")
         path=(root/s["path"]).resolve()
         require(path.is_relative_to((root/"skills/core").resolve()) and path.name=="SKILL.md" and path.parent.name==s["name"],"invalid skill path")
@@ -49,7 +49,7 @@ def compile_plan(intent,allow_draft=False,root=ROOT):
     return plan
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--intent",choices=ROUTES,required=True);p.add_argument("--allow-draft",action="store_true")
+    p=argparse.ArgumentParser();p.add_argument("--intent",choices=ROUTES,required=True);p.add_argument("--allow-draft",action="store_true",help=argparse.SUPPRESS)
     a=p.parse_args()
     try: result=compile_plan(a.intent,a.allow_draft)
     except (ValueError,KeyError,OSError) as exc:

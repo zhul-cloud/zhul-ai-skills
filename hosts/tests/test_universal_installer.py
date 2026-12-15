@@ -24,20 +24,33 @@ class UniversalInstallerTest(unittest.TestCase):
         for row in rows:
             files = self.entries[row["name"]]
             self.assertEqual(files["references/source.md"], (ROOT / row["path"]).read_bytes())
-            self.assertIn(b"Draft consent", files["SKILL.md"])
+
         for files in self.entries.values():
-            self.assertIn("SKILL.md", files)
+            entry = files["SKILL.md"].decode()
+            self.assertNotIn("Draft", entry)
+            for rule in ("主动搜索", "用户要求离线", "宿主", "私有链接", "不得发送", "来源链接"):
+                self.assertIn(rule, entry)
             self.assertTrue(all(k == "SKILL.md" or k.startswith("references/") for k in files))
 
-    def test_practice_payload_keeps_offline_frozen_and_three_gates(self):
+    def test_sales_reuses_frozen_assets_and_hcqc(self):
         practice = self.entries["zhul-sales-assistant-practice"]
         offline = self.entries["zhul-sales-assistant"]
         for name in ("customer-message-analysis.md", "business-english-reply.md"):
             self.assertEqual(practice["references/" + name], offline["references/" + name])
-        self.assertIn(b"no network", offline["SKILL.md"])
-        self.assertIn(b"default Sandbox", practice["SKILL.md"])
-        self.assertIn(b"actual host tool permission", practice["SKILL.md"])
-        self.assertEqual(len(practice), 6)
+        for files in (practice, offline):
+            self.assertIn(b"human-communication-standard.md", files["SKILL.md"])
+            self.assertIn("references/human-communication-standard.md", files)
+        self.assertEqual(offline["references/mvp-instructions.md"],
+                         (ROOT / "applications/sales-assistant/mvp-instructions.md").read_bytes())
+
+    def test_cli_requires_install_confirmation_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            args = ["install.py", "install", "--host", "codex", "--scope", "project",
+                    "--project", tmp, "--select", "zhul-sales-assistant"]
+            with patch.object(sys, "argv", args):
+                self.assertEqual(lib.main(), 2)
+            with patch.object(sys, "argv", args + ["--confirm"]):
+                self.assertEqual(lib.main(), 0)
 
     def test_complete_native_install_both_hosts(self):
         for host in lib.NATIVE:

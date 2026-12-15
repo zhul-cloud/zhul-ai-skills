@@ -49,7 +49,7 @@ Discovery（问题定义） → Research（研究与第一性原理） → Desig
 - **文档要短，事实只写一处。** 同一个状态事实只在一个文档里维护，其他文档链接过去。交接文档顶部的当前状态控制在一屏以内，历史记录放归档文件。不写合并后就会过时的表述，例如“PR 当前 open”；这类状态指向 PR 或 Git 本身。证据记录的篇幅要和改动相称。改动只有几句话时，不为它新增几百行记录。
 
 ## 6. Self-evolution · 烛龙研发烛龙
-让烛龙的 Meta Skills 辅助研究、创建、测试、评审、发布准备与进化烛龙；以真实业务反馈和独立证据改进能力，同时坚持 Human-in-the-loop。当前九项 Meta Skills 均为 Draft，不声称已组成自治 Agent 集群。可在明确选择、实际载入、Draft 许可和适用门禁下使用现有 Meta Skills；不得默认为已自动加载。此策略不新增基础设施或绕开 Phase 2/3 真实验证，Phase 4–6 仍为长期候选。当前接管从 [Codex Handover C01/C02](../applications/sales-assistant/codex-handover.md) 开始。
+让烛龙的 Meta Skills 辅助研究、创建、测试、评审、发布准备与进化烛龙；以真实业务反馈和独立证据改进能力，同时坚持 Human-in-the-loop。当前九项 Meta Skills 均为 Draft，不声称已组成自治 Agent 集群。统一安装的 Meta Skills 在明确选择、实际载入且满足操作权限时即可使用，无需另行确认 Draft；不得默认为已自动加载。此策略不新增基础设施或绕开 Phase 2/3 真实验证，Phase 4–6 仍为长期候选。当前接管从 [Codex Handover C01/C02](../applications/sales-assistant/codex-handover.md) 开始。
 
 ## 7. Open capability reuse · 开放复用
 研发 Discovery/Research 阶段先评估不做、内部复用及成熟开源能力，随后选择 Adopt/Adapt/Distill/Build。遵守 [开放能力复用策略](open-capability-strategy.md) 和 [开源治理](open-source-policy.md)，选择理由、固定版本、实际维护成本、契约兼容、许可安全、独立对照、回滚及负责人授权可追溯。所有研发角色适用；不自动引入运行时服务或重新开启冻结资产。

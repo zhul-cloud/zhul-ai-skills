@@ -8,21 +8,23 @@ from capability_permissions import decide, SALES_PRACTICE
 class PermissionPolicyTest(unittest.TestCase):
     def policy(self, **updates):
         args = dict(lifecycle="draft", mode="practice", operation="public_search",
-                    app_allowed=SALES_PRACTICE, selected=True, draft_consent=True,
-                    task_scope=True, explicit_grant=True, host_confirmed=True,
+                    app_allowed=SALES_PRACTICE, selected=True, draft_consent=False,
+                    task_scope=True, explicit_grant=False, host_confirmed=True,
                     public_input=True, relevant=True)
         args.update(updates)
         return decide(**args)
 
-    def test_draft_can_read_with_all_gates(self):
+    def test_scoped_public_read_without_extra_consent(self):
         self.assertEqual(self.policy(), "allow")
         self.assertEqual(self.policy(operation="public_read"), "allow")
 
+    def test_no_implicit_grant_for_nonpublic_operations(self):
+        for operation in ("private_read", "workspace_write", "tool_execute", "send", "publish", "transact"):
+            self.assertEqual(self.policy(operation=operation, app_allowed={operation}), "grant-required")
+
     def test_missing_or_negative_gates(self):
         for change, expected in [
-            ({"draft_consent":False}, "activation-required"),
             ({"selected":False}, "activation-required"),
-            ({"explicit_grant":False}, "grant-required"),
             ({"host_confirmed":False}, "host-not-confirmed"),
             ({"host_confirmed":None}, "host-not-confirmed"),
             ({"task_scope":False}, "scope-required"),
