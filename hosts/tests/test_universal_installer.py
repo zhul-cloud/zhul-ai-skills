@@ -1,6 +1,7 @@
 import json
 import os
 import sys
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -35,7 +36,13 @@ class UniversalInstallerTest(unittest.TestCase):
         self.assertEqual(set(entries), set(self.entries))
         self.assertNotEqual(entries[name]["SKILL.md"], self.entries[name]["SKILL.md"])
         candidate = entries[name]
-        self.assertIn(b"synthetic Draft practice", candidate["SKILL.md"])
+        registry = json.loads((ROOT / "registry/sales-assistant-beta.json").read_text(encoding="utf-8"))
+        self.assertEqual(registry["lifecycle"], "beta")
+        self.assertIn(registry["version"].split("-")[-1].capitalize().encode(), candidate["SKILL.md"])
+        self.assertIn(b"Draft", lib.codex_vnext_draft_entry(ROOT)[1]["SKILL.md"])
+        self.assertNotIn(b"Draft", candidate["SKILL.md"])
+        self.assertNotIn(b"Draft", candidate["references/vnext-instructions.md"])
+        self.assertIn(b"synthetic only", candidate["SKILL.md"])
         self.assertIn(b"Evidence-Based Value Selling", candidate["references/vnext-instructions.md"])
         self.assertIn(b"Relationship", candidate["references/vnext-instructions.md"])
         for path in ("references/customer-message-analysis.md",
@@ -65,6 +72,25 @@ class UniversalInstallerTest(unittest.TestCase):
             lib.verify(dest, {name: candidate})
             self.assertEqual(lib.inventory(dest, {name: candidate})[name], "current")
             self.assertFalse((dest / "zhul-sales-assistant-vnext-draft").exists())
+
+    def test_codex_sales_beta_direct_install(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            name = "zhul-sales-assistant"
+            def run(command, *args, host="codex"):
+                return subprocess.run([sys.executable, str(ROOT / "install.py"), command,
+                                       "--host", host, "--scope", "project", "--project", tmp,
+                                       *args], capture_output=True, text=True)
+            select = ["--select", name]
+            self.assertEqual(run("install", *select).returncode, 2)
+            self.assertEqual(run("install", "--all", "--confirm").returncode, 2)
+            self.assertEqual(run("install", *select, "--select", "sales-follow-up", "--confirm").returncode, 2)
+            self.assertEqual(run("install", *select, "--confirm", host="claude-code").returncode, 2)
+            result = run("install", *select, "--confirm")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertEqual(json.loads(result.stdout)["entries"], [name])
+            self.assertEqual(run("verify", *select).returncode, 0)
+            self.assertEqual(run("uninstall", *select, "--confirm").returncode, 0)
+            self.assertFalse((Path(tmp) / ".agents/skills" / name).exists())
 
     def test_other_hosts_keep_original_catalog_until_independent_review(self):
         name = "zhul-sales-assistant"

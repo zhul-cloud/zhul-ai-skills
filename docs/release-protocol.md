@@ -4,6 +4,9 @@ The [acceptance switch](rd-collaboration-standard.md#acceptance-switch) controls
 
 ## States
 draft → verified → released (distribution record, registry remains verified) → deprecated. A verified skill requires same-content evidence: static checks, behavioral tests, review, source/license/security clearance and owner approval. A PR can contain drafts. Repository release and skill release are distinct; do not imply all skills are verified by a repository tag.
+## Codex sales assistant Beta trial
+Beta describes the application trial channel only. Explicit selection and installation confirmation suffice for this single Codex entry. Its synthetic-only scope, human review and limits on external actions remain in effect. This does not promote any registered skill, approve model behavior, enroll a scheduler or authorize a new GitHub Release. See [direct installation](../hosts/codex/sales-beta.md).
+
 ## Release record
 Record release_id, skill name/version, exact commit and skill payload digest, dependency versions, source revisions, test and review references, CI run, approval reference, target host, package SHA-256, release/tag URL and verification status. Verify payload did not change after approval; if changed, invalidate approval and retest. Keep package-only resources minimal; exclude tests, research, secrets and unrelated skills. Check external runtime references and package dependencies before release. Record distribution and actual installation separately.
 ## Execution

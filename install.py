@@ -1,4 +1,4 @@
-"""ZHUL Draft library installer. Explicit local deployment; no model/network calls."""
+"""ZHUL library installer. Explicit local deployment; no model/network calls."""
 import argparse
 import hashlib
 import json
@@ -65,7 +65,7 @@ def atom(root, row):
             files["references/" + p.name] = read(root, p.relative_to(root))
     return files
 
-def codex_vnext_draft_entry(root):
+def codex_vnext_draft_entry(root, *, direct_beta=False):
     """An isolated Codex-only application Skill, not a new registered Domain Skill.
 
     Reuses the fixed execution manifest and the five existing specialist source
@@ -82,10 +82,29 @@ def codex_vnext_draft_entry(root):
     need(len(catalog_by_name) == len(pins["assets"]) and
          all(name in catalog_by_name for name in names), "missing or duplicate vNext specialist")
     name = "zhul-sales-assistant"
-    body = (
-        "# ZHUL Sales Assistant vNext · Codex Draft candidate\n"
-        "Only when the user explicitly invokes this candidate and consents to "
-        "synthetic Draft practice, read references/vnext-instructions.md, "
+    instructions = read(root, "applications/sales-assistant/vnext-draft-instructions.md")
+    if direct_beta:
+        # Keep the historical release and evaluation sources unchanged.
+        text = instructions.decode("utf-8")
+        start = text.find("## 唯一目标")
+        end = text.find("**当前可观察状态**")
+        need(0 < start < end and "### 边界" in text[start:end], "review Beta instruction boundaries")
+        instructions = ("# 烛龙销售助手 Beta · 仅限模拟场景\n\n" + text[start:end]).encode("utf-8")
+        description = "ZHUL Sales Assistant Beta.2 for Codex; explicit invocation, synthetic only, no external actions."
+        opening = (
+            "# ZHUL Sales Assistant · Codex Beta\n"
+            "When the user invokes this Beta with a synthetic scenario, proceed directly. "
+            "Read references/vnext-instructions.md, "
+        )
+    else:
+        description = ("ZHUL Sales Assistant vNext three-ability synthetic Draft for Codex; "
+                       "explicit selection and consent; no external actions.")
+        opening = (
+            "# ZHUL Sales Assistant vNext · Codex Draft candidate\n"
+            "Only when the user explicitly invokes this candidate and consents to "
+            "synthetic Draft practice, read references/vnext-instructions.md, "
+        )
+    body = opening + (
         "references/permission-model.md and references/output-contract.md. "
         "For sales advice, read the relevant specialist reference by need; "
         "customer-message-analysis helps understand incoming messages; "
@@ -108,10 +127,8 @@ def codex_vnext_draft_entry(root):
         "are uncertain, stop and disclose the limitation."
     )
     files = {
-        "SKILL.md": wrapper(name,
-            "ZHUL Sales Assistant vNext three-ability synthetic Draft for Codex; "
-            "explicit selection and consent; no external actions.", body),
-        "references/vnext-instructions.md": read(root, "applications/sales-assistant/vnext-draft-instructions.md"),
+        "SKILL.md": wrapper(name, description, body),
+        "references/vnext-instructions.md": instructions,
         "references/practice-instructions.md": read(root, "applications/sales-assistant/practice-instructions.md"),
         "references/output-contract.md": read(root, "applications/sales-assistant/output-contract-candidate-v0.2.md"),
         "references/permission-model.md": read(root, "docs/capability-permission-model.md"),
@@ -159,7 +176,7 @@ def catalog(root=ROOT, *, include_codex_vnext=False):
         "references/business-english-reply.md": offline["references/business-english-reply.md"],
     }
     if include_codex_vnext:
-        vnext_name, vnext_files = codex_vnext_draft_entry(root)
+        vnext_name, vnext_files = codex_vnext_draft_entry(root, direct_beta=True)
         # Canonical Codex skill; preserve frozen original bytes in source.
         # Installed managed entries require backed-up, approved replacement.
         need(vnext_name == native_sales.NAME, "unexpected vNext entry name")
@@ -437,7 +454,9 @@ def main():
         need(not a.skip_conflicts or (a.host in NATIVE and a.command in ("install", "verify")),
              "--skip-conflicts only supports native install/verify")
         if a.command in ("install","update","uninstall","export"):
-            need(a.allow_draft and a.confirm, "explicit Draft opt-in and confirmation required")
+            sales_only = a.host == "codex" and a.select == [native_sales.NAME]
+            need(a.confirm, "explicit confirmation required")
+            need(sales_only or a.allow_draft, "explicit Draft opt-in required")
         if a.command == "export":
             need(a.host in UPLOAD and a.out is not None, "upload host and output required")
             export(a.out, entries)
