@@ -5,9 +5,10 @@ Input: changed file paths on stdin, one per line (as printed by
 list of `{"os": ..., "python": ...}` matrix entries on stdout; `[]` means the
 light job alone is enough. No file, network or Git access; no side effects.
 
-GitHub bills every job by the started minute and Windows at twice the Linux
-rate, so the saving comes from starting fewer jobs, not from running fewer
-tests inside one. Main always runs everything as the post-merge safety net.
+In a private repository GitHub bills every job by the started minute and Windows at
+a higher per-minute rate than Linux, so the saving comes from starting fewer jobs, not
+from running fewer tests inside one. Develop and main always run everything as the
+post-merge safety net.
 """
 import argparse
 import json
@@ -74,7 +75,7 @@ def plan(paths, event):
         return []
     if decided == "linux":
         return [LINUX_PRIMARY]
-    # The second Linux Python version waits for the main run; Windows covers 3.13.
+    # The second Linux Python version waits for the develop or main run; Windows covers 3.13.
     return [LINUX_PRIMARY, WINDOWS]
 
 
