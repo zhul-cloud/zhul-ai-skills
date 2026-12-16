@@ -175,11 +175,12 @@ class UpdateTests(unittest.TestCase):
         target=self.home/'linked-home';target.symlink_to(self.home,target_is_directory=True)
         with self.assertRaises(ValueError):beta.Updater(target)
 
+    @patch.object(beta.os,'getuid',new=lambda: 501,create=True)
     def test_scheduler_mac_arguments_no_shell(self):
         self.enroll()
         with patch.object(beta.subprocess,'run') as run:
             self.u.schedule(platform='darwin')
-        self.assertEqual(run.call_args.args[0][0:2],['launchctl','bootstrap'])
+        self.assertEqual(run.call_args.args[0][0:3],['launchctl','bootstrap','gui/501'])
         self.assertEqual(self.u.settings()['scheduler'],'launchd')
         self.assertTrue((self.home/'Library/LaunchAgents/com.zhul.sales-beta.plist').is_file())
 
@@ -213,6 +214,7 @@ class UpdateTests(unittest.TestCase):
                                  expected_manifest='0'*64)
         self.assertFalse(self.u.dest.exists())
 
+    @patch.object(beta.os,'getuid',new=lambda: 501,create=True)
     def test_scheduler_failure_does_not_enable(self):
         self.enroll()
         with patch.object(beta.subprocess,'run',side_effect=OSError('denied')):
