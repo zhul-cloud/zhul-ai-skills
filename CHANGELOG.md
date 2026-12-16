@@ -1,11 +1,15 @@
 # Changelog
 
-## v0.1.0-beta.1 · Sales Assistant internal Beta candidate (unreleased)
+## Beta updater fix (unreleased)
+
+- Pin repository and owner IDs for public and private GitHub reads. Keep owner approval and digest checks. Existing bootstrap installations remain unchanged.
+
+## v0.1.0-beta.1 · Sales Assistant internal Beta (prereleased 2026-11-23)
 
 - Keep the sole installed name zhul-sales-assistant; preserve frozen sources and legacy receipts. Reuse existing pinned professional resources, no new sales methodology.
 - Add reviewed-local bootstrap and opt-in macOS launchd / Windows Task Scheduler updater through install.py beta. Authenticate owner approval on fixed private Releases, validate Manifest/package/files, reject permission expansion and remote code.
 - Add staging, reference retention, complete backups, recovery journal, update lock, pause/pin/rollback, and deterministic instruction/bootstrap ZIP builder. Runtime code does not auto-update.
-- Targeted updater/installer checks and macOS paused-scheduler smoke recorded in the Beta delivery note; Windows native, approved-release E2E, new-session discovery and revised-wrapper HCQC remain not-assessed. No release, real customer authorization or Verified promotion.
+- Targeted updater/installer checks and macOS paused-scheduler smoke recorded in the Beta delivery note; Windows native, approved-release E2E, new-session discovery and revised-wrapper HCQC remain not-assessed. No production release, real customer authorization or Verified promotion.
 
 
 ## 2026-11-21 · ZHUL Sales Assistant vNext isolated Draft candidate (unreleased)

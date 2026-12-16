@@ -9,7 +9,7 @@
 
 [快速开始](#quickstart) · [总体架构](#architecture) · [知识工程](#knowledge-engineering) · [能力地图](#capabilities) · [平台分发](#distribution) · [研发与验证](#engineering) · [路线图](docs/roadmap.md)
 
-> 当前处于研发与业务验证阶段。仓库现为私有，开放是长期方向；Draft 资产仅供明确授权试验。安装包构建与 CI 通过不代表实际宿主或业务效果已验证。
+> 当前处于研发与业务验证阶段。仓库现已公开；Draft 资产仅供明确授权试验。安装包构建与 CI 通过不代表实际宿主或业务效果已验证。
 
 ## Overview · 项目介绍
 
@@ -32,7 +32,7 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 ### 1. 选择系统与准备环境
 
-需要 Git、Python 3.12 或 3.13（当前 CI 覆盖版本），以及已安装/登录的目标 AI 宿主。仓库当前私有，须有 GitHub 读取权限。普通用户权限即可；先审查可信源码，不需要 sudo 或管理员终端。
+需要 Git、Python 3.12 或 3.13（当前 CI 覆盖版本），以及已安装/登录的目标 AI 宿主。Beta 在线检查需要已登录的 GitHub CLI。普通用户权限即可；先审查可信源码，不需要 sudo 或管理员终端。
 
 | 系统 | 终端 | Python 命令 | 安装路径（Codex / Claude Code） |
 |---|---|---|---|
@@ -44,9 +44,9 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 ### 第一阶段销售助手：统一调用名 `zhul-sales-assistant`
 
-第一阶段不开发独立 UI；业务员使用 Codex 安装 ZHUL AI Skills 后，统一调用 **`$zhul-sales-assistant`**。PR #58 正将 vNext 三能力封装到此固定名称，**不新增 `*-vnext-draft` 等对外名称**。旧冻结源文件及可恢复安装备份继续保留。当前仅为开发分支的合成 Draft，尚未批准真实客户数据输入或正式 Release。
+第一阶段不开发独立 UI；业务员使用 Codex 安装 ZHUL AI Skills 后，统一调用 **`$zhul-sales-assistant`**。PR #58 已将 vNext 三能力封装到此固定名称，**不新增 `*-vnext-draft` 等对外名称**。旧冻结源文件及可恢复安装备份继续保留。当前仅为开发分支的合成 Draft，尚未批准真实客户数据输入或正式 Release。
 
-Beta 候选已新增 `install.py beta`：首次明确启用后，由本地计划任务检查负责人审批绑定的私有 Pre-release，校验 Manifest/包摘要后备份并切换；下一新会话生效，不远程执行脚本。macOS 定时进程已做暂停路径实测，项目级原生发现已验，Windows/真实获批 Release 升级/用户级新对话及参考读取仍待验。**尚未创建 Release，不等于 Verified。** [一次安装与更新控制](hosts/codex/sales-beta.md) · [验证及发行门禁](applications/sales-assistant/beta-delivery.md)。
+Beta 候选已新增 `install.py beta`：首次明确启用后，由本地计划任务检查固定仓库中经负责人审批的 Pre-release，校验 Manifest/包摘要后备份并切换；下一新会话生效，不远程执行脚本。macOS 定时进程已做暂停路径实测，项目级原生发现已验，临时目录已手动验证公开源升级和回滚，Windows 原生调度、跨 Beta 版本升级及用户级新对话仍待验。**Beta.1 已预发布，仍为 Draft。原更新器只接受私有仓库，公开仓库兼容修复尚未随包分发。** [一次安装与更新控制](hosts/codex/sales-beta.md) · [验证及发行门禁](applications/sales-assistant/beta-delivery.md)。
 
 ![Sales Beta local updater · Draft](docs/assets/architecture/sales-beta-update.svg)
 

@@ -223,6 +223,15 @@ class UpdateTests(unittest.TestCase):
 
 
 class ApprovalTests(unittest.TestCase):
+    repo={'id':1457723151,'full_name':beta.REPO,'owner':{'id':131134476},'private':False}
+
+    def test_wrong_or_incomplete_repository_stops_before_release_lookup(self):
+        g=beta.GitHub()
+        for change in ({'id':1},{'owner':{'id':2}},{'full_name':'other/repo'},{'private':None}):
+            with self.subTest(change=change), patch.object(g,'get',return_value={**self.repo,**change}) as get:
+                with self.assertRaisesRegex(ValueError,'repository identity'):g.approved_release()
+                get.assert_called_once_with('repos/'+beta.REPO)
+
     def test_authenticated_owner_approval_binds_manifest(self):
         raw,z=fixture();digest=beta.sha(raw)
         release={'draft':False,'prerelease':True,'tag_name':'v0.1.0-beta.1','id':8,
@@ -230,9 +239,9 @@ class ApprovalTests(unittest.TestCase):
                  'assets':[{'name':'manifest.json','id':1,'size':len(raw)},
                            {'name':json.loads(raw)['package'],'id':2,'size':len(z)}]}
         def responses(endpoint,binary=False):
-            if endpoint == 'repos/'+beta.REPO:return {'private':True}
+            if endpoint == 'repos/'+beta.REPO:return self.repo
             if 'releases?' in endpoint:return [release]
-            if '/issues/comments/' in endpoint:return {'user':{'login':beta.OWNER},'body':'ZHUL_BETA_APPROVED_MANIFEST_SHA256='+digest}
+            if '/issues/comments/' in endpoint:return {'user':{'login':beta.OWNER,'id':131134476},'body':'ZHUL_BETA_APPROVED_MANIFEST_SHA256='+digest}
             if endpoint.endswith('/1'):return raw
             raise AssertionError(endpoint)
         g=beta.GitHub()
@@ -244,11 +253,24 @@ class ApprovalTests(unittest.TestCase):
         with patch.object(g,'get',side_effect=forged):
             with self.assertRaises(ValueError):g.approved_release()
 
-    def test_no_approval_draft_or_public_repo_rejected(self):
+        with patch.object(g,'get',side_effect=responses), patch.object(g,'asset',return_value=raw+b' '):
+            with self.assertRaisesRegex(ValueError,'digest mismatch'):g.approved_release()
+
+        def reused_login(endpoint,binary=False):
+            data=responses(endpoint,binary)
+            if '/issues/comments/' in endpoint:data['user']['id']=1
+            return data
+        with patch.object(g,'get',side_effect=reused_login):
+            with self.assertRaisesRegex(ValueError,'not by owner'):g.approved_release()
+        with patch.object(self,'repo',dict(self.repo,private=True)), patch.object(g,'get',side_effect=responses):
+            self.assertEqual(g.approved_release()[0],raw)
+
+    def test_no_approval_or_draft_rejected(self):
         g=beta.GitHub()
-        with patch.object(g,'get',return_value={'private':False}):
-            with self.assertRaises(ValueError):g.approved_release()
-        with patch.object(g,'get',side_effect=[{'private':True},[]]):
-            with self.assertRaises(ValueError):g.approved_release()
+        draft={'draft':True,'prerelease':True,'tag_name':'v0.1.0-beta.1',
+               'body':'ZHUL_BETA_APPROVAL_COMMENT_ID=123'}
+        for releases in ([],[draft],[dict(draft,draft=False,body='')]):
+            with patch.object(g,'get',side_effect=[self.repo,releases]):
+                with self.assertRaisesRegex(ValueError,'no approved'):g.approved_release()
 
 if __name__=='__main__':unittest.main()

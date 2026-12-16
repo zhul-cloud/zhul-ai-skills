@@ -39,4 +39,4 @@ See [one-install capability library](../hosts/universal-installer.md) / [ADR-002
 
 ## 销售助手内部 Beta 更新候选
 
-[install.py beta / 操作说明](../hosts/codex/sales-beta.md) 复用本地校验/收据，并增加获批私有 Release、用户级调度、锁与恢复日志；仅对同名销售助手，原 manager 客户背调协议不变。实际验证、限制及最终审批见 [Beta 交付](../applications/sales-assistant/beta-delivery.md)。
+[install.py beta / 操作说明](../hosts/codex/sales-beta.md) 复用本地校验/收据，并增加固定仓库 ID、负责人 ID 与获批预发布包校验、用户级调度、锁与恢复日志；仅对同名销售助手，原 manager 客户背调协议不变。实际验证、限制及最终审批见 [Beta 交付](../applications/sales-assistant/beta-delivery.md)。
