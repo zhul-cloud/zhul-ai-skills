@@ -1,10 +1,12 @@
 # ZHUL Release & Evolution Protocol v1.0
 
+For the v0.1.0 repository distribution, see the [Codex bundle](../hosts/codex/assistants.md). It packages three application entries. It grants no Verified status, new data permissions or automatic updates.
+
 The [acceptance switch](rd-collaboration-standard.md#acceptance-switch) controls routine development and trials only. Verification and release requirements below apply in both modes.
 
 ## States
 draft → verified → released (distribution record, registry remains verified) → deprecated. A verified skill requires same-content evidence: static checks, behavioral tests, review, source/license/security clearance and owner approval. A PR can contain drafts. Repository release and skill release are distinct; do not imply all skills are verified by a repository tag.
-## Codex sales assistant Beta trial
+## Historical Codex sales assistant Beta trial
 Beta describes the application trial channel only. Explicit selection and installation confirmation suffice for this single Codex entry. Its synthetic-only scope, human review and limits on external actions remain in effect. This does not promote any registered skill, approve model behavior, enroll a scheduler or authorize a new GitHub Release. See [direct installation](../hosts/codex/sales-beta.md).
 
 ## Release record

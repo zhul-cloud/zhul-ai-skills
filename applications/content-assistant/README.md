@@ -1,4 +1,7 @@
 # 烛龙内容助手 · ZHUL Content Assistant
+
+Codex v0.1.0 可从[三助手安装指南](../../hosts/codex/assistants.md)单独安装。以下手工候选与历史验证记录保留原状态。
+
 v0.1.0 Draft · K05 · manual host candidate, not registered or installed. Content Factory is the capability and workflow direction; Content Assistant is its user entry. Reuse [Knowledge Assistant](../knowledge-assistant/README.md), [Knowledge Value Chain](../../docs/knowledge-value-chain.md) and [K05/K06 staged workflow](../../workflows/knowledge_value_chain/content-products-feedback.md).
 ![Content Assistant Architecture · 烛龙内容助手应用架构](../../docs/assets/architecture/content-assistant-architecture.svg)
 

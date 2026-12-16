@@ -1,4 +1,7 @@
 # ZHUL Universal Installer · 烛龙统一安装器
+
+Codex 三助手请使用[新版说明](codex/assistants.md)。`--assistants` 仅选择这三个应用，其他入口仍遵循各自的试用条件。以下保留早期安装方案。
+
 v0.1.0 Draft · [首页 Quickstart](../README.md#quickstart) · [实现](../install.py) · [回归用例](tests/test_universal_installer.py).
 
 ## 第一阶段：Codex 使用唯一烛龙销售助手名称（PR #58 候选）
