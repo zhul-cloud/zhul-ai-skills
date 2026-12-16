@@ -19,6 +19,7 @@
 
 
 ## Unreleased (target 0.2.0)
+- Use forward slashes for Practice v0.2 ZIP and manifest paths on Windows. Isolate the Beta scheduler rollback test from installed CLI tools.
 - Governance: `develop` is the daily integration branch (owner decision, 2026-12-16). Task branches merge into `develop` by PR; accepted work moves to `main` by an owner-approved PR; urgent fixes to `main` are merged back. CI now also runs the full matrix on every push to `develop`.
 - Docs: correct two errors in earlier CI and audit records. Windows standard runners are not billed at twice the Linux rate; per the GitHub pricing reference checked on 2026-11-17 they cost $0.010 versus $0.006 per minute (about 1.67x), and the included allowance for personal accounts is a monthly dollar amount. The supplementary audit report was written on 2026-11-16, so its file name and title are corrected from 2026-11-17; findings are unchanged.
 - Prepare isolated six-pair sales end-to-end exploratory pilot, fixed task deck, reviewer-only rubric and exact-pin local preparation. No actual model responses or independent review; targeted fixture and source identity checks only.

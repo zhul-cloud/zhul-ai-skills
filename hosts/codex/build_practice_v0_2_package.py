@@ -53,7 +53,7 @@ def build(output: Path, root: Path = ROOT, expected_commit: str | None = None) -
         files = {}
         for path in sorted(staging.rglob("*")):
             if path.is_file():
-                files[str(path.relative_to(staging))] = sha256(path)
+                files[path.relative_to(staging).as_posix()] = sha256(path)
         manifest = {
             "package": PACKAGE_NAME,
             "contract": "sales-assistant-output-contract/0.2-candidate",
@@ -67,7 +67,7 @@ def build(output: Path, root: Path = ROOT, expected_commit: str | None = None) -
         with ZipFile(output, "w", ZIP_DEFLATED) as archive:
             for path in sorted(staging.rglob("*")):
                 if path.is_file():
-                    arcname = f"{PACKAGE_NAME}/{path.relative_to(staging)}"
+                    arcname = f"{PACKAGE_NAME}/{path.relative_to(staging).as_posix()}"
                     entry = ZipInfo(arcname, date_time=(2026, 1, 1, 0, 0, 0))
                     entry.compress_type = ZIP_DEFLATED
                     entry.external_attr = 0o100644 << 16

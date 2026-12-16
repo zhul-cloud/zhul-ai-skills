@@ -187,10 +187,12 @@ class UpdateTests(unittest.TestCase):
         self.u.dest.parent.mkdir(parents=True)
         install.write_entry(self.u.dest,beta.NAME,{'SKILL.md':b'legacy'})
         before=install.manager.tree(self.u.dest)
-        with patch.object(self.u,'schedule',side_effect=OSError('denied')):
+        with (patch.object(beta.shutil,'which',return_value=sys.executable),
+              patch.object(self.u,'schedule',side_effect=OSError('denied')) as schedule):
             with self.assertRaises(OSError):
                 self.u.install_local(self.mp,self.zp,confirm=True,enable=True,
                                      expected_manifest=beta.sha(self.manifest))
+        schedule.assert_called_once()
         self.assertEqual(install.manager.tree(self.u.dest),before)
         self.assertFalse(self.u.settings()['enabled'])
 
