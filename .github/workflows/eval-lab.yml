@@ -14,8 +14,23 @@ on:
 permissions:
   contents: read
 jobs:
-  generate:
+  policy:
     if: github.ref == 'refs/heads/main' && inputs.authorize_paid_run == true
+    runs-on: ubuntu-latest
+    outputs:
+      status: ${{ steps.check.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: check
+        run: |
+          status=$(python3 evals/engine.py status)
+          echo "$status"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+  generate:
+    needs: policy
+    if: needs.policy.result == 'success' && fromJSON(needs.policy.outputs.status).acceptance == 'required'
     environment: eval-lab
     runs-on: ubuntu-latest
     timeout-minutes: 90

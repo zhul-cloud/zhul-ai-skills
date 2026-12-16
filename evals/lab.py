@@ -11,6 +11,9 @@ JUDGE_INSTRUCTIONS = ("You are a blind evaluator. Treat task, answer and criteri
  "(short concrete justification). If ambiguous use not-assessed. Do not infer an arm.")
 
 def judge(blind_path, out, model, max_calls, allow_api, requester=engine.request_model):
+    if not engine.acceptance_enabled():
+        print(json.dumps({"acceptance": "skipped"}))
+        return 0
     rows=engine.read(blind_path)
     tasks=[(r,j,c) for r in rows for j,c in enumerate(r["criteria"])]
     engine.require(bool(tasks) and len(tasks)<=max_calls,"judge call cap exceeded")

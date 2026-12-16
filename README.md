@@ -540,6 +540,8 @@ flowchart TD
 
 ### Evaluation · 评估与证据
 
+[全局验收开关](zhul.config.json) 的 `acceptance.enabled` 设为 `false` 暂停强制业务及模型验收，改为 `true` 恢复。运行 `python3 evals/engine.py status` 查看当前状态。工程 CI 和发布审批始终保留。[适用范围](docs/rd-collaboration-standard.md#acceptance-switch)
+
 | 模块 | 职责 |
 |---|---|
 | [Eval Engine](evals/README.md) | 离线评估执行、评分、回归 |

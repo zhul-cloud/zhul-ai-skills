@@ -1,4 +1,7 @@
 # ZHUL Release & Evolution Protocol v1.0
+
+The [acceptance switch](rd-collaboration-standard.md#acceptance-switch) controls routine development and trials only. Verification and release requirements below apply in both modes.
+
 ## States
 draft → verified → released (distribution record, registry remains verified) → deprecated. A verified skill requires same-content evidence: static checks, behavioral tests, review, source/license/security clearance and owner approval. A PR can contain drafts. Repository release and skill release are distinct; do not imply all skills are verified by a repository tag.
 ## Release record

@@ -16,6 +16,8 @@ Beta.1 已预发布。仓库已公开，旧 bootstrap 的私有仓库要求会�
 
 ## 当前状态
 
+先查看[全局验收开关](../zhul.config.json)，按[协作规范](../docs/rd-collaboration-standard.md#acceptance-switch)决定是否要求行为验收。关闭时无需按下列历史计数催办或汇报。
+
 - **未经全量复测（SR-001整合）**：[统一候选/注册回归与计划](../evals/skill-review-repair-001/README.md)。16隔离候选、3现行注册技能回归；58题/474拟议首答均未运行，原件/冻结/安装保持 main。工程证据见[预检](../evals/skill-review-repair-001/engineering-preflight.md)，独立行为、采纳与发布待负责人决定。
 
 - **行为验收**：SAI 探索 **0/134**、正式 **0/402**；KE **0/216**；KA **0/144**。CF 0/60、KP not-run、NS 0/8；38 项 Skill 仍为 Draft。

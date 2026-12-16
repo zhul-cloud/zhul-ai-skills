@@ -4,6 +4,10 @@
 
 - Pin repository and owner IDs for public and private GitHub reads. Keep owner approval and digest checks. Existing bootstrap installations remain unchanged.
 
+## Development acceptance switch (unreleased)
+
+- Add `zhul.config.json` to pause mandatory acceptance across applications and skills. Keep engineering checks and release approvals. Live evaluation and judging report skipped while disabled.
+
 ## v0.1.0-beta.1 · Sales Assistant internal Beta (prereleased 2026-11-23)
 
 - Keep the sole installed name zhul-sales-assistant; preserve frozen sources and legacy receipts. Reuse existing pinned professional resources, no new sales methodology.
