@@ -1,4 +1,7 @@
 # ZHUL Eval Engine v0.1 (development)
+
+Run `python3 evals/engine.py status` to inspect the [repository policy](../docs/rd-collaboration-standard.md#acceptance-switch). When disabled, live generation and model judging return exit code 0 with `{"acceptance":"skipped"}` and create no results. Check the status before consuming output. Offline fixtures, packet preparation and existing reports remain available.
+
 Local, standard-library Python 3.10+; no external dependency. Research basis: https://developers.openai.com/api/docs/guides/evaluation-best-practices and https://developers.openai.com/api/reference/resources/responses/methods/create (public docs, independent implementation, mutable URLs, not source code copied).
 ## Run
 From repository root:

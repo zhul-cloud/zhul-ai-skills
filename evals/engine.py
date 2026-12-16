@@ -27,6 +27,24 @@ def require(ok, message):
     if not ok:
         raise ValueError(message)
 
+def acceptance_enabled():
+    def unique(pairs):
+        obj = dict(pairs)
+        require(len(obj) == len(pairs), "duplicate key in zhul.config.json")
+        return obj
+
+    config = json.loads((ROOT / "zhul.config.json").read_text(encoding="utf-8"),
+                        object_pairs_hook=unique)
+    policy = config.get("acceptance") if isinstance(config, dict) else None
+    require(isinstance(policy, dict) and type(policy.get("enabled")) is bool,
+            "zhul.config.json requires a boolean acceptance.enabled")
+    return policy["enabled"]
+
+
+def acceptance_status():
+    return json.dumps({"acceptance": "required" if acceptance_enabled() else "skipped"})
+
+
 def dataset(path):
     raw = Path(path).read_bytes()
     d = json.loads(raw)
@@ -70,6 +88,9 @@ def request_model(model, prompt, instructions, max_tokens, key):
             "usage":result.get("usage"),"seconds":round(time.monotonic()-start,3)}
 
 def run(args, requester=request_model):
+    if args.mode == "live" and not acceptance_enabled():
+        print(json.dumps({"acceptance": "skipped"}))
+        return 0
     d, dh = dataset(args.dataset)
     skill, sh = skill_payload(d)
     count = len(d["cases"])*d["trials"]*2
@@ -191,6 +212,7 @@ def regression(old,new):
 
 def main():
     p=argparse.ArgumentParser(); commands=p.add_subparsers(dest="command",required=True)
+    commands.add_parser("status")
     a=commands.add_parser("run"); a.add_argument("--dataset",required=True); a.add_argument("--out",required=True)
     a.add_argument("--mode",choices=["mock","live"],default="mock"); a.add_argument("--model")
     a.add_argument("--allow-api",action="store_true"); a.add_argument("--max-calls",type=int,default=36)
@@ -198,6 +220,9 @@ def main():
     a=commands.add_parser("report"); a.add_argument("--run",required=True); a.add_argument("--grades",required=True); a.add_argument("--out",required=True)
     a=commands.add_parser("regression"); a.add_argument("--previous",required=True); a.add_argument("--current",required=True)
     args=p.parse_args()
+    if args.command=="status":
+        print(acceptance_status())
+        return 0
     if args.command=="run": return run(args)
     if args.command=="report":
         result=report(args.run,args.grades)

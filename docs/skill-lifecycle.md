@@ -1,4 +1,7 @@
 # ZHUL Skill Development Lifecycle v2.0
+
+日常研发和试用的验收要求按[全局验收开关](rd-collaboration-standard.md#acceptance-switch)执行。跳过的项目不产生通过证据。
+
 ## 研发策略
 九项强制原则以[工程原则](engineering-principles.md)为准；研发要求以[技能规范](skill-specification.md)为准；实施策略及 Adopt/Adapt/Distill/Build 选择以[开放能力复用策略](open-capability-strategy.md)为准。三者分别约束工程质量、研发要求与复用实施，不以蒸馏替代全部合法复用路径。
 | 阶段 | 交付物 | Gate |
