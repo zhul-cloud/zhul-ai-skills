@@ -1,4 +1,7 @@
 # 烛龙销售助手 | ZHUL Sales Assistant
+
+Codex v0.1.0 可从[三助手安装指南](../../hosts/codex/assistants.md)单独安装。以下手工候选与历史验证记录保留原状态。
+
 ID: sales-assistant. 产品设计 v1.0；手工试用指令 v0.1.0 Draft，manual-pilot Draft / not registered / host execution not-run。定位：让不懂英文、缺乏销售经验的业务员能理解客户、主动创造沟通价值、推进商机，而非代替人自主成交。
 [产品规格](product-spec.md) · [协作工作流](workflow-spec.md) · [业务验收](../../evals/sales-assistant-001/README.md)
 ## 应用架构
@@ -110,7 +113,7 @@ flowchart TD
 
 这是在现有 v0.2 基线旁新增的候选实现，复用原固定资源及 compile_turn/prepare，已包含 NBA + 五维/七目的 + 合成证据卡准入；可以生成给独立模型宿主的合成 Prompt 并验证人工取得的四字段回复结构。**已完成一次真实合成首答及结构检查；人工/独立 HCQC 待审，没有真实企业授权验证或 ERP 接口；不改变 PR #52 Formal36 或已安装 v0.2。** 业务员单命令手工入口、原始首答、宿主限制与证据索引统一见上方运行说明。
 
-## Codex 销售助手 Beta
+## Codex 销售助手与历史 Beta 通道
 
 [直接安装](../../README.md#quickstart)仅需选择销售助手并确认安装。显式调用后直接处理模拟问题。复用原专业参考、[人类沟通标准](../../docs/human-communication-standard.md)及 HCQC，未改变知识内容。独立自然度、语义保真和全量模型行为复测待完成。原预发布包和评估基线保持不变。
 

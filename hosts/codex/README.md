@@ -1,4 +1,7 @@
 # Codex Host Adapter v0.1.0 (draft)
+
+[Codex 三助手 v0.1.0](assistants.md) 支持销售、知识与内容助手单独或组合安装。
+
 [Practice v0.2 Draft](practice-v0.2-draft-package.md) uses forward slashes in ZIP entries and manifest paths on all platforms.
 
 Native project-scope skill package. From repository root:
@@ -10,7 +13,7 @@ After reviewing the package, copy the whole .agents/skills/zhul-customer-due-dil
 
 推荐使用 [Distribution Manager](../../distribution/README.md) 管理本地项目级安装及升级；手工复制仍可用但不受管理器管理。
 
-[直接安装销售助手 Beta](../../README.md#quickstart) 仅用于模拟试用，不开通定时更新。
+[直接安装销售助手](../../README.md#quickstart) 仅用于模拟试用，不开通定时更新。
 
 ## Sales Assistant v0.1.0 Draft（历史基线）
 [首页快速开始](../../README.md#quickstart) · [四平台安装说明](../sales-quickstart.md)。使用 hosts/sales_quickstart.py 安装独立项目级 .agents/skills/zhul-sales-assistant，实际 discovery 尚待操作者验证。

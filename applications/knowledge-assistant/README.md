@@ -1,4 +1,7 @@
 # 烛龙知识助手 | ZHUL Knowledge Assistant
+
+Codex v0.1.0 可从[三助手安装指南](../../hosts/codex/assistants.md)单独安装。以下手工候选与历史验证记录保留原状态。
+
 ID knowledge-assistant · v0.1.0 Draft · unregistered manual-pilot candidate. Current evidence and acceptance status: [handover](../../context/HANDOVER.md#当前状态). Unified entry for learning, knowledge value judgment, evidence-based distillation, review and registration proposals. [Product](product-spec.md) · [Workflow](workflow-spec.md) · [Manual instructions](mvp-instructions.md) · [Pilot](manual-pilot.md) · [KA-001](../../evals/knowledge-assistant-001/README.md).
 
 ## 应用架构
