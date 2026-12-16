@@ -1,0 +1,12 @@
+{
+  "version": "0.1.0",
+  "host": "codex",
+  "entries": {
+    "zhul-sales-assistant": "synthetic-only",
+    "zhul-knowledge-assistant": "authorized-nonsensitive-material",
+    "zhul-content-assistant": "authorized-drafts-only"
+  },
+  "external_actions": false,
+  "automatic_updates": false,
+  "registered_skill_promotion": false
+}

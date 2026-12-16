@@ -38,7 +38,7 @@ class UniversalInstallerTest(unittest.TestCase):
         candidate = entries[name]
         registry = json.loads((ROOT / "registry/sales-assistant-beta.json").read_text(encoding="utf-8"))
         self.assertEqual(registry["lifecycle"], "beta")
-        self.assertIn(registry["version"].split("-")[-1].capitalize().encode(), candidate["SKILL.md"])
+        self.assertIn(b"v0.1.0", candidate["SKILL.md"])
         self.assertIn(b"Draft", lib.codex_vnext_draft_entry(ROOT)[1]["SKILL.md"])
         self.assertNotIn(b"Draft", candidate["SKILL.md"])
         self.assertNotIn(b"Draft", candidate["references/vnext-instructions.md"])
@@ -73,7 +73,7 @@ class UniversalInstallerTest(unittest.TestCase):
             self.assertEqual(lib.inventory(dest, {name: candidate})[name], "current")
             self.assertFalse((dest / "zhul-sales-assistant-vnext-draft").exists())
 
-    def test_codex_sales_beta_direct_install(self):
+    def test_codex_sales_direct_install(self):
         with tempfile.TemporaryDirectory() as tmp:
             name = "zhul-sales-assistant"
             def run(command, *args, host="codex"):

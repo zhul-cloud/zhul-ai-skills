@@ -1,4 +1,7 @@
 # Distribution Manager | 分发管理中心
+
+[Codex 三助手包](../hosts/codex/assistants.md) 复用统一安装器的目录和收据。使用 `python3 distribution/build_codex_assistants.py --expected-commit <完整提交> --out <全新目录>` 从干净源码生成 4 个 ZIP、manifest.json 和 SHA256SUMS。版本与范围见[分发记录](../registry/codex-assistants.json)。
+
 v0.1.0 Draft. [协议](../docs/distribution-protocol.md) · [统一打包](../hosts/README.md) · [测试](tests/README.md).
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%

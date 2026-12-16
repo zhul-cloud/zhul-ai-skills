@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.0 · Codex 三助手
+
+- 增加销售、知识、内容助手合包与单独 ZIP。支持 `--assistants` 安装、校验、更新和卸载。
+- 补齐知识和内容助手直接调用入口，明确销售参考位置。保留旧 Beta、原始指令与注册技能状态。
+
 ## Codex sales assistant Beta
 
 - Allow direct, confirmed installation and explicit use of the sales assistant with synthetic inputs. Keep other entries, the legacy release and updater enrollment unchanged.
