@@ -1,5 +1,9 @@
 # Changelog
 
+## Codex sales assistant Beta
+
+- Allow direct, confirmed installation and explicit use of the sales assistant with synthetic inputs. Keep other entries, the legacy release and updater enrollment unchanged.
+
 ## Beta updater fix (unreleased)
 
 - Pin repository and owner IDs for public and private GitHub reads. Keep owner approval and digest checks. Existing bootstrap installations remain unchanged.

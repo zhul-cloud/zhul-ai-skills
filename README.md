@@ -26,9 +26,31 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 ## Quickstart
 
-**Install Once, Use on Demand · 一次安装，按需调用。**
+### 只试用 Codex 销售助手 Beta
 
-当前库包括 38 个注册原子 Skills（12 Core / 17 Domain / 9 Meta）与 4 个应用入口：客户背调、销售助手、知识助手、内容助手。所有入口仍为 Draft；三个手工应用候选未注册为正式应用，原销售助手冻结 v0.1.0，另有独立 Practice Draft 入口（共 43 个分发入口，非 43 个注册 Skill）。统一安装不等于自动激活或同时加载全部能力，不代表实际宿主或行为验收已通过。
+下载本页 **Code → Download ZIP** 并解压。在有 `install.py` 的目录打开终端，用 Python 3.12 或 3.13 运行适合本机的一条命令。无需 GitHub 登录、Draft 参数或自动更新服务。
+
+**macOS / Linux**
+
+```sh
+python3 install.py install --host codex --select zhul-sales-assistant --confirm
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3 install.py install --host codex --select zhul-sales-assistant --confirm
+```
+
+在 Codex 新会话中输入下面的模拟问题即可试用。
+
+> $zhul-sales-assistant 模拟场景：客户问 AX-7 是否有货，库存还没核实。请帮我写一句自然的英文回复。
+
+只安装这一个入口。若已装同名旧版，请保留原目录并先查阅[版本管理说明](hosts/codex/sales-beta.md)。直接安装不会启用定时更新。试用版尚未完成独立行为验收，请勿输入真实客户资料。
+
+### 整库安装
+
+当前库包括 38 个注册原子 Skills（12 Core / 17 Domain / 9 Meta）与 4 个应用入口：客户背调、销售助手、知识助手、内容助手。Codex 销售助手可直接安装 Beta，其他入口仍为 Draft；三个手工应用候选未注册为正式应用，原销售助手冻结 v0.1.0，另有独立 Practice Draft 入口（共 43 个分发入口，非 43 个注册 Skill）。统一安装不等于自动激活或同时加载全部能力，不代表实际宿主或行为验收已通过。
 
 ### 1. 选择系统与准备环境
 
@@ -44,7 +66,7 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 ### 第一阶段销售助手：统一调用名 `zhul-sales-assistant`
 
-第一阶段不开发独立 UI；业务员使用 Codex 安装 ZHUL AI Skills 后，统一调用 **`$zhul-sales-assistant`**。PR #58 已将 vNext 三能力封装到此固定名称，**不新增 `*-vnext-draft` 等对外名称**。旧冻结源文件及可恢复安装备份继续保留。当前仅为开发分支的合成 Draft，尚未批准真实客户数据输入或正式 Release。
+第一阶段不开发独立 UI；业务员使用 Codex 安装 ZHUL AI Skills 后，统一调用 **`$zhul-sales-assistant`**。PR #58 已将 vNext 三能力封装到此固定名称，**不新增 `*-vnext-draft` 等对外名称**。旧冻结源文件及可恢复安装备份继续保留。Beta 仅限模拟场景，不接收真实客户资料。
 
 Beta 候选已新增 `install.py beta`：首次明确启用后，由本地计划任务检查固定仓库中经负责人审批的 Pre-release，校验 Manifest/包摘要后备份并切换；下一新会话生效，不远程执行脚本。macOS 定时进程已做暂停路径实测，项目级原生发现已验，临时目录已手动验证公开源升级和回滚，Windows 原生调度、跨 Beta 版本升级及用户级新对话仍待验。**Beta.1 已预发布，仍为 Draft。原更新器只接受私有仓库，公开仓库兼容修复尚未随包分发。** [一次安装与更新控制](hosts/codex/sales-beta.md) · [验证及发行门禁](applications/sales-assistant/beta-delivery.md)。
 
@@ -126,7 +148,6 @@ Codex 新会话中，例如：
 
 ```text
 $zhul-sales-assistant
-我同意 v0.1.0 Draft 试验。
 虚构场景：客户询价 AX-7，采购尚未确认价格和库存。
 请分析客户需求，给出沟通建议及自然英文回复。
 仅使用提供的信息，不联网、不发送、不写业务系统。
@@ -142,7 +163,7 @@ $zhul-sales-assistant-practice
 不读取私有数据、不写文件、不发送消息。
 ```
 
-仅真实宿主读工具可用且已授权时研究；缺工具、拒绝或访问受限时停止，不使用 Shell 绕过。原 `$zhul-sales-assistant` 仍是固定离线基线。见 [权限模型](docs/capability-permission-model.md) 和 [实践验收](applications/sales-assistant/practice-validation.md)。
+仅真实宿主读工具可用且已授权时研究；缺工具、拒绝或访问受限时停止，不使用 Shell 绕过。Codex 的 `$zhul-sales-assistant` Beta 仅用于离线模拟。见 [权限模型](docs/capability-permission-model.md) 和 [实践验收](applications/sales-assistant/practice-validation.md)。
 
 其他入口示例：`$first-principles`、`$socratic-questioning`、`$root-cause-analysis`、`$zhul-knowledge-assistant`、`$zhul-content-assistant`。明确同意 Draft 后才进行对应工作。确认实际加载所需参考；缺少仓库级规范、知识资产或工具时如实降级，不假定自动编排。工程校验/真实宿主发现/正式行为验收分别记录。
 
