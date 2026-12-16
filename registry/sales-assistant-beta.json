@@ -3,7 +3,7 @@
   "installed_name": "zhul-sales-assistant",
   "version": "v0.1.0-beta.1",
   "lifecycle": "draft",
-  "distribution": "internal-beta-candidate-awaiting-owner-approval",
+  "distribution": "internal-beta-prereleased",
   "scope": "synthetic-only/no-external-actions/v1",
   "builder": "distribution/build_sales_beta.py",
   "updater": "distribution/sales_beta.py",

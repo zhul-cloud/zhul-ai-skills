@@ -2,6 +2,10 @@
 
 **本轮技能文本修订：未经全量复测。** 本轮按负责人要求不运行模型行为测试；[修订范围与工程检查](#技能文本修订--2026-11-16)见下方，所有技能仍为 Draft。
 
+## Beta 分发更新 · 2026-12-16
+
+Beta.1 已预发布。仓库已公开，旧 bootstrap 的私有仓库要求会阻止检查。修复版按仓库和负责人数字 ID 校验，需单独部署。限制与证据见 [Beta 交付](../applications/sales-assistant/beta-delivery.md)。以下按日期保留历史记录。
+
 ## PR #58 Beta 一次安装候选 · 2026-11-21
 
 负责人批准唯一名称 `zhul-sales-assistant` 与受控自动更新开发。新增 `install.py beta`、离线可重建包、本地 bootstrap 与获批私有 Release 检查；不更改冻结或销售指令原件。macOS 临时 launchd 进程已实际运行并退出，Windows/真实获批远程升级/新会话发现/新包装行为与独立 HCQC 仍 not-assessed；无模型调用、无正式发行。固定产物及检查统一见 [Beta 交付](../applications/sales-assistant/beta-delivery.md)，等负责人批准包/范围后才能创建私有 Pre-release。

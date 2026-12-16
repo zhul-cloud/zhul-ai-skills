@@ -26,7 +26,9 @@ import install as library
 
 NAME = 'zhul-sales-assistant'
 REPO = 'zhul-cloud/zhul-ai-skills'
+REPO_ID = 1457723151
 OWNER = 'zhul-cloud'
+OWNER_ID = 131134476
 LIMIT = 8_000_000
 PERMISSIONS = 'synthetic-only/no-external-actions/v1'
 BOOTSTRAP = ('install.py', 'distribution/sales_beta.py', 'distribution/manager.py',
@@ -92,7 +94,9 @@ class GitHub:
 
     def approved_release(self):
         repo = self.get('repos/' + REPO)
-        need(repo.get('private') is True, 'private repository required')
+        need(repo.get('id') == REPO_ID and repo.get('full_name') == REPO
+             and (repo.get('owner') or {}).get('id') == OWNER_ID
+             and type(repo.get('private')) is bool, 'untrusted repository identity')
         releases = self.get('repos/' + REPO + '/releases?per_page=100')
         candidates = []
         for r in releases:
@@ -109,7 +113,9 @@ class GitHub:
         # Do not silently fall back past an invalid latest approval.
         _, release, comment_id = max(candidates, key=lambda row: row[0])
         comment = self.get('repos/' + REPO + '/issues/comments/' + comment_id)
-        need(comment.get('user', {}).get('login') == OWNER, 'approval is not by owner')
+        author = comment.get('user') or {}
+        need(author.get('login') == OWNER and author.get('id') == OWNER_ID,
+             'approval is not by owner')
         match = re.search(r'^ZHUL_BETA_APPROVED_MANIFEST_SHA256=([a-f0-9]{64})$', comment.get('body') or '', re.M)
         need(match, 'owner approval missing/revoked')
         assets = release.get('assets', [])

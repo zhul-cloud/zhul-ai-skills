@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="940" height="940" viewBox="0 0 940 940">
 <title>ZHUL Sales Assistant Beta local updater · Draft</title>
-<desc>Owner approval binds a private Release manifest. The local opt-in scheduler verifies hashes, stages and backs up files, and publishes for the next new session. Failure retains or restores old files. Windows and real approved-release end-to-end validation remain not-assessed.</desc>
+<desc>Owner approval binds a pinned Release manifest. The local opt-in scheduler verifies hashes, stages and backs up files, and publishes for the next new session. Failure retains or restores old files. Windows and real approved-release end-to-end validation remain not-assessed.</desc>
 <rect id="zhul-v1-canvas" width="940" height="940" fill="#F6F8FF"/>
 <text x="30" y="35" font-size="20" font-family="Arial, sans-serif" fill="#17233E">ZHUL Sales Assistant · Beta 本地更新 / Draft candidate</text>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#6376C9"/></marker></defs>
 <rect x="30" y="85" width="270" height="85" rx="10" fill="#EAF0FF" stroke="#2455D6"/>
 <text x="42" y="114" font-size="14" font-family="Arial, sans-serif" fill="#17233E">Owner approval · 负责人审批</text>
-<text x="42" y="142" font-size="12" font-family="Arial, sans-serif" fill="#475569">Private Release + Manifest SHA</text>
+<text x="42" y="142" font-size="12" font-family="Arial, sans-serif" fill="#475569">Repo ID + owner ID + Manifest SHA</text>
 <rect x="335" y="85" width="270" height="85" rx="10" fill="#EAF0FF" stroke="#2455D6"/>
 <text x="347" y="114" font-size="14" font-family="Arial, sans-serif" fill="#17233E">Local scheduler · 用户级定时</text>
 <text x="347" y="142" font-size="12" font-family="Arial, sans-serif" fill="#475569">launchd / Task Scheduler</text>

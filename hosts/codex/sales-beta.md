@@ -1,12 +1,16 @@
 # 烛龙销售助手 Beta · 一次安装与受控更新
 
-**候选 v0.1.0-beta.1，生命周期 Draft，尚未发布。唯一调用 `$zhul-sales-assistant`。** 合成资料试用，不许可真实客户数据、外部发送或 ERP。NBA、五维/七目的、证据约束复用现有指令与固定专业资源，不新增销售方法。历史冻结源码、v0.2 和 Formal36 不变。
+**v0.1.0-beta.1 已预发布，生命周期 Draft。唯一调用 `$zhul-sales-assistant`。** 合成资料试用，不许可真实客户数据、外部发送或 ERP。NBA、五维/七目的、证据约束复用现有指令与固定专业资源，不新增销售方法。历史冻结源码、v0.2 和 Formal36 不变。
 
-## 安装（最终包批准后）
+## 已安装 Beta.1 的用户
 
-需要 Python 3.9+、本机 Codex CLI 0.167.0+、已登录且有私有仓库读取权限的 GitHub CLI `gh`。不使用管理员/sudo。macOS/Windows 使用同一用户的 Codex 和 Python；Windows 命令将 `python3` 换成 `py -3`，路径加引号。在负责人提供的固定 Release 下载 bootstrap ZIP、manifest.json、Skill ZIP，按负责人独立提供的 SHA256 核验后解压 bootstrap；不是下载执行远程脚本。
+原 bootstrap 只接受私有仓库。仓库公开后，原更新器会拒绝在线检查，已安装内容保留。可在原更新器的 runtime 子目录运行 `python3 install.py beta pause` 暂停。不要删除状态目录、备份或重复注册。经审阅的修复版源码可手动运行 `python3 install.py beta check` 检查并应用获批更新（即使暂停也会执行，固定版本时会跳过）。这不会替换定时任务使用的旧代码。计划任务迁移需另行审阅和部署新版 bootstrap。
 
-在 bootstrap 根目录运行（占位符必须替换为负责人最终批准的值，候选包尚未允许分发）：
+## 首次安装（限获批试用人员）
+
+需要 Python 3.9+、本机 Codex CLI 0.167.0+、已登录且有目标仓库读取权限的 GitHub CLI `gh`。不使用管理员/sudo。macOS/Windows 使用同一用户的 Codex 和 Python；Windows 命令将 `python3` 换成 `py -3`，路径加引号。在负责人提供的固定 Release 下载 bootstrap ZIP、manifest.json、Skill ZIP，按负责人独立提供的 SHA256 核验后解压 bootstrap；不是下载执行远程脚本。
+
+在 bootstrap 根目录运行（占位符必须替换为负责人最终批准的值，旧包的在线检查限制见上文）：
 
 ```sh
 python3 install.py beta install --manifest manifest.json --package zhul-sales-assistant-v0.1.0-beta.1.zip --expected-manifest-sha256 <负责人提供的64位SHA256> --confirm --enable-beta-auto-update
@@ -38,7 +42,7 @@ macOS 用户级 LaunchAgent：`com.zhul.sales-beta`；Windows 用户级任务：
 
 ## 发行准入与最终批准
 
-只读取私有 `zhul-cloud/zhul-ai-skills` 的非 Draft Pre-release，不下载分支、PR 或浮动脚本。Release body 必须含：
+修复版只读取固定仓库 `zhul-cloud/zhul-ai-skills` 的非 Draft Pre-release，不下载分支、PR 或浮动脚本。Release body 必须含：
 
 ```text
 ZHUL_BETA_APPROVAL_COMMENT_ID=<本仓库负责人审批评论的数字ID>
@@ -50,7 +54,7 @@ ZHUL_BETA_APPROVAL_COMMENT_ID=<本仓库负责人审批评论的数字ID>
 ZHUL_BETA_APPROVED_MANIFEST_SHA256=<批准包对应的Manifest SHA256>
 ```
 
-GitHub API 返回的作者必须为 `zhul-cloud`。Manifest 绑定源码 commit、唯一名称、版本、范围、兼容性、包摘要、每个参考文件摘要；未经批准的包不能触发更新。依赖 GitHub TLS/账号权限，不是离线签名；负责人评论删除/撤回或摘要变更会阻断后续升级。自动安装不扩大模型/工具权限。bootstrap 不自动更新；若未来需要变更新版本更新器，必须另行审阅和安装。
+仓库 ID 必须为 `1457723151`，仓库所有者与审批评论作者的 ID 必须同为 `131134476`，作者登录名必须为 `zhul-cloud`。仓库可为公开或私有，试用范围仍由负责人批准。Manifest 绑定源码 commit、唯一名称、版本、范围、兼容性、包摘要、每个参考文件摘要；未经批准的包不能触发更新。依赖 GitHub TLS/账号权限，不是离线签名；负责人评论删除/撤回或摘要变更会阻断后续升级。自动安装不扩大模型/工具权限。bootstrap 不自动更新；若未来需要变更新版本更新器，必须另行审阅和安装。
 
 构建与版本固定：从干净、已提交源码运行：
 
