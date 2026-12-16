@@ -1,0 +1,17 @@
+{
+  "status": "native-Codex-discovered-exact-Beta-path",
+  "cli": "0.167.0",
+  "scope": "repo",
+  "enabled": true,
+  "skill": "zhul-sales-assistant",
+  "skill_sha256": "9024073c7dc17f5c44261624252ab568af0b35ad7ca93997a4dcd093fe59a58e",
+  "manifest_sha256": "1cb810be15271074b4e172dba02e6cdf56689801049d5a6920d3faec3a858404",
+  "model_calls": 0,
+  "methods": [
+    "initialize",
+    "skills/list"
+  ],
+  "global_install_changed": false,
+  "model_reference_reading": "not-assessed",
+  "note": "Fresh local app-server process; project scope; not user-scoped live session upgrade proof"
+}

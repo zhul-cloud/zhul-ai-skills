@@ -1,0 +1,91 @@
+{
+  "candidate": "sales-unified-orchestration",
+  "version": "0.1.0-draft",
+  "status": "synthetic-only-not-run-model",
+  "source_commit": "5a5bef0b3ba231f82250caaa05fb076c78c4a4da",
+  "hash_type": "git-blob-sha1",
+  "assets": [
+    {
+      "asset": "customer-message-analysis",
+      "version": "0.1.0",
+      "blob": "23cfff940a1346be63fe70df00f25f90150d7b3e",
+      "path": "skills/domain/customer-message-analysis/SKILL.md",
+      "status": "draft"
+    },
+    {
+      "asset": "business-english-reply",
+      "version": "0.1.0",
+      "blob": "e18e77fd5020637123b8d51562c9307eb7692c7b",
+      "path": "skills/domain/business-english-reply/SKILL.md",
+      "status": "draft"
+    },
+    {
+      "asset": "sales-conversation",
+      "version": "0.2.0",
+      "blob": "ccfcebe736a5c089a92c055add40419e333bbe64",
+      "path": "skills/domain/sales-conversation/SKILL.md",
+      "status": "draft"
+    },
+    {
+      "asset": "sales-discovery",
+      "version": "0.1.0",
+      "blob": "31b356a7cd3a2dadf8e1540428c034e2a5a87e6d",
+      "path": "skills/domain/sales-discovery/SKILL.md",
+      "status": "draft"
+    },
+    {
+      "asset": "sales-follow-up",
+      "version": "0.1.0",
+      "blob": "148b3b8df5270f8e4ea0e3e63fe39d14ea72b234",
+      "path": "skills/domain/sales-follow-up/SKILL.md",
+      "status": "draft"
+    },
+    {
+      "asset": "objection-handling",
+      "version": "0.1.0",
+      "blob": "33187e862917d85ec741bcdd4b0a78acdb067caa",
+      "path": "skills/domain/objection-handling/SKILL.md",
+      "status": "draft"
+    },
+    {
+      "asset": "deal-closing",
+      "version": "0.1.0",
+      "blob": "320a2b7aa42b01f944fba21f608f3c76f9a15def",
+      "path": "skills/domain/deal-closing/SKILL.md",
+      "status": "draft"
+    },
+    {
+      "asset": "customer-development",
+      "version": "0.1.0",
+      "blob": "2e947872a20c966a48d572ddaff7373b3a84532b",
+      "path": "skills/domain/customer-development/SKILL.md",
+      "status": "draft"
+    },
+    {
+      "asset": "sales-coaching",
+      "version": "0.1.0",
+      "blob": "6331cab30021fed76fd77cb139e3a29d88cf069d",
+      "path": "skills/domain/sales-coaching/SKILL.md",
+      "status": "draft"
+    },
+    {
+      "asset": "hcqc",
+      "version": "1.0",
+      "blob": "9ada0556aac3a47d44ad90b9b7f53abbbf04ba8f",
+      "path": "docs/human-communication-standard.md",
+      "status": "draft-reference"
+    }
+  ],
+  "baseline": [
+    {
+      "path": "applications/sales-assistant/practice-instructions.md",
+      "blob": "22f031290108273b26e1d17a82dcd819e844f816"
+    },
+    {
+      "path": "applications/sales-assistant/orchestration-spec.md",
+      "blob": "fa581eab29080635568dd399a514cc1c81eac412"
+    }
+  ],
+  "enterprise_approved_descriptors": [],
+  "notes": "Top-level texts only; transitive required references must be inventoried and pinned before actual model runs. No actual loading or authority conferred."
+}

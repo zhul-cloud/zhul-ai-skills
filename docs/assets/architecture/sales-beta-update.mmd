@@ -1,0 +1,7 @@
+flowchart LR
+ O[Owner approval / 负责人审批 + Manifest SHA] --> R[Private GitHub Pre-release / 固定发行包]
+ R --> G[Opt-in local scheduler / 用户许可本地定时器]
+ G --> V[Verify channel + hashes + compatibility / 校验]
+ V --> S[Stage + backup + journal / 暂存备份恢复日志]
+ S --> C[zhul-sales-assistant / 下一新会话]
+ S --> B[Failure: retain or restore previous / 失败保留或恢复]

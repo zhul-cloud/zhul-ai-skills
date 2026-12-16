@@ -42,6 +42,16 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 路径表示安装器使用的当前 Python 用户主目录；实际宿主必须运行在同一用户、同一文件系统中。WSL 使用下方 Linux 命令，不能假设 Windows 宿主会发现 WSL 内安装的技能。实际宿主平台可用性及发现须分别确认；Linux/macOS/Windows 的安装命令不等于四个平台客户端均支持这些系统。
 
+### 第一阶段销售助手：统一调用名 `zhul-sales-assistant`
+
+第一阶段不开发独立 UI；业务员使用 Codex 安装 ZHUL AI Skills 后，统一调用 **`$zhul-sales-assistant`**。PR #58 正将 vNext 三能力封装到此固定名称，**不新增 `*-vnext-draft` 等对外名称**。旧冻结源文件及可恢复安装备份继续保留。当前仅为开发分支的合成 Draft，尚未批准真实客户数据输入或正式 Release。
+
+Beta 候选已新增 `install.py beta`：首次明确启用后，由本地计划任务检查负责人审批绑定的私有 Pre-release，校验 Manifest/包摘要后备份并切换；下一新会话生效，不远程执行脚本。macOS 定时进程已做暂停路径实测，项目级原生发现已验，Windows/真实获批 Release 升级/用户级新对话及参考读取仍待验。**尚未创建 Release，不等于 Verified。** [一次安装与更新控制](hosts/codex/sales-beta.md) · [验证及发行门禁](applications/sales-assistant/beta-delivery.md)。
+
+![Sales Beta local updater · Draft](docs/assets/architecture/sales-beta-update.svg)
+
+[可编辑图源](docs/assets/architecture/sales-beta-update.mmd)；图为 Beta 分发机制，不重画三能力架构。
+
 ### 2. 一次安装整个能力库
 
 #### macOS · Terminal
@@ -126,7 +136,7 @@ $zhul-sales-assistant
 
 ```text
 $zhul-sales-assistant-practice
-我同意 v0.1.0-practice.1 Draft 试验，使用 Practice Mode。
+我同意 v0.1.0-practice.2 Draft 试验，使用 Practice Mode。
 本任务授权公开搜索和阅读西门子制造商公开产品资料，仅用公开型号作为搜索词。
 查询 6ES7214-1AG40-0XB0 官方规格并引用实际来源，给出英文沟通建议。
 不读取私有数据、不写文件、不发送消息。
@@ -317,6 +327,22 @@ flowchart TD
 | [烛龙内容助手](applications/content-assistant/README.md) | 基于获准知识的内容创作与产品交接 | 手工 Draft；未注册，真实创作与商业验收待完成 |
 
 [知识助手](applications/knowledge-assistant/README.md) 与 [内容助手](applications/content-assistant/README.md) 已有手工/离线 Draft，其他业务应用按价值规划，见 [应用目录](applications/README.md)。独立 Skill 与已注册应用不是同一概念。
+
+### Sales Assistant · 企业知识与 SOP 集成（Draft）
+
+![Sales enterprise knowledge integration](docs/assets/architecture/sales-enterprise-knowledge-integration.svg)
+
+[集成规范与手工候选](applications/sales-assistant/enterprise-knowledge-integration.md)：复用通用技能，按授权提供企业配置、SOP、行动指南及客户事实；未接入真实 SOP、ERP 或持久化记忆，未完成行为验收。
+
+[统一编排独立候选（Draft）](applications/sales-assistant/unified-orchestration-pilot.md)：复用既有集成视图；合成计划与回执结构预检，无实际模型执行或宿主权限实现。
+
+[执行与交互手工候选（Draft）](applications/sales-assistant/execution-packet-pilot.md)：15项资源固定清单、按需字节校验及合成提示包；未接实际模型、分类器或ERP，仍采用上方集成视图。
+
+### Sales Assistant · 客户记忆与 ERP 交接（Draft）
+
+![Sales customer context handoff](docs/assets/architecture/sales-customer-context-handoff.svg)
+
+[客户记忆与 ERP 交接契约](applications/sales-assistant/customer-context-handoff.md)：宿主保留业务数据、权限和持久化；烛龙提供有界上下文分析及草稿。仅合成离线参考，未实现真实宿主或生产。
 
 ### Skill Library · 技能库
 

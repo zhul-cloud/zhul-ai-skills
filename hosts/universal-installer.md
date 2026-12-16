@@ -1,6 +1,30 @@
 # ZHUL Universal Installer · 烛龙统一安装器
 v0.1.0 Draft · [首页 Quickstart](../README.md#quickstart) · [实现](../install.py) · [回归用例](tests/test_universal_installer.py).
 
+## 第一阶段：Codex 使用唯一烛龙销售助手名称（PR #58 候选）
+
+负责人明确：业务员在 Codex 中安装 ZHUL AI Skills 后仅选择 **`$zhul-sales-assistant`**。不得向业务员分发独立的 vNext/Practice 名称；单独 ERP 界面在后续 ERP 项目实现。
+
+PR #58 对 Codex 的 `zhul-sales-assistant` **替换候选包内容**，同时保留旧冻结原始源文件及非 Codex 宿主的历史内容。Codex 的分发入口数量维持43项，**不是**新增第44项。当前 PR 仍为受控合成 Draft，不能按 main 已发布处理。
+
+首次安装（已审核的 PR #58 checkout，仅一项）：
+
+```sh
+python3 install.py install --host codex --scope user --select zhul-sales-assistant --allow-draft --confirm
+python3 install.py verify --host codex --scope user --select zhul-sales-assistant
+```
+
+已经安装过旧版同名 `zhul-sales-assistant` 时，**不能直接覆盖**；当前提供的明确迁移命令会先归档受管理的旧版，再原子切换，且默认拒绝未经管理或被篡改的安装：
+
+```sh
+python3 install.py install --host codex --scope user --select zhul-sales-assistant --allow-draft --confirm --replace-existing
+python3 install.py verify --host codex --scope user --select zhul-sales-assistant
+```
+
+**上述是旧版安全替换命令。** Beta 自动更新的新入口统一见 [一次安装与本地更新](codex/sales-beta.md)，不要用普通 replace-existing 覆盖已加入 Beta 通道的版本。以下为历史需求说明： 负责人要求补齐已批准 Beta Release 通道的自动检查/下载/签名或摘要校验、预检、备份、原子切换、失败回滚和版本固定。必须用单独授权的本地更新器（而不是令 SKILL.md 自动执行 Shell），不下载执行未审脚本、不自动应用研发分支或未审批发布、不改变模型/工具授权。可自动安装经批准的更新，但**已经打开的 Codex 会话不承诺热交换；在下一新会话生效**。实际已验与未验范围以 Beta 操作说明为准，不将工程测试等同于宿主发现或正式发行。发布前需经过新版本本人授权和独立安装/发现核查。
+
+重新打开 Codex，明确选择 `$zhul-sales-assistant`；只用合成或已被授权且妥善处理的资料，当前 Beta 仍限合成。不要声称已加载没实际读取的引用。不允许自动发送客户消息或访问 ERP。
+
 ## One library, four hosts
 负责人要求一次安装、按需调用。当前候选覆盖 registry/skills.json 全部 38 项 Draft（原始 SKILL.md 逐字节保留在 references/source.md；生成独立入口以要求显式选择和 Draft 同意，附同目录现有 Markdown references），以及四个应用入口：zhul-customer-due-diligence（现有注册应用）、zhul-sales-assistant（冻结 v0.1.0）、zhul-knowledge-assistant（固定六项候选 pins）、zhul-content-assistant（现有手工 v0.1.0）。三个手工应用不是新注册项；不升级销售 v0.2，不改变任何原始 Skill 或冻结文件。
 另新增 zhul-sales-assistant-practice 独立 Draft 入口，复用原销售两项固定 Domain 字节并附权限协议、HCQC；全量分发共 43 个入口，注册技能仍为 38、应用仍为四个候选/入口类别。原离线销售包不变。见 [Practice 指令](../applications/sales-assistant/practice-instructions.md)。

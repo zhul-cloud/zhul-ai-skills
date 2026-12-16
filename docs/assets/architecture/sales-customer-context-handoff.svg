@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="title desc">
+<title id="title">Sales customer context handoff — Draft</title><desc id="desc">ERP, verified knowledge and host memory flow through a host permission gate and synthetic packet reference to draft output and future human review. Dashed edges denote proposed integration.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#6979A3"/></marker></defs>
+<rect width="960" height="560" rx="20" fill="#F6F8FF"/>
+<g font-family="Arial, sans-serif" fill="#17233E" text-anchor="middle">
+<text x="480" y="34" font-size="23" font-weight="bold">Sales Context Handoff · Draft</text><text x="480" y="57" font-size="13">ERP-owned facts and memory / ZHUL-owned intelligence</text>
+<g stroke="#64748B" fill="#FFFFFF"><rect x="35" y="85" width="270" height="76" rx="12"/><rect x="345" y="85" width="270" height="76" rx="12"/><rect x="655" y="85" width="270" height="76" rx="12"/></g>
+<g font-size="16" font-weight="bold"><text x="170" y="114">ERP / Host</text><text x="480" y="114">Knowledge</text><text x="790" y="114">Host-owned memory</text></g>
+<g font-size="13"><text x="170" y="137">Facts and permissions</text><text x="480" y="137">Approved scoped excerpts</text><text x="790" y="137">Verified, bounded context</text></g>
+<rect x="225" y="205" width="510" height="64" rx="12" fill="#FFF3D9" stroke="#975711"/><text x="480" y="230" font-size="17" font-weight="bold">Host selection and approval</text><text x="480" y="249" font-size="13">Identity · contact permission · source rights · scope</text>
+<rect x="225" y="310" width="510" height="64" rx="12" fill="#F1ECFF" stroke="#6941C6"/><text x="480" y="335" font-size="17" font-weight="bold">Offline packet reference</text><text x="480" y="355" font-size="13">Synthetic tests only · no live access · no write</text>
+<rect x="65" y="415" width="330" height="66" rx="12" fill="#EAF0FF" stroke="#2455D6"/><text x="230" y="441" font-size="17" font-weight="bold">ZHUL Assistant</text><text x="230" y="461" font-size="13">Proposed drafts and next action</text>
+<rect x="565" y="415" width="330" height="66" rx="12" fill="#FFF3D9" stroke="#975711"/><text x="730" y="441" font-size="17" font-weight="bold">Human review / host commit</text><text x="730" y="461" font-size="13">Future · separate approval required</text>
+<text x="480" y="530" font-size="12" fill="#526178">Dashed edges = proposed integration · no production host, persistent memory or external action</text>
+</g>
+<g stroke="#6979A3" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrow)"><path d="M170 161 V185 H365 V202"/><path d="M480 161 V202"/><path d="M790 161 V185 H595 V202"/><path d="M480 269 V307"/><path d="M480 374 V393 H230 V412"/><path d="M395 448 H562"/></g></svg>

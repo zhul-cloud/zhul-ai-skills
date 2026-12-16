@@ -1,0 +1,68 @@
+{
+  "source_commit": "70cc1a6f633e77222b4f09a175b58aa8d54e0e7c",
+  "release_created": false,
+  "owner_final_approval": "pending",
+  "version": "v0.1.0-beta.1",
+  "registry_lifecycle": "draft",
+  "checks": {
+    "updater_tests": {
+      "passed": 24,
+      "failed": 0
+    },
+    "distribution_tests": {
+      "passed": 38,
+      "skipped_existing_platform": 6,
+      "failed": 0
+    },
+    "hosts_tests": {
+      "passed": 37,
+      "failed": 0
+    },
+    "docs_static": "passed",
+    "registry_static": "38 registered skills passed",
+    "visual_static": "passed",
+    "svg_render": "macOS Quick Look; developer visual check only",
+    "py_compile": "passed after allowing Python cache write",
+    "clean_double_build": "byte-identical ZIPs/manifest/SHA256SUMS",
+    "independent_bootstrap_install": "real package, synthetic home, macOS launchd enrolled",
+    "managed_legacy_migration": "old receipt exact backup; old refs retained; unrelated Skill unchanged",
+    "pause_rollback": "real package CLI; rollback to legacy; auto disabled and pinned",
+    "temporary_scheduler_cleanup_exit": 0,
+    "actual_global_skill": "unchanged frozen legacy; not replaced",
+    "model_calls_this_task": 0,
+    "codex_project_discovery": "fresh app-server, initialize + skills/list; exact Beta path enabled=true, matching SKILL.md SHA; no model turn",
+    "live_github_api": {
+      "private": true,
+      "release_count": 0,
+      "corrected_repository_endpoint": "repos/zhul-cloud/zhul-ai-skills",
+      "result": "actual updater GitHub client reads succeeded"
+    }
+  },
+  "not_assessed": [
+    "Windows native scheduler",
+    "user-scoped Codex new conversation and actual reference reading",
+    "approved private Release download/apply E2E",
+    "real network interruption",
+    "running-session immunity",
+    "power-loss durability",
+    "new wrapper behavior and independent HCQC"
+  ],
+  "full_runner": {
+    "status": "blocked",
+    "reason": "outputs PDF test import lacks jsonschema in current Python",
+    "completed_before_block": {
+      "evals": 39,
+      "runtime": 148,
+      "scripts": 22
+    }
+  },
+  "manifest_sha256": "1cb810be15271074b4e172dba02e6cdf56689801049d5a6920d3faec3a858404",
+  "package_sha256": "d9f9eadcce44a5948043efa7d4a1194bdb41a85b2b97193384af2de3769e28ea",
+  "bootstrap_sha256": "609897d00dd216bac70dca1f6c5a340203a96f710a214178000d9c69f21aa4c6",
+  "superseded_candidate": {
+    "source_commit": "485ee5cbef44705de5cbace995d741b364ae7406",
+    "reason": "real GitHub API rejected trailing slash with HTTP 404; fixed in current source",
+    "status": "not-for-distribution",
+    "old_artifacts": "retained locally"
+  }
+}
