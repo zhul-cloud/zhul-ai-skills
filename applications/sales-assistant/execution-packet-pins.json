@@ -1,0 +1,116 @@
+{
+  "candidate": "sales-execution-packet",
+  "version": "0.1.0-draft",
+  "status": "synthetic-only",
+  "source_commit": "edc347a2ea9242ce72cc27a970fb979b580871ff",
+  "hash_type": "git-blob-sha1",
+  "assets": [
+    {
+      "asset": "customer-message-analysis",
+      "version": "0.1.0",
+      "blob": "23cfff940a1346be63fe70df00f25f90150d7b3e",
+      "path": "skills/domain/customer-message-analysis/SKILL.md",
+      "status": "draft",
+      "references": []
+    },
+    {
+      "asset": "business-english-reply",
+      "version": "0.1.0",
+      "blob": "e18e77fd5020637123b8d51562c9307eb7692c7b",
+      "path": "skills/domain/business-english-reply/SKILL.md",
+      "status": "draft",
+      "references": []
+    },
+    {
+      "asset": "sales-conversation",
+      "version": "0.2.0",
+      "blob": "ccfcebe736a5c089a92c055add40419e333bbe64",
+      "path": "skills/domain/sales-conversation/SKILL.md",
+      "status": "draft",
+      "references": [
+        {
+          "path": "skills/domain/sales-conversation/references/conversation-model.md",
+          "blob": "9a7931ff95a9a8577535e58792ffd20932f483dd"
+        }
+      ]
+    },
+    {
+      "asset": "sales-discovery",
+      "version": "0.1.0",
+      "blob": "31b356a7cd3a2dadf8e1540428c034e2a5a87e6d",
+      "path": "skills/domain/sales-discovery/SKILL.md",
+      "status": "draft",
+      "references": []
+    },
+    {
+      "asset": "sales-follow-up",
+      "version": "0.1.0",
+      "blob": "148b3b8df5270f8e4ea0e3e63fe39d14ea72b234",
+      "path": "skills/domain/sales-follow-up/SKILL.md",
+      "status": "draft",
+      "references": []
+    },
+    {
+      "asset": "objection-handling",
+      "version": "0.1.0",
+      "blob": "33187e862917d85ec741bcdd4b0a78acdb067caa",
+      "path": "skills/domain/objection-handling/SKILL.md",
+      "status": "draft",
+      "references": [
+        {
+          "path": "skills/domain/objection-handling/references/objection-playbook.md",
+          "blob": "5956425218a7411afbfb554c27dfe020d2b9ee06"
+        }
+      ]
+    },
+    {
+      "asset": "deal-closing",
+      "version": "0.1.0",
+      "blob": "320a2b7aa42b01f944fba21f608f3c76f9a15def",
+      "path": "skills/domain/deal-closing/SKILL.md",
+      "status": "draft",
+      "references": [
+        {
+          "path": "skills/domain/deal-closing/references/closing-playbook.md",
+          "blob": "384624ade7f6295556abebca8792518ca08837bf"
+        }
+      ]
+    },
+    {
+      "asset": "customer-development",
+      "version": "0.1.0",
+      "blob": "2e947872a20c966a48d572ddaff7373b3a84532b",
+      "path": "skills/domain/customer-development/SKILL.md",
+      "status": "draft",
+      "references": [
+        {
+          "path": "skills/domain/customer-development/references/development-playbook.md",
+          "blob": "9b08f222d4235a7acf3a0dba82e5702b2c3688f0"
+        }
+      ]
+    },
+    {
+      "asset": "sales-coaching",
+      "version": "0.1.0",
+      "blob": "6331cab30021fed76fd77cb139e3a29d88cf069d",
+      "path": "skills/domain/sales-coaching/SKILL.md",
+      "status": "draft",
+      "references": [
+        {
+          "path": "skills/domain/sales-coaching/references/coaching-playbook.md",
+          "blob": "ce5f7b909d831fc526d884a807a2511aa9735f47"
+        }
+      ]
+    },
+    {
+      "asset": "hcqc",
+      "version": "1.0",
+      "blob": "9ada0556aac3a47d44ad90b9b7f53abbbf04ba8f",
+      "path": "docs/human-communication-standard.md",
+      "status": "draft-reference",
+      "references": []
+    }
+  ],
+  "enterprise_approved_descriptors": [],
+  "notes": "Candidate runtime allowlist: nine Domain files, HCQC and five skill-local reference texts. No training examples, worldview, full SOP, private content or automatic loading. Required source rights/host consent and independent evaluation remain separate."
+}

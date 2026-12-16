@@ -1,0 +1,23 @@
+{
+  "cohort": "synthetic",
+  "consent": true,
+  "now": "2026-11-21T00:00:00+00:00",
+  "task": "advise",
+  "task_text": "客户刚询问产品基本参数，请建议本轮最有价值的沟通动作和需要时的一句简短英文回复。",
+  "customer_text": "Hello, could you share the specifications for your model AX-7?",
+  "customer": "synthetic-customer-a",
+  "opportunity": "synthetic-opp-a",
+  "task_id": "synthetic-task-a",
+  "channel": "TM",
+  "language": "English",
+  "signals": {
+    "contact": "allow",
+    "goal": "conversation",
+    "draft_requested": true,
+    "interpret_needed": true
+  },
+  "product": "AX-7",
+  "conditions": "controlled-condition-01",
+  "recipient": "synthetic-recipient",
+  "purpose": "sales-draft"
+}

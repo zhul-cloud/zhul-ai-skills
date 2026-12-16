@@ -1,21 +1,20 @@
 name: Validate skills
-# Private-repository Actions minutes are limited. Every job is billed by the
-# started minute and Windows costs more per minute than Linux, so this workflow starts as
-# few jobs as a change needs. Main always runs the full matrix as the
-# post-merge safety net.
+# Pull requests start only the jobs a change needs. This keeps feedback fast and
+# limits billed minutes if the repository is ever private. Develop (daily
+# integration) and main always run the full matrix as the post-merge safety net.
 on:
   pull_request:
     # ready_for_review starts the first run when a draft is marked ready.
     types: [opened, synchronize, reopened, ready_for_review]
   push:
-    branches: [main]
+    branches: [main, develop]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   # Pull requests share one group per PR so a newer push supersedes the older
   # run. Every other run gets its own group: a shared group would let a queued
-  # main run be replaced by a newer one and leave a merge commit untested.
+  # develop or main run be replaced by a newer one and leave a merge commit untested.
   group: validate-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 env:
@@ -76,7 +75,7 @@ jobs:
       matrix:
         # Chosen by the static job. Pull requests run one Linux job for content
         # changes and add Windows for code or configuration changes; the second
-        # Linux Python version runs on main.
+        # Linux Python version runs on develop and main.
         include: ${{ fromJSON(needs.static.outputs.matrix) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15

@@ -1,4 +1,6 @@
 # Codex Host Adapter v0.1.0 (draft)
+[Practice v0.2 Draft](practice-v0.2-draft-package.md) uses forward slashes in ZIP entries and manifest paths on all platforms.
+
 Native project-scope skill package. From repository root:
 ```sh
 python3 hosts/universal.py export --host codex --app "客户背调" --out /tmp/zhul-codex --allow-draft
