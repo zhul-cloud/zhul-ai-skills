@@ -42,3 +42,4 @@
 | [0025 客户上下文交接而非业务数据持久化](0025-sales-customer-context-handoff.md) | Proposed（合成参考，待独立评审） |
 
 | [0026 同名销售助手与获批 Beta 本地更新](0026-sales-beta-local-updater.md) | Beta.1 已预发布，公开源兼容修订待评审 |
+| [0027 日常研发验收开关](0027-acceptance-switch.md) | 负责人确认，保留工程检查及发布授权 |

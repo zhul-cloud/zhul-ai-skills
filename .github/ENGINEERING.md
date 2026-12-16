@@ -3,7 +3,7 @@
 flowchart TD
  A["短期任务分支"] --> B["PR 到 develop"]
  B --> C["Validate skills：静态检查 / 离线测试"]
- C --> D["人工评审与行为证据"]
+ C --> D["按全局开关决定是否要求行为证据"]
  D --> G["develop：日常集成"]
  G --> H["工程验收后 PR 到 main"]
  H --> E["授权合并及发布"]
@@ -12,6 +12,8 @@ flowchart TD
 [validate.yml](workflows/validate.yml) 在非草稿 PR、`develop` 与 `main` 的 push 及手动触发时执行静态检查及离线测试；其他分支的 push 不单独触发，由其 PR 覆盖；草稿 PR 不运行，标为可评审时开始运行。[eval-lab.yml](workflows/eval-lab.yml) 为单独的手动付费实验，需可信 main、环境密钥及明确授权。不要在 PR 中运行带密钥的不可信代码；分支用途及合入规则见[分支流程](../docs/rd-collaboration-standard.md#分支流程)。不强推、不擅自发布。研发里程碑合并不等于正式发布，CI 通过不代表发布授权。
 
 Validate skills 同时执行文档静态检查和对应离线单元测试，人工语义、渲染和行为验证仍独立。参见 [文档规范](../docs/documentation-standard.md)。
+
+[全局开关](../docs/rd-collaboration-standard.md#acceptance-switch)关闭时，Validate skills 记录 skipped 并继续工程检查。手动 Eval Lab 在进入付费环境前先检查配置，关闭时跳过生成作业。
 
 ## 跨平台工程回归
 [validate.yml](workflows/validate.yml) 的完整矩阵为 Ubuntu Python 3.12、Ubuntu Python 3.13 和 Windows Python 3.13 三组合（Windows 3.12 不再运行），统一 `PYTHONUTF8=1`、`PYTHONDONTWRITEBYTECODE=1`。安装经审阅的输入/输出测试依赖后，以 `python scripts/run_checks.py` 串行运行三项静态检查（技能、文档及视觉资产审计）、11 套离线 unittest 及三条合成 demo；不使用根目录 discover（不能覆盖这些独立测试目录）。PowerShell 步骤显式以 `$LASTEXITCODE` 退出，Python runner 保留子命令非零状态，失败不会被后续成功命令掩盖。

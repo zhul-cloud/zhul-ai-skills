@@ -1,4 +1,7 @@
 # ZHUL Skill Evaluation Protocol v1.0
+
+日常研发和试用的验收要求按[全局验收开关](rd-collaboration-standard.md#acceptance-switch)执行。跳过的项目不产生通过证据。
+
 ## 职责
 Creator 产出草稿与候选验收项；Tester 固定方案并独立执行；Reviewer 复核证据和风险；负责人批准发布。角色是职责约定，不等于已配置独立 Agent。
 ## 评估记录最小字段

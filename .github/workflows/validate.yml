@@ -62,6 +62,7 @@ jobs:
           echo "Matrix jobs: $matrix"
       - name: Run static checks, pin integrity and script tests
         run: |
+          python evals/engine.py status
           python scripts/validate.py
           python scripts/validate_docs.py
           python scripts/audit_visual_assets.py

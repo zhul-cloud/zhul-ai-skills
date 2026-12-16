@@ -13,6 +13,10 @@ import engine
 
 class EngineTests(unittest.TestCase):
     def setUp(self):
+        # Always exercise the enabled path with offline fixtures.
+        policy = patch.object(engine, "acceptance_enabled", return_value=True)
+        policy.start()
+        self.addCleanup(policy.stop)
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root=Path(self.tmp.name)
