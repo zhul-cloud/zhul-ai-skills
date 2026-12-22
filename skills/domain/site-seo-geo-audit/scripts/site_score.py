@@ -531,8 +531,8 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
 def render(report):
     lines = [
         ("Gate: no blocker found in the files" if report["ready"] else "Gate: NOT READY TO LAUNCH"),
-        f"SEO readiness {report['seo']['score']}/100 · GEO readiness {report['geo']['score']}/100",
-        f"Rubric {report['rubric_version']} · {report['pages_scored']} page(s) scored · route manifest: {'yes' if report['route_manifest'] else 'no (every HTML file treated as indexable)'}",
+        f"SEO readiness {report['seo']['score']}/100 | GEO readiness {report['geo']['score']}/100",
+        f"Rubric {report['rubric_version']} | {report['pages_scored']} page(s) scored | route manifest: {'yes' if report['route_manifest'] else 'no (every HTML file treated as indexable)'}",
     ]
     if report["blockers"]:
         lines.append(f"{report['blockers']} blocker(s): not ready to launch, whatever the scores say")
@@ -552,7 +552,7 @@ def render(report):
         lines += ["", "Inquiry readiness (not part of either score; checks the markup only, not whether an inquiry arrives):"]
         lines += [f"  {'pass' if c['pass'] else 'FAIL'}  {c['check']} ({c['detail']})" for c in report["inquiry_readiness"]]
     lines += ["", f"Findings ({len(report['findings'])}):"]
-    lines += [f"  [{f['severity']}] {f['where']} · {f['category']}: {f['message']}" for f in report["findings"]]
+    lines += [f"  [{f['severity']}] {f['where']} | {f['category']}: {f['message']}" for f in report["findings"]]
     lines += ["", "Not measured by this script:"] + [f"  - {item}" for item in report["not_measured"]]
     return "\n".join(lines)
 
@@ -573,6 +573,9 @@ def main(argv=None):
     report = audit(args.dist, args.origin, load_routes(args.routes) if args.routes else None, args.profile)
     if args.json_out:
         Path(args.json_out).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # A console may not be able to encode a path or a quoted page title; show an escape instead of failing.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     print(render(report))
     if args.fail_under is not None and min(report["seo"]["score"], report["geo"]["score"]) < args.fail_under:
         return 1

@@ -2,7 +2,10 @@
 import ast
 import importlib.util
 import json
+import os
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -414,6 +417,20 @@ class SiteScoreTest(unittest.TestCase):
                          "no sitemap, no robots.txt and no JSON-LD are advisory: none is needed for a page to be indexed")
         self.assertTrue(report["ready"])
         self.assertGreaterEqual(report["seo"]["score"], 95)
+
+    def test_report_text_is_ascii_and_prints_on_a_console_that_cannot_encode_it(self):
+        # Fixed text stays ASCII so that a legacy Windows console shows it as written.
+        self.assertTrue(site_score.render(self.run_audit()).isascii())
+        # A path the console cannot encode must not stop the run.
+        odd = self.root / "caf\u00e9-\u9600" / "index.html"
+        odd.parent.mkdir()
+        odd.write_text(page("/caf\u00e9-\u9600/", "Unlisted page with a name outside ASCII", [CRUMB]), encoding="utf-8")
+        done = subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), str(self.root), "--origin", ORIGIN, "--routes", str(self.routes)],
+            capture_output=True, env={**os.environ, "PYTHONIOENCODING": "ascii"})
+        self.assertEqual(done.stderr, b"")
+        self.assertIn(b"Gate:", done.stdout)
+        self.assertTrue(done.stdout.isascii())
 
     def test_script_imports_no_network_or_process_module(self):
         tree = ast.parse(SCRIPT.read_text(encoding="utf-8"))

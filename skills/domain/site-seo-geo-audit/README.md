@@ -1,5 +1,5 @@
 # 烛龙站点 SEO/GEO 检查 | ZHUL Site SEO & GEO Audit
-site-seo-geo-audit，Domain v0.6.0 Draft。对已生成的静态网站文件夹做离线检查，给出 SEO 就绪分和 GEO 就绪分。
+site-seo-geo-audit，Domain v0.6.1 Draft。对已生成的静态网站文件夹做离线检查，给出 SEO 就绪分和 GEO 就绪分。
 
 ## 定位
 建站完成后回答“这些文件是否具备被收录和被 AI 搜索读取的基本条件”。可单独使用，也由 [B2B 询盘站](../b2b-inquiry-site/README.md) 在生成后调用。

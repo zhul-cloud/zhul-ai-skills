@@ -364,7 +364,7 @@ class UniversalInstallerTest(unittest.TestCase):
             done = subprocess.run(
                 [sys.executable, "-I", "-B", "scripts/site_score.py", str(example / "dist"), "--origin", "https://example.test",
                  "--routes", str(example / "routes.json"), "--json", str(report)],
-                cwd=dest / name, capture_output=True, text=True, encoding="utf-8")
+                cwd=dest / name, capture_output=True, text=True, encoding="utf-8", errors="replace")
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertTrue(done.stdout.startswith("Gate: no blocker found in the files"))
             self.assertTrue(json.loads(report.read_text(encoding="utf-8"))["ready"])

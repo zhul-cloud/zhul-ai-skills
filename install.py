@@ -24,7 +24,7 @@ ASSISTANTS = ("zhul-sales-assistant", "zhul-knowledge-assistant", "zhul-content-
 # Executable files ship by name and Git blob pin only (ADR-0028). A new or changed script
 # fails closed until it is reviewed for what it reads, writes and reaches and the pin is
 # updated here. They go to native hosts that can run local Python, never to upload packages.
-SCRIPTS = {"site-seo-geo-audit": {"site_score.py": "6add20fa71d41367df0036cb0424df582f4296ea"}}
+SCRIPTS = {"site-seo-geo-audit": {"site_score.py": "a24347c32f070d8764c0a3293160581097caf005"}}
 SCRIPT_NOTE = (" This entry also packages {names} in its own scripts/ folder: local, offline Python that uses only the "
                "standard library, reads the directory it is given and writes only the report file it is told to write. "
                "Run it from this entry's folder only when the source instructions call for it and the host and the user "
