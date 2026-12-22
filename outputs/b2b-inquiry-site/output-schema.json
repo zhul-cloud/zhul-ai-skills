@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zhul.invalid/outputs/b2b-inquiry-site/output-schema.json",
+  "title": "B2B inquiry site delivery: machine-readable parts",
+  "description": "Contract b2b-inquiry-site-delivery v0.3.0. Validates routes.json. The HTML pages are checked by the site scorer, not by this schema.",
+  "type": "object",
+  "properties": {
+    "routes": {
+      "$ref": "#/$defs/routes"
+    }
+  },
+  "required": [
+    "routes"
+  ],
+  "$defs": {
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/route"
+      },
+      "contains": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "const": "home"
+          },
+          "path": {
+            "const": "/"
+          }
+        },
+        "required": [
+          "kind",
+          "path"
+        ]
+      },
+      "minContains": 1,
+      "maxContains": 1
+    },
+    "route": {
+      "type": "object",
+      "required": [
+        "path",
+        "kind"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/([a-z0-9][a-z0-9-]*/)*$"
+        },
+        "kind": {
+          "enum": [
+            "home",
+            "listing",
+            "product",
+            "about",
+            "contact",
+            "thank-you",
+            "article",
+            "legal",
+            "other"
+          ]
+        },
+        "indexable": {
+          "type": "boolean",
+          "default": true
+        },
+        "lang": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "thank-you"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "indexable": {
+                "const": false
+              }
+            },
+            "required": [
+              "indexable"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "home"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "const": "/"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

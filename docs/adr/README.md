@@ -43,3 +43,4 @@
 
 | [0026 同名销售助手与获批 Beta 本地更新](0026-sales-beta-local-updater.md) | Beta.1 已预发布，公开源兼容修订待评审 |
 | [0027 日常研发验收开关](0027-acceptance-switch.md) | 负责人确认，保留工程检查及发布授权 |
+| [0028 独立站能力的边界、交接与评分脚本](0028-standalone-site-capability.md) | Proposed（研发侧提出，负责人尚未逐项确认；脚本是否随安装分发待定） |

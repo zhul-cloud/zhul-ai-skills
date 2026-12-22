@@ -72,6 +72,30 @@
       "license": "MIT (LICENSE read; distribution audit pending)",
       "strategy": "Distill",
       "status": "preliminary"
+    },
+    {
+      "id": "seo-prompt-master",
+      "url": "https://github.com/umutxyp/Seo-Promt-Master/tree/81fa11b392b3677b06b84c6d63a147bedafbd25e",
+      "revision": "81fa11b392b3677b06b84c6d63a147bedafbd25e",
+      "license": "MIT (reported by the repository API; full text not audited)",
+      "strategy": "Distill (practices only; no code or text reused)",
+      "status": "preliminary"
+    },
+    {
+      "id": "geo-seo-claude",
+      "url": "https://github.com/zubair-trabzada/geo-seo-claude/tree/989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "revision": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "license": "MIT (reported by the repository API; full text not audited)",
+      "strategy": "Distill (practices only; no code or text reused)",
+      "status": "preliminary"
+    },
+    {
+      "id": "b2b-fast-builder",
+      "url": "https://github.com/jackzhang1314/b2b-fast-builder/tree/399a3fc2f7ddacf72c36e7d86f9ac5162968d463",
+      "revision": "399a3fc2f7ddacf72c36e7d86f9ac5162968d463",
+      "license": "no license file",
+      "strategy": "Not adopted (read for scope only; nothing reused)",
+      "status": "preliminary"
     }
   ]
 }

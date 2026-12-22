@@ -1,0 +1,107 @@
+{
+  "contract_id": "b2b-inquiry-site-input",
+  "version": "0.1.0",
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "user-statement",
+      "label": "用户在对话中的陈述",
+      "date": "2026-12-22"
+    }
+  ],
+  "site": {
+    "markets": {
+      "value": [
+        "North America"
+      ],
+      "status": "confirmed",
+      "sources": [
+        "S1"
+      ]
+    },
+    "languages": {
+      "value": [
+        "en"
+      ],
+      "status": "confirmed",
+      "sources": [
+        "S1"
+      ]
+    },
+    "origin": {
+      "value": "https://acme-flow.example",
+      "status": "confirmed",
+      "sources": [
+        "S1"
+      ]
+    },
+    "inquiry": {
+      "method": "mailto",
+      "target": {
+        "value": "sales@acme-flow.example",
+        "status": "confirmed",
+        "sources": [
+          "S1"
+        ]
+      }
+    }
+  },
+  "company": {
+    "name": {
+      "value": "Acme Flow Controls",
+      "status": "confirmed",
+      "sources": [
+        "S1"
+      ]
+    },
+    "business": {
+      "value": "Stainless ball valves for equipment builders",
+      "status": "confirmed",
+      "sources": [
+        "S1"
+      ]
+    },
+    "facts": []
+  },
+  "products": [
+    {
+      "id": "ax-100",
+      "name": {
+        "value": "AX-100 two-piece ball valve",
+        "status": "confirmed",
+        "sources": [
+          "S1"
+        ]
+      },
+      "facts": [
+        {
+          "key": "pressure",
+          "label": "Pressure",
+          "value": "1000 PSI",
+          "status": "confirmed",
+          "sources": [
+            "S1"
+          ]
+        },
+        {
+          "key": "lead_time",
+          "label": "Lead time",
+          "value": null,
+          "status": "unknown",
+          "sources": []
+        }
+      ]
+    }
+  ],
+  "contact": [
+    {
+      "key": "email",
+      "label": "Sales email",
+      "value": "sales@acme-flow.example",
+      "status": "confirmed",
+      "sources": [
+        "S1"
+      ]
+    }
+  ]
+}

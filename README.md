@@ -295,7 +295,7 @@ flowchart TD
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
     E["Enterprise · 企业技能<br/>企业专属能力（规划）"]:::planned
-    D["Domain · 领域技能<br/>销售 / 知识工程 / 未来其他领域"]:::skill
+    D["Domain · 领域技能<br/>销售 / 知识工程 / 独立站 / 未来其他领域"]:::skill
     C["Core · 核心技能<br/>思考 / 分析 / 决策 / 实践"]:::skill
     M["Meta · 技能研发工厂<br/>研究 / 创建 / 测试 / 评审 / 进化"]:::gov
     K["Knowledge · 可复用知识"]:::infra

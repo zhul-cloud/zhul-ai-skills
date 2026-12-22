@@ -1,6 +1,8 @@
-# 静态输出约定 v0.2.3
+# 静态输出约定 v0.3.0
 
 [B2B 询盘站](../SKILL.md) 的产物须满足以下约定。约定只规定结果，不规定用什么工具生成。[站点 SEO/GEO 检查](../../site-seo-geo-audit/references/scoring-rubric.md) 按同一口径评分。
+
+本文件是页面层面的规则，随技能分发。交付物的组成、`routes.json` 的 schema、交付说明的章节顺序、示例和结构检查器在仓库的 [输出契约](../../../../outputs/b2b-inquiry-site/README.md) 里，两处共用这个版本号。
 
 ## 目录与路由
 
@@ -23,7 +25,7 @@
 ]
 ```
 
-`indexable` 省略时为 true。导航、canonical 和 sitemap 都由这份清单生成。
+`kind` 只用这些取值：`home`、`listing`、`product`、`about`、`contact`、`thank-you`、`article`、`legal`、`other`。恰好一个 `home`，路径为 `/`。`indexable` 省略时为 true；`thank-you` 和未经审校的机器翻译页必须写明 `false`。可以带 `lang` 和其他说明性的键。`404.html` 不写进清单。导航、canonical 和 sitemap 都由这份清单生成。
 
 ## 每个应收录的页面
 
