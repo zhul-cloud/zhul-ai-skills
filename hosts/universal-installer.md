@@ -36,6 +36,9 @@ python3 install.py verify --host codex --scope user --select zhul-sales-assistan
 ## 随入口分发的脚本
 负责人 2026-12-22 决定（[ADR-0028](../docs/adr/0028-standalone-site-capability.md)）。安装器里的 `SCRIPTS` 名单逐个写明可分发的脚本及其 Git blob 值，目前只有 `site-seo-geo-audit` 的 `scripts/site_score.py`。技能目录里出现名单外的脚本，或脚本内容与固定值不符，`install.py` 对所有宿主都报 blocked，先评审再更新名单。脚本只进 Codex 和 Claude Code 的入口，并记入该入口的 SHA-256 回执；ChatGPT、WorkBuddy 的 ZIP 不带脚本，这两个宿主里评分一步按技能说明标为 not-run。安装器不运行脚本，不改宿主权限；脚本能否运行由宿主和用户决定。已装过旧版 `site-seo-geo-audit` 的，用 `update` 换成带脚本的入口。
 
+## 随入口分发的站点素材
+负责人 2026-12-23 决定：字体以及同类的公共素材放进技能的素材文件夹，建站时直接复制使用。安装器里的 `ASSETS` 名单逐个写明可分发的素材路径及其 Git blob 值，目前只有 `b2b-inquiry-site` 的 `assets/`：四份样式、一份浏览器脚本、风格卡模板和两份说明。素材是给生成的站点用的静态文件，不在安装的机器上运行；其中的脚本会在访客的浏览器里运行，所以与脚本一样按固定值管理：技能目录里出现名单外的素材，或内容与固定值不符，`install.py` 对所有宿主都报 blocked，先评审再更新名单。素材只进 Codex 和 Claude Code 的入口并记入回执；ChatGPT、WorkBuddy 的上传包不带，技能在没有素材时退回系统字体和自写的基础样式。字体文件放入后按同样方式登记。
+
 ## Windows 上入口目录的读取权限
 2026-12-22 在 Codex CLI 里实测发现并修复（[记录](../evals/standalone-site-005/host-check.md)）。此前安装器用 `tempfile.mkdtemp` 建暂存目录，这种目录只对所有者开放；在 Windows 上，入口建成并改名到技能目录后仍带着这份限制。运行宿主的本人能读，所以技能能被列出；Codex 把命令放在另一个沙箱账户下执行，就读不了入口里的文件。现在暂存目录按普通方式创建，入口的权限与所在技能目录一致，并有测试覆盖安装、更新和替换三条路径。
 

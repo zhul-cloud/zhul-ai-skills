@@ -333,8 +333,9 @@ class UniversalInstallerTest(unittest.TestCase):
         self.assertIn(b"Running it grants no other permission.", native[name]["SKILL.md"])
         # Upload packages and every other entry are untouched.
         self.assertNotIn(rel, self.entries[name])
-        self.assertEqual({k: v for k, v in native.items() if k != name},
-                         {k: v for k, v in self.entries.items() if k != name})
+        carriers = set(lib.SCRIPTS) | set(lib.ASSETS)
+        self.assertEqual({k: v for k, v in native.items() if k not in carriers},
+                         {k: v for k, v in self.entries.items() if k not in carriers})
         self.assertEqual([k for files in native.values() for k in files if k.startswith("scripts/")], [rel])
         self.assertEqual(lib.native_sales.blob(source.read_bytes()), lib.SCRIPTS[name]["site_score.py"])
 
@@ -350,6 +351,52 @@ class UniversalInstallerTest(unittest.TestCase):
         with patch.object(lib, "SCRIPTS", {**lib.SCRIPTS, "first-principles": {"helper.py": "0" * 40}}):
             with self.assertRaisesRegex(ValueError, "review new packaged script: first-principles"):
                 lib.catalog(ROOT)
+
+    def test_site_assets_ship_to_native_hosts_by_path_and_pin_only(self):
+        name = "b2b-inquiry-site"
+        source = ROOT / "skills/domain" / name / "assets"
+        on_disk = {p.relative_to(source).as_posix(): p.read_bytes() for p in source.rglob("*") if p.is_file()}
+        self.assertEqual(set(on_disk), set(lib.ASSETS[name]))
+        self.assertTrue({"README.md", "css/base.css", "css/styles.css", "css/layouts.css", "css/effects.css", "js/effects.js"} <= set(on_disk))
+        native = lib.catalog(ROOT, include_scripts=True)
+        self.assertEqual({k: v for k, v in native[name].items() if k.startswith("assets/")},
+                         {"assets/" + k: v for k, v in on_disk.items()})
+        self.assertIn(b"an assets/ folder of static files", native[name]["SKILL.md"])
+        self.assertIn(b"nothing in them runs on this machine", native[name]["SKILL.md"])
+        # Upload packages carry no assets, and no other entry gains any.
+        self.assertFalse([k for k in self.entries[name] if k.startswith("assets/")])
+        self.assertEqual([n for n, files in native.items() if any(k.startswith("assets/") for k in files)], [name])
+        for rel, raw in on_disk.items():
+            self.assertEqual(lib.native_sales.blob(raw), lib.ASSETS[name][rel], rel)
+
+    def test_unreviewed_or_changed_site_assets_fail_closed(self):
+        name = "b2b-inquiry-site"
+        with patch.object(lib, "ASSETS", {}):
+            with self.assertRaisesRegex(ValueError, "review new packaged asset: " + name):
+                lib.catalog(ROOT)
+        missing = {k: v for k, v in lib.ASSETS[name].items() if k != "js/effects.js"}
+        with patch.object(lib, "ASSETS", {name: missing}):
+            with self.assertRaisesRegex(ValueError, "review new packaged asset: " + name):
+                lib.catalog(ROOT, include_scripts=True)
+        with patch.object(lib, "ASSETS", {name: {**lib.ASSETS[name], "js/effects.js": "0" * 40}}):
+            with self.assertRaisesRegex(ValueError, "asset pin mismatch: " + name + "/js/effects.js"):
+                lib.catalog(ROOT)
+
+    def test_installed_site_assets_can_be_copied_into_a_site(self):
+        name = "b2b-inquiry-site"
+        entries = lib.selected(lib.catalog(ROOT, include_scripts=True), [name])
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = lib.location("codex", "project", Path(tmp))
+            lib.install(dest, entries)
+            lib.verify(dest, entries)
+            receipt = json.loads((dest / name / lib.RECEIPT).read_text(encoding="utf-8"))
+            self.assertIn("assets/css/layouts.css", receipt["files"])
+            site = Path(tmp) / "dist" / "assets"
+            shutil.copytree(dest / name / "assets" / "css", site / "css")
+            shutil.copytree(dest / name / "assets" / "js", site / "js")
+            for rel in ("css/base.css", "css/styles.css", "css/layouts.css", "css/effects.css", "js/effects.js"):
+                self.assertEqual((site / rel).read_bytes(), (ROOT / "skills/domain" / name / "assets" / rel).read_bytes())
+            lib.verify(dest, entries)
 
     def test_installed_script_runs_outside_the_repository(self):
         name = "site-seo-geo-audit"

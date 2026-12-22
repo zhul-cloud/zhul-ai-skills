@@ -1,5 +1,5 @@
 # 烛龙 B2B 询盘站 | ZHUL B2B Inquiry Site
-b2b-inquiry-site，Domain v0.6.1 Draft。把企业的真实资料生成为以获取询盘为目标的静态独立站，并在生成后给出 SEO 与 GEO 就绪评分。
+b2b-inquiry-site，Domain v0.7.0 Draft。把企业的真实资料生成为以获取询盘为目标的静态独立站，并在生成后给出 SEO 与 GEO 就绪评分。
 
 ## 定位
 面向外贸工厂和 B2B 企业的产品展示与询盘网站。不做购物车、支付、订单和库存；B2C 店铺不在当前范围。
@@ -11,7 +11,11 @@ b2b-inquiry-site，Domain v0.6.1 Draft。把企业的真实资料生成为以获
 
 评分由 [站点 SEO/GEO 检查](../site-seo-geo-audit/README.md) 完成。两者没有注册的硬依赖，按概念手工交接：宿主中没有加载评分技能或不能运行脚本时，评分一步标为 not-run。页面文字遵守 [Human Communication Standard](../../../docs/human-communication-standard.md)。
 
+## 素材
+[assets/](assets/README.md) 里是建站时直接复制使用的公共素材：四份样式（基础、十种风格、五种页面骨架与四种主视觉版式、特效）、一份特效脚本、风格卡模板，以及字体说明。技能从中选定风格、页面骨架、主视觉版式和抢眼特效各一种，把文件原样复制到产物的 `assets/` 目录，并填一份 `DESIGN.md`。设计依据是 [独立站 UI/UX 设计标准](../../../knowledge/marketing/standalone-site-design-standard.md)。字体文件还没有放入，目前用系统字体。素材随 Codex 和 Claude Code 的入口安装，上传包不带。
+
 ## 边界与当前状态
+- v0.7.0 新增的素材用法只做过一次试用，没有对照组，也没有评审；此前五轮测试针对的是没有素材的版本。
 - 只使用用户确认的业务事实，资料缺失处保留显式占位。
 - 不部署、不注册域名、不提交搜索引擎、不发送真实询盘。
 - 产物须满足 [静态输出约定](references/static-output-contract.md)。

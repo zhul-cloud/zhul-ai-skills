@@ -1,0 +1,117 @@
+/* styles.css: the style layer. One block of tokens per preset under html[data-style], then the few
+   treatments a preset needs beyond tokens. A site keeps the preset it uses and may delete the rest. */
+html[data-style="navy"] {
+  --bg: #F7F9FC; --surface: #FFFFFF; --text: #1A2333; --muted: #47536B; --line: #DCE3F0;
+  --primary: #1E3F9E; --on-primary: #FFFFFF; --accent: #C0272D; --danger: #B3261E; --ok: #176B3A;
+  --hero-bg: #0D1F52; --hero-text: #FFFFFF; --hero-muted: #C5D0EC; --hero-accent: #FF9D9D; --hero-btn-bg: #C0272D; --hero-btn-text: #FFFFFF;
+  --font-display: "Segoe UI", "Helvetica Neue", Arial, sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 750; --display-tracking: -.02em; --display-case: none;
+  --radius: 10px; --radius-lg: 16px; --card-shadow: 0 6px 24px rgba(20,46,116,.08); --card-border: 1px solid var(--line);
+}
+html[data-style="blueprint"] {
+  --bg: #0B2545; --surface: #10315C; --text: #EAF2FF; --muted: #A9C1E6; --line: rgba(143,211,255,.28);
+  --primary: #8FD3FF; --on-primary: #07203F; --accent: #FFC857; --danger: #FFB4AB; --ok: #9BE7B4;
+  --hero-bg: #0B2545; --hero-text: #EAF2FF; --hero-muted: #A9C1E6; --hero-accent: #FFC857; --hero-btn-bg: #8FD3FF; --hero-btn-text: #07203F;
+  --font-display: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 600; --display-tracking: -.01em; --display-case: none;
+  --radius: 2px; --radius-lg: 2px; --card-shadow: none; --card-border: 1px solid var(--line);
+}
+html[data-style="forge"] {
+  --bg: #15171A; --surface: #1E2126; --text: #F3F1EC; --muted: #B5B0A6; --line: #33373E;
+  --primary: #F26B21; --on-primary: #15171A; --accent: #FFD23F; --danger: #FFB4AB; --ok: #9BE7B4;
+  --hero-bg: #15171A; --hero-text: #F3F1EC; --hero-muted: #B5B0A6; --hero-accent: #FFD23F; --hero-btn-bg: #F26B21; --hero-btn-text: #15171A;
+  --font-display: "Bahnschrift", "DIN Alternate", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 700; --display-tracking: .01em; --display-case: uppercase;
+  --radius: 0px; --radius-lg: 0px; --card-shadow: none; --card-border: 1px solid var(--line);
+}
+html[data-style="atelier"] {
+  --bg: #F2EFE7; --surface: #FFFFFF; --text: #22262E; --muted: #475061; --line: #DDD6C8;
+  --primary: #2D5678; --on-primary: #FFFFFF; --accent: #AA5140; --danger: #A3271C; --ok: #1F6B3F;
+  --hero-bg: #F2EFE7; --hero-text: #22262E; --hero-muted: #475061; --hero-accent: #AA5140; --hero-btn-bg: #2D5678; --hero-btn-text: #FFFFFF;
+  --font-display: Georgia, "Times New Roman", "Songti SC", serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 500; --display-tracking: -.015em; --display-case: none;
+  --radius: 4px; --radius-lg: 4px; --card-shadow: none; --card-border: 1px solid var(--line);
+}
+html[data-style="meadow"] {
+  --bg: #E8E6D9; --surface: #FAF9F2; --text: #1F2A24; --muted: #4A5A50; --line: #D2CFBE;
+  --primary: #1F6B4A; --on-primary: #FFFFFF; --accent: #8A4B0F; --danger: #A3271C; --ok: #1F6B4A;
+  --hero-bg: #1F3D2F; --hero-text: #F4F2E6; --hero-muted: #C9D3C4; --hero-accent: #F2C078; --hero-btn-bg: #F4F2E6; --hero-btn-text: #1F3D2F;
+  --font-display: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 700; --display-tracking: -.01em; --display-case: none;
+  --radius: 18px; --radius-lg: 28px; --card-shadow: 0 10px 30px rgba(31,61,47,.10); --card-border: 1px solid transparent;
+}
+html[data-style="polar"] {
+  --bg: #FFFFFF; --surface: #F4F4F2; --text: #111111; --muted: #55575C; --line: #D9D9D6;
+  --primary: #111111; --on-primary: #FFFFFF; --accent: #D0021B; --danger: #B00020; --ok: #0B6B3A;
+  --hero-bg: #FFFFFF; --hero-text: #111111; --hero-muted: #55575C; --hero-accent: #D0021B; --hero-btn-bg: #111111; --hero-btn-text: #FFFFFF;
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif; --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display-weight: 800; --display-tracking: -.035em; --display-case: none;
+  --radius: 0px; --radius-lg: 0px; --card-shadow: none; --card-border: 1px solid var(--line);
+}
+html[data-style="carbon"] {
+  --bg: #0A0D14; --surface: #121722; --text: #E8EEF9; --muted: #9AA7BD; --line: rgba(154,167,189,.22);
+  --primary: #22D3EE; --on-primary: #04202A; --accent: #B69CFF; --danger: #FFB4AB; --ok: #86EFAC;
+  --hero-bg: #0A0D14; --hero-text: #E8EEF9; --hero-muted: #9AA7BD; --hero-accent: #22D3EE; --hero-btn-bg: #22D3EE; --hero-btn-text: #04202A;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", "SF Pro Display", "Helvetica Neue", Arial, sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 650; --display-tracking: -.03em; --display-case: none;
+  --radius: 12px; --radius-lg: 20px; --card-shadow: 0 20px 60px rgba(0,0,0,.45); --card-border: 1px solid var(--line);
+}
+html[data-style="clay"] {
+  --bg: #F3E9DF; --surface: #FFFAF5; --text: #2E211B; --muted: #6B5549; --line: #E0CFC0;
+  --primary: #9A3F2B; --on-primary: #FFFFFF; --accent: #6B5A12; --danger: #B00020; --ok: #2F6B3A;
+  --hero-bg: #9A3F2B; --hero-text: #FFF6EC; --hero-muted: #F3D9CC; --hero-accent: #FFD9A0; --hero-btn-bg: #FFF6EC; --hero-btn-text: #7A2F1F;
+  --font-display: Optima, Candara, "Gill Sans", "Gill Sans MT", "Segoe UI", sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 600; --display-tracking: -.01em; --display-case: none;
+  --radius: 12px; --radius-lg: 20px; --card-shadow: none; --card-border: 1px solid var(--line);
+}
+html[data-style="signal"] {
+  --bg: #FFF8DC; --surface: #FFFFFF; --text: #111111; --muted: #4A4A4A; --line: #111111;
+  --primary: #111111; --on-primary: #FFD400; --accent: #1D3FD8; --danger: #B00020; --ok: #0B6B3A;
+  --hero-bg: #FFD400; --hero-text: #111111; --hero-muted: #3A3200; --hero-accent: #111111; --hero-btn-bg: #111111; --hero-btn-text: #FFD400;
+  --font-display: "Arial Black", "Segoe UI Black", "Helvetica Neue", Arial, sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 900; --display-tracking: -.02em; --display-case: none;
+  --radius: 0px; --radius-lg: 0px; --card-shadow: 6px 6px 0 #111111; --card-border: 3px solid #111111;
+}
+html[data-style="plum"] {
+  --bg: #E9E5D9; --surface: #F7F4EC; --text: #25263A; --muted: #4F5168; --line: #D4CFC0;
+  --primary: #4B4E72; --on-primary: #FFFFFF; --accent: #8A3B5C; --danger: #A3271C; --ok: #1F6B3F;
+  --hero-bg: #2F3150; --hero-text: #F3F0E6; --hero-muted: #C9C8DA; --hero-accent: #F0B88A; --hero-btn-bg: #F3F0E6; --hero-btn-text: #2F3150;
+  --font-display: "Century Gothic", "Avenir Next", Avenir, Futura, "Segoe UI", sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 500; --display-tracking: 0em; --display-case: none;
+  --radius: 14px; --radius-lg: 26px; --card-shadow: 0 14px 40px rgba(47,49,80,.12); --card-border: 1px solid transparent;
+}
+html[data-style="atelier"] .hero h1 em { font-style: italic; }
+html[data-style="blueprint"] .hero { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px), linear-gradient(rgba(143,211,255,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(143,211,255,.10) 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
+html[data-style="forge"] .stats li, html[data-style="blueprint"] .stats li { border-left: 4px solid var(--primary); }
+html[data-style="atelier"] .stats li { background: none; border: 0; border-top: 1px solid var(--text); border-radius: 0; padding-inline: 0; }
+html[data-style="forge"] .tag, html[data-style="blueprint"] .tag, html[data-style="polar"] .tag { border-radius: 0; }
+html[data-style="forge"] .chips li, html[data-style="blueprint"] .chips li { border-radius: 0; }
+html[data-style="forge"] .steps li::before, html[data-style="blueprint"] .steps li::before { border-radius: 0; }
+/* Per-style treatments beyond tokens: card, picture and button character. */
+html[data-style="polar"] .card { background: none; border: 0; border-top: 2px solid var(--text); padding-inline: 0; }
+html[data-style="polar"] .stats li { background: none; border: 0; border-top: 2px solid var(--text); padding-inline: 0; }
+html[data-style="polar"] .stats b { font-size: clamp(2.2rem, 4vw, 3.2rem); color: var(--text); }
+html[data-style="polar"] .hero { border-bottom: 2px solid var(--text); }
+html[data-style="polar"] .hero figure { background: var(--surface); border: 0; }
+html[data-style="polar"] a:not(.btn):not(.brand) { color: var(--text); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+html[data-style="carbon"] .hero { background-image: radial-gradient(60% 55% at 50% 0%, rgba(34,211,238,.16), transparent 70%), radial-gradient(40% 45% at 88% 18%, rgba(182,156,255,.16), transparent 70%); }
+html[data-style="carbon"] .hero h1 em { background: linear-gradient(90deg, #22D3EE, #B69CFF); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+html[data-style="carbon"] .card, html[data-style="carbon"] .stats li, html[data-style="carbon"] .form, html[data-style="carbon"] .aside { background: linear-gradient(180deg, #171D2B, var(--surface)); }
+html[data-style="carbon"] .card:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 55%, transparent), 0 24px 70px rgba(34,211,238,.16); }
+html[data-style="carbon"] .btn-primary { box-shadow: 0 0 28px rgba(34,211,238,.32); }
+html[data-style="clay"] .hero figure, html[data-style="clay"] .gallery .shot { border-radius: 180px 180px var(--radius) var(--radius); }
+html[data-style="clay"] .card figure { border-radius: 120px 120px var(--radius) var(--radius); }
+html[data-style="clay"] .btn { border-radius: 999px; }
+html[data-style="signal"] .hero { border-bottom: 3px solid #111111; }
+html[data-style="signal"] .hero h1 em { background: linear-gradient(#111111, #111111) 0 58% / 100% 72% no-repeat; color: #FFD400; padding: 0 .14em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+html[data-style="signal"] .hero figure { background: #FFF8DC; border: 3px solid #111111; box-shadow: 8px 8px 0 #111111; }
+html[data-style="signal"] .btn { border: 3px solid #111111; box-shadow: 4px 4px 0 #111111; }
+html[data-style="signal"] .btn:hover { box-shadow: 1px 1px 0 #111111; transform: translate(3px, 3px); }
+html[data-style="signal"] .cta .btn { border-color: var(--on-primary); box-shadow: 4px 4px 0 var(--on-primary); }
+html[data-style="signal"] .card:hover { box-shadow: 10px 10px 0 #111111; }
+html[data-style="signal"] .tag, html[data-style="signal"] .chips li, html[data-style="signal"] .steps li::before { border-radius: 0; }
+html[data-style="signal"] .chips li { border: 2px solid #111111; }
+html[data-style="signal"] .field input, html[data-style="signal"] .field select, html[data-style="signal"] .field textarea { border: 2px solid #111111; background: #FFFFFF; }
+html[data-style="plum"] .btn { border-radius: 999px; }
+html[data-style="plum"] h1, html[data-style="plum"] h2 { line-height: 1.2; }
+html[data-style="plum"] .stats li { text-align: center; }

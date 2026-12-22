@@ -2,7 +2,7 @@
 
 这是一份填好的风格卡，用来说明 [独立站 UI/UX 设计标准](../standalone-site-design-standard.md) 里“每个站一份风格卡”怎么写。Lanchuan Valve 是测试用的虚构企业，下面的选择只为演示。真实站点的风格卡放在站点仓库根目录，文件名 `DESIGN.md`。
 
-对应的页面效果：打开 [样板页](standalone-site-style-showcase.html)，Style 选 Blueprint，Hero 选 Centred，Showpiece 选 Sketch。
+对应的页面效果：打开 [样板页](standalone-site-style-showcase.html)，Style 选 Blueprint，Layout 选 Catalogue，Hero 选 Centred，Showpiece 选 Sketch。空白模板在 [技能素材](../../../skills/domain/b2b-inquiry-site/assets/design-card-template.md) 里。
 
 ## 这个站
 
@@ -18,6 +18,7 @@
 | 维度 | 选择 | 与本公司其他站的不同 |
 |---|---|---|
 | 预设风格 | 蓝图 Blueprint | 本公司第一个站，无需对照 |
+| 页面骨架 | 目录 Catalogue | — |
 | 主视觉版式 | 居中 | — |
 | 抢眼特效 | 线稿描绘 | — |
 | 滚动与入场 | 入场显现、数字滚动、底部询价条 | 全站统一 |

@@ -1,4 +1,4 @@
-# B2B Inquiry Site Delivery v0.3.0 (draft)
+# B2B Inquiry Site Delivery v0.4.0 (draft)
 
 [B2B 询盘站](../../skills/domain/b2b-inquiry-site/README.md) 一次整站交付的输出契约：交付物由哪些文件组成、路由清单的格式、交付说明的章节顺序，以及怎样用程序检查。
 
