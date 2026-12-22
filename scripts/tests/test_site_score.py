@@ -2,6 +2,7 @@
 import ast
 import importlib.util
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -279,6 +280,8 @@ class SiteScoreTest(unittest.TestCase):
         self.assertEqual(report["blockers"], 1)
         text = site_score.render(report)
         self.assertIn("1 blocker(s): not ready to launch", text)
+        self.assertTrue(text.startswith("Gate: NOT READY TO LAUNCH"))
+        self.assertFalse(report["ready"])
         self.assertIn("reserved test domain", text)
 
     def test_no_scored_page_is_stated_instead_of_implying_a_bad_page(self):
@@ -399,6 +402,18 @@ class SiteScoreTest(unittest.TestCase):
         report = self.run_audit()
         self.assertEqual((report["seo"]["page_average"], report["seo"]["site_penalty"]), (98.0, 5))
         self.assertEqual(report["seo"]["score"], 93)
+
+    def test_a_small_site_is_not_marked_down_hard_for_optional_files(self):
+        self.assertTrue(self.run_audit()["ready"])
+        (self.root / "sitemap.xml").unlink()
+        (self.root / "robots.txt").unlink()
+        about = self.root / "about/index.html"
+        about.write_text(re.sub(r'<script type="application/ld\+json">.*?</script>', "", about.read_text(encoding="utf-8")), encoding="utf-8")
+        report = self.run_audit()
+        self.assertEqual([m for m in self.messages(report) if m[0] != "minor"], [],
+                         "no sitemap, no robots.txt and no JSON-LD are advisory: none is needed for a page to be indexed")
+        self.assertTrue(report["ready"])
+        self.assertGreaterEqual(report["seo"]["score"], 95)
 
     def test_script_imports_no_network_or_process_module(self):
         tree = ast.parse(SCRIPT.read_text(encoding="utf-8"))

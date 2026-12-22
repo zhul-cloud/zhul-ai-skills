@@ -1,5 +1,5 @@
 # 烛龙站点 SEO/GEO 检查 | ZHUL Site SEO & GEO Audit
-site-seo-geo-audit，Domain v0.5.2 Draft。对已生成的静态网站文件夹做离线检查，给出 SEO 就绪分和 GEO 就绪分。
+site-seo-geo-audit，Domain v0.6.0 Draft。对已生成的静态网站文件夹做离线检查，给出 SEO 就绪分和 GEO 就绪分。
 
 ## 定位
 建站完成后回答“这些文件是否具备被收录和被 AI 搜索读取的基本条件”。可单独使用，也由 [B2B 询盘站](../b2b-inquiry-site/README.md) 在生成后调用。
@@ -14,6 +14,6 @@ python skills/domain/site-seo-geo-audit/scripts/site_score.py dist --origin http
 - 分数描述文件内容，不预测排名、流量或 AI 引用。
 - 评分规则是本项目自定的启发式，阈值未经真实站点数据校准。
 - 不抓取线上网址，不审计他人网站，不检测页面速度和外链。
-- 脚本有离线测试。模型行为做过三轮同模型的探索性测试，见 [首轮记录](../../../evals/standalone-site-001/README.md)、含对照组的 [第二轮记录](../../../evals/standalone-site-002/README.md) 与修订后重跑的 [第三轮记录](../../../evals/standalone-site-003/README.md)；不构成行为验收。评分规则现为 v0.7.0：能报出跨页正文重复、未填占位、无效或不是图片的图片文件、过宽的询盘入口，并识别常见的联系页路径。脚本仍不判断内容是否真实、有用，满分不代表内容到位。
+- 脚本有离线测试。模型行为做过四轮探索性测试，前三轮为同模型评审，第四轮改由另外两种模型评审和执行，见 [首轮记录](../../../evals/standalone-site-001/README.md)、含对照组的 [第二轮记录](../../../evals/standalone-site-002/README.md) 、修订后重跑的 [第三轮记录](../../../evals/standalone-site-003/README.md) 与 [第四轮记录](../../../evals/standalone-site-004/README.md)；评审者都是模型，不构成行为验收。评分规则现为 v0.8.0：能报出跨页正文重复、未填占位、无效或不是图片的图片文件、过宽的询盘入口，并识别常见的联系页路径；报告首行先给出与分数分开的上线门禁结论。各条规则有无官方依据见评分规则的“依据对照”。脚本仍不判断内容是否真实、有用，满分不代表内容到位。
 
 [执行规则](SKILL.md) · [评分规则](references/scoring-rubric.md) · [测试计划](tests/cases.md) · [研究记录](../../../research/analyses/standalone-site-001.md)

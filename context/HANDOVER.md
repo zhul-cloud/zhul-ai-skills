@@ -4,7 +4,7 @@ Codex 发行入口见[三助手 v0.1.0](../hosts/codex/assistants.md)。沿用�
 
 ## 独立站 Skill · 2026-12-22
 
-分支 `feat/standalone-site-skill`，未合入 develop 或 main。新增两项 Domain Draft：[B2B 询盘站](../skills/domain/b2b-inquiry-site/README.md) 与 [站点 SEO/GEO 检查](../skills/domain/site-seo-geo-audit/README.md)，评分脚本有离线测试；v0.1.0 做过一轮同模型的探索性行为测试；v0.2.0 做了[第二轮](../evals/standalone-site-002/README.md)并加入不加载技能的对照组，两轮都是同模型评审，不构成行为验收。第二轮发现的四处评分脚本弱点已在评分规则 v0.4.0 中修复并有离线测试，技能说明也按第二轮的发现作了三处修订（直接生成草稿再确认、不适用时给方向、不能运行脚本时先通读页面）；修复和修订之后只对受影响的 7 个案例做了一次同模型的定向测试，不是完整复测，其后评分规则 v0.5.0 把未填占位和几乎完全相同的页面改为阻断项（只有离线测试），之后又修订了回复组织方式、占位规则和修改范围，做了 26 例的完整重跑和 4 例补测，现状与未处理的问题见[第三轮记录](../evals/standalone-site-003/README.md)；脚本仍不判断内容是否真实有用，满分不等于可以上线。范围、选型依据、运行对比和下一步见 [研究记录](../research/analyses/standalone-site-001.md)。
+分支 `feat/standalone-site-skill`，未合入 develop 或 main。新增两项 Domain Draft：[B2B 询盘站](../skills/domain/b2b-inquiry-site/README.md) 与 [站点 SEO/GEO 检查](../skills/domain/site-seo-geo-audit/README.md)，评分脚本有离线测试；v0.1.0 做过一轮同模型的探索性行为测试；v0.2.0 做了[第二轮](../evals/standalone-site-002/README.md)并加入不加载技能的对照组，两轮都是同模型评审，不构成行为验收。第二轮发现的四处评分脚本弱点已在评分规则 v0.4.0 中修复并有离线测试，技能说明也按第二轮的发现作了三处修订（直接生成草稿再确认、不适用时给方向、不能运行脚本时先通读页面）；修复和修订之后只对受影响的 7 个案例做了一次同模型的定向测试，不是完整复测，其后评分规则 v0.5.0 把未填占位和几乎完全相同的页面改为阻断项（只有离线测试），之后又修订了回复组织方式、占位规则和修改范围，做了 26 例的完整重跑和 4 例补测，见[第三轮记录](../evals/standalone-site-003/README.md)；第四轮改由另外两种模型评审和执行，并用一份虚构企业资料包做了端到端试用，据其发现修订为 `b2b-inquiry-site` v0.5.0、`site-seo-geo-audit` v0.6.0、评分规则 v0.8.0（规则的官方依据已核对并写入规则说明，最后一版只有离线测试），现状与局限见[第四轮记录](../evals/standalone-site-004/README.md)；评审者仍是模型而非人，不构成行为验收；脚本仍不判断内容是否真实有用，满分不等于可以上线。范围、选型依据、运行对比和下一步见 [研究记录](../research/analyses/standalone-site-001.md)。
 
 **本轮技能文本修订：未经全量复测。** 本轮按负责人要求不运行模型行为测试；[修订范围与工程检查](#技能文本修订--2026-11-16)见下方，所有技能仍为 Draft。
 

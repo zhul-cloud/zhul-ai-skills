@@ -18,7 +18,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-RUBRIC_VERSION = "0.7.0"
+RUBRIC_VERSION = "0.8.0"
 BLOCKER, MAJOR, MINOR = "blocker", "major", "minor"
 PAGE_DEDUCTION = {MAJOR: 8, MINOR: 2}
 SITE_DEDUCTION = {BLOCKER: 15, MAJOR: 5, MINOR: 1}
@@ -362,7 +362,7 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
         if d["invalid_jsonld"]:
             add(MAJOR, "structured-data", route, "A JSON-LD block is not valid JSON.")
         if not d["nodes"]:
-            add(MAJOR, "structured-data", route, "No JSON-LD.")
+            add(MINOR, "structured-data", route, "No JSON-LD. Structured data is not required for indexing; it helps a page qualify for rich results.")
         elif route != "/":
             crumbs = [n for n in d["nodes"] if "BreadcrumbList" in types_of(n)]
             if not crumbs:
@@ -407,11 +407,11 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
     robots_path, sitemap_path = root / "robots.txt", root / "sitemap.xml"
     robots = robots_path.read_text(encoding="utf-8", errors="replace").lower() if robots_path.is_file() else None
     if robots is None:
-        add(MAJOR, "indexability", "site", "No robots.txt.")
+        add(MINOR, "indexability", "site", "No robots.txt. Crawlers treat that as allow-all; the site states no crawler policy.")
     elif "sitemap:" not in robots:
         add(MINOR, "indexability", "site", "robots.txt has no Sitemap line.")
     if not sitemap_path.is_file():
-        add(MAJOR, "indexability", "site", "No sitemap.xml.")
+        add(MINOR, "indexability", "site", "No sitemap.xml. A small, well-linked site can be discovered without one; a sitemap makes discovery more reliable.")
     else:
         sitemap = sitemap_path.read_text(encoding="utf-8", errors="replace")
         locs = set(re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", sitemap))
@@ -511,6 +511,8 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
                         if urlsplit(origin).hostname and (urlsplit(origin).hostname.endswith(RESERVED_TLDS)
                                                           or urlsplit(origin).hostname == "localhost") else None),
         "blockers": sum(1 for f in findings if f["severity"] == BLOCKER),
+        # The gate is separate from the scores: one blocker anywhere means not ready, whatever the totals say.
+        "ready": not any(f["severity"] == BLOCKER for f in findings) and bool(page_scores),
         "seo": {"score": seo, "page_average": round(average, 1), "site_penalty": penalty,
                 "capped": seo_capped, "pages": dict(sorted(page_scores.items()))},
         "geo": {"score": geo, "capped": geo_capped, "rows": geo_rows},
@@ -528,6 +530,7 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
 
 def render(report):
     lines = [
+        ("Gate: no blocker found in the files" if report["ready"] else "Gate: NOT READY TO LAUNCH"),
         f"SEO readiness {report['seo']['score']}/100 · GEO readiness {report['geo']['score']}/100",
         f"Rubric {report['rubric_version']} · {report['pages_scored']} page(s) scored · route manifest: {'yes' if report['route_manifest'] else 'no (every HTML file treated as indexable)'}",
     ]

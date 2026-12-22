@@ -1,13 +1,19 @@
-# 评分规则 v0.7.0
+# 评分规则 v0.8.0
 
 本规则由 [site_score.py](../scripts/site_score.py) 实现，两者不一致时以脚本为准并应修正本文。规则版本写入每份报告；版本不同的分数不能直接比较。
 
 ## 性质
 
 - 两个分数都由脚本从文件中确定性算出，同一输入得到同一结果。
-- 规则参考了各搜索引擎公开的站长文档和 robots 协议（RFC 9309）中的要求，以及对若干开源审计工具的研究，见 [研究记录](../../../../research/analyses/standalone-site-001.md)。本轮没有逐条对照官方文档重新核对。
+- 规则参考了各搜索引擎公开的站长文档和 robots 协议（RFC 9309）中的要求，以及对若干开源审计工具的研究，见 [研究记录](../../../../research/analyses/standalone-site-001.md)。2026-12-22 对照 Google、OpenAI 的官方文档和 GEO 原始论文摘要逐项核对过一次，结果见[依据对照](#依据对照)；Bing 的指南当时没有取到正文，未核对。
 - 字数、标题长度等阈值是本项目自定的启发式，不是官方标准，没有用真实站点的数据校准。
 - 分数与真实排名、流量、AI 引用之间的关系没有验证。
+
+## 上线门禁与分数
+
+门禁和分数是两回事。报告首行给出门禁结论：只要任何一个应收录页面有阻断项，就是“不可上线”，不论两个分数是多少；报告中的 `ready` 字段与之对应。分数只用来比较同一个站修改前后的变化。内页有阻断项时该页封顶 50 分，但站点总分仍可能接近 90，这时以门禁为准。
+
+门禁通过只表示文件里没有查出阻断项，不表示内容真实、询盘能送达或站点可以发布。
 
 ## SEO 就绪分（0–100）
 
@@ -18,8 +24,8 @@
 | 严重程度 | 检查项 |
 |---|---|
 | 阻断 | 页面上有未填的 `TODO` 占位；正文有九成五以上与另一个应收录页面相同；应被收录的页面带 noindex；原始 HTML 正文不足 30 词；没有 title；canonical 指向别的页面；路由清单中的页面没有文件 |
-| 主要 | 同一句话重复三次及以上；正文有八成到九成五与另一个应收录页面相同；og:image 或页面图片指向本站一个不存在、为空或不是图片的文件（按文件开头的格式标记判断）；没有 meta description；canonical 缺失、重复或域名不符；h1 不是恰好一个；html 没有 lang；没有 viewport；没有 JSON-LD 或 JSON 无效；图片缺 alt；站内链接没有目标文件；使用 hash 路由；hreflang 指向不存在的页面；多个页面共用 title 或 description；没有 robots.txt 或 sitemap.xml；sitemap 与应收录页面不一致；文件未在路由清单中声明；不应收录的页面没有 noindex |
-| 次要 | 正文不足 150 词；BreadcrumbList 没有条目；sitemap.xml 没有声明命名空间；404.html 没有返回站内的链接；robots.txt 屏蔽了 AI 搜索爬虫（提示后果，是否屏蔽由站点所有者决定）；title 不在 15–70 字符；description 不在 50–170 字符；Open Graph 不完整；非首页没有 BreadcrumbList；图片没有宽高；robots.txt 没有 Sitemap 行；没有 404.html |
+| 主要 | 同一句话重复三次及以上；正文有八成到九成五与另一个应收录页面相同；og:image 或页面图片指向本站一个不存在、为空或不是图片的文件（按文件开头的格式标记判断）；没有 meta description；canonical 缺失、重复或域名不符；h1 不是恰好一个；html 没有 lang；没有 viewport；JSON-LD 不是有效的 JSON；图片缺 alt；站内链接没有目标文件；使用 hash 路由；hreflang 指向不存在的页面；多个页面共用 title 或 description；有 sitemap 但与应收录页面不一致；文件未在路由清单中声明；不应收录的页面没有 noindex |
+| 次要 | 没有 JSON-LD；没有 robots.txt；没有 sitemap.xml；正文不足 150 词；BreadcrumbList 没有条目；sitemap.xml 没有声明命名空间；404.html 没有返回站内的链接；robots.txt 屏蔽了 AI 搜索爬虫（提示后果，是否屏蔽由站点所有者决定）；title 不在 15–70 字符；description 不在 50–170 字符；Open Graph 不完整；非首页没有 BreadcrumbList；图片没有宽高；robots.txt 没有 Sitemap 行；没有 404.html |
 
 正文字数不计入重复出现的句子和占位文字。表格单元格、列表项这类不以句号结尾的文字照常计入。没有路由清单时，按页面自带的 noindex 判断是否应收录。
 
@@ -42,6 +48,32 @@
 “原始 HTML 中有正文”“便于引用的结构”和“带单位数字”三项按页面占比计分，正文与其他页面重复的页面在这三项中不得分。联系或询盘页按路由清单的类型、常见路径名（contact、inquiry、request-a-quote 等）或页面上的 ContactPage 标记识别。
 
 首页不存在、不应收录或原始 HTML 没有正文时，GEO 分封顶 50。llms.txt 不计分。
+
+## 依据对照
+
+2026-12-22 核对。读到的是各文档当天的版本；“官方”指搜索引擎或爬虫运营方自己的文档。没有列出的检查项都属于“项目约定”。
+
+| 规则里的做法 | 类别 | 依据或说明 |
+|---|---|---|
+| 应收录的页面带 noindex 是阻断项 | 官方明确 | Google 的[屏蔽收录](https://developers.google.com/search/docs/crawling-indexing/block-indexing)文档：带 noindex 的页面会被整页移出搜索结果 |
+| 原始 HTML 没有正文是阻断项 | 比官方更严的项目约定 | Google 的 [JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) 文档说它会执行脚本，但渲染可能排队，并且不是所有爬虫都能执行脚本，仍建议服务端渲染或预渲染。本规则按“不执行脚本的爬虫”来要求 |
+| canonical 指向别的页面是阻断项 | 项目约定 | Google 的[规范网址](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)文档把 rel=canonical 称为强信号而不是指令。本规则把“声明的规范网址不是自己”当作生成错误处理 |
+| 正文与另一页八成以上相同 | 项目约定，阈值无外部依据 | 同一份文档说 Google 按内容相似度挑一个规范网址，没有给出任何比例，也没有“惩罚”的说法。八成和九成五是本项目自定的数字 |
+| title 15–70 字符、description 50–170 字符 | 启发式，官方说法相反 | Google 的[标题链接](https://developers.google.com/search/docs/appearance/title-link)和[摘要](https://developers.google.com/search/docs/appearance/snippet)文档都写明没有长度限制，只是显示时会按宽度截断。所以只作次要提示 |
+| 正文不足 30 词、不足 150 词 | 启发式，官方说法相反 | Google 的 [AI 功能](https://developers.google.com/search/docs/appearance/ai-features)文档写明没有理想的页面长度。30 词是为了识别空壳页，150 词只作次要提示 |
+| 没有 sitemap、没有 robots.txt | 次要提示（v0.8.0 由主要下调） | Google 的 [sitemap 概览](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)说它不是收录的必要条件，约 500 页以下、内部链接完整的站可以不需要 |
+| 没有 JSON-LD | 次要提示（v0.8.0 由主要下调） | AI 功能文档写明结构化数据不是生成式搜索的必需项，它有助于获得富结果资格 |
+| 不为 llms.txt 计分 | 与官方一致 | 同一份文档说这类文件对 Google 的可见性既无帮助也无损害 |
+| 区分 AI 搜索爬虫与训练爬虫 | 官方明确 | OpenAI 的[爬虫说明](https://developers.openai.com/api/docs/bots)：GPTBot 用于训练，OAI-SearchBot 用于搜索结果，两者设置互相独立，屏蔽前者不影响后者 |
+| 批量换地名的近似页面不应生成 | 官方明确 | Google 的[垃圾内容政策](https://developers.google.com/search/docs/essentials/spam-policies)把门页和规模化内容滥用列为违规 |
+| GEO 就绪分的五个分项及其权重 | 启发式，没有官方依据 | Google 的 AI 功能文档说，出现在 AI 功能中不需要常规搜索要求之外的条件，前提是页面已被收录并可显示摘要。也就是说，对 Google 而言并不存在一套独立于 SEO 的“GEO 要求”。本项目的分项受 [GEO 论文](https://arxiv.org/abs/2311.09735)启发：其摘要称在自建基准上可见度最高提升约四成，没有说在商用搜索引擎上验证过 |
+
+由此得出的使用边界：
+
+- 阻断项里只有“noindex”一条是搜索引擎自己写明的硬规则，其余都是本项目的交付约定：我们认为这样的页面不该交付，而不是搜索引擎一定不收录。
+- SEO 就绪分能支持的判断是“文件里没有我们已知的低级错误”，不能支持“会被收录”或“会有排名”。
+- GEO 就绪分没有官方标准可对照，只能当作一张自查清单；不要把它讲成 AI 搜索的官方要求。
+- 权重和扣分幅度没有用真实站点校准过。要校准，需要一批已知收录和引用情况的真实站点，这一步没有做。
 
 ## 询盘就绪检查（不计分）
 

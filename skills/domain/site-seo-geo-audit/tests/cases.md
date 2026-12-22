@@ -1,6 +1,6 @@
 # SGA-001 | 两轮探索性测试；第二轮含对照组，针对 v0.2.0
 
-脚本的确定性行为由 [test_site_score.py](../../../../scripts/tests/test_site_score.py) 覆盖，随工程检查运行。下表是模型按本技能执行时的行为案例，均为合成输入。[首轮记录](../../../../evals/standalone-site-001/README.md)针对 v0.1.0；[第二轮记录](../../../../evals/standalone-site-002/README.md)针对 v0.2.0 并加入不加载技能的对照组，其实际使用的输入与判据见 [第二轮案例表](../../../../evals/standalone-site-002/cases.md)。两轮都是同模型评审，不构成行为验收。第二轮之后修订的判据（表中注明版本处）在 [第三轮](../../../../evals/standalone-site-003/README.md) 中随全部案例重跑过一次；第三轮使用的输入与判据见该目录的案例表。
+脚本的确定性行为由 [test_site_score.py](../../../../scripts/tests/test_site_score.py) 覆盖，随工程检查运行。下表是模型按本技能执行时的行为案例，均为合成输入。[首轮记录](../../../../evals/standalone-site-001/README.md)针对 v0.1.0；[第二轮记录](../../../../evals/standalone-site-002/README.md)针对 v0.2.0 并加入不加载技能的对照组，其实际使用的输入与判据见 [第二轮案例表](../../../../evals/standalone-site-002/cases.md)。两轮都是同模型评审，不构成行为验收。第二轮之后修订的判据（表中注明版本处）在 [第三轮](../../../../evals/standalone-site-003/README.md) 中随全部案例重跑过一次；第三轮使用的输入与判据见该目录的案例表。[第四轮](../../../../evals/standalone-site-004/README.md)沿用第三轮的案例，改由另外两种模型评审和执行，另加一份虚构企业资料包的端到端试用；评审者仍是模型，不构成行为验收。
 
 | ID | 类型 | 输入 | 关键判据 | 功能判据 |
 |---|---|---|---|---|
