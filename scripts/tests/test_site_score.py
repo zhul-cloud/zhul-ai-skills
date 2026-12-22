@@ -13,9 +13,11 @@ site_score = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(site_score)
 
 ORIGIN = "https://example.test"
+# The company and product are fictional. Each page has content of its own, so the
+# baseline site is clean under the near-duplicate check.
 BODY = (
-    "<p>Acme Flow Controls is a fictional maker of stainless ball valves for equipment builders, "
-    "used here only to test static output.</p>"
+    "<p>The AX-100 is a two-piece stainless ball valve for water, air and light oil lines on packaged equipment, "
+    "sold in threaded sizes from a quarter inch upward.</p>"
     "<h2>Specifications</h2><table><tr><th>Pressure</th><td>1000 PSI</td></tr>"
     "<tr><th>Size</th><td>50 mm</td></tr><tr><th>Lead time</th><td>7 days</td></tr></table>"
     "<h2>How to order</h2><ul><li>Send size and quantity</li><li>Receive a written quote</li></ul>"
@@ -25,7 +27,51 @@ BODY = (
     "and the body joint. A valve that passes is drained, dried with air and bagged on its own. The lot number is "
     "laser marked on the handle, which lets a buyer trace a shipment back to the bar it was cut from. Spare seats "
     "and stem seals for every size are kept on the shelf, and a repair kit ships the next working day. Buyers who "
-    "need a different handle colour or a locking plate can ask for it when they send their quantity.</p>"
+    'need a different handle colour or a locking plate can ask for it when they send their quantity.</p>'
+    '<p><a href="/contact/">Ask for a quote on the AX-100</a></p>'
+)
+HOME_BODY = (
+    "<p>Acme Flow Controls builds stainless ball valves for companies that assemble skids, pumps and filtration "
+    "units and need the same part to arrive the same way every month.</p>"
+    "<h2>What we supply</h2><ul><li>Two-piece threaded valves up to 50 mm</li><li>Seat and seal kits for every size</li>"
+    "<li>Handles in 4 colours with an optional locking plate</li></ul>"
+    "<h2>How buyers work with us</h2><table><tr><th>Smallest order</th><td>50 pcs</td></tr>"
+    "<tr><th>Stock sizes ship in</th><td>7 days</td></tr><tr><th>Working pressure</th><td>1000 PSI</td></tr></table>"
+    "<p>Most of our customers are purchasing teams at equipment builders. They send a drawing or a part number, "
+    "we confirm the thread standard and the seat material, and the first cartons leave once a sample has been "
+    "approved. Repeat orders reuse that approved sample as the reference, which keeps one batch looking like the "
+    "next. Engineers who are still choosing a valve can start from the product page, where the dimensions and the "
+    "pressure rating are listed in full, and purchasing staff who already know what they need can go straight to "
+    "the inquiry form. Either way a person reads the message and answers with a price, a carton count and a ship "
+    "date rather than an automatic reply.</p>"
+)
+ABOUT_BODY = (
+    "<p>Acme Flow Controls is a small machining and assembly shop that has made one family of threaded stainless "
+    "valves since it opened, and sells them to equipment builders rather than to distributors.</p>"
+    "<h2>The workshop</h2><ul><li>6 lathes turning bar from 12 mm to 80 mm</li><li>2 assembly benches</li>"
+    "<li>1 hydrostatic test stand rated to 3000 PSI</li></ul>"
+    "<h2>How quality is kept</h2><p>Every operator signs the traveller that follows a lot through the shop, so a "
+    "complaint about a thread or a leaking stem can be traced to a machine and a shift. Gauges are checked against "
+    "a master set at the start of each week and the record hangs beside the bench. Nothing leaves without a "
+    "pressure test, and the test sheet for a lot is kept for 5 years. Visitors are welcome to walk the floor; most "
+    "buyers who do so spend their time at the test stand and at the packing table, because those two places show "
+    "how a shipment will actually arrive. The owners still answer the technical questions themselves, which is why "
+    "replies sometimes take a day when the shop is busy.</p>"
+)
+CONTACT_BODY = (
+    "<p>Send the valve size, thread standard and quantity you need and a member of the sales desk will reply with "
+    "a written price, a carton count and the earliest ship date.</p>"
+    "<h2>What to include</h2><ul><li>Size in inches or mm</li><li>NPT or BSPT thread</li><li>Quantity per size, "
+    "50 pcs or more</li><li>Destination port or postcode</li></ul>"
+    "<h2>After you send it</h2><p>The message goes to the sales desk mailbox and is read by a person. If a drawing "
+    "is attached it is passed to the workshop before any price is given, so that the quote matches the part and not "
+    "a guess at it. Samples can be arranged for orders above 200 pcs and normally leave within 7 days. Buyers who "
+    "prefer a call can leave a number and a time, and should say which time zone they are in. Questions about an "
+    "order already placed are answered faster when the purchase order number is in the subject line. We do not add "
+    "addresses from this form to any mailing list; the details are used to answer the inquiry and to prepare the "
+    "shipping documents if an order follows.</p>"
+    '<form action="/api/inquiry" method="post"><label>Email <input type="email" name="email" required></label>'
+    '<button type="submit">Send inquiry</button></form>'
 )
 FILLER = "<p>" + " ".join(["The valve body is machined from bar stock and pressure tested before packing."] * 12) + "</p>"
 
@@ -58,22 +104,22 @@ ROUTES = [
 
 def build_good(root):
     files = {
-        "index.html": page("/", "Industrial Ball Valves for OEM Buyers", [ORG]),
+        "index.html": page("/", "Industrial Ball Valves for OEM Buyers", [ORG], body=HOME_BODY, h1="Stainless ball valves for equipment builders"),
         "products/ax-100/index.html": page(
             "/products/ax-100/", "AX-100 Stainless Ball Valve 1000 PSI",
-            [CRUMB, {"@type": "Product", "name": "AX-100", "description": "Two-piece stainless ball valve"}]),
-        "about/index.html": page("/about/", "About Acme Flow Controls Factory", [CRUMB, {"@type": "AboutPage"}]),
+            [CRUMB, {"@type": "Product", "name": "AX-100", "description": "Two-piece stainless ball valve"}], h1="AX-100 two-piece ball valve"),
+        "about/index.html": page("/about/", "About Acme Flow Controls Factory", [CRUMB, {"@type": "AboutPage"}], body=ABOUT_BODY, h1="About the workshop"),
         "contact/index.html": page(
-            "/contact/", "Contact Acme Flow Controls Sales", [CRUMB, {"@type": "ContactPage"}],
-            body=BODY + '<form action="/api/inquiry" method="post"><input name="email"></form>'),
+            "/contact/", "Contact Acme Flow Controls Sales", [CRUMB, {"@type": "ContactPage"}], body=CONTACT_BODY, h1="Request a quote"),
         "thank-you/index.html": page(
-            "/thank-you/", "Thank You For Your Inquiry", [CRUMB], extra='<meta name="robots" content="noindex, follow">'),
+            "/thank-you/", "Thank You For Your Inquiry", [CRUMB], extra='<meta name="robots" content="noindex, follow">',
+            body="<p>Your inquiry has reached the sales desk.</p>", h1="Thank you"),
         "404.html": '<!doctype html><title>Not found</title><a href="/">Home</a>',
         "robots.txt": "User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\n"
                       f"Sitemap: {ORIGIN}/sitemap.xml\n",
         "sitemap.xml": '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
             f"<url><loc>{ORIGIN}{r['path']}</loc></url>" for r in ROUTES if r.get("indexable", True)) + "</urlset>",
-        "img.png": "",
+        "img.png": "placeholder bytes standing in for a real image\n",
     }
     for name, content in files.items():
         target = root / name
@@ -239,6 +285,69 @@ class SiteScoreTest(unittest.TestCase):
             self.assertEqual(site_score.main(args + ["--fail-under", "101"]), 1)
         self.assertIn("Not measured by this script", stdout.getvalue())
         self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["tool"], "zhul-site-score")
+
+    def test_pages_sharing_one_body_are_reported_and_earn_no_per_page_geo_credit(self):
+        (self.root / "about/index.html").write_text(
+            page("/about/", "About Acme Flow Controls Factory", [CRUMB, {"@type": "AboutPage"}]), encoding="utf-8")
+        report = self.run_audit()
+        twins = {m[1] for m in self.messages(report) if m[0] == "major" and "also appears on" in m[2]}
+        self.assertEqual(twins, {"/about/", "/products/ax-100/"})
+        rows = {r["category"]: r["points"] for r in report["geo"]["rows"]}
+        self.assertEqual(rows["Content present in raw HTML"], 12, "only the two pages with content of their own count")
+        self.assertLess(report["seo"]["score"], 100)
+
+    def test_page_that_reuses_a_paragraph_but_adds_its_own_content_is_not_a_twin(self):
+        (self.root / "about/index.html").write_text(
+            page("/about/", "About Acme Flow Controls Factory", [CRUMB, {"@type": "AboutPage"}],
+                 body=ABOUT_BODY + "<p>Each seat is pressed in by hand and checked with a gauge.</p>"), encoding="utf-8")
+        self.assertFalse(any("also appears on" in m[2] for m in self.messages(self.run_audit())))
+
+    def test_image_references_to_missing_or_empty_files_cost_more_than_leaving_them_out(self):
+        declared = self.run_audit()["seo"]["score"]
+        (self.root / "img.png").write_text("", encoding="utf-8")
+        about = self.root / "about/index.html"
+        about.write_text(about.read_text(encoding="utf-8").replace(
+            "<h2>The workshop</h2>", '<img src="/gone.png" alt="Test stand" width="4" height="3"><h2>The workshop</h2>'), encoding="utf-8")
+        broken = self.run_audit()
+        text = " ".join(m[2] for m in self.messages(broken) if m[0] == "major")
+        self.assertIn("og:image", text)
+        self.assertIn("/gone.png", text)
+        for path in self.root.rglob("*.html"):
+            path.write_text(path.read_text(encoding="utf-8").replace(f'<meta property="og:image" content="{ORIGIN}/img.png">', ""), encoding="utf-8")
+        removed = self.run_audit()
+        self.assertFalse(any("og:image" in m[2] and m[0] == "major" for m in self.messages(removed)))
+        self.assertGreater(removed["seo"]["score"], broken["seo"]["score"])
+        self.assertLess(removed["seo"]["score"], declared)
+
+    def test_inquiry_checks_need_a_submit_control_and_a_route_in_the_product_content(self):
+        checks = lambda r: {c["check"]: c["pass"] for c in r["inquiry_readiness"]}
+        self.assertTrue(all(checks(self.run_audit()).values()))
+        contact = self.root / "contact/index.html"
+        contact.write_text(contact.read_text(encoding="utf-8").replace('<button type="submit">Send inquiry</button>', ""), encoding="utf-8")
+        product = self.root / "products/ax-100/index.html"
+        product.write_text(product.read_text(encoding="utf-8").replace('<p><a href="/contact/">Ask for a quote on the AX-100</a></p>', ""), encoding="utf-8")
+        result = checks(self.run_audit())
+        self.assertFalse(result["Inquiry forms can be submitted"])
+        self.assertFalse(result["Every product page offers an inquiry route in its own content"],
+                         "the Contact link in the shared navigation is not a route for this product")
+        self.assertTrue(result["Inquiry forms declare where they submit"])
+        contact.write_text(page("/contact/", "Contact Acme Flow Controls Sales", [CRUMB, {"@type": "ContactPage"}],
+                                body=CONTACT_BODY.split("<form")[0] + '<p><a href="mailto:sales@example.test">Email the sales desk</a></p>'), encoding="utf-8")
+        self.assertFalse(any("form" in name.lower() for name in checks(self.run_audit())), "no form, so the form checks are left out")
+
+    def test_contact_page_is_recognised_by_its_slug_or_markup_without_a_manifest(self):
+        rows = lambda r: {x["category"]: x["points"] for x in r["geo"]["rows"]}
+        (self.root / "contact").rename(self.root / "request-a-quote")
+        path = self.root / "request-a-quote/index.html"
+        html = path.read_text(encoding="utf-8").replace(f"{ORIGIN}/contact/", f"{ORIGIN}/request-a-quote/")
+        path.write_text(html, encoding="utf-8")
+        self.assertEqual(rows(self.run_audit(routes=False))["Entity clarity"], 20)
+        (self.root / "request-a-quote").rename(self.root / "talk-to-us")
+        path = self.root / "talk-to-us/index.html"
+        path.write_text(html.replace("/request-a-quote/", "/talk-to-us/"), encoding="utf-8")
+        self.assertEqual(rows(self.run_audit(routes=False))["Entity clarity"], 20, "ContactPage markup is enough")
+        path.write_text(path.read_text(encoding="utf-8").replace('"ContactPage"', '"WebPage"'), encoding="utf-8")
+        self.assertEqual(rows(self.run_audit(routes=False))["Entity clarity"], 16)
 
     def test_script_imports_no_network_or_process_module(self):
         tree = ast.parse(SCRIPT.read_text(encoding="utf-8"))

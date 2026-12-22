@@ -18,13 +18,17 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-RUBRIC_VERSION = "0.3.0"
+RUBRIC_VERSION = "0.4.0"
 BLOCKER, MAJOR, MINOR = "blocker", "major", "minor"
 PAGE_DEDUCTION = {MAJOR: 8, MINOR: 2}
 SITE_DEDUCTION = {BLOCKER: 15, MAJOR: 5, MINOR: 1}
 BLOCKER_CAP = 50
 EMPTY_WORDS = 30      # below this the raw HTML carries no real content
 THIN_WORDS = 150      # below this a page is too short to answer a buyer's question
+SHINGLE = 8           # words per window when comparing two pages
+TWIN_SHARE = 0.8      # share of a page's windows found on another page that makes it a near-duplicate
+CONTACT_SLUGS = ("contact", "contact-us", "inquiry", "enquiry", "quote", "request-a-quote", "get-a-quote", "rfq")
+INQUIRY_LINK = re.compile(r"contact|inquiry|enquiry|quote|rfq|mailto:", re.I)
 AI_SEARCH_BOTS = ("oai-searchbot", "claude-searchbot", "perplexitybot", "chatgpt-user", "claude-user")
 AI_TRAINING_BOTS = ("gptbot", "claudebot", "ccbot", "google-extended", "bytespider")
 ORG_TYPES = {"Organization", "Corporation", "LocalBusiness", "Manufacturer"}
@@ -33,6 +37,7 @@ CHROME = {"nav", "header", "footer", "aside"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 CJK = re.compile(r"[぀-ヿ㐀-鿿가-힯]")
 WORD = re.compile(r"[A-Za-z0-9À-ɏЀ-ӿ]+(?:[.,'\-][A-Za-z0-9À-ɏЀ-ӿ]+)*")
+TOKEN = re.compile(WORD.pattern + "|" + CJK.pattern)
 SENTENCE = re.compile(r"[^.!?\u3002\uff01\uff1f]+[.!?\u3002\uff01\uff1f]")
 PLACEHOLDER = re.compile(r"\[\[?\s*TODO\b[^\]]*\]\]?", re.I)
 RESERVED_TLDS = (".test", ".example", ".invalid", ".localhost")
@@ -58,6 +63,12 @@ def distinct_text(text):
         elif word_count(sentence) >= 5:
             worst = max(worst, seen[key])
     return " ".join(kept), worst
+
+
+def shingles(text):
+    """Overlapping word windows, used to compare the main content of two pages."""
+    tokens = [t.lower() for t in TOKEN.findall(text)]
+    return {tuple(tokens[i:i + SHINGLE]) for i in range(len(tokens) - SHINGLE + 1)}
 
 
 def robots_blocks(robots, bots):
@@ -97,6 +108,7 @@ class Page(HTMLParser):
         self.lists = 0
         self.tables = 0
         self.links = []
+        self.body_links = []
         self.images = []
         self.forms = []
         self.jsonld_raw = []
@@ -106,6 +118,7 @@ class Page(HTMLParser):
         self._main_text = []
         self._capture = None
         self._buffer = []
+        self._form = None
 
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
@@ -124,10 +137,17 @@ class Page(HTMLParser):
                 self.hreflang.append((a["hreflang"], a.get("href", "").strip()))
         elif tag == "a" and a.get("href"):
             self.links.append(a["href"].strip())
+            if not self._in(CHROME):
+                self.body_links.append(a["href"].strip())
         elif tag == "img":
             self.images.append(a)
         elif tag == "form":
-            self.forms.append(a)
+            self._form = dict(a, submit=False)
+            self.forms.append(self._form)
+        elif self._form is not None and (
+                (tag == "button" and a.get("type", "submit").lower() == "submit")
+                or (tag == "input" and a.get("type", "").lower() in ("submit", "image"))):
+            self._form["submit"] = True
         elif tag in ("h2", "h3"):
             self.subheadings += 1
         elif tag in ("ul", "ol"):
@@ -152,6 +172,8 @@ class Page(HTMLParser):
             else:
                 self.jsonld_raw.append("".join(self._buffer))
             self._capture = None
+        if tag == "form":
+            self._form = None
         if tag in self._stack:
             while self._stack and self._stack.pop() != tag:
                 pass
@@ -241,7 +263,7 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
         text, repeats = distinct_text(PLACEHOLDER.sub(" ", parser.text))
         noindex = "noindex" in robots
         pages[route] = {
-            "p": parser, "nodes": nodes, "invalid_jsonld": invalid, "words": word_count(text), "repeats": repeats, "placeholders": placeholders,
+            "p": parser, "nodes": nodes, "invalid_jsonld": invalid, "words": word_count(text), "shingles": shingles(text), "twin": None, "repeats": repeats, "placeholders": placeholders,
             # Without a manifest the page's own noindex is the only statement of intent.
             "noindex": noindex, "indexable": routes[route]["indexable"] if declared else not noindex,
             "kind": routes[route]["kind"],
@@ -254,7 +276,22 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
         candidate = root / path.lstrip("/")
         return candidate.is_file()
 
+    def broken_file(target):
+        """True for a same-site file reference that is missing or empty; off-site references are not checked."""
+        if not (target.startswith(origin + "/")):
+            return False
+        candidate = root / urlsplit(target).path.lstrip("/")
+        return not candidate.is_file() or candidate.stat().st_size == 0
+
     indexable = {r: d for r, d in pages.items() if d["indexable"]}
+    # Two pages with the same main content answer one question between them.
+    # Which of the two is the original cannot be told from the files, so both are reported.
+    for route, d in indexable.items():
+        if d["words"] < EMPTY_WORDS or not d["shingles"]:
+            continue
+        share, other = max(((len(d["shingles"] & o["shingles"]) / len(d["shingles"]), r) for r, o in indexable.items() if r != route), default=(0, None))
+        if share >= TWIN_SHARE:
+            d["twin"] = (other, round(share * 100))
     page_scores = {}
     for route, d in pages.items():
         p = d["p"]
@@ -267,6 +304,8 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
             continue
         if d["placeholders"]:
             add(MAJOR, "content", route, f"{d['placeholders']} visible TODO placeholder(s). A page with unfilled placeholders is not ready to publish.")
+        if d["twin"]:
+            add(MAJOR, "content", route, f"{d['twin'][1]}% of the main content also appears on {d['twin'][0]}. Each indexable page needs content of its own.")
         if d["repeats"] >= 3:
             add(MAJOR, "content", route, f"One sentence is repeated {d['repeats']} times. Repeated text is not counted as content.")
         if d["words"] < EMPTY_WORDS:
@@ -295,6 +334,8 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
             add(MAJOR, "structure", route, "No viewport meta tag.")
         if not all(p.meta.get(k) for k in ("og:title", "og:description", "og:image")):
             add(MINOR, "metadata", route, "Open Graph title, description or image is missing.")
+        if p.meta.get("og:image") and broken_file(urljoin(url, p.meta["og:image"])):
+            add(MAJOR, "metadata", route, f"og:image {p.meta['og:image']!r} is a missing or empty file. Leave the tag out until there is a real image.")
         if d["invalid_jsonld"]:
             add(MAJOR, "structured-data", route, "A JSON-LD block is not valid JSON.")
         if not d["nodes"]:
@@ -308,6 +349,9 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
         missing_alt = [i for i in p.images if not i.get("alt", "").strip()]
         if missing_alt:
             add(MAJOR, "images", route, f"{len(missing_alt)} of {len(p.images)} images have no alt text.")
+        broken = sorted({i["src"] for i in p.images if i.get("src") and broken_file(urljoin(url, i["src"]))})
+        if broken:
+            add(MAJOR, "images", route, f"{len(broken)} image file(s) are missing or empty: {', '.join(broken)}.")
         if any(not (i.get("width") and i.get("height")) for i in p.images):
             add(MINOR, "images", route, "An image has no width and height.")
         for href in p.links:
@@ -385,11 +429,15 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
     training = [b for b in AI_TRAINING_BOTS if robots and b in robots]
     row("AI crawler policy", 15, 9 * bool(search) + 6 * bool(training),
         f"robots.txt names {len(search)} AI search and {len(training)} AI training crawler(s)")
-    substantial = [r for r, d in indexable.items() if d["words"] >= THIN_WORDS]
+    # A near-duplicate page adds nothing an AI system could quote that its twin does not already offer.
+    distinct = {r: d for r, d in indexable.items() if not d["twin"]}
+    twins = len(indexable) - len(distinct)
+    substantial = [r for r, d in distinct.items() if d["words"] >= THIN_WORDS]
     row("Content present in raw HTML", 25, 25 * len(substantial) / count,
-        f"{len(substantial)}/{len(indexable)} indexable pages have at least {THIN_WORDS} words without running scripts")
-    structured = [r for r, d in indexable.items() if d["p"].subheadings >= 2 and d["p"].lists + d["p"].tables >= 1]
-    lead = [r for r, d in indexable.items() if d["p"].first_paragraph and 15 <= word_count(d["p"].first_paragraph) <= 80]
+        f"{len(substantial)}/{len(indexable)} indexable pages have at least {THIN_WORDS} words of their own without running scripts"
+        + (f"; {twins} near-duplicate page(s) earn nothing in the per-page rows" if twins else ""))
+    structured = [r for r, d in distinct.items() if d["p"].subheadings >= 2 and d["p"].lists + d["p"].tables >= 1]
+    lead = [r for r, d in distinct.items() if d["p"].first_paragraph and 15 <= word_count(d["p"].first_paragraph) <= 80]
     row("Answer-ready structure", 20, 12 * len(structured) / count + 8 * len(lead) / count,
         f"{len(structured)}/{len(indexable)} pages have two subheadings and a list or table; {len(lead)}/{len(indexable)} open with a 15 to 80 word summary")
     org = next((n for n in (home["nodes"] if home else []) if types_of(n) & ORG_TYPES), None)
@@ -398,10 +446,11 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
     # sameAs is evidence only when it points at a profile on another site.
     same_as = any(urlsplit(u).netloc not in ("", host) for u in ([links] if isinstance(links, str) else links or []) if isinstance(u, str))
     about = any(d["kind"] == "about" or r.strip("/").split("/")[-1] in ("about", "about-us") for r, d in indexable.items())
-    contact = any(d["kind"] in ("contact", "inquiry") or r.strip("/").split("/")[-1] in ("contact", "contact-us", "inquiry") for r, d in pages.items())
+    contact = any(d["kind"] in ("contact", "inquiry") or r.strip("/").split("/")[-1] in CONTACT_SLUGS
+                  or any("ContactPage" in types_of(n) for n in d["nodes"]) for r, d in pages.items())
     row("Entity clarity", 20, 8 * bool(org and org.get("name") and org.get("url")) + 4 * same_as + 4 * about + 4 * contact,
         f"homepage organization entity: {'yes' if org else 'no'}; sameAs to another site: {'yes' if same_as else 'no'}; about page: {'yes' if about else 'no'}; contact page: {'yes' if contact else 'no'}")
-    factual = [r for r, d in indexable.items() if len(FACT.findall(d["p"].text)) >= 3]
+    factual = [r for r, d in distinct.items() if len(FACT.findall(d["p"].text)) >= 3]
     products = {r: d for r, d in indexable.items() if d["kind"] == "product" or any("Product" in types_of(n) for n in d["nodes"])}
     described = [r for r, d in products.items() if any("Product" in types_of(n) and n.get("name") and n.get("description") for n in d["nodes"])]
     product_points = 10 * len(described) / len(products) if products else 0
@@ -416,11 +465,15 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
     if profile == "b2b-inquiry":
         def check(name, passed, detail):
             inquiry.append({"check": name, "pass": bool(passed), "detail": detail})
-        with_route = [r for r, d in products.items() if d["p"].forms or any(re.search(r"contact|inquiry|quote|mailto:", h, re.I) for h in d["p"].links)]
-        check("Every product page offers an inquiry route", products and len(with_route) == len(products), f"{len(with_route)}/{len(products)} product pages")
+        # A link in the shared navigation is on every page; it is not an inquiry route for this product.
+        with_route = [r for r, d in products.items() if d["p"].forms or any(INQUIRY_LINK.search(h) for h in d["p"].body_links)]
+        check("Every product page offers an inquiry route in its own content", products and len(with_route) == len(products),
+              f"{len(with_route)}/{len(products)} product pages have a form or an inquiry link outside the navigation")
         check("A contact or inquiry page exists", contact, "found" if contact else "not found")
         forms = [f for d in pages.values() for f in d["p"].forms]
-        check("Inquiry forms declare where they submit", forms and all(f.get("action") for f in forms), f"{sum(1 for f in forms if f.get('action'))}/{len(forms)} forms have an action")
+        if forms:  # a site that takes inquiries by email link has no form to check
+            check("Inquiry forms declare where they submit", all(f.get("action") for f in forms), f"{sum(1 for f in forms if f.get('action'))}/{len(forms)} forms have an action")
+            check("Inquiry forms can be submitted", all(f["submit"] for f in forms), f"{sum(1 for f in forms if f['submit'])}/{len(forms)} forms have a submit control")
         thanks = [d for r, d in pages.items() if d["kind"] == "thank-you" or "thank" in r]
         check("Thank-you pages are kept out of the index", all(d["noindex"] for d in thanks), f"{len(thanks)} thank-you page(s)")
 

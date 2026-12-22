@@ -10,8 +10,8 @@
 
 | 条目 | 类型 | 状态 | 权威位置 |
 |---|---|---|---|
-| 静态站点的 SEO 与 GEO 就绪检查 | Framework | Draft v0.3.0 | [评分规则](../../skills/domain/site-seo-geo-audit/references/scoring-rubric.md) |
-| B2B 询盘站的静态输出约定 | Playbook | Draft v0.2.0 | [静态输出约定](../../skills/domain/b2b-inquiry-site/references/static-output-contract.md) |
+| 静态站点的 SEO 与 GEO 就绪检查 | Framework | Draft v0.4.0 | [评分规则](../../skills/domain/site-seo-geo-audit/references/scoring-rubric.md) |
+| B2B 询盘站的静态输出约定 | Playbook | Draft v0.2.1 | [静态输出约定](../../skills/domain/b2b-inquiry-site/references/static-output-contract.md) |
 
 这两条的正文只在技能的 references 中维护，这里不复制。
 
