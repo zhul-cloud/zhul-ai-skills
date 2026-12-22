@@ -1,6 +1,6 @@
 # Standalone Site 001 · 独立站生成与 SEO/GEO 评分：候选登记
 
-2026-12-22 · research_id `standalone-site-001` · 阶段：Research、Analysis 与一次小规模运行验证。未完成 Evaluation 打分，未做采用决定。
+2026-12-22 · research_id `standalone-site-001` · 阶段：Research、Analysis、一次小规模运行验证，以及据此做出的实现决定。未做七项加权打分；两项技能为 Draft。
 
 ## 需求
 
@@ -193,10 +193,30 @@
 - 去掉 GEO 中无法检测的 10 分，并加入对内容实质的检查。
 - 按 B2B 询盘站调整 Product 标记规则，并核实 `@graph` 写法的误报。
 
+## 决定与实现（2026-12-22）
+
+负责人授权研发侧按最优方式推进。据此对上表的评分引擎一项做了调整，其余不变：
+
+| 部分 | 原建议 | 实际采用 | 理由 |
+|---|---|---|---|
+| SEO 与 GEO 评分引擎 | Adapt `seo-prompt-master` | **Build**：自写 [site_score.py](../../skills/domain/site-seo-geo-audit/scripts/site_score.py) | 运行验证显示需要改动的地方多（页面发现、阻断封顶、GEO 构成、B2B 规则）；上游是 Node，本项目的工具链和 CI 是 Python；对生成的文件夹直接离线评分不需要联网抓取，也就不涉及爬虫 User-Agent 和外部接口；本仓库许可证未定，不引入上游代码可以避开这一前提 |
+| GEO 口径 | Distill | Distill | 只对脚本可检测的项计分，llms.txt 不计分；口径见 [评分规则](../../skills/domain/site-seo-geo-audit/references/scoring-rubric.md) |
+| 独立站生成 | Build | Build | [b2b-inquiry-site](../../skills/domain/b2b-inquiry-site/README.md) 与 [静态输出约定](../../skills/domain/b2b-inquiry-site/references/static-output-contract.md) |
+
+没有复制任何上游代码或文本。评分项来自公开的搜索引擎站长要求和 robots 协议，属于公开事实；对开源工具只借鉴了“确定性检测与人工判断分开”“阻断项封顶”“不承诺结果”这些做法。
+
+运行验证中提出的四项要求的落实情况：页面清单来自路由清单（没有清单时遍历全部 HTML 文件，不依赖 sitemap）；原始 HTML 无正文为阻断并封顶 50；GEO 不含无法检测的分项，并加入正文量与具体事实的检查；Product 标记不要求价格，`@graph` 外层对象不计为节点。
+
+### 开发自测（不是独立验证）
+
+研发会话按 b2b-inquiry-site 的流程为一家虚构阀门厂生成了 6 个应收录页面的静态站（另有感谢页和 404 页），用 `site_score.py` 评分：SEO 就绪 99，GEO 就绪 88，无阻断和主要问题，询盘就绪四项通过。扣分来自两页正文不足 150 词，以及虚构公司没有可填的 sameAs。样板站只存在于临时目录，未入库。
+
+这是同一研发会话的自测：站点和评分规则出自同一方，高分只说明产物符合自己的约定，不能说明规则合理或技能有效。两项技能的模型行为案例均未执行。
+
 ## 下一步
 
-1. 负责人确认上述建议和三项工作假设。
-2. 生成部分：起草 B2B 询盘站 Skill 的能力边界、输入输出和静态输出契约。
-3. 评分部分：起草评分规则，写明每一项是脚本检测还是需要人判断，并列出对上游审计器的具体修改。
-4. 把上游代码放进仓库之前，需要负责人先确定本仓库的许可证，或至少确认按 MIT 保留其版权声明的引入方式。
-5. 两部分都保持 Draft，按[技能生命周期](../../docs/skill-lifecycle.md)推进。
+1. 用与研发会话隔离的会话执行两项技能的行为案例（[BIS-001](../../skills/domain/b2b-inquiry-site/tests/cases.md)、[SGA-001](../../skills/domain/site-seo-geo-audit/tests/cases.md)）。全局验收开关当前关闭，这一步不强制，但未做之前两项技能保持 Draft。
+2. 用一个真实企业的资料做一次试生成，核对事实表、占位与交付清单是否够用。需要负责人提供或指定资料。
+3. 用若干真实站点的构建产物校准评分阈值，尤其是正文字数和联系页这类天然较短的页面。
+4. 评估是否让统一安装器随技能分发评分脚本；当前安装入口只含 SKILL.md 原文。
+5. 分支合入 develop 须负责人决定。

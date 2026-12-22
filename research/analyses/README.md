@@ -23,4 +23,4 @@
 
 [Sales Scenario 365 intake and distillation checkpoint](sales-scenario-365-audit.md) — Draft source/metadata audit; local unapproved knowledge candidates, no runtime or distribution authorization.
 
-[Standalone Site 001](standalone-site-001.md) — 独立站生成与 SEO/GEO 评分的候选登记、源码分析和小规模运行验证；B2B 询盘站优先，初步建议待负责人决定。
+[Standalone Site 001](standalone-site-001.md) — 独立站生成与 SEO/GEO 评分的候选登记、源码分析、运行验证与实现决定；B2B 询盘站优先，两项技能为 Draft。

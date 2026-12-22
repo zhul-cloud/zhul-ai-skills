@@ -1,0 +1,419 @@
+"""Score a generated static site for SEO and GEO readiness, offline.
+
+Input: a directory of built HTML (`dist/`), the site's public origin and,
+optionally, a route manifest. Output: a text report on stdout and, with
+`--json`, a machine-readable report. Standard library only. The script reads
+files under the given directory and writes only the `--json` file; it opens no
+network connection and starts no process.
+
+The two scores describe what the files contain. They do not predict ranking,
+traffic or whether an AI system will cite the site. The rubric and its limits
+are in ../references/scoring-rubric.md.
+"""
+import argparse
+import json
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+RUBRIC_VERSION = "0.1.0"
+BLOCKER, MAJOR, MINOR = "blocker", "major", "minor"
+PAGE_DEDUCTION = {MAJOR: 8, MINOR: 2}
+SITE_DEDUCTION = {BLOCKER: 15, MAJOR: 5, MINOR: 1}
+BLOCKER_CAP = 50
+EMPTY_WORDS = 30      # below this the raw HTML carries no real content
+THIN_WORDS = 150      # below this a page is too short to answer a buyer's question
+AI_SEARCH_BOTS = ("oai-searchbot", "claude-searchbot", "perplexitybot", "chatgpt-user", "claude-user")
+AI_TRAINING_BOTS = ("gptbot", "claudebot", "ccbot", "google-extended", "bytespider")
+ORG_TYPES = {"Organization", "Corporation", "LocalBusiness", "Manufacturer"}
+SKIP_TEXT = {"script", "style", "noscript", "template", "svg"}
+CHROME = {"nav", "header", "footer", "aside"}
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+CJK = re.compile(r"[぀-ヿ㐀-鿿가-힯]")
+WORD = re.compile(r"[A-Za-z0-9À-ɏЀ-ӿ]+(?:[.,'\-][A-Za-z0-9À-ɏЀ-ӿ]+)*")
+FACT = re.compile(r"\d+(?:[.,]\d+)?\s?(?:%|[A-Za-z°µΩ]{1,6}\b)")
+
+
+def word_count(text):
+    """Words for spaced scripts; CJK characters count individually."""
+    return len(WORD.findall(CJK.sub(" ", text))) + len(CJK.findall(text))
+
+
+class Page(HTMLParser):
+    """Collects the signals the rubric needs from one HTML document."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.lang = None
+        self.title = ""
+        self.meta = {}
+        self.canonicals = []
+        self.hreflang = []
+        self.h1 = []
+        self.subheadings = 0
+        self.lists = 0
+        self.tables = 0
+        self.links = []
+        self.images = []
+        self.forms = []
+        self.jsonld_raw = []
+        self.first_paragraph = None
+        self.has_viewport = False
+        self._stack = []
+        self._main_text = []
+        self._capture = None
+        self._buffer = []
+
+    def handle_starttag(self, tag, attrs):
+        a = {k: (v or "") for k, v in attrs}
+        if tag == "html":
+            self.lang = a.get("lang") or None
+        elif tag == "meta":
+            key = (a.get("name") or a.get("property") or "").lower()
+            if key:
+                self.meta[key] = a.get("content", "").strip()
+            self.has_viewport = self.has_viewport or key == "viewport"
+        elif tag == "link":
+            rel = a.get("rel", "").lower().split()
+            if "canonical" in rel:
+                self.canonicals.append(a.get("href", "").strip())
+            if "alternate" in rel and a.get("hreflang"):
+                self.hreflang.append((a["hreflang"], a.get("href", "").strip()))
+        elif tag == "a" and a.get("href"):
+            self.links.append(a["href"].strip())
+        elif tag == "img":
+            self.images.append(a)
+        elif tag == "form":
+            self.forms.append(a)
+        elif tag in ("h2", "h3"):
+            self.subheadings += 1
+        elif tag in ("ul", "ol"):
+            self.lists += 1
+        elif tag == "table":
+            self.tables += 1
+        if tag in ("title", "h1", "p") or (tag == "script" and a.get("type", "").lower() == "application/ld+json"):
+            if self._capture is None and not (tag == "p" and (self.first_paragraph is not None or self._in(CHROME))):
+                self._capture, self._buffer = tag, []
+        if tag not in VOID:
+            self._stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if tag == self._capture:
+            text = " ".join("".join(self._buffer).split())
+            if tag == "title":
+                self.title = text
+            elif tag == "h1":
+                self.h1.append(text)
+            elif tag == "p":
+                self.first_paragraph = text if text else None
+            else:
+                self.jsonld_raw.append("".join(self._buffer))
+            self._capture = None
+        if tag in self._stack:
+            while self._stack and self._stack.pop() != tag:
+                pass
+
+    def handle_data(self, data):
+        if self._capture:
+            self._buffer.append(data)
+        if not self._in(SKIP_TEXT) and not self._in(CHROME) and "body" in self._stack:
+            self._main_text.append(data)
+
+    def _in(self, tags):
+        return any(t in tags for t in self._stack)
+
+    @property
+    def text(self):
+        return " ".join(" ".join(self._main_text).split())
+
+    def nodes(self):
+        """Flattened JSON-LD nodes; a bare @graph wrapper is not itself a node."""
+        out, invalid = [], 0
+        for raw in self.jsonld_raw:
+            try:
+                data = json.loads(raw)
+            except ValueError:
+                invalid += 1
+                continue
+            queue = data if isinstance(data, list) else [data]
+            while queue:
+                node = queue.pop()
+                if isinstance(node, dict):
+                    queue.extend(node.get("@graph") or [])
+                    if "@type" in node:
+                        out.append(node)
+        return out, invalid
+
+
+def types_of(node):
+    value = node.get("@type")
+    return set(value if isinstance(value, list) else [value])
+
+
+def route_of(root, path):
+    rel = path.relative_to(root).as_posix()
+    if rel == "index.html":
+        return "/"
+    return "/" + (rel[: -len("index.html")] if rel.endswith("/index.html") else rel)
+
+
+def load_routes(path):
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    routes = data.get("routes", data) if isinstance(data, dict) else data
+    result = {}
+    for item in routes:
+        if isinstance(item, str):
+            item = {"path": item}
+        result[item["path"]] = {"indexable": item.get("indexable", True), "kind": item.get("kind", "")}
+    return result
+
+
+def audit(root, origin, routes=None, profile="b2b-inquiry"):
+    root = Path(root).resolve()
+    origin = origin.rstrip("/")
+    findings = []
+
+    def add(severity, category, where, message):
+        findings.append({"severity": severity, "category": category, "where": where, "message": message})
+
+    files = {route_of(root, p): p for p in sorted(root.rglob("*.html")) if p.name != "404.html"}
+    declared = routes is not None
+    if not declared:
+        routes = {r: {"indexable": True, "kind": ""} for r in files}
+    for route in sorted(set(routes) - set(files)):
+        add(BLOCKER, "indexability", route, "Route is in the manifest but has no HTML file.")
+    for route in sorted(set(files) - set(routes)):
+        add(MAJOR, "indexability", route, "HTML file is not declared in the route manifest.")
+
+    pages = {}
+    for route, path in files.items():
+        if route not in routes:
+            continue
+        parser = Page()
+        parser.feed(path.read_text(encoding="utf-8", errors="replace"))
+        parser.close()
+        nodes, invalid = parser.nodes()
+        robots = parser.meta.get("robots", "").lower()
+        pages[route] = {
+            "p": parser, "nodes": nodes, "invalid_jsonld": invalid, "words": word_count(parser.text),
+            "noindex": "noindex" in robots, "indexable": routes[route]["indexable"], "kind": routes[route]["kind"],
+        }
+
+    def exists(target):
+        path = urlsplit(target).path or "/"
+        if path in files or path.rstrip("/") + "/" in files:
+            return True
+        candidate = root / path.lstrip("/")
+        return candidate.is_file()
+
+    indexable = {r: d for r, d in pages.items() if d["indexable"]}
+    page_scores = {}
+    for route, d in pages.items():
+        p = d["p"]
+        url = origin + route
+        if d["indexable"] and d["noindex"]:
+            add(BLOCKER, "indexability", route, "Page is meant to be indexed but carries noindex.")
+        if not d["indexable"] and not d["noindex"]:
+            add(MAJOR, "indexability", route, "Page is marked non-indexable in the manifest but has no noindex.")
+        if not d["indexable"]:
+            continue
+        if d["words"] < EMPTY_WORDS:
+            add(BLOCKER, "content", route, f"Only {d['words']} words in the raw HTML. Content that arrives by script is invisible to most crawlers.")
+        elif d["words"] < THIN_WORDS:
+            add(MINOR, "content", route, f"{d['words']} words of main content; under {THIN_WORDS} rarely answers a buyer's question.")
+        if not p.title:
+            add(BLOCKER, "metadata", route, "No <title>.")
+        elif not 15 <= len(p.title) <= 70:
+            add(MINOR, "metadata", route, f"Title is {len(p.title)} characters; aim for 15 to 70.")
+        description = p.meta.get("description", "")
+        if not description:
+            add(MAJOR, "metadata", route, "No meta description.")
+        elif not 50 <= len(description) <= 170:
+            add(MINOR, "metadata", route, f"Meta description is {len(description)} characters; aim for 50 to 170.")
+        if len(p.canonicals) != 1:
+            add(MAJOR, "indexability", route, f"{len(p.canonicals)} canonical links; exactly one is expected.")
+        elif p.canonicals[0] != url:
+            severity = BLOCKER if urlsplit(p.canonicals[0]).path != route else MAJOR
+            add(severity, "indexability", route, f"Canonical is {p.canonicals[0]!r}; expected {url!r}.")
+        if len(p.h1) != 1:
+            add(MAJOR, "structure", route, f"{len(p.h1)} <h1> elements; exactly one is expected.")
+        if not p.lang:
+            add(MAJOR, "i18n", route, "No lang attribute on <html>.")
+        if not p.has_viewport:
+            add(MAJOR, "structure", route, "No viewport meta tag.")
+        if not all(p.meta.get(k) for k in ("og:title", "og:description", "og:image")):
+            add(MINOR, "metadata", route, "Open Graph title, description or image is missing.")
+        if d["invalid_jsonld"]:
+            add(MAJOR, "structured-data", route, "A JSON-LD block is not valid JSON.")
+        if not d["nodes"]:
+            add(MAJOR, "structured-data", route, "No JSON-LD.")
+        elif route != "/" and not any("BreadcrumbList" in types_of(n) for n in d["nodes"]):
+            add(MINOR, "structured-data", route, "No BreadcrumbList.")
+        missing_alt = [i for i in p.images if not i.get("alt", "").strip()]
+        if missing_alt:
+            add(MAJOR, "images", route, f"{len(missing_alt)} of {len(p.images)} images have no alt text.")
+        if any(not (i.get("width") and i.get("height")) for i in p.images):
+            add(MINOR, "images", route, "An image has no width and height.")
+        for href in p.links:
+            if href.startswith("#") and len(href) > 1 and href[1] in "/!":
+                add(MAJOR, "links", route, f"Hash route {href!r} is not a crawlable URL.")
+            target = urljoin(url, href)
+            if target.startswith(origin + "/") or target == origin:
+                if not exists(target[len(origin):].split("#")[0].split("?")[0] or "/"):
+                    add(MAJOR, "links", route, f"Internal link {href!r} has no target file.")
+        for lang, href in p.hreflang:
+            if href.startswith(origin) and not exists(href[len(origin):] or "/"):
+                add(MAJOR, "i18n", route, f"hreflang {lang!r} points to a page that does not exist.")
+        own = [f for f in findings if f["where"] == route]
+        score = 100 - sum(PAGE_DEDUCTION.get(f["severity"], 0) for f in own)
+        if any(f["severity"] == BLOCKER for f in own):
+            score = min(score, BLOCKER_CAP)
+        page_scores[route] = max(0, score)
+
+    marker = len(findings)
+    for field, label in (("title", "title"), ("description", "meta description")):
+        seen = {}
+        for route, d in indexable.items():
+            value = d["p"].title if field == "title" else d["p"].meta.get("description", "")
+            if value:
+                seen.setdefault(value, []).append(route)
+        for value, group in seen.items():
+            if len(group) > 1:
+                add(MAJOR, "metadata", "site", f"{len(group)} pages share one {label}: {', '.join(sorted(group))}.")
+
+    robots_path, sitemap_path = root / "robots.txt", root / "sitemap.xml"
+    robots = robots_path.read_text(encoding="utf-8", errors="replace").lower() if robots_path.is_file() else None
+    if robots is None:
+        add(MAJOR, "indexability", "site", "No robots.txt.")
+    elif "sitemap:" not in robots:
+        add(MINOR, "indexability", "site", "robots.txt has no Sitemap line.")
+    if not sitemap_path.is_file():
+        add(MAJOR, "indexability", "site", "No sitemap.xml.")
+    else:
+        locs = set(re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", sitemap_path.read_text(encoding="utf-8", errors="replace")))
+        expected = {origin + r for r in indexable}
+        if locs - expected:
+            add(MAJOR, "indexability", "site", f"sitemap.xml lists {len(locs - expected)} URL(s) that are not indexable pages.")
+        if expected - locs:
+            add(MAJOR, "indexability", "site", f"sitemap.xml omits {len(expected - locs)} indexable page(s).")
+    if not (root / "404.html").is_file():
+        add(MINOR, "indexability", "site", "No 404.html; unknown paths may be served as a normal page.")
+
+    site_findings = findings[marker:] + [f for f in findings[:marker] if f["where"] not in page_scores]
+    penalty = sum(SITE_DEDUCTION[f["severity"]] for f in site_findings)
+    average = sum(page_scores.values()) / len(page_scores) if page_scores else 0
+    seo = max(0, round(average - penalty))
+    seo_capped = not page_scores or any(f["severity"] == BLOCKER for f in site_findings)
+    if seo_capped:
+        seo = min(seo, BLOCKER_CAP)
+
+    geo_rows = []
+    count = len(indexable) or 1
+    home = pages.get("/")
+
+    def row(name, maximum, points, basis):
+        geo_rows.append({"category": name, "max": maximum, "points": round(points), "basis": basis})
+
+    search = [b for b in AI_SEARCH_BOTS if robots and b in robots]
+    training = [b for b in AI_TRAINING_BOTS if robots and b in robots]
+    row("AI crawler policy", 15, 9 * bool(search) + 6 * bool(training),
+        f"robots.txt names {len(search)} AI search and {len(training)} AI training crawler(s)")
+    substantial = [r for r, d in indexable.items() if d["words"] >= THIN_WORDS]
+    row("Content present in raw HTML", 25, 25 * len(substantial) / count,
+        f"{len(substantial)}/{len(indexable)} indexable pages have at least {THIN_WORDS} words without running scripts")
+    structured = [r for r, d in indexable.items() if d["p"].subheadings >= 2 and d["p"].lists + d["p"].tables >= 1]
+    lead = [r for r, d in indexable.items() if d["p"].first_paragraph and 15 <= word_count(d["p"].first_paragraph) <= 80]
+    row("Answer-ready structure", 20, 12 * len(structured) / count + 8 * len(lead) / count,
+        f"{len(structured)}/{len(indexable)} pages have two subheadings and a list or table; {len(lead)}/{len(indexable)} open with a 15 to 80 word summary")
+    org = next((n for n in (home["nodes"] if home else []) if types_of(n) & ORG_TYPES), None)
+    same_as = bool(org and org.get("sameAs"))
+    about = any(d["kind"] == "about" or r.strip("/").split("/")[-1] in ("about", "about-us") for r, d in indexable.items())
+    contact = any(d["kind"] in ("contact", "inquiry") or r.strip("/").split("/")[-1] in ("contact", "contact-us", "inquiry") for r, d in pages.items())
+    row("Entity clarity", 20, 8 * bool(org and org.get("name") and org.get("url")) + 4 * same_as + 4 * about + 4 * contact,
+        f"homepage organization entity: {'yes' if org else 'no'}; sameAs: {'yes' if same_as else 'no'}; about page: {'yes' if about else 'no'}; contact page: {'yes' if contact else 'no'}")
+    factual = [r for r, d in indexable.items() if len(FACT.findall(d["p"].text)) >= 3]
+    products = {r: d for r, d in indexable.items() if d["kind"] == "product" or any("Product" in types_of(n) for n in d["nodes"])}
+    described = [r for r, d in products.items() if any("Product" in types_of(n) and n.get("name") and n.get("description") for n in d["nodes"])]
+    product_points = 10 * len(described) / len(products) if products else 0
+    row("Specific, checkable facts", 20, 10 * len(factual) / count + product_points,
+        f"{len(factual)}/{len(indexable)} pages state at least three figures with units; {len(described)}/{len(products)} product pages have Product markup with a name and description")
+    geo = sum(r["points"] for r in geo_rows)
+    geo_capped = not home or not home["indexable"] or home["words"] < EMPTY_WORDS
+    if geo_capped:
+        geo = min(geo, BLOCKER_CAP)
+
+    inquiry = []
+    if profile == "b2b-inquiry":
+        def check(name, passed, detail):
+            inquiry.append({"check": name, "pass": bool(passed), "detail": detail})
+        with_route = [r for r, d in products.items() if d["p"].forms or any(re.search(r"contact|inquiry|quote|mailto:", h, re.I) for h in d["p"].links)]
+        check("Every product page offers an inquiry route", products and len(with_route) == len(products), f"{len(with_route)}/{len(products)} product pages")
+        check("A contact or inquiry page exists", contact, "found" if contact else "not found")
+        forms = [f for d in pages.values() for f in d["p"].forms]
+        check("Inquiry forms declare where they submit", forms and all(f.get("action") for f in forms), f"{sum(1 for f in forms if f.get('action'))}/{len(forms)} forms have an action")
+        thanks = [d for r, d in pages.items() if d["kind"] == "thank-you" or "thank" in r]
+        check("Thank-you pages are kept out of the index", all(d["noindex"] for d in thanks), f"{len(thanks)} thank-you page(s)")
+
+    order = {BLOCKER: 0, MAJOR: 1, MINOR: 2}
+    findings.sort(key=lambda f: (order[f["severity"]], f["where"], f["category"], f["message"]))
+    return {
+        "tool": "zhul-site-score", "rubric_version": RUBRIC_VERSION, "origin": origin, "profile": profile,
+        "route_manifest": declared, "pages_scored": len(page_scores),
+        "seo": {"score": seo, "page_average": round(average, 1), "site_penalty": penalty,
+                "capped": seo_capped, "pages": dict(sorted(page_scores.items()))},
+        "geo": {"score": geo, "capped": geo_capped, "rows": geo_rows},
+        "inquiry_readiness": inquiry, "findings": findings,
+        "not_measured": [
+            "Whether the content is accurate, original and useful to a buyer",
+            "Whether sections lead with a correct, direct answer",
+            "Page speed and Core Web Vitals",
+            "Links from other sites and brand mentions",
+            "Whether any search engine or AI system actually indexes or cites the site",
+        ],
+    }
+
+
+def render(report):
+    lines = [
+        f"SEO readiness {report['seo']['score']}/100 · GEO readiness {report['geo']['score']}/100",
+        f"Rubric {report['rubric_version']} · {report['pages_scored']} page(s) scored · route manifest: {'yes' if report['route_manifest'] else 'no (every HTML file treated as indexable)'}",
+        "", "GEO breakdown:",
+    ]
+    lines += [f"  {r['points']:>2}/{r['max']}  {r['category']}: {r['basis']}" for r in report["geo"]["rows"]]
+    if report["geo"]["capped"]:
+        lines.append(f"  capped at {BLOCKER_CAP}: the homepage has no real content in its raw HTML")
+    if report["inquiry_readiness"]:
+        lines += ["", "Inquiry readiness (not part of either score):"]
+        lines += [f"  {'pass' if c['pass'] else 'FAIL'}  {c['check']} ({c['detail']})" for c in report["inquiry_readiness"]]
+    lines += ["", f"Findings ({len(report['findings'])}):"]
+    lines += [f"  [{f['severity']}] {f['where']} · {f['category']}: {f['message']}" for f in report["findings"]]
+    lines += ["", "Not measured by this script:"] + [f"  - {item}" for item in report["not_measured"]]
+    return "\n".join(lines)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("dist", help="directory containing the built HTML")
+    parser.add_argument("--origin", required=True, help="public origin the site will be served from, e.g. https://example.com")
+    parser.add_argument("--routes", help="route manifest: a JSON list of paths or of {path, indexable, kind}")
+    parser.add_argument("--profile", choices=("b2b-inquiry", "generic"), default="b2b-inquiry")
+    parser.add_argument("--json", dest="json_out", help="write the full report to this file")
+    parser.add_argument("--fail-under", type=int, default=None, help="exit 1 if either score is below this value")
+    args = parser.parse_args(argv)
+    if not Path(args.dist).is_dir():
+        parser.error(f"not a directory: {args.dist}")
+    if not re.fullmatch(r"https?://[^/\s]+", args.origin.rstrip("/")):
+        parser.error("--origin must be a scheme and host, e.g. https://example.com")
+    report = audit(args.dist, args.origin, load_routes(args.routes) if args.routes else None, args.profile)
+    if args.json_out:
+        Path(args.json_out).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(render(report))
+    if args.fail_under is not None and min(report["seo"]["score"], report["geo"]["score"]) < args.fail_under:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

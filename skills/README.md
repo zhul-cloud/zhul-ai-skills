@@ -1,6 +1,6 @@
 # ZHUL Skills 能力全景
 面向人的导航；执行规则以 SKILL.md 为准，版本和状态以注册表为准。
-当前 38 个 Draft：Core 12、Domain 17、Meta 9；Enterprise 尚无注册技能。
+当前 40 个 Draft：Core 12、Domain 19、Meta 9；Enterprise 尚无注册技能。
 ## 总体架构
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
@@ -33,5 +33,9 @@ flowchart TD
 [烛龙客户开发](domain/customer-development/README.md) — 客户画像、价值匹配、开发与增长，Draft。
 
 [烛龙销售教练](domain/sales-coaching/README.md) — 行为复盘、陪练与复训，Draft。
+
+[烛龙 B2B 询盘站](domain/b2b-inquiry-site/README.md) — 用真实资料生成询盘型静态独立站并评分，Draft。
+
+[烛龙站点 SEO/GEO 检查](domain/site-seo-geo-audit/README.md) — 对静态站文件离线给出 SEO 与 GEO 就绪分，Draft。
 
 [知识工程六项 Draft](domain/README.md) · [KE-001](../evals/knowledge-engineering-001/README.md)，非运行时已绑定能力。
