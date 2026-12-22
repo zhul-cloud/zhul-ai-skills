@@ -11,9 +11,10 @@
 | 条目 | 类型 | 状态 | 权威位置 |
 |---|---|---|---|
 | 静态站点的 SEO 与 GEO 就绪检查 | Framework | Draft v0.8.0 | [评分规则](../../skills/domain/site-seo-geo-audit/references/scoring-rubric.md) |
+| 独立站 UI/UX 设计标准 | Framework | Draft v0.1.0 | [设计标准](standalone-site-design-standard.md) · [样板页](examples/standalone-site-style-showcase.html) |
 | B2B 询盘站的静态输出约定 | Playbook | Draft v0.3.0 | [静态输出约定](../../skills/domain/b2b-inquiry-site/references/static-output-contract.md) |
 
-这两条的正文只在技能的 references 中维护，这里不复制。
+评分规则和输出约定的正文只在技能的 references 中维护，这里不复制。设计标准的正文在本目录：共用层、五种预设风格、差异规则、特效标准和验收清单；知识增量是把“多个站不能一模一样”和“特效可以用到什么程度”写成了可检查的规则，来源是负责人收藏的设计资料与 fouwell.com 现有样式，没有人评审，也没有用在真实站点上。
 
 - 用途：生成询盘型独立站后，判断文件是否具备被收录和被 AI 搜索读取的基本条件。
 - 适用：自有的静态站点产物。不适用：他人网站、页面速度、外链、内容真实性的判断。

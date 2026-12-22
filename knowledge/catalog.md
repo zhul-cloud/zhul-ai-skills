@@ -7,7 +7,7 @@
 | KD-SALES | Sales 销售 | available-draft | [销售知识库](sales/README.md)；SOP、行动指南与经验证培训案例 |
 | KD-PRODUCT | Product & Technical 产品技术 | planned (entry only) | [入口](product/README.md)；通用分类、选型和证据方法待建；商品主数据归 ERP |
 | KD-PROCUREMENT | Procurement & Supply Chain 采购供应链 | planned (entry only) | [入口](procurement/README.md)；寻源、比价、供应商评价、谈判与履约异常正文待建 |
-| KD-MARKETING | Marketing & Growth 营销增长 | planned (entry only) | [入口](marketing/README.md)；已登记独立站 SEO/GEO 就绪检查与静态输出约定两条 Draft 索引；渠道、内容、商机增量与指标待建 |
+| KD-MARKETING | Marketing & Growth 营销增长 | planned (entry only) | [入口](marketing/README.md)；已登记独立站 SEO/GEO 就绪检查、静态输出约定两条 Draft 索引，以及一份 Draft 正文《独立站 UI/UX 设计标准》；渠道、内容、商机增量与指标待建 |
 | KD-FULFILLMENT | Fulfillment & Service 履约售后 | planned | 质检、交付、物流、售后与服务复盘 |
 | KD-FINANCE | Finance & Operations 财务经营 | planned | 指标定义、利润成本、现金风险；真实数据在业务系统 |
 | KD-MANAGEMENT | Organization & Management 组织管理 | planned | 职责、培训、协作、管理流程 |
