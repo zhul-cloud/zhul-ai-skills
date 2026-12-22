@@ -18,7 +18,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-RUBRIC_VERSION = "0.4.0"
+RUBRIC_VERSION = "0.5.0"
 BLOCKER, MAJOR, MINOR = "blocker", "major", "minor"
 PAGE_DEDUCTION = {MAJOR: 8, MINOR: 2}
 SITE_DEDUCTION = {BLOCKER: 15, MAJOR: 5, MINOR: 1}
@@ -27,6 +27,7 @@ EMPTY_WORDS = 30      # below this the raw HTML carries no real content
 THIN_WORDS = 150      # below this a page is too short to answer a buyer's question
 SHINGLE = 8           # words per window when comparing two pages
 TWIN_SHARE = 0.8      # share of a page's windows found on another page that makes it a near-duplicate
+COPY_SHARE = 0.95     # at this share the page has no content of its own
 CONTACT_SLUGS = ("contact", "contact-us", "inquiry", "enquiry", "quote", "request-a-quote", "get-a-quote", "rfq")
 INQUIRY_LINK = re.compile(r"contact|inquiry|enquiry|quote|rfq|mailto:", re.I)
 AI_SEARCH_BOTS = ("oai-searchbot", "claude-searchbot", "perplexitybot", "chatgpt-user", "claude-user")
@@ -303,9 +304,11 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
         if not d["indexable"]:
             continue
         if d["placeholders"]:
-            add(MAJOR, "content", route, f"{d['placeholders']} visible TODO placeholder(s). A page with unfilled placeholders is not ready to publish.")
+            add(BLOCKER, "content", route, f"{d['placeholders']} visible TODO placeholder(s). A buyer would read them; the page is not ready to publish.")
         if d["twin"]:
-            add(MAJOR, "content", route, f"{d['twin'][1]}% of the main content also appears on {d['twin'][0]}. Each indexable page needs content of its own.")
+            # A page that is all but identical to another has nothing of its own to index.
+            add(BLOCKER if d["twin"][1] >= COPY_SHARE * 100 else MAJOR, "content", route,
+                f"{d['twin'][1]}% of the main content also appears on {d['twin'][0]}. Each indexable page needs content of its own.")
         if d["repeats"] >= 3:
             add(MAJOR, "content", route, f"One sentence is repeated {d['repeats']} times. Repeated text is not counted as content.")
         if d["words"] < EMPTY_WORDS:

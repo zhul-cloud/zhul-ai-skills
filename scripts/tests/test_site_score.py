@@ -254,9 +254,12 @@ class SiteScoreTest(unittest.TestCase):
     def test_placeholders_are_reported_and_not_counted_as_content(self):
         (self.root / "about/index.html").write_text(
             page("/about/", "About Acme Flow Controls Factory", [CRUMB, {"@type": "AboutPage"}],
-                 body=BODY + "<p>[[TODO: company address and year founded]]</p><p>[TODO-ACME: phone]</p>"), encoding="utf-8")
+                 body=ABOUT_BODY + "<p>[[TODO: company address and year founded]]</p><p>[TODO-ACME: phone]</p>"), encoding="utf-8")
         report = self.run_audit()
-        self.assertTrue(any(m[0] == "major" and "2 visible TODO placeholder(s)" in m[2] for m in self.messages(report)))
+        self.assertTrue(any(m[0] == "blocker" and "2 visible TODO placeholder(s)" in m[2] for m in self.messages(report)))
+        self.assertEqual(report["seo"]["pages"]["/about/"], 50)
+        self.assertEqual(report["blockers"], 1)
+        self.assertIn("not ready to launch", site_score.render(report))
 
     def test_inner_page_blocker_and_test_domain_are_called_out(self):
         path = self.root / "products/ax-100/index.html"
@@ -290,11 +293,21 @@ class SiteScoreTest(unittest.TestCase):
         (self.root / "about/index.html").write_text(
             page("/about/", "About Acme Flow Controls Factory", [CRUMB, {"@type": "AboutPage"}]), encoding="utf-8")
         report = self.run_audit()
-        twins = {m[1] for m in self.messages(report) if m[0] == "major" and "also appears on" in m[2]}
-        self.assertEqual(twins, {"/about/", "/products/ax-100/"})
+        twins = {m[1] for m in self.messages(report) if m[0] == "blocker" and "also appears on" in m[2]}
+        self.assertEqual(twins, {"/about/", "/products/ax-100/"}, "an identical page has no content of its own")
+        self.assertEqual({report["seo"]["pages"][r] for r in twins}, {50})
+        self.assertFalse(report["seo"]["capped"], "neither copy is the homepage")
         rows = {r["category"]: r["points"] for r in report["geo"]["rows"]}
         self.assertEqual(rows["Content present in raw HTML"], 12, "only the two pages with content of their own count")
-        self.assertLess(report["seo"]["score"], 100)
+        self.assertLessEqual(report["seo"]["score"], 75)
+
+    def test_page_that_mostly_repeats_another_but_adds_a_section_is_a_major_not_a_blocker(self):
+        own = ("<p>Visitors are welcome to walk the floor, and most of them spend their time at the test stand and the "
+               "packing table because those two places show how a shipment will arrive.</p>")
+        (self.root / "about/index.html").write_text(
+            page("/about/", "About Acme Flow Controls Factory", [CRUMB, {"@type": "AboutPage"}], body=BODY + own), encoding="utf-8")
+        found = [m for m in self.messages(self.run_audit()) if m[1] == "/about/" and "also appears on" in m[2]]
+        self.assertEqual([m[0] for m in found], ["major"], found)
 
     def test_page_that_reuses_a_paragraph_but_adds_its_own_content_is_not_a_twin(self):
         (self.root / "about/index.html").write_text(
