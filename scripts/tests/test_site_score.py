@@ -114,6 +114,8 @@ class SiteScoreTest(unittest.TestCase):
         report = self.run_audit()
         self.assertIn("blocker", [m[0] for m in self.messages(report) if m[1] == "/"])
         self.assertLessEqual(report["seo"]["pages"]["/"], 50)
+        self.assertTrue(report["seo"]["capped"])
+        self.assertLessEqual(report["seo"]["score"], 50)
         self.assertTrue(report["geo"]["capped"])
         self.assertLessEqual(report["geo"]["score"], 50)
 
@@ -125,6 +127,7 @@ class SiteScoreTest(unittest.TestCase):
         report = self.run_audit()
         self.assertIn(("blocker", "/products/ax-100/"), [m[:2] for m in self.messages(report)])
         self.assertLessEqual(report["seo"]["pages"]["/products/ax-100/"], 50)
+        self.assertFalse(report["seo"]["capped"], "a blocker on an inner page lowers the average but does not cap the site")
 
     def test_manifest_mismatches_are_reported(self):
         (self.root / "orphan").mkdir()

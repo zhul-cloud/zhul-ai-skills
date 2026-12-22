@@ -18,7 +18,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-RUBRIC_VERSION = "0.1.0"
+RUBRIC_VERSION = "0.2.0"
 BLOCKER, MAJOR, MINOR = "blocker", "major", "minor"
 PAGE_DEDUCTION = {MAJOR: 8, MINOR: 2}
 SITE_DEDUCTION = {BLOCKER: 15, MAJOR: 5, MINOR: 1}
@@ -305,7 +305,10 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
     penalty = sum(SITE_DEDUCTION[f["severity"]] for f in site_findings)
     average = sum(page_scores.values()) / len(page_scores) if page_scores else 0
     seo = max(0, round(average - penalty))
-    seo_capped = not page_scores or any(f["severity"] == BLOCKER for f in site_findings)
+    # A blocked homepage is not averaged away by the other pages: it is the
+    # entry point every crawler and buyer reaches first.
+    home_blocked = any(f["severity"] == BLOCKER and f["where"] == "/" for f in findings)
+    seo_capped = not page_scores or home_blocked or any(f["severity"] == BLOCKER for f in site_findings)
     if seo_capped:
         seo = min(seo, BLOCKER_CAP)
 
@@ -379,6 +382,10 @@ def render(report):
     lines = [
         f"SEO readiness {report['seo']['score']}/100 · GEO readiness {report['geo']['score']}/100",
         f"Rubric {report['rubric_version']} · {report['pages_scored']} page(s) scored · route manifest: {'yes' if report['route_manifest'] else 'no (every HTML file treated as indexable)'}",
+    ]
+    if report["seo"]["capped"]:
+        lines.append(f"SEO capped at {BLOCKER_CAP}: a blocker on the homepage or at site level")
+    lines += [
         "", "GEO breakdown:",
     ]
     lines += [f"  {r['points']:>2}/{r['max']}  {r['category']}: {r['basis']}" for r in report["geo"]["rows"]]
