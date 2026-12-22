@@ -84,4 +84,6 @@ flowchart TD
 
 [Standalone Site 004](standalone-site-004/README.md) — 另外两种模型的复评与跨模型执行（含对照组），以及用虚构企业资料包做的三轮端到端试用；评审者是模型不是人，不是行为验收。
 
+[Standalone Site 006](standalone-site-006/README.md) — 技能改为使用素材文件夹后的一次试用：素材原样复制、页面按约定引用、生成了风格卡；只跑一次，没有对照组和评审，不是行为验收。
+
 [Standalone Site 005](standalone-site-005/README.md) — 补齐规范差距后的回归：固定版本上 4 个案例的重复配对（各 3 次）、两场端到端、对客英文的模型评审与人工评审包；人工评审没有做，不是行为验收。

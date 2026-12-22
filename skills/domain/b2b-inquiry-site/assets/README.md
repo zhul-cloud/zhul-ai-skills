@@ -16,7 +16,7 @@
 
 ## 怎么用
 
-1. 把 `css/`、`js/` 和有文件的 `fonts/` 原样复制到站点产物的 `assets/` 目录下。不改文件内容；要调整就在站点自己的样式文件里覆盖。
+1. 把 `css/`、`js/` 原样复制到站点产物的 `assets/` 目录下。`fonts/` 里有字体文件时一并复制，只有说明文件时不复制。不改文件内容；站点自己要调整的样式写在 `assets/css/site.css` 里，在四份样式之后引入。
 2. 每个页面的 `<head>` 里按这个顺序引入四份样式：`base.css`、`styles.css`、`layouts.css`、`effects.css`。顺序不能变，后面的文件要覆盖前面的。
 3. 页面末尾引入 `effects.js`，加 `defer`。
 4. 在每个页面的 `<html>` 上写四个属性，全站一致：
@@ -75,6 +75,8 @@
 
 ## 结构约定
 
+顶栏、主视觉、产品卡、询盘区每个站都要有。数据条、滚动条、买家常问、底部询价条、阅读进度条没有内容可写时省略，不为凑版式编内容。
+
 | 区块 | 结构 |
 |---|---|
 | 顶栏 | `header.site-head > .wrap > a.brand + nav`；侧栏骨架再加一个 `a.btn.btn-primary.rail-cta` |
@@ -91,7 +93,7 @@
 | 询盘页 | `.wrap.cols.inq > .stack + .stack`；表单 `form.form > .field`（整行的加 `.full`），字段里是 `label`、输入框、`span.hint`、`span.error`；第二个 `.stack` 里是 `ol.steps` 和其他联系方式 |
 | 阅读进度条 | `div.progress[aria-hidden="true"]`，放在 `<body>` 开头 |
 
-需要入场显现的元素加类名 `.reveal`，同组里用 `style="--i:1"`、`--i:2` 错开。按钮加 `data-magnetic` 有磁吸效果。线稿的线条用类名 `.draw`，需要浅色填充的再加 `.draw-fill`。
+需要入场显现的元素加类名 `.reveal`，同组里用 `style="--i:1"`、`--i:2` 错开。按钮加 `data-magnetic` 有磁吸效果。线稿的线条用类名 `.draw`，需要浅色填充的再加 `.draw-fill`；线稿用内联 SVG 时写 `role="img"`、`aria-label` 和宽高，并在图下写明是示意图。
 
 `catalog` 和询盘页的部分骨架用样式调换了左右两栏的显示顺序，键盘焦点仍按源码顺序走。做正式模板时应直接调整源码顺序。
 

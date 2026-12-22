@@ -12,7 +12,7 @@
 | `routes.json` | 路由清单，页面、导航、canonical、sitemap 的唯一来源 | 评分脚本、本目录检查器 |
 | `delivery-notes.md` | 交付说明 | 用户 |
 
-`routes.json` 和 `delivery-notes.md` 放在 `dist` 旁边，不在 `dist` 里，不会被发布。增量任务和单处修改不产生交付说明，不适用本规范。
+`routes.json` 和 `delivery-notes.md` 放在 `dist` 旁边，不在 `dist` 里，不会被发布。使用技能素材生成的站，旁边还有一份 `DESIGN.md`（风格卡），记录选用的风格、页面骨架、主视觉版式和特效；它不是必需项，检查器不检查它。增量任务和单处修改不产生交付说明，不适用本规范。
 
 ## 路由清单
 `routes.json` 是一个数组，格式见 [output-schema.json](output-schema.json) 的 `routes`。每项：
