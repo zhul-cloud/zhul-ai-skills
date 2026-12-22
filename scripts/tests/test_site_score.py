@@ -73,12 +73,16 @@ CONTACT_BODY = (
     '<form action="/api/inquiry" method="post"><label>Email <input type="email" name="email" required></label>'
     '<button type="submit">Send inquiry</button></form>'
 )
+# A complete one-pixel PNG, so the baseline site references a real image.
+PNG = bytes.fromhex(
+    "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
+    "1f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082")
 FILLER = "<p>" + " ".join(["The valve body is machined from bar stock and pressure tested before packing."] * 12) + "</p>"
 
 
 def page(route, title, graph, body=BODY, extra="", h1="Stainless ball valves"):
     url = ORIGIN + route
-    description = f"{title}: a fictional specification page used to test static site output."
+    description = f"{title}. Sizes, materials, order quantities and lead times for buyers at equipment builders."
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -94,7 +98,7 @@ def page(route, title, graph, body=BODY, extra="", h1="Stainless ball valves"):
 
 
 CRUMB = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": ORIGIN + "/"}]}
-ORG = {"@type": "Organization", "name": "Acme Flow Controls", "url": ORIGIN + "/", "sameAs": ["https://directory.example/acme-flow"]}
+ORG = {"@type": "Organization", "name": "Acme Flow Controls", "url": ORIGIN + "/", "sameAs": ["https://profiles.industry-directory.net/acme-flow-controls"]}
 ROUTES = [
     {"path": "/", "kind": "home"}, {"path": "/products/ax-100/", "kind": "product"},
     {"path": "/about/", "kind": "about"}, {"path": "/contact/", "kind": "contact"},
@@ -119,12 +123,12 @@ def build_good(root):
                       f"Sitemap: {ORIGIN}/sitemap.xml\n",
         "sitemap.xml": '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
             f"<url><loc>{ORIGIN}{r['path']}</loc></url>" for r in ROUTES if r.get("indexable", True)) + "</urlset>",
-        "img.png": "placeholder bytes standing in for a real image\n",
+        "img.png": PNG,
     }
     for name, content in files.items():
         target = root / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(content, encoding="utf-8")
+        target.write_bytes(content if isinstance(content, bytes) else content.encode("utf-8"))
     routes = root.parent / "routes.json"
     routes.write_text(json.dumps(ROUTES), encoding="utf-8")
     return routes
@@ -242,6 +246,12 @@ class SiteScoreTest(unittest.TestCase):
         for expected in ("BreadcrumbList has no items", "no link back", "sitemap namespace"):
             self.assertIn(expected, text)
         self.assertEqual({r["category"]: r["points"] for r in report["geo"]["rows"]}["Entity clarity"], 16)
+        (self.root / "index.html").write_text(page(
+            "/", "Industrial Ball Valves for OEM Buyers",
+            [{"@type": "Organization", "name": "Acme", "url": ORIGIN + "/", "sameAs": ["https://directory.example/acme"]}],
+            body=HOME_BODY), encoding="utf-8")
+        rows = {r["category"]: r["points"] for r in self.run_audit()["geo"]["rows"]}
+        self.assertEqual(rows["Entity clarity"], 16, "a profile on a reserved test domain is not evidence either")
 
     def test_blocking_ai_search_crawlers_is_reported_but_still_a_stated_policy(self):
         (self.root / "robots.txt").write_text(
@@ -325,6 +335,9 @@ class SiteScoreTest(unittest.TestCase):
         text = " ".join(m[2] for m in self.messages(broken) if m[0] == "major")
         self.assertIn("og:image", text)
         self.assertIn("/gone.png", text)
+        (self.root / "img.png").write_text("placeholder bytes standing in for a real image", encoding="utf-8")
+        self.assertTrue(any("og:image" in m[2] and "not an image" in m[2] for m in self.messages(self.run_audit())),
+                        "a text file named .png is not a share image")
         for path in self.root.rglob("*.html"):
             path.write_text(path.read_text(encoding="utf-8").replace(f'<meta property="og:image" content="{ORIGIN}/img.png">', ""), encoding="utf-8")
         removed = self.run_audit()

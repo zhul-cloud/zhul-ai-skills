@@ -18,7 +18,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-RUBRIC_VERSION = "0.5.0"
+RUBRIC_VERSION = "0.6.0"
 BLOCKER, MAJOR, MINOR = "blocker", "major", "minor"
 PAGE_DEDUCTION = {MAJOR: 8, MINOR: 2}
 SITE_DEDUCTION = {BLOCKER: 15, MAJOR: 5, MINOR: 1}
@@ -29,6 +29,10 @@ SHINGLE = 8           # words per window when comparing two pages
 TWIN_SHARE = 0.8      # share of a page's windows found on another page that makes it a near-duplicate
 COPY_SHARE = 0.95     # at this share the page has no content of its own
 CONTACT_SLUGS = ("contact", "contact-us", "inquiry", "enquiry", "quote", "request-a-quote", "get-a-quote", "rfq")
+IMAGE_SIGNATURES = {  # leading bytes that identify each format; a file named .png holding text is not an image
+    ".png": (b"\x89PNG",), ".jpg": (b"\xff\xd8\xff",), ".jpeg": (b"\xff\xd8\xff",), ".gif": (b"GIF8",),
+    ".webp": (b"RIFF",), ".svg": (b"<svg", b"<?xml", b"\xef\xbb\xbf<"), ".avif": (b"ftyp",), ".ico": (b"\x00\x00\x01\x00",),
+}
 INQUIRY_LINK = re.compile(r"contact|inquiry|enquiry|quote|rfq|mailto:", re.I)
 AI_SEARCH_BOTS = ("oai-searchbot", "claude-searchbot", "perplexitybot", "chatgpt-user", "claude-user")
 AI_TRAINING_BOTS = ("gptbot", "claudebot", "ccbot", "google-extended", "bytespider")
@@ -278,11 +282,20 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
         return candidate.is_file()
 
     def broken_file(target):
-        """True for a same-site file reference that is missing or empty; off-site references are not checked."""
+        """True for a same-site file reference that is missing, empty or not the image its name claims.
+
+        Off-site references are not checked."""
         if not (target.startswith(origin + "/")):
             return False
         candidate = root / urlsplit(target).path.lstrip("/")
-        return not candidate.is_file() or candidate.stat().st_size == 0
+        if not candidate.is_file() or candidate.stat().st_size == 0:
+            return True
+        signatures = IMAGE_SIGNATURES.get(candidate.suffix.lower())
+        if not signatures:
+            return False
+        with candidate.open("rb") as handle:
+            head = handle.read(16)
+        return not any(sig in head[:12] if sig == b"ftyp" else head.lstrip().startswith(sig) for sig in signatures)
 
     indexable = {r: d for r, d in pages.items() if d["indexable"]}
     # Two pages with the same main content answer one question between them.
@@ -338,7 +351,7 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
         if not all(p.meta.get(k) for k in ("og:title", "og:description", "og:image")):
             add(MINOR, "metadata", route, "Open Graph title, description or image is missing.")
         if p.meta.get("og:image") and broken_file(urljoin(url, p.meta["og:image"])):
-            add(MAJOR, "metadata", route, f"og:image {p.meta['og:image']!r} is a missing or empty file. Leave the tag out until there is a real image.")
+            add(MAJOR, "metadata", route, f"og:image {p.meta['og:image']!r} is missing, empty or not an image file. Leave the tag out until there is a real image.")
         if d["invalid_jsonld"]:
             add(MAJOR, "structured-data", route, "A JSON-LD block is not valid JSON.")
         if not d["nodes"]:
@@ -354,7 +367,7 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
             add(MAJOR, "images", route, f"{len(missing_alt)} of {len(p.images)} images have no alt text.")
         broken = sorted({i["src"] for i in p.images if i.get("src") and broken_file(urljoin(url, i["src"]))})
         if broken:
-            add(MAJOR, "images", route, f"{len(broken)} image file(s) are missing or empty: {', '.join(broken)}.")
+            add(MAJOR, "images", route, f"{len(broken)} image file(s) are missing, empty or not image files: {', '.join(broken)}.")
         if any(not (i.get("width") and i.get("height")) for i in p.images):
             add(MINOR, "images", route, "An image has no width and height.")
         for href in p.links:
@@ -447,12 +460,13 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
     links = org.get("sameAs") if org else None
     host = urlsplit(origin).netloc
     # sameAs is evidence only when it points at a profile on another site.
-    same_as = any(urlsplit(u).netloc not in ("", host) for u in ([links] if isinstance(links, str) else links or []) if isinstance(u, str))
+    # ...and a reserved test domain is not a profile anyone can open.
+    same_as = any(urlsplit(u).netloc not in ("", host) and not (urlsplit(u).hostname or "").endswith(RESERVED_TLDS) for u in ([links] if isinstance(links, str) else links or []) if isinstance(u, str))
     about = any(d["kind"] == "about" or r.strip("/").split("/")[-1] in ("about", "about-us") for r, d in indexable.items())
     contact = any(d["kind"] in ("contact", "inquiry") or r.strip("/").split("/")[-1] in CONTACT_SLUGS
                   or any("ContactPage" in types_of(n) for n in d["nodes"]) for r, d in pages.items())
     row("Entity clarity", 20, 8 * bool(org and org.get("name") and org.get("url")) + 4 * same_as + 4 * about + 4 * contact,
-        f"homepage organization entity: {'yes' if org else 'no'}; sameAs to another site: {'yes' if same_as else 'no'}; about page: {'yes' if about else 'no'}; contact page: {'yes' if contact else 'no'}")
+        f"homepage organization entity: {'yes' if org else 'no'}; sameAs to a real other site: {'yes' if same_as else 'no'}; about page: {'yes' if about else 'no'}; contact page: {'yes' if contact else 'no'}")
     factual = [r for r, d in distinct.items() if len(FACT.findall(d["p"].text)) >= 3]
     products = {r: d for r, d in indexable.items() if d["kind"] == "product" or any("Product" in types_of(n) for n in d["nodes"])}
     described = [r for r, d in products.items() if any("Product" in types_of(n) and n.get("name") and n.get("description") for n in d["nodes"])]
