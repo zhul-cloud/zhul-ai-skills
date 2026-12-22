@@ -12,7 +12,7 @@ b2b-inquiry-site，Domain v0.7.2 Draft。把企业的真实资料生成为以获
 评分由 [站点 SEO/GEO 检查](../site-seo-geo-audit/README.md) 完成。两者没有注册的硬依赖，按概念手工交接：宿主中没有加载评分技能或不能运行脚本时，评分一步标为 not-run。页面文字遵守 [Human Communication Standard](../../../docs/human-communication-standard.md)。
 
 ## 素材
-[assets/](assets/README.md) 里是建站时直接复制使用的公共素材：五份样式（字体、基础、十种风格、五种页面骨架与四种主视觉版式、特效）、一份特效脚本、风格卡模板，以及九种开源字体的 11 个文件和许可文本。技能从中选定风格、页面骨架、主视觉版式和抢眼特效各一种，把文件原样复制到产物的 `assets/` 目录，并填一份 `DESIGN.md`。设计依据是 [独立站 UI/UX 设计标准](../../../knowledge/marketing/standalone-site-design-standard.md)。字体只有拉丁字符，其他文字退回系统字体。素材随 Codex 和 Claude Code 的入口安装，上传包不带。
+[assets/](assets/README.md) 里是建站时直接复制使用的公共素材：五份样式（字体、基础、十种风格、五种页面骨架与四种主视觉版式、特效）、一份特效脚本、风格卡模板，以及九种开源字体的 11 个文件和许可文本。技能从中选定风格、页面骨架、主视觉版式和抢眼特效各一种，把文件原样复制到产物的 `assets/` 目录，并填一份 `DESIGN.md`。设计依据是 [独立站 UI/UX 设计标准](../../../knowledge/marketing/standalone-site-design-standard.md)。字体只有拉丁字符，其他文字退回系统字体。素材随所有宿主的包分发，包括 ChatGPT、WorkBuddy 的上传包；上传宿主里能否复制字体文件没有实测。
 
 ## 边界与当前状态
 - v0.7.0 起的素材用法做过[两轮共五次试用](../../../evals/standalone-site-006/README.md)，没有对照组，也没有评审；此前五轮测试针对的是没有素材的版本。

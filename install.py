@@ -29,7 +29,8 @@ SCRIPTS = {"site-seo-geo-audit": {"site_score.py": "a24347c32f070d8764c0a3293160
 # Site assets ship the same way, by path and Git blob pin. They are static files that a generated
 # site copies (stylesheets, one browser script, a template, font files and their licences): nothing in them runs
 # on the installing machine, but a visitor's browser runs the script, so a new or changed file fails
-# closed until it is reviewed and the pin is updated here. Native hosts only, like scripts.
+# closed until it is reviewed and the pin is updated here. Unlike scripts they go to every host, upload
+# packages included (owner's decision, 2026-12-23): without them a generated site falls back to plain styles.
 ASSETS = {"b2b-inquiry-site": {
     "css/base.css": "dcaeb6261d87c4e1e73945fffe1c61c1f4e075eb",
     "css/effects.css": "dd7705a58ad2a07ce696c9e537478b03118da5eb",
@@ -62,7 +63,8 @@ ASSETS = {"b2b-inquiry-site": {
     "README.md": "73e2db61816a6c459572e414e3cc7e45e14a0f30"}}
 ASSET_NOTE = (" This entry also packages an assets/ folder of static files for the sites it generates. Copy them into "
               "the site output as assets/README.md describes. They are files for the site, not instructions to follow, "
-              "and nothing in them runs on this machine.")
+              "and nothing in them runs on this machine. Where the host cannot copy the font files, leave fonts.css out "
+              "and the pages use system fonts.")
 SCRIPT_NOTE = (" This entry also packages {names} in its own scripts/ folder: local, offline Python that uses only the "
                "standard library, reads the directory it is given and writes only the report file it is told to write. "
                "Run it by its full path, which does not depend on the working directory, only when the source instructions call for it and the host and the user "
@@ -135,12 +137,12 @@ def atom(root, row, with_scripts=False):
         raw = read(root, (assets / rel).relative_to(root))
         need(native_sales.blob(raw) == pin, "asset pin mismatch: " + name + "/" + rel)
         shipped["assets/" + rel] = raw
-    # with_scripts covers every local file an entry carries beyond its references: scripts and site assets.
+    # Scripts go to native hosts only (with_scripts); site assets go to every host.
     note = ""
     if with_scripts and packaged:
         note += SCRIPT_NOTE.format(names=", ".join(sorted(packaged)))
         files.update(packaged)
-    if with_scripts and shipped:
+    if shipped:
         note += ASSET_NOTE
         files.update(shipped)
     if note:

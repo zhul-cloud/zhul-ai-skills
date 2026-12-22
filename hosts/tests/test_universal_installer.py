@@ -27,9 +27,13 @@ class UniversalInstallerTest(unittest.TestCase):
             files = self.entries[row["name"]]
             self.assertEqual(files["references/source.md"], (ROOT / row["path"]).read_bytes())
             self.assertIn(b"Draft consent", files["SKILL.md"])
-        for files in self.entries.values():
+        for name, files in self.entries.items():
             self.assertIn("SKILL.md", files)
-            self.assertTrue(all(k == "SKILL.md" or k.startswith("references/") for k in files))
+            # Upload packages hold instructions and references only. The one exception is the
+            # pinned site assets of an entry listed in ASSETS; every other entry stays text-only.
+            extra = {"assets/" + rel for rel in lib.ASSETS.get(name, {})}
+            self.assertTrue(all(k == "SKILL.md" or k.startswith("references/") or k in extra for k in files), name)
+        self.assertEqual(sorted(lib.ASSETS), ["b2b-inquiry-site"])
 
     def test_codex_vnext_uses_one_canonical_name_and_preserves_backup(self):
         entries = lib.catalog(ROOT, include_codex_vnext=True)
@@ -352,7 +356,7 @@ class UniversalInstallerTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "review new packaged script: first-principles"):
                 lib.catalog(ROOT)
 
-    def test_site_assets_ship_to_native_hosts_by_path_and_pin_only(self):
+    def test_site_assets_ship_to_every_host_by_path_and_pin_only(self):
         name = "b2b-inquiry-site"
         source = ROOT / "skills/domain" / name / "assets"
         on_disk = {p.relative_to(source).as_posix(): p.read_bytes() for p in source.rglob("*") if p.is_file()}
@@ -363,9 +367,14 @@ class UniversalInstallerTest(unittest.TestCase):
                          {"assets/" + k: v for k, v in on_disk.items()})
         self.assertIn(b"an assets/ folder of static files", native[name]["SKILL.md"])
         self.assertIn(b"nothing in them runs on this machine", native[name]["SKILL.md"])
-        # Upload packages carry no assets, and no other entry gains any.
-        self.assertFalse([k for k in self.entries[name] if k.startswith("assets/")])
+        self.assertIn(b"leave fonts.css out", native[name]["SKILL.md"])
+        # Upload packages carry the same assets and the same note, but never a script; no other entry gains assets.
+        self.assertEqual({k: v for k, v in self.entries[name].items() if k.startswith("assets/")},
+                         {"assets/" + k: v for k, v in on_disk.items()})
+        self.assertEqual(self.entries[name], native[name])
+        self.assertFalse([k for files in self.entries.values() for k in files if k.startswith("scripts/")])
         self.assertEqual([n for n, files in native.items() if any(k.startswith("assets/") for k in files)], [name])
+        self.assertEqual([n for n, files in self.entries.items() if any(k.startswith("assets/") for k in files)], [name])
         for rel, raw in on_disk.items():
             self.assertEqual(lib.native_sales.blob(raw), lib.ASSETS[name][rel], rel)
 
@@ -466,6 +475,16 @@ class UniversalInstallerTest(unittest.TestCase):
                 self.assertEqual(lib.sha(path.read_bytes()), manifest[name])
                 with ZipFile(path) as z:
                     self.assertEqual(set(z.namelist()), {name + "/" + p for p in files})
+            # The site assets travel in the upload package byte for byte, fonts included.
+            name = "b2b-inquiry-site"
+            source = ROOT / "skills/domain" / name / "assets"
+            with ZipFile(out / (name + ".zip")) as z:
+                packed = {n.removeprefix(name + "/assets/") for n in z.namelist() if n.startswith(name + "/assets/")}
+                self.assertEqual(packed, set(lib.ASSETS[name]))
+                self.assertEqual(len([n for n in packed if n.endswith(".woff2")]), 11)
+                for rel in packed:
+                    self.assertEqual(z.read(name + "/assets/" + rel), (source / rel).read_bytes(), rel)
+            self.assertLess((out / (name + ".zip")).stat().st_size, 1_000_000)
 
 if __name__ == "__main__":
     unittest.main()
