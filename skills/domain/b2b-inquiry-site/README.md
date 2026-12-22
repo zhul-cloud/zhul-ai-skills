@@ -16,6 +16,7 @@ b2b-inquiry-site，Domain v0.6.1 Draft。把企业的真实资料生成为以获
 - 不部署、不注册域名、不提交搜索引擎、不发送真实询盘。
 - 产物须满足 [静态输出约定](references/static-output-contract.md)。
 - 模型行为做过五轮探索性测试，前三轮为同模型评审，后两轮改由另外几种模型评审和执行，见 [首轮记录](../../../evals/standalone-site-001/README.md)、含对照组的 [第二轮记录](../../../evals/standalone-site-002/README.md) 、修订后重跑的 [第三轮记录](../../../evals/standalone-site-003/README.md)、[第四轮记录](../../../evals/standalone-site-004/README.md) 与含重复配对的 [第五轮记录](../../../evals/standalone-site-005/README.md)；评审者都是模型，不构成行为验收。对客英文只有模型评审（“自然”3 到 4 分，满分 5），人工评审包见第五轮记录，尚无人评审；询盘转化和各宿主中的实际表现未验证。
+- 定位正在调整：负责人确认独立站以现有 ERP 为后台，本技能将围绕 ERP 的站点发布流程重新定位，见 [ADR-0029](../../../docs/adr/0029-standalone-site-on-erp-backend.md)；调整落地前，下面描述的仍是现有做法。
 - 交付物的组成与事实表的结构分别由 [输出契约](../../../outputs/b2b-inquiry-site/README.md) 和 [输入契约](../../../inputs/b2b-inquiry-site/README.md) 规定；能力边界与两项技能的关系见 [ADR-0028](../../../docs/adr/0028-standalone-site-capability.md)。
 
 [执行规则](SKILL.md) · [静态输出约定](references/static-output-contract.md) · [测试计划](tests/cases.md) · [研究记录](../../../research/analyses/standalone-site-001.md)
