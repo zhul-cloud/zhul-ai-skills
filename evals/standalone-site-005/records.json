@@ -460,6 +460,23 @@
    "input_ref": "cases and task wording in the round README",
    "output_ref": "paired-responses.md",
    "status": "completed"
+  },
+  {
+   "role": "executor",
+   "content_revision": "77b2ae0 plus the installer change committed next",
+   "skills": {
+    "site-seo-geo-audit": "0.6.0",
+    "rubric": "0.8.0"
+   },
+   "case_id": "INSTALLED-SCORING",
+   "condition": "experiment (installed entry only, outside the repository)",
+   "trial": 1,
+   "model": "claude-sonnet-5-6",
+   "tools": "host file and shell tools; repository reads and network use forbidden by the task",
+   "tool_calls": 13,
+   "input_ref": "installed-check.md",
+   "output_ref": "installed-check.md",
+   "status": "completed"
   }
  ]
 }

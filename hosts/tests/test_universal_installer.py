@@ -323,6 +323,57 @@ class UniversalInstallerTest(unittest.TestCase):
                     lib.replace_or_remove(dest, entries, remove=remove)
             self.assertEqual(path.read_bytes(), b"locally edited")
 
+    def test_scripts_ship_to_native_hosts_by_name_and_pin_only(self):
+        name, rel = "site-seo-geo-audit", "scripts/site_score.py"
+        source = ROOT / "skills/domain" / name / rel
+        native = lib.catalog(ROOT, include_scripts=True)
+        self.assertEqual(native[name][rel], source.read_bytes())
+        self.assertIn(b"scripts/site_score.py in its own scripts/ folder", native[name]["SKILL.md"])
+        self.assertIn(b"Running it grants no other permission.", native[name]["SKILL.md"])
+        # Upload packages and every other entry are untouched.
+        self.assertNotIn(rel, self.entries[name])
+        self.assertEqual({k: v for k, v in native.items() if k != name},
+                         {k: v for k, v in self.entries.items() if k != name})
+        self.assertEqual([k for files in native.values() for k in files if k.startswith("scripts/")], [rel])
+        self.assertEqual(lib.native_sales.blob(source.read_bytes()), lib.SCRIPTS[name]["site_score.py"])
+
+    def test_unreviewed_or_changed_scripts_fail_closed(self):
+        with patch.object(lib, "SCRIPTS", {}):
+            with self.assertRaisesRegex(ValueError, "review new packaged script: site-seo-geo-audit"):
+                lib.catalog(ROOT)
+        with patch.object(lib, "SCRIPTS", {"site-seo-geo-audit": {"site_score.py": "0" * 40}}):
+            with self.assertRaisesRegex(ValueError, "script pin mismatch"):
+                lib.catalog(ROOT, include_scripts=True)
+            with self.assertRaisesRegex(ValueError, "script pin mismatch"):
+                lib.catalog(ROOT)
+        with patch.object(lib, "SCRIPTS", {**lib.SCRIPTS, "first-principles": {"helper.py": "0" * 40}}):
+            with self.assertRaisesRegex(ValueError, "review new packaged script: first-principles"):
+                lib.catalog(ROOT)
+
+    def test_installed_script_runs_outside_the_repository(self):
+        name = "site-seo-geo-audit"
+        entries = lib.selected(lib.catalog(ROOT, include_scripts=True), [name, "b2b-inquiry-site"])
+        example = ROOT / "outputs/b2b-inquiry-site/examples/minimal"
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = lib.location("claude-code", "project", Path(tmp))
+            lib.install(dest, entries)
+            lib.verify(dest, entries)
+            receipt = json.loads((dest / name / lib.RECEIPT).read_text(encoding="utf-8"))
+            self.assertIn("scripts/site_score.py", receipt["files"])
+            report = Path(tmp) / "report.json"
+            done = subprocess.run(
+                [sys.executable, "-I", "-B", "scripts/site_score.py", str(example / "dist"), "--origin", "https://example.test",
+                 "--routes", str(example / "routes.json"), "--json", str(report)],
+                cwd=dest / name, capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertTrue(done.stdout.startswith("Gate: no blocker found in the files"))
+            self.assertTrue(json.loads(report.read_text(encoding="utf-8"))["ready"])
+            # Running it leaves the installed entry exactly as the receipt recorded it.
+            lib.verify(dest, entries)
+            (dest / name / "scripts/site_score.py").write_bytes(b"print('edited')")
+            with self.assertRaises(ValueError):
+                lib.verify(dest, entries)
+
     def test_upload_all_entries(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "packages"

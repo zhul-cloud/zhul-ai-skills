@@ -21,6 +21,15 @@ UPLOAD = ("chatgpt", "workbuddy")
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 RECEIPT = ".zhul-library.json"
 ASSISTANTS = ("zhul-sales-assistant", "zhul-knowledge-assistant", "zhul-content-assistant")
+# Executable files ship by name and Git blob pin only (ADR-0028). A new or changed script
+# fails closed until it is reviewed for what it reads, writes and reaches and the pin is
+# updated here. They go to native hosts that can run local Python, never to upload packages.
+SCRIPTS = {"site-seo-geo-audit": {"site_score.py": "6add20fa71d41367df0036cb0424df582f4296ea"}}
+SCRIPT_NOTE = (" This entry also packages {names} in its own scripts/ folder: local, offline Python that uses only the "
+               "standard library, reads the directory it is given and writes only the report file it is told to write. "
+               "Run it from this entry's folder only when the source instructions call for it and the host and the user "
+               "permit running local Python; otherwise follow the source's path for when the script cannot run and "
+               "report the score as not-run. Running it grants no other permission.")
 
 def need(ok, message):
     if not ok:
@@ -38,7 +47,7 @@ def wrapper(name, description, body):
     return ("---\nname: " + name + "\ndescription: " + json.dumps(description, ensure_ascii=False) +
             "\n---\n" + body + "\n").encode("utf-8")
 
-def atom(root, row):
+def atom(root, row, with_scripts=False):
     name = row["name"]
     need(NAME.fullmatch(name) and len(name) <= 64, "invalid skill name")
     need(row["status"] == "draft" and not row["dependencies"], "review new registry status/dependencies")
@@ -64,6 +73,22 @@ def atom(root, row):
         for p in sorted(refs.iterdir()):
             need(p.suffix == ".md" and p.is_file(), "review new reference format")
             files["references/" + p.name] = read(root, p.relative_to(root))
+    scripts = root / path.removesuffix("SKILL.md") / "scripts"
+    pinned = SCRIPTS.get(name, {})
+    found = []
+    if scripts.exists():
+        manager.checked_path(scripts, root)
+        found = sorted(p.name for p in scripts.iterdir() if p.name != "__pycache__")
+    need(found == sorted(pinned), "review new packaged script: " + name)
+    packaged = {}
+    for script, pin in pinned.items():
+        raw = read(root, (scripts / script).relative_to(root))
+        need(native_sales.blob(raw) == pin, "script pin mismatch: " + name + "/" + script)
+        packaged["scripts/" + script] = raw
+    if with_scripts and packaged:
+        head, sep, body = files["SKILL.md"].decode("utf-8").rpartition("\n")
+        files["SKILL.md"] = (head + SCRIPT_NOTE.format(names=", ".join(sorted(packaged))) + sep + body).encode("utf-8")
+        files.update(packaged)
     return files
 
 def codex_vnext_draft_entry(root, *, direct_install=False):
@@ -179,14 +204,14 @@ def codex_manual_entry(name, files):
     return wrapper(name, description, opening + source[source.index(marker):])
 
 
-def catalog(root=ROOT, *, include_codex_vnext=False):
+def catalog(root=ROOT, *, include_codex_vnext=False, include_scripts=False):
     root = Path(root).resolve()
     rows = json.loads(read(root, "registry/skills.json"))["skills"]
     result = {}
     for row in rows:
         name = row["name"]
         need(name not in result, "duplicate skill")
-        result[name] = atom(root, row)
+        result[name] = atom(root, row, include_scripts)
     result[native_sales.NAME] = {k.split("/", 1)[1]: v for k, v in native_sales.payload(root).items()}
     # Separate candidate: retain the offline frozen entry and reuse its exact domain bytes.
     practice = "zhul-sales-assistant-practice"
@@ -481,7 +506,7 @@ def main():
         if a.assistants:
             need(a.host == "codex", "--assistants requires Codex")
             a.select = ASSISTANTS
-        entries = selected(catalog(include_codex_vnext=a.host == "codex"), a.select)
+        entries = selected(catalog(include_codex_vnext=a.host == "codex", include_scripts=a.host in NATIVE), a.select)
         conflicts = {}
         requested = len(entries)
         replacement = {}

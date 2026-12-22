@@ -30,9 +30,12 @@ python3 install.py verify --host codex --scope user --select zhul-sales-assistan
 
 ## One library, four hosts
 负责人要求一次安装、按需调用。当前候选覆盖 registry/skills.json 全部 40 项 Draft（原始 SKILL.md 逐字节保留在 references/source.md；生成独立入口以要求显式选择和 Draft 同意，附同目录现有 Markdown references），以及四个应用入口：zhul-customer-due-diligence（现有注册应用）、zhul-sales-assistant（冻结 v0.1.0）、zhul-knowledge-assistant（固定六项候选 pins）、zhul-content-assistant（现有手工 v0.1.0）。三个手工应用不是新注册项；不升级销售 v0.2，不改变任何原始 Skill 或冻结文件。
-另新增 zhul-sales-assistant-practice 独立 Draft 入口，复用原销售两项固定 Domain 字节并附权限协议、HCQC；全量分发共 45 个入口，注册技能为 40（2026-12-22 新增两项独立站 Draft；安装入口只含其 SKILL.md 原文，不含评分脚本，脚本须从仓库取得）、应用仍为四个候选/入口类别。原离线销售包不变。见 [Practice 指令](../applications/sales-assistant/practice-instructions.md)。
-复用 native_sales payload、既有客户背调资产收集及 manager 路径守卫；背调包保留已有 Fouwell 未批准示例配置，不得将其作为批准政策。仅分发指令与现有明确参考；不复制整个企业知识库、原始业务/客户数据、执行脚本或 AGENTS.md，不自动加载所有能力。仓库级规范、外部知识等缺失时按原指令停止或降级，须显式提供适用材料。若注册项增加新状态、依赖或非现有参考格式，先评审分发支持。
+另新增 zhul-sales-assistant-practice 独立 Draft 入口，复用原销售两项固定 Domain 字节并附权限协议、HCQC；全量分发共 45 个入口，注册技能为 40（2026-12-22 新增两项独立站 Draft；其中站点检查技能的评分脚本按名单随 Codex 和 Claude Code 的入口分发，上传包不带，见下文“随入口分发的脚本”）、应用仍为四个候选/入口类别。原离线销售包不变。见 [Practice 指令](../applications/sales-assistant/practice-instructions.md)。
+复用 native_sales payload、既有客户背调资产收集及 manager 路径守卫；背调包保留已有 Fouwell 未批准示例配置，不得将其作为批准政策。仅分发指令与现有明确参考；不复制整个企业知识库、原始业务/客户数据、名单以外的执行脚本或 AGENTS.md，不自动加载所有能力。仓库级规范、外部知识等缺失时按原指令停止或降级，须显式提供适用材料。若注册项增加新状态、依赖或非现有参考格式，先评审分发支持。
 [Codex/Claude user scope](https://developers.openai.com/api/reference/cli) 支持 ~/.agents/skills 与 ~/.claude/skills，或显式项目路径。平台实际技能发现、同名冲突、引用访问和行为仍待验证；不能推断云端同步。ChatGPT [Skills 官方说明](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) 限符合条件的工作区（未默认支持 Plus）；[WorkBuddy 技能结构](https://open.workbuddy.cn/docs/skill) 支持单根技能格式。统一 export 每入口一个 ZIP，生成清单并校验内容；不假设一个 ZIP 可安装多个入口，不自动上传，真实导入待验。
+## 随入口分发的脚本
+负责人 2026-12-22 决定（[ADR-0028](../docs/adr/0028-standalone-site-capability.md)）。安装器里的 `SCRIPTS` 名单逐个写明可分发的脚本及其 Git blob 值，目前只有 `site-seo-geo-audit` 的 `scripts/site_score.py`。技能目录里出现名单外的脚本，或脚本内容与固定值不符，`install.py` 对所有宿主都报 blocked，先评审再更新名单。脚本只进 Codex 和 Claude Code 的入口，并记入该入口的 SHA-256 回执；ChatGPT、WorkBuddy 的 ZIP 不带脚本，这两个宿主里评分一步按技能说明标为 not-run。安装器不运行脚本，不改宿主权限；脚本能否运行由宿主和用户决定。已装过旧版 `site-seo-geo-audit` 的，用 `update` 换成带脚本的入口。
+
 ## 按操作系统安装
 [首页 Quickstart](../README.md#quickstart) 提供 macOS Terminal、Windows PowerShell、Linux Bash 三套完整命令，默认 clone main。安装器纯 Python，使用 pathlib.Path.home()；macOS/Linux 下为 ~/.agents/skills 或 ~/.claude/skills，Windows 下为当前 Python 用户主目录中的 .agents/skills 或 .claude/skills（通常 C:\\Users\\用户名）。不要使用管理员/sudo，确保宿主与安装器使用同一用户及文件系统。Windows 运行 py -3，若无 launcher 可使用经版本核实的 python；macOS/Linux 使用 python3。先核对 Git 与 Python 3.12/3.13，缺失则从官方渠道安装。安装路径与宿主发现不是同一证据。
 WSL 应在 WSL 内用 Linux 命令，并在该环境运行宿主；Windows 和 WSL 的安装互不假定可见。安装器不更改 PowerShell 执行策略、系统 PATH、权限或宿主配置。路径包含空格时引用整个 --project 参数。遇到同名/权限/路径问题停止，不覆盖非托管技能、不绕过链接防护。
