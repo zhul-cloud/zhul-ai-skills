@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-style="navy">
+<html lang="en" data-style="navy" data-hero="split" data-fx="aurora" data-page="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Standalone site style showcase</title>
 <style>
-/* One content, five faces. Shared layer: spacing, type scale, components. Style layer: the tokens and the few
-   structural switches under each [data-style]. Effects are opt-in classes and all stop under reduced motion. */
+/* Shared layer: spacing, type scale, component skeletons. Style layer: tokens under [data-style].
+   Hero layout under [data-hero] and the single showpiece effect under [data-fx] are chosen independently,
+   so one style can still give two sites different faces. Every effect stops under reduced motion. */
 @property --beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 :root {
   --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 40px; --space-6: 64px; --space-7: 96px;
@@ -16,7 +17,7 @@
 }
 html[data-style="navy"] {
   --bg: #F7F9FC; --surface: #FFFFFF; --text: #1A2333; --muted: #47536B; --line: #DCE3F0;
-  --primary: #1E3F9E; --on-primary: #FFFFFF; --accent: #C0272D;
+  --primary: #1E3F9E; --on-primary: #FFFFFF; --accent: #C0272D; --danger: #B3261E; --ok: #176B3A;
   --hero-bg: #0D1F52; --hero-text: #FFFFFF; --hero-muted: #C5D0EC; --hero-accent: #FF9D9D; --hero-btn-bg: #C0272D; --hero-btn-text: #FFFFFF;
   --font-display: "Segoe UI", "Helvetica Neue", Arial, sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 750; --display-tracking: -.02em; --display-case: none;
@@ -24,31 +25,31 @@ html[data-style="navy"] {
 }
 html[data-style="blueprint"] {
   --bg: #0B2545; --surface: #10315C; --text: #EAF2FF; --muted: #A9C1E6; --line: rgba(143,211,255,.28);
-  --primary: #8FD3FF; --on-primary: #07203F; --accent: #FFC857;
-  --hero-bg: #0B2545; --hero-text: #EAF2FF; --hero-muted: #A9C1E6;
+  --primary: #8FD3FF; --on-primary: #07203F; --accent: #FFC857; --danger: #FFB4AB; --ok: #9BE7B4;
+  --hero-bg: #0B2545; --hero-text: #EAF2FF; --hero-muted: #A9C1E6; --hero-accent: #FFC857; --hero-btn-bg: #8FD3FF; --hero-btn-text: #07203F;
   --font-display: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 600; --display-tracking: -.01em; --display-case: none;
   --radius: 2px; --radius-lg: 2px; --card-shadow: none; --card-border: 1px solid var(--line);
 }
 html[data-style="forge"] {
   --bg: #15171A; --surface: #1E2126; --text: #F3F1EC; --muted: #B5B0A6; --line: #33373E;
-  --primary: #F26B21; --on-primary: #15171A; --accent: #FFD23F;
-  --hero-bg: #15171A; --hero-text: #F3F1EC; --hero-muted: #B5B0A6;
+  --primary: #F26B21; --on-primary: #15171A; --accent: #FFD23F; --danger: #FFB4AB; --ok: #9BE7B4;
+  --hero-bg: #15171A; --hero-text: #F3F1EC; --hero-muted: #B5B0A6; --hero-accent: #FFD23F; --hero-btn-bg: #F26B21; --hero-btn-text: #15171A;
   --font-display: "Bahnschrift", "DIN Alternate", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 700; --display-tracking: .01em; --display-case: uppercase;
   --radius: 0px; --radius-lg: 0px; --card-shadow: none; --card-border: 1px solid var(--line);
 }
 html[data-style="atelier"] {
   --bg: #F2EFE7; --surface: #FFFFFF; --text: #22262E; --muted: #475061; --line: #DDD6C8;
-  --primary: #2D5678; --on-primary: #FFFFFF; --accent: #AA5140;
-  --hero-bg: #F2EFE7; --hero-text: #22262E; --hero-muted: #475061;
+  --primary: #2D5678; --on-primary: #FFFFFF; --accent: #AA5140; --danger: #A3271C; --ok: #1F6B3F;
+  --hero-bg: #F2EFE7; --hero-text: #22262E; --hero-muted: #475061; --hero-accent: #AA5140; --hero-btn-bg: #2D5678; --hero-btn-text: #FFFFFF;
   --font-display: Georgia, "Times New Roman", "Songti SC", serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 500; --display-tracking: -.015em; --display-case: none;
   --radius: 4px; --radius-lg: 4px; --card-shadow: none; --card-border: 1px solid var(--line);
 }
 html[data-style="meadow"] {
   --bg: #E8E6D9; --surface: #FAF9F2; --text: #1F2A24; --muted: #4A5A50; --line: #D2CFBE;
-  --primary: #1F6B4A; --on-primary: #FFFFFF; --accent: #8A4B0F;
+  --primary: #1F6B4A; --on-primary: #FFFFFF; --accent: #8A4B0F; --danger: #A3271C; --ok: #1F6B4A;
   --hero-bg: #1F3D2F; --hero-text: #F4F2E6; --hero-muted: #C9D3C4; --hero-accent: #F2C078; --hero-btn-bg: #F4F2E6; --hero-btn-text: #1F3D2F;
   --font-display: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 700; --display-tracking: -.01em; --display-case: none;
@@ -66,72 +67,82 @@ h1 { font-size: var(--step-4); } h2 { font-size: var(--step-3); } h3 { font-size
 p { margin: 0; max-width: var(--measure); }
 .eyebrow { font: 600 var(--step--1)/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 .section { padding-block: var(--space-7); }
+.section.tight { padding-block: var(--space-6); }
+.section.flush { padding-top: 0; }
 .section > .wrap > header { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
-.section > .wrap > header p { color: var(--muted); }
+.section > .wrap > header p, .lead { color: var(--muted); }
+.lead { font-size: var(--step-1); line-height: 1.5; }
+.draw { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.draw-fill { fill: color-mix(in srgb, currentColor 14%, transparent); }
+[data-view] { display: none; }
+html[data-page="home"] [data-view="home"], html[data-page="product"] [data-view="product"],
+html[data-page="article"] [data-view="article"], html[data-page="inquiry"] [data-view="inquiry"] { display: block; }
 
-/* Style switcher: part of the showcase, not of a site. */
-.switcher { position: sticky; top: 0; z-index: 30; background: #11151C; color: #E9EDF5; font: 500 .82rem/1.2 "Segoe UI", Arial, sans-serif; }
-.switcher .wrap { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; padding-block: var(--space-2); }
-.switcher button { font: inherit; color: inherit; background: #212836; border: 1px solid #364155; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
-.switcher button[aria-pressed="true"] { background: #E9EDF5; color: #11151C; border-color: #E9EDF5; }
-.switcher .note { margin-left: auto; color: #9AA6BD; }
+/* Showcase controls: not part of a site. */
+.bar { position: sticky; top: 0; z-index: 30; background: #11151C; color: #E9EDF5; font: 500 .8rem/1.2 "Segoe UI", Arial, sans-serif; }
+.bar .wrap { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; padding-block: var(--space-2); }
+.bar label { display: inline-flex; align-items: center; gap: 6px; color: #9AA6BD; }
+.bar select { font: inherit; color: #E9EDF5; background: #212836; border: 1px solid #364155; border-radius: 6px; padding: 6px 8px; }
+.bar .combo { margin-left: auto; color: #9AA6BD; font-family: ui-monospace, Consolas, monospace; }
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 40; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
 
 /* Header */
 .site-head { background: var(--surface); border-bottom: var(--card-border); }
 .site-head .wrap { display: flex; align-items: center; gap: var(--space-4); padding-block: var(--space-3); }
 .brand { font: var(--display-weight) 1.15rem/1 var(--font-display); letter-spacing: .14em; color: var(--text); text-decoration: none; }
-.site-head nav { margin-left: auto; display: flex; gap: var(--space-4); flex-wrap: wrap; }
-.site-head nav a { color: var(--text); text-decoration: none; font-weight: 500; }
-.btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: 13px 22px; border-radius: var(--radius); font: 650 var(--step-0)/1 var(--font-body); text-decoration: none; border: 2px solid transparent; transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; will-change: transform; }
+.site-head nav { margin-left: auto; display: flex; gap: var(--space-4); }
+.site-head nav a { color: var(--text); text-decoration: none; font-weight: 500; padding-block: 4px; border-bottom: 2px solid transparent; }
+.site-head nav a[aria-current="page"] { border-bottom-color: var(--primary); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: 13px 22px; border-radius: var(--radius); font: 650 var(--step-0)/1 var(--font-body); text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; will-change: transform; }
 .btn-primary { background: var(--primary); color: var(--on-primary); }
-.btn-ghost { border-color: currentColor; color: inherit; }
+.btn-ghost { border-color: currentColor; color: inherit; background: none; }
 .btn:hover { box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.crumbs { font-size: var(--step--1); color: var(--muted); padding-block: var(--space-3); }
+.crumbs a { color: inherit; }
 
-/* Hero: shared content, five layouts */
+/* Hero: content is fixed; layout comes from [data-hero], the showpiece from [data-fx]. */
 .hero { position: relative; overflow: hidden; background: var(--hero-bg); color: var(--hero-text); isolation: isolate; }
-.hero .wrap { position: relative; display: grid; gap: var(--space-5); padding-block: var(--space-7); align-items: center; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+.hero .wrap { position: relative; display: grid; gap: var(--space-5); padding-block: var(--space-7); align-items: center; }
 .hero p { color: var(--hero-muted); font-size: var(--step-1); line-height: 1.5; }
 .hero .copy { display: grid; gap: var(--space-4); }
-.hero .eyebrow { color: var(--hero-accent, var(--accent)); }
-.hero h1 em { font-style: normal; color: var(--hero-accent, var(--primary)); }
-html[data-style="atelier"] .hero h1 em { font-style: italic; color: var(--accent); }
-.hero .btn-primary { background: var(--hero-btn-bg, var(--primary)); color: var(--hero-btn-text, var(--on-primary)); }
-.hero .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.hero .eyebrow { color: var(--hero-accent); }
+.hero h1 em { font-style: normal; color: var(--hero-accent); }
+.hero .btn-primary { background: var(--hero-btn-bg); color: var(--hero-btn-text); }
 .hero .btn-ghost { color: var(--hero-text); }
-.hero figure { margin: 0; }
+.hero figure { margin: 0; color: var(--hero-text); background: color-mix(in srgb, var(--hero-text) 7%, transparent); border: 1px solid color-mix(in srgb, var(--hero-text) 22%, transparent); border-radius: var(--radius-lg); padding: var(--space-4); }
+.hero figcaption { margin-top: var(--space-2); font-size: var(--step--1); color: var(--hero-muted); }
 .hero svg { width: 100%; height: auto; }
-.draw { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.draw-fill { fill: color-mix(in srgb, currentColor 14%, transparent); }
-/* Signature effect 1: aurora. Slow drifting light behind the copy. */
-html[data-style="navy"] .hero::before, html[data-style="meadow"] .hero::before { content: ""; position: absolute; inset: -30% -10%; z-index: -1; background:
-  radial-gradient(38% 46% at 22% 30%, color-mix(in srgb, var(--primary) 85%, #6aa0ff) 0, transparent 70%),
-  radial-gradient(30% 40% at 78% 22%, color-mix(in srgb, var(--accent) 60%, transparent) 0, transparent 70%),
-  radial-gradient(40% 50% at 60% 85%, color-mix(in srgb, var(--primary) 60%, #23d3ee) 0, transparent 70%);
-  filter: blur(40px) saturate(1.2); opacity: .75; animation: drift 18s ease-in-out infinite alternate; }
-@keyframes drift { to { transform: translate3d(4%, -3%, 0) rotate(6deg) scale(1.08); } }
-/* Signature effect 2: spotlight that follows the pointer. */
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--spot-on, 0); transition: opacity .3s ease;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), color-mix(in srgb, var(--hero-text) 16%, transparent), transparent 65%); }
-/* blueprint: drawing sheet with a grid and a centred title block */
+html[data-hero="split"] .hero .wrap { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+html[data-hero="center"] .hero .wrap { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+html[data-hero="center"] .hero .copy { justify-items: center; }
+html[data-hero="center"] .hero .btn-row { justify-content: center; }
+html[data-hero="center"] .hero figure { width: min(520px, 100%); order: -1; background: none; border: 0; padding: 0; }
+html[data-hero="center"] .hero figcaption { display: none; }
+html[data-hero="type"] .hero .wrap { grid-template-columns: 1fr; }
+html[data-hero="type"] .hero h1 { font-size: clamp(2.8rem, 8.2vw, 6.4rem); line-height: .98; }
+html[data-hero="type"] .hero figure { display: none; }
+html[data-hero="frame"] .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-block: calc(var(--space-7) + var(--space-4)); }
+html[data-hero="frame"] .hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.2rem); }
+html[data-hero="frame"] .hero figure { padding: var(--space-5); border-radius: var(--radius); }
+html[data-style="atelier"] .hero h1 em { font-style: italic; }
 html[data-style="blueprint"] .hero { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px), linear-gradient(rgba(143,211,255,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(143,211,255,.10) 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
-html[data-style="blueprint"] .hero .wrap { grid-template-columns: 1fr; text-align: center; justify-items: center; }
-html[data-style="blueprint"] .hero .actions { justify-content: center; }
-html[data-style="blueprint"] .hero figure { width: min(520px, 100%); color: var(--primary); order: -1; }
-html[data-style="blueprint"] .draw { stroke-dasharray: 900; stroke-dashoffset: 900; animation: sketch 2.6s ease forwards .2s; }
+/* showpiece: aurora */
+html[data-fx="aurora"] .hero::before { content: ""; position: absolute; inset: -30% -10%; z-index: -1; background:
+  radial-gradient(38% 46% at 22% 30%, color-mix(in srgb, var(--primary) 80%, var(--hero-text)) 0, transparent 70%),
+  radial-gradient(30% 40% at 78% 22%, color-mix(in srgb, var(--accent) 65%, transparent) 0, transparent 70%),
+  radial-gradient(40% 50% at 60% 85%, color-mix(in srgb, var(--primary) 55%, var(--hero-accent)) 0, transparent 70%);
+  filter: blur(42px) saturate(1.15); opacity: .5; animation: drift 18s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate3d(4%, -3%, 0) rotate(6deg) scale(1.08); } }
+/* showpiece: the drawing sketches itself */
+html[data-fx="sketch"] .hero .draw { stroke-dasharray: 900; stroke-dashoffset: 900; animation: sketch 2.6s ease forwards .2s; }
 @keyframes sketch { to { stroke-dashoffset: 0; } }
-/* forge: oversized type, a hard diagonal, no ornament */
-html[data-style="forge"] .hero .wrap { grid-template-columns: 1fr; }
-html[data-style="forge"] .hero h1 { font-size: clamp(2.8rem, 8.2vw, 6.4rem); line-height: .96; }
-html[data-style="forge"] .hero figure { display: none; }
-html[data-style="forge"] .hero { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 0 100%); padding-bottom: 28px; }
-html[data-style="forge"] .hero::before { content: ""; position: absolute; right: -8%; top: -20%; width: 46%; height: 160%; z-index: -1; background: repeating-linear-gradient(115deg, var(--primary) 0 18px, transparent 18px 44px); opacity: .16; }
-/* atelier: editorial split, picture in a frame, generous air */
-html[data-style="atelier"] .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-block: calc(var(--space-7) + var(--space-4)); }
-html[data-style="atelier"] .hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.2rem); }
-html[data-style="atelier"] .hero figure { color: var(--primary); background: var(--surface); border: 1px solid var(--line); padding: var(--space-5); }
-html[data-style="atelier"] .hero::after { display: none; }
-html[data-style="navy"] .hero figure, html[data-style="meadow"] .hero figure { color: var(--hero-text); background: color-mix(in srgb, var(--hero-text) 8%, transparent); border: 1px solid color-mix(in srgb, var(--hero-text) 22%, transparent); border-radius: var(--radius-lg); padding: var(--space-4); backdrop-filter: blur(6px); }
+/* showpiece: stripes and a hard diagonal */
+html[data-fx="stripes"] .hero { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 0 100%); padding-bottom: 28px; }
+html[data-fx="stripes"] .hero::before { content: ""; position: absolute; right: -8%; top: -20%; width: 46%; height: 160%; z-index: -1; background: repeating-linear-gradient(115deg, var(--hero-btn-bg) 0 18px, transparent 18px 44px); opacity: .16; }
+/* micro: spotlight follows the pointer */
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--spot-on, 0); transition: opacity .3s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), color-mix(in srgb, var(--hero-text) 14%, transparent), transparent 65%); }
 
 /* Stats */
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
@@ -141,110 +152,168 @@ html[data-style="navy"] .hero figure, html[data-style="meadow"] .hero figure { c
 html[data-style="forge"] .stats li, html[data-style="blueprint"] .stats li { border-left: 4px solid var(--primary); }
 html[data-style="atelier"] .stats li { background: none; border: 0; border-top: 1px solid var(--text); border-radius: 0; padding-inline: 0; }
 
-/* Product cards */
+/* Cards */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
-.card { position: relative; background: var(--surface); border: var(--card-border); border-radius: var(--radius-lg); box-shadow: var(--card-shadow); padding: var(--space-4); display: grid; gap: var(--space-3); align-content: start; transform-style: preserve-3d; transition: transform .2s ease, box-shadow .2s ease; }
-.card figure { margin: 0; color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, transparent); border-radius: var(--radius); padding: var(--space-3); }
+.card { position: relative; background: var(--surface); border: var(--card-border); border-radius: var(--radius-lg); box-shadow: var(--card-shadow); padding: var(--space-4); display: grid; gap: var(--space-3); align-content: start; transition: transform .2s ease, box-shadow .2s ease; }
+.card figure, .shot { margin: 0; color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, transparent); border-radius: var(--radius); padding: var(--space-3); }
 .card p { color: var(--muted); }
-.card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px var(--space-3); font-size: var(--step--1); }
-.card dt { color: var(--muted); } .card dd { margin: 0; font-variant-numeric: tabular-nums; }
+.facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px var(--space-3); font-size: var(--step--1); }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; font-variant-numeric: tabular-nums; }
 .card a { font-weight: 650; }
 .card:hover { box-shadow: 0 18px 44px rgba(0,0,0,.16); }
-/* Sheen that sweeps across on hover */
-.card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--surface) 0%, #fff 22%) 50%, transparent 65%); background-size: 250% 100%; background-position: 120% 0; transition: background-position .7s ease; }
+.card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.2) 50%, transparent 65%); background-size: 250% 100%; background-position: 120% 0; transition: background-position .7s ease; }
 .card:hover::after { background-position: -20% 0; }
-/* Signature effect 3: a light beam travelling round the featured card */
-.card.featured::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none; background: conic-gradient(from var(--beam), transparent 0 70%, var(--accent) 85%, var(--primary) 95%, transparent 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: beam 5s linear infinite; }
+/* showpiece: a beam travels round the featured card */
+html[data-fx="beam"] .card.featured::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none; background: conic-gradient(from var(--beam), transparent 0 70%, var(--accent) 85%, var(--primary) 95%, transparent 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: beam 5s linear infinite; }
 @keyframes beam { to { --beam: 360deg; } }
 .tag { justify-self: start; font: 650 .72rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--on-primary); background: var(--primary); padding: 6px 10px; border-radius: 999px; }
 html[data-style="forge"] .tag, html[data-style="blueprint"] .tag { border-radius: 0; }
 
-/* Marquee of industries served */
+/* Marquee */
 .marquee { overflow: hidden; border-block: 1px solid var(--line); padding-block: var(--space-4); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .marquee ul { display: flex; gap: var(--space-6); margin: 0; padding: 0; list-style: none; width: max-content; animation: slide 28s linear infinite; font: var(--display-weight) var(--step-2)/1 var(--font-display); text-transform: var(--display-case); color: var(--muted); white-space: nowrap; }
 .marquee:hover ul, .marquee:focus-within ul { animation-play-state: paused; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
-/* Spec table */
+/* Tables */
 .table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; background: var(--surface); border: var(--card-border); border-radius: var(--radius); font-variant-numeric: tabular-nums; }
-th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: var(--card-border); font-variant-numeric: tabular-nums; }
+th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
 thead th { font: 650 var(--step--1)/1.2 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-tbody th { font-weight: 600; }
+tbody th { font-weight: 600; width: 34%; }
 tbody tr { transition: background-color .15s ease; }
 tbody tr:hover { background: color-mix(in srgb, var(--primary) 9%, transparent); }
 
-/* CTA */
+/* CTA band */
 .cta { background: var(--primary); color: var(--on-primary); border-radius: var(--radius-lg); padding: var(--space-6); display: grid; gap: var(--space-4); justify-items: start; }
-.cta p { color: inherit; opacity: .9; }
+.cta p { color: inherit; }
 .cta .btn { background: var(--on-primary); color: var(--primary); }
-html[data-style="forge"] .cta { clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%); }
-footer { border-top: 1px solid var(--line); padding-block: var(--space-5); color: var(--muted); font-size: var(--step--1); }
+footer { border-top: 1px solid var(--line); padding-block: var(--space-5) var(--space-7); color: var(--muted); font-size: var(--step--1); }
 
-/* Reveal on scroll. Without script nothing is hidden: the hidden state exists only under .js. */
+/* Product page */
+.pd-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.gallery { display: grid; gap: var(--space-3); }
+.gallery .shot { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: var(--space-4); }
+.thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.thumbs li { aspect-ratio: 1; border: 1px dashed var(--muted); border-radius: var(--radius); display: grid; place-items: center; text-align: center; font-size: .72rem; color: var(--muted); padding: 4px; }
+.thumbs li:first-child { border: 2px solid var(--primary); color: var(--text); }
+.summary { display: grid; gap: var(--space-4); }
+.summary h1 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.chips li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: var(--step--1); background: var(--surface); }
+html[data-style="forge"] .chips li, html[data-style="blueprint"] .chips li { border-radius: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.stack { display: grid; gap: var(--space-4); }
+.faq details { border-bottom: 1px solid var(--line); padding-block: var(--space-3); }
+.faq summary { cursor: pointer; font-weight: 650; list-style: none; display: flex; justify-content: space-between; gap: var(--space-3); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 400 1.4rem/1 var(--font-body); color: var(--primary); transition: transform .2s ease; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin-top: var(--space-2); color: var(--muted); }
+.sticky-cta { position: fixed; inset: auto 0 0 0; z-index: 20; background: var(--surface); border-top: var(--card-border); box-shadow: 0 -8px 24px rgba(0,0,0,.12); transform: translateY(110%); visibility: hidden; transition: transform .3s ease, visibility 0s .3s; }
+.sticky-cta.on { transform: none; visibility: visible; transition: transform .3s ease; }
+.sticky-cta .wrap { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-3); }
+.sticky-cta strong { margin-right: auto; }
+
+/* Article */
+.prose { display: grid; gap: var(--space-4); }
+.prose h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
+.prose h2 { font-size: var(--step-2); margin-top: var(--space-4); }
+.prose ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); max-width: var(--measure); }
+.meta { font-size: var(--step--1); color: var(--muted); }
+.callout { border-left: 4px solid var(--accent); background: var(--surface); padding: var(--space-3) var(--space-4); border-radius: 0 var(--radius) var(--radius) 0; }
+.callout strong { display: block; margin-bottom: 4px; }
+.prose figure { margin: 0; }
+.prose figcaption { font-size: var(--step--1); color: var(--muted); margin-top: var(--space-2); }
+.article-grid { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.aside { position: sticky; top: 72px; display: grid; gap: var(--space-3); background: var(--surface); border: var(--card-border); border-radius: var(--radius-lg); padding: var(--space-4); }
+
+/* Inquiry form */
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); background: var(--surface); border: var(--card-border); border-radius: var(--radius-lg); box-shadow: var(--card-shadow); padding: var(--space-5); }
+.form[hidden] { display: none; }
+.field { display: grid; gap: 6px; align-content: start; } .field.full { grid-column: 1 / -1; }
+.field label { font-weight: 600; } .field .req { color: var(--muted); font-weight: 400; }
+.field input, .field select, .field textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--muted); border-radius: var(--radius); padding: 12px 14px; width: 100%; transition: border-color .15s ease, box-shadow .15s ease; }
+.field textarea { min-height: 130px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 28%, transparent); }
+.hint { font-size: var(--step--1); color: var(--muted); }
+.error { font-size: var(--step--1); color: var(--danger); display: none; }
+.field.bad input, .field.bad textarea { border-color: var(--danger); } .field.bad .error { display: block; }
+.form .btn { justify-self: start; }
+.form .btn[disabled] { opacity: .7; cursor: progress; }
+.sent { display: none; border: 2px solid var(--ok); border-radius: var(--radius-lg); padding: var(--space-5); background: var(--surface); }
+.sent.on { display: grid; gap: var(--space-2); }
+.steps { counter-reset: s; display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-weight: 700; }
+html[data-style="forge"] .steps li::before, html[data-style="blueprint"] .steps li::before { border-radius: 0; }
+
+/* Reveal on scroll. The hidden state exists only once the script has run. */
 .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 70ms); }
 .js .reveal.in { opacity: 1; transform: none; }
 
 @media (max-width: 860px) {
-  .hero .wrap, html[data-style="atelier"] .hero .wrap { grid-template-columns: 1fr; padding-block: var(--space-6); }
-  .cards { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .section { padding-block: var(--space-6); } .cta { padding: var(--space-5); } .switcher .note { display: none; }
-  .site-head nav { gap: var(--space-3); flex-wrap: nowrap; font-size: var(--step--1); }
+  html[data-hero] .hero .wrap { grid-template-columns: 1fr; padding-block: var(--space-6); }
+  .cards, .pd-top, .cols, .article-grid, .form { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section { padding-block: var(--space-6); } .cta { padding: var(--space-5); } .form { padding: var(--space-4); }
+  .site-head nav { gap: var(--space-3); font-size: var(--step--1); } .bar .combo { display: none; } .aside { position: static; }
+  .sticky-cta strong { font-size: var(--step--1); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
-  html[data-style="blueprint"] .draw { stroke-dashoffset: 0; }
+  html[data-fx="sketch"] .hero .draw { stroke-dashoffset: 0; }
   .progress, .hero::after { display: none; }
 }
 </style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
-<div class="switcher" role="group" aria-label="Style">
+<div class="bar" role="group" aria-label="Showcase controls">
   <div class="wrap">
-    <span>Style</span>
-    <button type="button" data-set="navy" aria-pressed="true">Deep navy</button>
-    <button type="button" data-set="blueprint" aria-pressed="false">Blueprint</button>
-    <button type="button" data-set="forge" aria-pressed="false">Forge</button>
-    <button type="button" data-set="atelier" aria-pressed="false">Atelier</button>
-    <button type="button" data-set="meadow" aria-pressed="false">Meadow</button>
-    <span class="note">Same content and structure in every style. The company is fictional.</span>
+    <label>Page <select data-key="page"><option value="home">Home</option><option value="product">Product</option><option value="article">Article</option><option value="inquiry">Inquiry</option></select></label>
+    <label>Style <select data-key="style"><option value="navy">Deep navy</option><option value="blueprint">Blueprint</option><option value="forge">Forge</option><option value="atelier">Atelier</option><option value="meadow">Meadow</option></select></label>
+    <label>Hero <select data-key="hero"><option value="split">Split</option><option value="center">Centred</option><option value="type">Big type</option><option value="frame">Framed spread</option></select></label>
+    <label>Showpiece <select data-key="fx"><option value="aurora">Aurora</option><option value="sketch">Sketch</option><option value="stripes">Stripes</option><option value="beam">Beam card</option><option value="none">None</option></select></label>
+    <span class="combo" aria-live="polite"></span>
   </div>
 </div>
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="#top">LANCHUAN</a>
-    <nav aria-label="Main"><a href="#products">Products</a><a href="#specs">Specifications</a><a href="#contact">Contact</a></nav>
+    <a class="brand" href="#" data-go="home">LANCHUAN</a>
+    <nav aria-label="Main"><a href="#" data-go="product">Products</a><a href="#" data-go="article">Guides</a><a href="#" data-go="inquiry">Contact</a></nav>
   </div>
 </header>
 
-<main id="top">
+<!-- ===================== HOME ===================== -->
+<main data-view="home">
   <section class="hero" data-spotlight>
     <div class="wrap">
       <div class="copy">
         <span class="eyebrow reveal">Stainless steel valves since 2009</span>
-        <h1 class="reveal" style="--i:1">Ball valves and sanitary butterfly valves, <em>made in Ningbo</em></h1>
+        <h1>Ball valves and sanitary butterfly valves, <em>made in Ningbo</em></h1>
         <p class="reveal" style="--i:2">Three series for equipment builders: two-piece and three-piece ball valves rated 1000 PSI (WOG), and a sanitary butterfly valve rated 10 bar.</p>
-        <div class="actions reveal" style="--i:3">
-          <a class="btn btn-primary" href="#products" data-magnetic>Compare the three series</a>
-          <a class="btn btn-ghost" href="#contact">Request a quotation</a>
+        <div class="btn-row reveal" style="--i:3">
+          <a class="btn btn-primary" href="#" data-go="product" data-magnetic>See the LC-3P series</a>
+          <a class="btn btn-ghost" href="#" data-go="inquiry">Request a quotation</a>
         </div>
       </div>
-      <figure class="reveal" style="--i:2" aria-label="Schematic drawing of a three-piece ball valve">
+      <figure>
         <svg viewBox="0 0 520 300" role="img" aria-label="Three-piece ball valve, schematic">
           <rect class="draw draw-fill" x="40" y="130" width="80" height="50"/><rect class="draw draw-fill" x="400" y="130" width="80" height="50"/>
           <rect class="draw draw-fill" x="120" y="95" width="50" height="120"/><rect class="draw draw-fill" x="350" y="95" width="50" height="120"/>
           <rect class="draw" x="170" y="105" width="180" height="100"/><circle class="draw draw-fill" cx="260" cy="155" r="40"/>
           <path class="draw" d="M220 155h80M145 105h230M145 205h230M260 105V70M225 70h70M260 70V48M200 40h150"/>
         </svg>
+        <figcaption>LC-3P three-piece ball valve. Schematic, not to scale.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section tight">
     <div class="wrap">
       <ul class="stats">
         <li class="reveal"><b data-count="2009" data-plain>2009</b><span>Year founded</span></li>
@@ -255,7 +324,7 @@ footer { border-top: 1px solid var(--line); padding-block: var(--space-5); color
     </div>
   </section>
 
-  <section class="section" id="products">
+  <section class="section tight">
     <div class="wrap">
       <header>
         <span class="eyebrow reveal">Products</span>
@@ -268,24 +337,24 @@ footer { border-top: 1px solid var(--line); padding-block: var(--space-5); color
           <figure><svg viewBox="0 0 320 150" role="img" aria-label="Two-piece ball valve, schematic"><rect class="draw draw-fill" x="20" y="55" width="60" height="44"/><rect class="draw draw-fill" x="240" y="55" width="60" height="44"/><path class="draw" d="M80 40h80v74H80zM160 30h80v94h-80z"/><circle class="draw draw-fill" cx="160" cy="77" r="26"/><path class="draw" d="M160 30V12M120 12h100"/></svg></figure>
           <h3>LC-2P two-piece ball valve</h3>
           <p>Full port, CF8M body, NPT, BSPT or BSPP female threads.</p>
-          <dl><dt>Size</dt><dd>1/4" to 2"</dd><dt>Pressure</dt><dd>1000 PSI (WOG)</dd><dt>MOQ</dt><dd>50 pieces per size</dd><dt>Lead time</dt><dd>7 days for 1/2", 3/4", 1"; 20 days otherwise</dd></dl>
-          <a href="#specs">LC-2P specifications</a>
+          <dl class="facts"><dt>Size</dt><dd>1/4" to 2"</dd><dt>Pressure</dt><dd>1000 PSI (WOG)</dd><dt>MOQ</dt><dd>50 pieces per size</dd><dt>Lead time</dt><dd>7 days for 1/2", 3/4", 1"; 20 days otherwise</dd></dl>
+          <a href="#" data-go="product">LC-2P specifications</a>
         </li>
         <li class="card reveal" style="--i:1" data-tilt>
           <span class="tag">ISO 5211 pad</span>
           <figure><svg viewBox="0 0 320 150" role="img" aria-label="Three-piece ball valve, schematic"><rect class="draw draw-fill" x="14" y="58" width="52" height="38"/><rect class="draw draw-fill" x="254" y="58" width="52" height="38"/><rect class="draw draw-fill" x="66" y="34" width="34" height="86"/><rect class="draw draw-fill" x="220" y="34" width="34" height="86"/><rect class="draw" x="100" y="42" width="120" height="70"/><circle class="draw draw-fill" cx="160" cy="77" r="25"/><path class="draw" d="M84 34h152M84 120h152M160 42V20M130 20h60"/></svg></figure>
           <h3>LC-3P three-piece ball valve</h3>
           <p>CF8M body with butt-weld, socket-weld or NPT female ends.</p>
-          <dl><dt>Size</dt><dd>1/2" to 3"</dd><dt>Pressure</dt><dd>1000 PSI (WOG)</dd><dt>MOQ</dt><dd>30 pieces per size</dd><dt>Lead time</dt><dd>25 days</dd></dl>
-          <a href="#specs">LC-3P specifications</a>
+          <dl class="facts"><dt>Size</dt><dd>1/2" to 3"</dd><dt>Pressure</dt><dd>1000 PSI (WOG)</dd><dt>MOQ</dt><dd>30 pieces per size</dd><dt>Lead time</dt><dd>25 days</dd></dl>
+          <a href="#" data-go="product">LC-3P specifications</a>
         </li>
         <li class="card reveal" style="--i:2" data-tilt>
           <span class="tag">Sanitary</span>
           <figure><svg viewBox="0 0 320 150" role="img" aria-label="Sanitary butterfly valve, schematic"><circle class="draw draw-fill" cx="160" cy="84" r="56"/><circle class="draw" cx="160" cy="84" r="43"/><ellipse class="draw draw-fill" cx="160" cy="84" rx="14" ry="42"/><path class="draw" d="M160 28V10M160 10h80"/><circle class="draw" cx="246" cy="10" r="6"/></svg></figure>
           <h3>LC-BF sanitary butterfly valve</h3>
           <p>304 or 316L body, Tri-clamp or weld ends, EPDM or silicone seat.</p>
-          <dl><dt>Size</dt><dd>DN25 to DN100</dd><dt>Pressure</dt><dd>10 bar</dd><dt>MOQ</dt><dd>50 pieces per specification</dd><dt>Lead time</dt><dd>20 days; silicone seat adds 5</dd></dl>
-          <a href="#specs">LC-BF specifications</a>
+          <dl class="facts"><dt>Size</dt><dd>DN25 to DN100</dd><dt>Pressure</dt><dd>10 bar</dd><dt>MOQ</dt><dd>50 pieces per specification</dd><dt>Lead time</dt><dd>20 days; silicone seat adds 5</dd></dl>
+          <a href="#" data-go="product">LC-BF specifications</a>
         </li>
       </ul>
     </div>
@@ -298,64 +367,198 @@ footer { border-top: 1px solid var(--line); padding-block: var(--space-5); color
     </ul>
   </div>
 
-  <section class="section" id="specs">
-    <div class="wrap">
-      <header>
-        <span class="eyebrow reveal">Specifications</span>
-        <h2 class="reveal" style="--i:1">Side-by-side comparison</h2>
-      </header>
-      <div class="table-wrap reveal" style="--i:2">
-        <table>
-          <thead><tr><th scope="col">Series</th><th scope="col">Body</th><th scope="col">Size range</th><th scope="col">Rating</th><th scope="col">Max. temperature</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">LC-2P</th><td>CF8M</td><td>1/4" to 2"</td><td>1000 PSI (WOG)</td><td>180 °C</td></tr>
-            <tr><th scope="row">LC-3P</th><td>CF8M</td><td>1/2" to 3"</td><td>1000 PSI (WOG)</td><td>200 °C</td></tr>
-            <tr><th scope="row">LC-BF</th><td>304 or 316L</td><td>DN25 to DN100</td><td>10 bar</td><td>120 °C (EPDM), 150 °C (silicone)</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="contact">
+  <section class="section">
     <div class="wrap">
       <div class="cta reveal">
         <h2>Request a quotation</h2>
         <p>Send the series, size, end connection and quantity. Quotations are FOB Ningbo.</p>
-        <a class="btn" href="#top" data-magnetic>Open the inquiry form</a>
+        <a class="btn" href="#" data-go="inquiry" data-magnetic>Open the inquiry form</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap">Style showcase for the standalone site design standard. Lanchuan Valve is a fictional company used for testing; the drawings are schematics, not product photographs.</div></footer>
+<!-- ===================== PRODUCT ===================== -->
+<main data-view="product">
+  <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="#" data-go="home">Home</a> / <a href="#" data-go="product">Products</a> / LC-3P three-piece ball valve</nav></div>
+  <section class="section tight flush">
+    <div class="wrap pd-top">
+      <div class="gallery">
+        <div class="shot"><svg viewBox="0 0 520 300" role="img" aria-label="Three-piece ball valve, schematic"><rect class="draw draw-fill" x="40" y="130" width="80" height="50"/><rect class="draw draw-fill" x="400" y="130" width="80" height="50"/><rect class="draw draw-fill" x="120" y="95" width="50" height="120"/><rect class="draw draw-fill" x="350" y="95" width="50" height="120"/><rect class="draw" x="170" y="105" width="180" height="100"/><circle class="draw draw-fill" cx="260" cy="155" r="40"/><path class="draw" d="M220 155h80M145 105h230M145 205h230M260 105V70M225 70h70M260 70V48M200 40h150"/></svg></div>
+        <ul class="thumbs" aria-label="Photo slots"><li>Schematic</li><li>Photo: front</li><li>Photo: end connection</li><li>Photo: nameplate</li></ul>
+      </div>
+      <div class="summary">
+        <span class="eyebrow reveal">Three-piece ball valve</span>
+        <h1>LC-3P three-piece stainless steel ball valve</h1>
+        <p class="lead reveal" style="--i:2">A CF8M ball valve rated 1000 PSI (WOG) in sizes 1/2" to 3", with butt-weld, socket-weld or NPT female ends and an ISO 5211 mounting pad.</p>
+        <ul class="chips reveal" style="--i:3"><li>CF8M</li><li>1000 PSI (WOG)</li><li>1/2" to 3"</li><li>RPTFE seat, 200 °C</li><li>ISO 5211 pad</li></ul>
+        <div class="btn-row reveal" style="--i:4">
+          <a class="btn btn-primary" href="#" data-go="inquiry" data-magnetic>Request a quote for LC-3P</a>
+          <a class="btn btn-ghost" href="#" data-go="article">Two-piece or three-piece?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap cols">
+      <div class="stack">
+        <h2 class="reveal">Specifications</h2>
+        <div class="table-wrap reveal" style="--i:1">
+          <table><tbody>
+            <tr><th scope="row">Body material</th><td>CF8M</td></tr>
+            <tr><th scope="row">Pressure rating</th><td>1000 PSI (WOG)</td></tr>
+            <tr><th scope="row">Size range</th><td>1/2" to 3"</td></tr>
+            <tr><th scope="row">End connections</th><td>Butt-weld, socket-weld or NPT female thread</td></tr>
+            <tr><th scope="row">Seat</th><td>Reinforced PTFE (RPTFE)</td></tr>
+            <tr><th scope="row">Maximum temperature</th><td>200 °C</td></tr>
+            <tr><th scope="row">Actuator mounting</th><td>ISO 5211 mounting pad</td></tr>
+          </tbody></table>
+        </div>
+        <h2 class="reveal">Ordering</h2>
+        <div class="table-wrap reveal" style="--i:1">
+          <table><tbody>
+            <tr><th scope="row">Minimum order quantity</th><td>30 pieces per size</td></tr>
+            <tr><th scope="row">Lead time</th><td>25 days</td></tr>
+            <tr><th scope="row">Quotation terms</th><td>FOB Ningbo</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="stack faq">
+        <h2 class="reveal">Questions buyers ask</h2>
+        <details class="reveal" open><summary>Is a 4" size available?</summary><p>No. The LC-3P is made in sizes 1/2" to 3".</p></details>
+        <details class="reveal" style="--i:1"><summary>Can an actuator be mounted?</summary><p>Yes. The valve has an ISO 5211 mounting pad. Send the actuator model with your inquiry so the pad size can be checked.</p></details>
+        <details class="reveal" style="--i:2"><summary>What should an inquiry include?</summary><p>Size, end connection, quantity per size and the destination port.</p></details>
+      </div>
+    </div>
+  </section>
+  <div class="sticky-cta"><div class="wrap"><strong>LC-3P · 1/2" to 3" · 30 pieces per size · 25 days</strong><a class="btn btn-primary" href="#" data-go="inquiry">Request a quote</a></div></div>
+</main>
+
+<!-- ===================== ARTICLE ===================== -->
+<main data-view="article">
+  <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="#" data-go="home">Home</a> / Guides / Two-piece or three-piece</nav></div>
+  <section class="section tight flush">
+    <div class="wrap article-grid">
+      <article class="prose">
+        <span class="eyebrow reveal">Selection guide</span>
+        <h1>Two-piece or three-piece ball valve: which one to specify</h1>
+        <p class="meta reveal" style="--i:2">Updated 20 November 2026 · 4 minute read · Sample text for the style showcase</p>
+        <p class="lead reveal" style="--i:2">Choose the two-piece LC-2P for threaded lines up to 2". Choose the three-piece LC-3P when the line is welded, the size is above 2", or an actuator will be mounted.</p>
+        <h2 class="reveal">What differs</h2>
+        <div class="table-wrap reveal">
+          <table>
+            <thead><tr><th scope="col">Point</th><th scope="col">LC-2P two-piece</th><th scope="col">LC-3P three-piece</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">End connections</th><td>NPT, BSPT or BSPP female thread</td><td>Butt-weld, socket-weld or NPT female thread</td></tr>
+              <tr><th scope="row">Size range</th><td>1/4" to 2"</td><td>1/2" to 3"</td></tr>
+              <tr><th scope="row">Actuator mounting</th><td>Not stated</td><td>ISO 5211 mounting pad</td></tr>
+              <tr><th scope="row">Lead time</th><td>7 days for 1/2", 3/4", 1"; 20 days otherwise</td><td>25 days</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout reveal"><strong>Before you order</strong>State the thread standard for each size. The same size is not interchangeable between NPT and BSPT.</div>
+        <h2 class="reveal">What to send with an inquiry</h2>
+        <ul class="reveal"><li>Series and size</li><li>End connection and thread standard</li><li>Quantity per size</li><li>Destination port</li></ul>
+        <figure class="reveal">
+          <div class="shot"><svg viewBox="0 0 520 220" role="img" aria-label="Two valve outlines side by side, schematic"><rect class="draw draw-fill" x="30" y="90" width="46" height="40"/><path class="draw" d="M76 76h62v68H76zM138 66h62v88h-62z"/><rect class="draw draw-fill" x="200" y="90" width="46" height="40"/><circle class="draw draw-fill" cx="138" cy="110" r="22"/><rect class="draw draw-fill" x="290" y="92" width="40" height="36"/><rect class="draw draw-fill" x="330" y="70" width="28" height="80"/><rect class="draw" x="358" y="78" width="96" height="64"/><rect class="draw draw-fill" x="454" y="70" width="28" height="80"/><circle class="draw draw-fill" cx="406" cy="110" r="22"/><path class="draw" d="M344 70h124M344 150h124"/></svg></div>
+          <figcaption>Left: two-piece body. Right: three-piece body with bolted end caps. Schematics, not to scale.</figcaption>
+        </figure>
+      </article>
+      <aside class="aside reveal">
+        <h3>Compare the series</h3>
+        <p class="hint">Specifications, minimum order quantity and lead time for each series.</p>
+        <a class="btn btn-primary" href="#" data-go="product">LC-3P specifications</a>
+        <a class="btn btn-ghost" href="#" data-go="inquiry">Request a quotation</a>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== INQUIRY ===================== -->
+<main data-view="inquiry">
+  <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="#" data-go="home">Home</a> / Contact</nav></div>
+  <section class="section tight flush">
+    <div class="wrap cols">
+      <div class="stack">
+        <span class="eyebrow reveal">Contact</span>
+        <h1>Request a quotation</h1>
+        <p class="lead reveal" style="--i:2">Tell us the series, size, end connection and quantity. Quotations are FOB Ningbo.</p>
+        <form class="form reveal" style="--i:3" id="inquiry" novalidate>
+          <div class="field"><label for="f-name">Name <span class="req">(required)</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="error" id="e-name">Enter your name.</span></div>
+          <div class="field"><label for="f-email">Work email <span class="req">(required)</span></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="error" id="e-email">Enter an email address such as name@company.com.</span></div>
+          <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
+          <div class="field"><label for="f-country">Country</label><input id="f-country" name="country" autocomplete="country-name"></div>
+          <div class="field full"><label for="f-product">Product</label><select id="f-product" name="product"><option>Not specified</option><option>LC-2P two-piece ball valve</option><option selected>LC-3P three-piece ball valve</option><option>LC-BF sanitary butterfly valve</option></select></div>
+          <div class="field full"><label for="f-message">What do you need? <span class="req">(required)</span></label><textarea id="f-message" name="message" required aria-describedby="h-message e-message"></textarea><span class="hint" id="h-message">Size, end connection, quantity per size, destination port.</span><span class="error" id="e-message">Describe what you need.</span></div>
+          <div class="field full"><button class="btn btn-primary" type="submit" data-magnetic>Send inquiry</button><span class="hint">This showcase does not send anything.</span></div>
+        </form>
+        <div class="sent" role="status" id="sent" tabindex="-1"><h2>Inquiry received</h2><p>On a live site this panel replaces the form after the server confirms. Here nothing was sent.</p></div>
+      </div>
+      <div class="stack">
+        <h2 class="reveal">What happens next</h2>
+        <ol class="steps reveal" style="--i:1"><li><span>We check the size and end connection against the series.</span></li><li><span>You receive a written quotation, FOB Ningbo.</span></li><li><span>Lead time counts from the confirmed order.</span></li></ol>
+        <h2 class="reveal">Other ways to reach us</h2>
+        <p class="reveal" style="--i:1">Email <a href="#">sales@lanchuan-valve.example</a><br>Phone +86 574 5550 0188</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Style showcase for the standalone site design standard. Lanchuan Valve is a fictional company used for testing; the drawings are schematics, not product photographs, and the article is sample text.</div></footer>
 
 <script>
 (() => {
   const root = document.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  // Style switcher (showcase only).
-  const buttons = [...document.querySelectorAll(".switcher button")];
-  const setStyle = (name) => {
-    root.dataset.style = name;
-    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === name)));
+  const pick = { navy: ["split", "aurora"], blueprint: ["center", "sketch"], forge: ["type", "stripes"], atelier: ["frame", "none"], meadow: ["split", "aurora"] };
+  const selects = Object.fromEntries([...document.querySelectorAll(".bar select")].map((s) => [s.dataset.key, s]));
+  const combo = document.querySelector(".combo");
+  const sticky = document.querySelector(".sticky-cta");
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    document.querySelector(".progress").style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    sticky.classList.toggle("on", root.dataset.page === "product" && scrollY > 420);
   };
-  buttons.forEach((b) => b.addEventListener("click", () => setStyle(b.dataset.set)));
-  const wanted = new URLSearchParams(location.search).get("style");
-  if (wanted && buttons.some((b) => b.dataset.set === wanted)) setStyle(wanted);
 
-  if (calm) return; // every effect below is decoration; the page is complete without it
+  // Showcase controls. Choosing a style loads that style's default hero and showpiece; both can then be changed.
+  const apply = (key, value) => {
+    if (![...selects[key].options].some((o) => o.value === value)) return;
+    root.dataset[key] = value; selects[key].value = value;
+    if (key === "style") { apply("hero", pick[value][0]); apply("fx", pick[value][1]); }
+    if (key === "page") { scrollTo({ top: 0, behavior: "instant" }); onScroll(); }
+    combo.textContent = `style:${root.dataset.style} hero:${root.dataset.hero} showpiece:${root.dataset.fx}`;
+  };
+  Object.entries(selects).forEach(([key, s]) => s.addEventListener("change", () => apply(key, s.value)));
+  document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); apply("page", a.dataset.go); }));
+  const params = new URLSearchParams(location.search);
+  ["style", "hero", "fx", "page"].forEach((k) => { if (params.get(k)) apply(k, params.get(k)); });
+  apply("page", root.dataset.page);
+  addEventListener("scroll", onScroll, { passive: true });
 
-  // Reveal on scroll: the hidden state only exists once this class is set.
+  // Demo form: checks the three required fields, then shows the confirmation panel. Nothing is sent.
+  const form = document.getElementById("inquiry");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let first = null;
+    form.querySelectorAll("[required]").forEach((el) => {
+      const bad = !el.value.trim() || (el.type === "email" && !/^\S+@\S+\.\S+$/.test(el.value));
+      el.closest(".field").classList.toggle("bad", bad); el.setAttribute("aria-invalid", String(bad));
+      if (bad && !first) first = el;
+    });
+    if (first) { first.focus(); return; }
+    const btn = form.querySelector("button"); btn.disabled = true; btn.textContent = "Sending…";
+    setTimeout(() => { form.hidden = true; const done = document.getElementById("sent"); done.classList.add("on"); done.focus(); }, calm ? 0 : 700);
+  });
+
+  if (calm) return; // everything below is decoration; the page is complete without it
+
   root.classList.add("js");
   const seen = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
   }, { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach((el) => seen.observe(el));
 
-  // Numbers count up once, to the value already written in the HTML.
   const format = (n, plain) => plain ? String(Math.round(n)) : Math.round(n).toLocaleString("en-US");
   const counted = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -367,33 +570,21 @@ footer { border-top: 1px solid var(--line); padding-block: var(--space-5); color
         el.textContent = format(from + (end - from) * eased, plain) + suffix;
         if (p < 1) requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
-      counted.unobserve(el);
+      requestAnimationFrame(tick); counted.unobserve(el);
     }
   }, { threshold: .6 });
   document.querySelectorAll("[data-count]").forEach((el) => counted.observe(el));
 
-  // Scroll progress bar.
-  const bar = document.querySelector(".progress");
-  const onScroll = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-  };
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
   if (!fine) return; // pointer effects are for mouse users only
 
-  // Spotlight in the hero.
   const hero = document.querySelector("[data-spotlight]");
   hero.addEventListener("pointermove", (e) => {
     const r = hero.getBoundingClientRect();
-    hero.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    hero.style.setProperty("--my", `${e.clientY - r.top}px`);
+    hero.style.setProperty("--mx", `${e.clientX - r.left}px`); hero.style.setProperty("--my", `${e.clientY - r.top}px`);
     hero.style.setProperty("--spot-on", "1");
   });
   hero.addEventListener("pointerleave", () => hero.style.setProperty("--spot-on", "0"));
 
-  // Cards lean a few degrees toward the pointer.
   document.querySelectorAll("[data-tilt]").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
@@ -403,7 +594,6 @@ footer { border-top: 1px solid var(--line); padding-block: var(--space-5); color
     card.addEventListener("pointerleave", () => { card.style.transform = ""; });
   });
 
-  // Primary buttons drift slightly toward the pointer.
   document.querySelectorAll("[data-magnetic]").forEach((btn) => {
     btn.addEventListener("pointermove", (e) => {
       const r = btn.getBoundingClientRect();
