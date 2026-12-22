@@ -79,3 +79,5 @@ flowchart TD
 [Standalone Site 001](standalone-site-001/README.md) — 两项独立站技能的首轮探索性行为测试；同模型隔离会话、无对照组，不是行为验收。
 
 [Standalone Site 002](standalone-site-002/README.md) — 第二轮，针对修订后的版本并加入不加载技能的对照组；同模型评审，不是行为验收。
+
+[Standalone Site 003](standalone-site-003/README.md) — 修订版的完整重跑（26 例，无对照组）与 4 例补测；同模型评审，不是行为验收。
