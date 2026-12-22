@@ -1,6 +1,6 @@
 /* fonts.css: self-hosted open-licence fonts, Latin subset. Optional: without this file every style falls back to
-   system fonts. Link it before base.css. A browser fetches only the files a page uses; a site may still delete
-   the blocks and files its style does not need. Licence texts are in fonts/licenses/. */
+   system fonts. Link it before base.css. A browser fetches only the files a page uses, so copy all of them.
+   Licence texts are in fonts/licenses/. */
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }

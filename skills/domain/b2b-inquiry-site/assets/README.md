@@ -1,4 +1,4 @@
-# B2B 询盘站素材 v0.2.0
+# B2B 询盘站素材 v0.2.1
 
 生成站点时直接复制使用的公共素材：样式、页面骨架、特效脚本、风格卡模板，以及字体。这些是给站点用的静态文件，不是给模型的指令，也不在本机运行。设计依据见仓库里的《独立站 UI/UX 设计标准》。
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | `css/fonts.css` | 自托管字体的声明 | 可选；不引入时退回系统字体 |
 | `css/base.css` | 所有站共用的间距、字号和组件骨架 | 必需 |
-| `css/styles.css` | 十种预设风格的配色、字体、形状 | 必需；可以只保留用到的那一种 |
+| `css/styles.css` | 十种预设风格的配色、字体、形状 | 必需 |
 | `css/layouts.css` | 四种主视觉版式、五种页面骨架 | 必需 |
 | `css/effects.css` | 抢眼特效、入场显现、悬停细节 | 可选；去掉后页面仍完整 |
 | `js/effects.js` | 入场显现、数字滚动、鼠标特效、底部询价条 | 可选；去掉后页面仍完整 |
@@ -17,7 +17,7 @@
 
 ## 怎么用
 
-1. 把 `css/`、`js/` 和 `fonts/`（字体文件连同 `licenses/`，说明文件不用带）原样复制到站点产物的 `assets/` 目录下。不改文件内容；站点自己要调整的样式写在 `assets/css/site.css` 里，在四份样式之后引入。
+1. 把 `css/`、`js/` 和 `fonts/`（字体文件连同 `licenses/`，说明文件不用带）原样复制到站点产物的 `assets/` 目录下。全部复制，不用挑：浏览器只下载页面用到的字体。不改文件内容，也不删减；站点自己要调整的样式写在 `assets/css/site.css` 里，在四份样式之后引入。
 2. 每个页面的 `<head>` 里按这个顺序引入五份样式：`fonts.css`、`base.css`、`styles.css`、`layouts.css`、`effects.css`。顺序不能变，后面的文件要覆盖前面的。
 3. 页面末尾引入 `effects.js`，加 `defer`。
 4. 在每个页面的 `<html>` 上写四个属性，全站一致：
@@ -31,7 +31,7 @@
 
 ## 选什么
 
-用户没有指定时，按产品和买家选；选了什么、为什么，写进交付说明。用户名下还有别的站时，先问清那些站用的风格和骨架，新站要与它们不同：风格和页面骨架都必须换。
+用户没有指定时，按产品和买家选；选了什么、为什么，写进 `DESIGN.md`，并在回复里用一两句话说明。用户名下还有别的站时，先问清那些站用的风格和骨架，新站要与它们不同：风格和页面骨架都必须换。用户已经说清楚的不必再问。有三组风格容易看成一家：`navy` 与 `blueprint` 都是蓝；`forge` 与 `carbon` 都是深色底；`atelier`、`clay`、`plum` 都是暖色浅底。已有其中一种时，新站不选同组的另一种。
 
 | `data-style` | 观感 | 适合 |
 |---|---|---|
@@ -58,7 +58,7 @@
 |---|---|---|
 | `split` | 左文右图 | 有一张主图 |
 | `center` | 图在上，文字居中 | 标题不长 |
-| `type` | 只有超大标题 | 标题在十个词以内；没有图也能用 |
+| `type` | 只有超大标题 | 标题在十个词以内；没有图也能用，这时主视觉里不放 `figure` |
 | `frame` | 左右对开，图片加宽边框 | 主图质量高 |
 
 | `data-fx` | 效果 | 条件 |
@@ -87,7 +87,8 @@
 | 产品卡 | `section.section.tight.sec-products > .wrap > header + ul.cards`；每张 `li.card[data-tilt]` 里依次是 `span.tag`、`figure`、`h3`、`p`、`dl.facts`、`a`；主推的一张加 `.featured` |
 | 滚动条 | `div.marquee[aria-label] > ul`，条目写两遍，第二遍加 `aria-hidden="true"` |
 | 询盘区 | `section.section.sec-cta > .wrap > .cta`，里面是 `h2`、`p`、`a.btn` |
-| 产品页首屏 | `.wrap.pd-top > .gallery + .summary`；`.gallery` 里是 `.shot` 和 `ul.thumbs`；`.summary` 里是 `.eyebrow`、`h1`、`p.lead`、`ul.chips`、`.btn-row` |
+| 产品列表页 | 与首页的产品卡同一结构：`section.section.tight.sec-products > .wrap > header + ul.cards`，页面的 `h1` 和导语放在这个 `header` 里；型号多时在后面加一张 `.table-wrap > table` 对比表 |
+| 产品页首屏 | `.wrap.pd-top > .gallery + .summary`；`.gallery` 里是 `.shot` 和 `ul.thumbs`，没有照片时不放 `ul.thumbs`；`.summary` 里是 `.eyebrow`、`h1`、`p.lead`、`ul.chips`、`.btn-row` |
 | 规格与问答 | `section.section.tight.sec-specs > .wrap.cols > .stack + .stack.faq`；第一个 `.stack` 里 `h2` 与 `.table-wrap > table` 交替；`.faq` 里是 `h2` 和若干 `details > summary + p` |
 | 底部询价条 | `div.sticky-cta > .wrap > strong + a.btn.btn-primary`，只放在产品页 |
 | 文章 | `.wrap.article-grid > article.prose + aside.aside`；正文可用 `p.meta`、`p.lead`、`h2`、`ul`、`.table-wrap`、`.callout`、`figure` |
@@ -96,7 +97,7 @@
 
 需要入场显现的元素加类名 `.reveal`，同组里用 `style="--i:1"`、`--i:2` 错开。按钮加 `data-magnetic` 有磁吸效果。线稿的线条用类名 `.draw`，需要浅色填充的再加 `.draw-fill`；线稿用内联 SVG 时写 `role="img"`、`aria-label` 和宽高，并在图下写明是示意图。
 
-`catalog` 和询盘页的部分骨架用样式调换了左右两栏的显示顺序，键盘焦点仍按源码顺序走。做正式模板时应直接调整源码顺序。
+`catalog` 骨架在文章页和询盘页用样式调换了左右两栏的显示顺序，键盘焦点仍按源码顺序走。用素材建站时可以在 `site.css` 里把顺序改回来，或者接受这一点并写进 `DESIGN.md`；这是素材本身待改进的地方。
 
 ## 不提供的
 

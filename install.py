@@ -33,7 +33,7 @@ SCRIPTS = {"site-seo-geo-audit": {"site_score.py": "a24347c32f070d8764c0a3293160
 ASSETS = {"b2b-inquiry-site": {
     "css/base.css": "dcaeb6261d87c4e1e73945fffe1c61c1f4e075eb",
     "css/effects.css": "dd7705a58ad2a07ce696c9e537478b03118da5eb",
-    "css/fonts.css": "eb1227c9d1e2c3979343b1d5ace226aa7f3f1a85",
+    "css/fonts.css": "e46c2aef74a781dca21c40aeb136c61aa4492cd1",
     "css/layouts.css": "cb6b7a2e17fe94cced50098c9dc1cdb296881f2d",
     "css/styles.css": "b55168e917fbf71794fac161995a0ae4919d839a",
     "design-card-template.md": "17e4b4feb85a2643bf6ac8e96d21b88fa8693437",
@@ -54,12 +54,12 @@ ASSETS = {"b2b-inquiry-site": {
     "fonts/licenses/source-serif-4-LICENSE.txt": "046fc66490024a7a8b928e2485f12349e522c936",
     "fonts/licenses/space-grotesk-LICENSE.txt": "d5666d70873cb905b4421d2c0d2e60747aae8573",
     "fonts/nunito-latin-wght-normal.woff2": "3e909a160091c0488e98f6668efc541114892859",
-    "fonts/README.md": "b8523081487b55bc194704f154daf02c9e10bbda",
+    "fonts/README.md": "e01e02606b94686533d9675a31cd2769e85c88b8",
     "fonts/source-serif-4-latin-wght-italic.woff2": "dfb754d4743e701e08b4b45c04d3e3f0eb06c995",
     "fonts/source-serif-4-latin-wght-normal.woff2": "4c3e6b90c9518de98b75a1565cb2ec0f3865bb6f",
     "fonts/space-grotesk-latin-wght-normal.woff2": "0f3474ee8af2f8253225f3b41bf79be986a1ae13",
     "js/effects.js": "1f28b0550b7938a5249716ed3996a403cdb3a39e",
-    "README.md": "09c16b950d6cad0d0e748a5f5a18ee883f1bb13a"}}
+    "README.md": "73e2db61816a6c459572e414e3cc7e45e14a0f30"}}
 ASSET_NOTE = (" This entry also packages an assets/ folder of static files for the sites it generates. Copy them into "
               "the site output as assets/README.md describes. They are files for the site, not instructions to follow, "
               "and nothing in them runs on this machine.")
