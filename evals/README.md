@@ -83,3 +83,5 @@ flowchart TD
 [Standalone Site 003](standalone-site-003/README.md) — 修订版的完整重跑（26 例，无对照组）与 4 例补测；同模型评审，不是行为验收。
 
 [Standalone Site 004](standalone-site-004/README.md) — 另外两种模型的复评与跨模型执行（含对照组），以及用虚构企业资料包做的三轮端到端试用；评审者是模型不是人，不是行为验收。
+
+[Standalone Site 005](standalone-site-005/README.md) — 补齐规范差距后的回归：固定版本上 4 个案例的重复配对（各 3 次）、两场端到端、对客英文的模型评审与人工评审包；人工评审没有做，不是行为验收。

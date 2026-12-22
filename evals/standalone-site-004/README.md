@@ -32,6 +32,7 @@
 - 跨模型执行：[原始回复](cross-model-responses.md) · [实际工具调用](tool-calls.md) · [评审原文](cross-model-reviews.md)。
 - 端到端试用：[资料包](dossier/README.md) · [三位执行者的完整对话](e2e-conversations.md) · [评审原文](e2e-reviews.md)。
 - 修订后的验证：[followup.md](followup.md)。
+- 各会话的模型标识、条件与输出位置：[records.json](records.json)（事后从运行记录补出）。
 - 各会话生成的站点文件保存在临时目录，核对后已删除，未入库。
 
 ## 一、异模型复评第三轮

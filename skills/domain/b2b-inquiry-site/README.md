@@ -1,5 +1,5 @@
 # 烛龙 B2B 询盘站 | ZHUL B2B Inquiry Site
-b2b-inquiry-site，Domain v0.5.0 Draft。把企业的真实资料生成为以获取询盘为目标的静态独立站，并在生成后给出 SEO 与 GEO 就绪评分。
+b2b-inquiry-site，Domain v0.6.1 Draft。把企业的真实资料生成为以获取询盘为目标的静态独立站，并在生成后给出 SEO 与 GEO 就绪评分。
 
 ## 定位
 面向外贸工厂和 B2B 企业的产品展示与询盘网站。不做购物车、支付、订单和库存；B2C 店铺不在当前范围。
@@ -15,6 +15,7 @@ b2b-inquiry-site，Domain v0.5.0 Draft。把企业的真实资料生成为以获
 - 只使用用户确认的业务事实，资料缺失处保留显式占位。
 - 不部署、不注册域名、不提交搜索引擎、不发送真实询盘。
 - 产物须满足 [静态输出约定](references/static-output-contract.md)。
-- 模型行为做过四轮探索性测试，前三轮为同模型评审，第四轮改由另外两种模型评审和执行，见 [首轮记录](../../../evals/standalone-site-001/README.md)、含对照组的 [第二轮记录](../../../evals/standalone-site-002/README.md) 、修订后重跑的 [第三轮记录](../../../evals/standalone-site-003/README.md) 与 [第四轮记录](../../../evals/standalone-site-004/README.md)；评审者都是模型，不构成行为验收。对客文字的自然度、询盘转化和各宿主中的实际表现尚未验证。
+- 模型行为做过五轮探索性测试，前三轮为同模型评审，后两轮改由另外几种模型评审和执行，见 [首轮记录](../../../evals/standalone-site-001/README.md)、含对照组的 [第二轮记录](../../../evals/standalone-site-002/README.md) 、修订后重跑的 [第三轮记录](../../../evals/standalone-site-003/README.md)、[第四轮记录](../../../evals/standalone-site-004/README.md) 与含重复配对的 [第五轮记录](../../../evals/standalone-site-005/README.md)；评审者都是模型，不构成行为验收。对客英文只有模型评审（“自然”3 到 4 分，满分 5），人工评审包见第五轮记录，尚无人评审；询盘转化和各宿主中的实际表现未验证。
+- 交付物的组成与事实表的结构分别由 [输出契约](../../../outputs/b2b-inquiry-site/README.md) 和 [输入契约](../../../inputs/b2b-inquiry-site/README.md) 规定；能力边界与两项技能的关系见 [ADR-0028](../../../docs/adr/0028-standalone-site-capability.md)。
 
 [执行规则](SKILL.md) · [静态输出约定](references/static-output-contract.md) · [测试计划](tests/cases.md) · [研究记录](../../../research/analyses/standalone-site-001.md)
