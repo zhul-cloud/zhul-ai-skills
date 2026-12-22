@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import sys
 import subprocess
 import tempfile
@@ -373,6 +374,39 @@ class UniversalInstallerTest(unittest.TestCase):
             (dest / name / "scripts/site_score.py").write_bytes(b"print('edited')")
             with self.assertRaises(ValueError):
                 lib.verify(dest, entries)
+
+    def test_installed_entries_are_readable_like_the_folder_they_sit_in(self):
+        # A host may run its commands under a separate sandbox account. An entry that only its
+        # owner can open is listed by the host and then cannot be read.
+        base = Path(tempfile.gettempdir()) / ("zhul-access-" + os.urandom(6).hex())
+        base.mkdir()
+        self.addCleanup(shutil.rmtree, base, True)
+        name = "first-principles"
+        entries = lib.selected(self.entries, [name])
+        dest = lib.location("codex", "project", base)
+        lib.install(dest, entries)
+        changed = {name: {**entries[name], "references/source.md": entries[name]["references/source.md"] + b"\n"}}
+        probe = dest / "plain-folder"
+        probe.mkdir()
+        (probe / "SKILL.md").write_bytes(b"x")
+
+        def access(path):
+            if os.name != "nt":
+                return oct(path.stat().st_mode & 0o777)
+            done = subprocess.run(["icacls", str(path)], capture_output=True, text=True, errors="replace")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            rows = done.stdout.replace(str(path), "", 1).splitlines()
+            return sorted(row.strip() for row in rows if ":" in row and not row.lower().startswith("successfully"))
+
+        def check(step):
+            self.assertEqual(access(dest / name), access(probe), step + ": entry folder")
+            self.assertEqual(access(dest / name / "SKILL.md"), access(probe / "SKILL.md"), step + ": entry file")
+
+        check("install")
+        lib.replace_or_remove(dest, changed)
+        check("update")
+        lib.replace_conflicts(dest, entries)
+        check("replace")
 
     def test_upload_all_entries(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -36,6 +36,11 @@ python3 install.py verify --host codex --scope user --select zhul-sales-assistan
 ## 随入口分发的脚本
 负责人 2026-12-22 决定（[ADR-0028](../docs/adr/0028-standalone-site-capability.md)）。安装器里的 `SCRIPTS` 名单逐个写明可分发的脚本及其 Git blob 值，目前只有 `site-seo-geo-audit` 的 `scripts/site_score.py`。技能目录里出现名单外的脚本，或脚本内容与固定值不符，`install.py` 对所有宿主都报 blocked，先评审再更新名单。脚本只进 Codex 和 Claude Code 的入口，并记入该入口的 SHA-256 回执；ChatGPT、WorkBuddy 的 ZIP 不带脚本，这两个宿主里评分一步按技能说明标为 not-run。安装器不运行脚本，不改宿主权限；脚本能否运行由宿主和用户决定。已装过旧版 `site-seo-geo-audit` 的，用 `update` 换成带脚本的入口。
 
+## Windows 上入口目录的读取权限
+2026-12-22 在 Codex CLI 里实测发现并修复（[记录](../evals/standalone-site-005/host-check.md)）。此前安装器用 `tempfile.mkdtemp` 建暂存目录，这种目录只对所有者开放；在 Windows 上，入口建成并改名到技能目录后仍带着这份限制。运行宿主的本人能读，所以技能能被列出；Codex 把命令放在另一个沙箱账户下执行，就读不了入口里的文件。现在暂存目录按普通方式创建，入口的权限与所在技能目录一致，并有测试覆盖安装、更新和替换三条路径。
+
+用旧版安装器在 Windows 上装过的入口不会自动修复：卸载后重装，或在 PowerShell 里运行 `icacls <入口目录> /reset /T`。`distribution/sales_beta.py` 的更新器使用同一种暂存方式，尚未修改和验证。
+
 ## 按操作系统安装
 [首页 Quickstart](../README.md#quickstart) 提供 macOS Terminal、Windows PowerShell、Linux Bash 三套完整命令，默认 clone main。安装器纯 Python，使用 pathlib.Path.home()；macOS/Linux 下为 ~/.agents/skills 或 ~/.claude/skills，Windows 下为当前 Python 用户主目录中的 .agents/skills 或 .claude/skills（通常 C:\\Users\\用户名）。不要使用管理员/sudo，确保宿主与安装器使用同一用户及文件系统。Windows 运行 py -3，若无 launcher 可使用经版本核实的 python；macOS/Linux 使用 python3。先核对 Git 与 Python 3.12/3.13，缺失则从官方渠道安装。安装路径与宿主发现不是同一证据。
 WSL 应在 WSL 内用 Linux 命令，并在该环境运行宿主；Windows 和 WSL 的安装互不假定可见。安装器不更改 PowerShell 执行策略、系统 PATH、权限或宿主配置。路径包含空格时引用整个 --project 参数。遇到同名/权限/路径问题停止，不覆盖非托管技能、不绕过链接防护。

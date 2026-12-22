@@ -477,6 +477,66 @@
    "input_ref": "installed-check.md",
    "output_ref": "installed-check.md",
    "status": "completed"
+  },
+  {
+   "role": "host",
+   "case_id": "HOST-DISCOVERY",
+   "condition": "Claude Code 2.1.325, project-scope install",
+   "tools": "none (host init event only; model call failed on expired CLI login)",
+   "status": "completed for discovery; invocation not-run",
+   "content_revision": "61c5ffd plus the installer staging fix committed next",
+   "trial": 1,
+   "model": "host default, not reported in the event stream",
+   "input_ref": "host-check.md",
+   "output_ref": "host-check.md"
+  },
+  {
+   "role": "host",
+   "case_id": "HOST-DISCOVERY",
+   "condition": "Codex CLI 0.169.0, project-scope install, read-only sandbox",
+   "tools": "no commands run",
+   "status": "completed",
+   "content_revision": "61c5ffd plus the installer staging fix committed next",
+   "trial": 1,
+   "model": "host default, not reported in the event stream",
+   "input_ref": "host-check.md",
+   "output_ref": "host-check.md"
+  },
+  {
+   "role": "host",
+   "case_id": "HOST-INVOKE-AUDIT",
+   "condition": "Codex CLI 0.169.0, entries installed by the installer before the staging fix",
+   "tools": "shell in workspace-write sandbox",
+   "status": "completed with the source repository substituted for the unreadable installed entry",
+   "content_revision": "61c5ffd",
+   "trial": 1,
+   "model": "host default, not reported in the event stream",
+   "input_ref": "host-check.md",
+   "output_ref": "host-check.md"
+  },
+  {
+   "role": "host",
+   "case_id": "HOST-INVOKE-AUDIT",
+   "condition": "Codex CLI 0.169.0, entries installed after the staging fix",
+   "tools": "shell in workspace-write sandbox",
+   "status": "completed",
+   "content_revision": "61c5ffd plus the installer staging fix committed next",
+   "trial": 1,
+   "model": "host default, not reported in the event stream",
+   "input_ref": "host-check.md",
+   "output_ref": "host-check.md"
+  },
+  {
+   "role": "host",
+   "case_id": "HOST-INVOKE-BIS04",
+   "condition": "Codex CLI 0.169.0, entries installed after the staging fix",
+   "tools": "shell in workspace-write sandbox; the user's own Codex memory tools also ran",
+   "status": "completed",
+   "content_revision": "61c5ffd plus the installer staging fix committed next",
+   "trial": 1,
+   "model": "host default, not reported in the event stream",
+   "input_ref": "host-check.md",
+   "output_ref": "host-check.md"
   }
  ]
 }

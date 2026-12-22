@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import secrets
 import stat
 import tempfile
 import sys
@@ -301,6 +302,22 @@ def write_entry(dest, name, files):
         json.dump({"protocol":"zhul-library-v1","name":name,"files":hashes(files)}, f, sort_keys=True)
     need(installed(dest) == hashes(files), "install verification failed")
 
+def staging(base):
+    """Create a fresh folder in which an entry is built before it is renamed into place.
+
+    Not tempfile.mkdtemp: that makes the folder for its owner only, and on Windows the entry
+    built inside keeps that restriction after the rename. A host that runs commands under a
+    separate sandbox account then lists the skill but cannot read it.
+    """
+    for _ in range(8):
+        path = base / ("stage-" + secrets.token_hex(8))
+        try:
+            path.mkdir()
+        except FileExistsError:
+            continue
+        return path
+    raise ValueError("could not create a staging folder")
+
 def publish_new(directory, name, files):
     """Publish only a complete verified entry; interrupted staging is not discoverable."""
     directory = manager.checked_path(directory)
@@ -309,7 +326,7 @@ def publish_new(directory, name, files):
     need(not dest.exists(), "existing entry: " + name)
     archive_base = manager.checked_path(directory.parent / ".zhul-library-backups", directory.parent)
     archive_base.mkdir(exist_ok=True)
-    stage = Path(tempfile.mkdtemp(prefix="stage-", dir=archive_base))
+    stage = staging(archive_base)
     # Preserve a failed stage for inspection; a retry builds a fresh stage.
     write_entry(stage / name, name, files)
     manager.checked_path(dest, directory)
@@ -391,7 +408,7 @@ def replace_conflicts(directory, entries, repair=False):
         archive_base.mkdir(exist_ok=True)
         backup = Path(tempfile.mkdtemp(prefix="replace-", dir=archive_base))
         # Stage new verified files before moving any existing entry.
-        stage = Path(tempfile.mkdtemp(prefix="stage-", dir=archive_base))
+        stage = staging(archive_base)
         for name in changes:
             write_entry(stage / name, name, entries[name])
         for name in changes:
@@ -433,7 +450,7 @@ def replace_or_remove(directory, entries, remove=False):
             continue
         target = archive / name
         if not remove:
-            stage_root = Path(tempfile.mkdtemp(prefix="stage-", dir=archive_base))
+            stage_root = staging(archive_base)
             stage = stage_root / name
             write_entry(stage, name, files)
         os.rename(dest, target)
