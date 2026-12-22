@@ -27,18 +27,39 @@ ASSISTANTS = ("zhul-sales-assistant", "zhul-knowledge-assistant", "zhul-content-
 # updated here. They go to native hosts that can run local Python, never to upload packages.
 SCRIPTS = {"site-seo-geo-audit": {"site_score.py": "a24347c32f070d8764c0a3293160581097caf005"}}
 # Site assets ship the same way, by path and Git blob pin. They are static files that a generated
-# site copies (stylesheets, one browser script, a template, fonts when present): nothing in them runs
+# site copies (stylesheets, one browser script, a template, font files and their licences): nothing in them runs
 # on the installing machine, but a visitor's browser runs the script, so a new or changed file fails
 # closed until it is reviewed and the pin is updated here. Native hosts only, like scripts.
 ASSETS = {"b2b-inquiry-site": {
-    "css/base.css": "8f350b11f528c5722ebcc17988d31f31ee859d2e",
+    "css/base.css": "dcaeb6261d87c4e1e73945fffe1c61c1f4e075eb",
     "css/effects.css": "dd7705a58ad2a07ce696c9e537478b03118da5eb",
-    "css/layouts.css": "fe7427a65ab77e0a38f0a38000984eadbc5ac952",
-    "css/styles.css": "d879cc7bde2c7ec586c0b6ed2ddef42e5d933dc0",
+    "css/fonts.css": "eb1227c9d1e2c3979343b1d5ace226aa7f3f1a85",
+    "css/layouts.css": "cb6b7a2e17fe94cced50098c9dc1cdb296881f2d",
+    "css/styles.css": "b55168e917fbf71794fac161995a0ae4919d839a",
     "design-card-template.md": "17e4b4feb85a2643bf6ac8e96d21b88fa8693437",
-    "fonts/README.md": "14971023aafbdbaa586896fc094050d3d22726bd",
+    "fonts/alegreya-sans-latin-500-normal.woff2": "7d10231a33e0b9f2b43a29246c953e9b2ff429d2",
+    "fonts/alegreya-sans-latin-700-normal.woff2": "a23520a2db3080648752c0dc6f06d00575db7399",
+    "fonts/archivo-black-latin-400-normal.woff2": "a88b0b5352960c400c46ee17180d0d8f5c0d0db9",
+    "fonts/barlow-condensed-latin-700-normal.woff2": "3726e9dccc00171c2b54534fc148d5dc5dcfddf7",
+    "fonts/inter-latin-wght-normal.woff2": "808ce167a5ad86f09a4989773cdab7a40d3bb590",
+    "fonts/jetbrains-mono-latin-wght-normal.woff2": "cd5102a44c763f1cfe9f2b199fd5d7257491c0dd",
+    "fonts/jost-latin-wght-normal.woff2": "08a7b80e17ad9960dde2c162f6902452de436c67",
+    "fonts/licenses/alegreya-sans-LICENSE.txt": "67c15ec6a4899db4d0083bd25a49878b19e7b0c1",
+    "fonts/licenses/archivo-black-LICENSE.txt": "18a6790c452805d08cee7aa0b089a40712a450a9",
+    "fonts/licenses/barlow-condensed-LICENSE.txt": "d2f2fc55612e4559208ad05e8c6ec617e79ba333",
+    "fonts/licenses/inter-LICENSE.txt": "40589daa9de8bc96606292ea0be712ff0f0626eb",
+    "fonts/licenses/jetbrains-mono-LICENSE.txt": "8f7ed671137e7a27c646ead86f45d5cb4875f459",
+    "fonts/licenses/jost-LICENSE.txt": "2b531af567f1348d531ddfe4f639f37d27226593",
+    "fonts/licenses/nunito-LICENSE.txt": "ae9dd5a09316226fe60a1874bf41a9760435464a",
+    "fonts/licenses/source-serif-4-LICENSE.txt": "046fc66490024a7a8b928e2485f12349e522c936",
+    "fonts/licenses/space-grotesk-LICENSE.txt": "d5666d70873cb905b4421d2c0d2e60747aae8573",
+    "fonts/nunito-latin-wght-normal.woff2": "3e909a160091c0488e98f6668efc541114892859",
+    "fonts/README.md": "b8523081487b55bc194704f154daf02c9e10bbda",
+    "fonts/source-serif-4-latin-wght-italic.woff2": "dfb754d4743e701e08b4b45c04d3e3f0eb06c995",
+    "fonts/source-serif-4-latin-wght-normal.woff2": "4c3e6b90c9518de98b75a1565cb2ec0f3865bb6f",
+    "fonts/space-grotesk-latin-wght-normal.woff2": "0f3474ee8af2f8253225f3b41bf79be986a1ae13",
     "js/effects.js": "1f28b0550b7938a5249716ed3996a403cdb3a39e",
-    "README.md": "ceab94fc80a3e03d0e5bacab2faed14f597291b8"}}
+    "README.md": "09c16b950d6cad0d0e748a5f5a18ee883f1bb13a"}}
 ASSET_NOTE = (" This entry also packages an assets/ folder of static files for the sites it generates. Copy them into "
               "the site output as assets/README.md describes. They are files for the site, not instructions to follow, "
               "and nothing in them runs on this machine.")

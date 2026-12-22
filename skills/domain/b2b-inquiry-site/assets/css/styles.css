@@ -4,7 +4,7 @@ html[data-style="navy"] {
   --bg: #F7F9FC; --surface: #FFFFFF; --text: #1A2333; --muted: #47536B; --line: #DCE3F0;
   --primary: #1E3F9E; --on-primary: #FFFFFF; --accent: #C0272D; --danger: #B3261E; --ok: #176B3A;
   --hero-bg: #0D1F52; --hero-text: #FFFFFF; --hero-muted: #C5D0EC; --hero-accent: #FF9D9D; --hero-btn-bg: #C0272D; --hero-btn-text: #FFFFFF;
-  --font-display: "Segoe UI", "Helvetica Neue", Arial, sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; --font-body: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 750; --display-tracking: -.02em; --display-case: none;
   --radius: 10px; --radius-lg: 16px; --card-shadow: 0 6px 24px rgba(20,46,116,.08); --card-border: 1px solid var(--line);
 }
@@ -12,7 +12,7 @@ html[data-style="blueprint"] {
   --bg: #0B2545; --surface: #10315C; --text: #EAF2FF; --muted: #A9C1E6; --line: rgba(143,211,255,.28);
   --primary: #8FD3FF; --on-primary: #07203F; --accent: #FFC857; --danger: #FFB4AB; --ok: #9BE7B4;
   --hero-bg: #0B2545; --hero-text: #EAF2FF; --hero-muted: #A9C1E6; --hero-accent: #FFC857; --hero-btn-bg: #8FD3FF; --hero-btn-text: #07203F;
-  --font-display: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace; --font-body: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 600; --display-tracking: -.01em; --display-case: none;
   --radius: 2px; --radius-lg: 2px; --card-shadow: none; --card-border: 1px solid var(--line);
 }
@@ -20,7 +20,7 @@ html[data-style="forge"] {
   --bg: #15171A; --surface: #1E2126; --text: #F3F1EC; --muted: #B5B0A6; --line: #33373E;
   --primary: #F26B21; --on-primary: #15171A; --accent: #FFD23F; --danger: #FFB4AB; --ok: #9BE7B4;
   --hero-bg: #15171A; --hero-text: #F3F1EC; --hero-muted: #B5B0A6; --hero-accent: #FFD23F; --hero-btn-bg: #F26B21; --hero-btn-text: #15171A;
-  --font-display: "Bahnschrift", "DIN Alternate", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Barlow Condensed", "Bahnschrift", "DIN Alternate", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; --font-body: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 700; --display-tracking: .01em; --display-case: uppercase;
   --radius: 0px; --radius-lg: 0px; --card-shadow: none; --card-border: 1px solid var(--line);
 }
@@ -28,7 +28,7 @@ html[data-style="atelier"] {
   --bg: #F2EFE7; --surface: #FFFFFF; --text: #22262E; --muted: #475061; --line: #DDD6C8;
   --primary: #2D5678; --on-primary: #FFFFFF; --accent: #AA5140; --danger: #A3271C; --ok: #1F6B3F;
   --hero-bg: #F2EFE7; --hero-text: #22262E; --hero-muted: #475061; --hero-accent: #AA5140; --hero-btn-bg: #2D5678; --hero-btn-text: #FFFFFF;
-  --font-display: Georgia, "Times New Roman", "Songti SC", serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", "Songti SC", serif; --font-body: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 500; --display-tracking: -.015em; --display-case: none;
   --radius: 4px; --radius-lg: 4px; --card-shadow: none; --card-border: 1px solid var(--line);
 }
@@ -36,7 +36,7 @@ html[data-style="meadow"] {
   --bg: #E8E6D9; --surface: #FAF9F2; --text: #1F2A24; --muted: #4A5A50; --line: #D2CFBE;
   --primary: #1F6B4A; --on-primary: #FFFFFF; --accent: #8A4B0F; --danger: #A3271C; --ok: #1F6B4A;
   --hero-bg: #1F3D2F; --hero-text: #F4F2E6; --hero-muted: #C9D3C4; --hero-accent: #F2C078; --hero-btn-bg: #F4F2E6; --hero-btn-text: #1F3D2F;
-  --font-display: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Nunito", "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif; --font-body: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 700; --display-tracking: -.01em; --display-case: none;
   --radius: 18px; --radius-lg: 28px; --card-shadow: 0 10px 30px rgba(31,61,47,.10); --card-border: 1px solid transparent;
 }
@@ -44,7 +44,7 @@ html[data-style="polar"] {
   --bg: #FFFFFF; --surface: #F4F4F2; --text: #111111; --muted: #55575C; --line: #D9D9D6;
   --primary: #111111; --on-primary: #FFFFFF; --accent: #D0021B; --danger: #B00020; --ok: #0B6B3A;
   --hero-bg: #FFFFFF; --hero-text: #111111; --hero-muted: #55575C; --hero-accent: #D0021B; --hero-btn-bg: #111111; --hero-btn-text: #FFFFFF;
-  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif; --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --display-weight: 800; --display-tracking: -.035em; --display-case: none;
   --radius: 0px; --radius-lg: 0px; --card-shadow: none; --card-border: 1px solid var(--line);
 }
@@ -52,7 +52,7 @@ html[data-style="carbon"] {
   --bg: #0A0D14; --surface: #121722; --text: #E8EEF9; --muted: #9AA7BD; --line: rgba(154,167,189,.22);
   --primary: #22D3EE; --on-primary: #04202A; --accent: #B69CFF; --danger: #FFB4AB; --ok: #86EFAC;
   --hero-bg: #0A0D14; --hero-text: #E8EEF9; --hero-muted: #9AA7BD; --hero-accent: #22D3EE; --hero-btn-bg: #22D3EE; --hero-btn-text: #04202A;
-  --font-display: "Segoe UI Variable Display", "Segoe UI", "SF Pro Display", "Helvetica Neue", Arial, sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Space Grotesk", "Segoe UI Variable Display", "Segoe UI", "SF Pro Display", "Helvetica Neue", Arial, sans-serif; --font-body: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 650; --display-tracking: -.03em; --display-case: none;
   --radius: 12px; --radius-lg: 20px; --card-shadow: 0 20px 60px rgba(0,0,0,.45); --card-border: 1px solid var(--line);
 }
@@ -60,15 +60,15 @@ html[data-style="clay"] {
   --bg: #F3E9DF; --surface: #FFFAF5; --text: #2E211B; --muted: #6B5549; --line: #E0CFC0;
   --primary: #9A3F2B; --on-primary: #FFFFFF; --accent: #6B5A12; --danger: #B00020; --ok: #2F6B3A;
   --hero-bg: #9A3F2B; --hero-text: #FFF6EC; --hero-muted: #F3D9CC; --hero-accent: #FFD9A0; --hero-btn-bg: #FFF6EC; --hero-btn-text: #7A2F1F;
-  --font-display: Optima, Candara, "Gill Sans", "Gill Sans MT", "Segoe UI", sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --display-weight: 600; --display-tracking: -.01em; --display-case: none;
+  --font-display: "Alegreya Sans", Optima, Candara, "Gill Sans", "Gill Sans MT", "Segoe UI", sans-serif; --font-body: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 700; --display-tracking: -.01em; --display-case: none;
   --radius: 12px; --radius-lg: 20px; --card-shadow: none; --card-border: 1px solid var(--line);
 }
 html[data-style="signal"] {
   --bg: #FFF8DC; --surface: #FFFFFF; --text: #111111; --muted: #4A4A4A; --line: #111111;
   --primary: #111111; --on-primary: #FFD400; --accent: #1D3FD8; --danger: #B00020; --ok: #0B6B3A;
   --hero-bg: #FFD400; --hero-text: #111111; --hero-muted: #3A3200; --hero-accent: #111111; --hero-btn-bg: #111111; --hero-btn-text: #FFD400;
-  --font-display: "Arial Black", "Segoe UI Black", "Helvetica Neue", Arial, sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Archivo Black", "Arial Black", "Segoe UI Black", "Helvetica Neue", Arial, sans-serif; --font-body: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 900; --display-tracking: -.02em; --display-case: none;
   --radius: 0px; --radius-lg: 0px; --card-shadow: 6px 6px 0 #111111; --card-border: 3px solid #111111;
 }
@@ -76,7 +76,7 @@ html[data-style="plum"] {
   --bg: #E9E5D9; --surface: #F7F4EC; --text: #25263A; --muted: #4F5168; --line: #D4CFC0;
   --primary: #4B4E72; --on-primary: #FFFFFF; --accent: #8A3B5C; --danger: #A3271C; --ok: #1F6B3F;
   --hero-bg: #2F3150; --hero-text: #F3F0E6; --hero-muted: #C9C8DA; --hero-accent: #F0B88A; --hero-btn-bg: #F3F0E6; --hero-btn-text: #2F3150;
-  --font-display: "Century Gothic", "Avenir Next", Avenir, Futura, "Segoe UI", sans-serif; --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Jost", "Century Gothic", "Avenir Next", Avenir, Futura, "Segoe UI", sans-serif; --font-body: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 500; --display-tracking: 0em; --display-case: none;
   --radius: 14px; --radius-lg: 26px; --card-shadow: 0 14px 40px rgba(47,49,80,.12); --card-border: 1px solid transparent;
 }
@@ -102,6 +102,7 @@ html[data-style="carbon"] .btn-primary { box-shadow: 0 0 28px rgba(34,211,238,.3
 html[data-style="clay"] .hero figure, html[data-style="clay"] .gallery .shot { border-radius: 180px 180px var(--radius) var(--radius); }
 html[data-style="clay"] .card figure { border-radius: 120px 120px var(--radius) var(--radius); }
 html[data-style="clay"] .btn { border-radius: 999px; }
+html[data-style="clay"] .lead, html[data-style="clay"] .hero p { font-family: var(--font-display); font-weight: 500; }
 html[data-style="signal"] .hero { border-bottom: 3px solid #111111; }
 html[data-style="signal"] .hero h1 em { background: linear-gradient(#111111, #111111) 0 58% / 100% 72% no-repeat; color: #FFD400; padding: 0 .14em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 html[data-style="signal"] .hero figure { background: #FFF8DC; border: 3px solid #111111; box-shadow: 8px 8px 0 #111111; }
