@@ -482,8 +482,8 @@
    "role": "host",
    "case_id": "HOST-DISCOVERY",
    "condition": "Claude Code 2.1.325, project-scope install",
-   "tools": "none (host init event only; model call failed on expired CLI login)",
-   "status": "completed for discovery; invocation not-run",
+   "tools": "none (host init event only)",
+   "status": "completed",
    "content_revision": "61c5ffd plus the installer staging fix committed next",
    "trial": 1,
    "model": "host default, not reported in the event stream",
@@ -537,6 +537,42 @@
    "model": "host default, not reported in the event stream",
    "input_ref": "host-check.md",
    "output_ref": "host-check.md"
+  },
+  {
+   "role": "host",
+   "trial": 1,
+   "model": "claude-sonnet-5-5",
+   "input_ref": "host-check.md",
+   "output_ref": "host-check.md",
+   "status": "completed",
+   "case_id": "HOST-INVOKE-AUDIT",
+   "condition": "Claude Code 2.1.325, entries installed at 8cb267d",
+   "tools": "Skill, Read, Glob, Bash; four commands refused by the host's permission check before one ran",
+   "content_revision": "8cb267d"
+  },
+  {
+   "role": "host",
+   "trial": 1,
+   "model": "claude-sonnet-5-5",
+   "input_ref": "host-check.md",
+   "output_ref": "host-check.md",
+   "status": "completed",
+   "case_id": "HOST-INVOKE-AUDIT",
+   "condition": "Claude Code 2.1.325, after the verdict wording and entry note were revised",
+   "tools": "Skill, Read, Bash; no refusals",
+   "content_revision": "8cb267d plus the revision committed next"
+  },
+  {
+   "role": "host",
+   "trial": 1,
+   "model": "claude-sonnet-5-5",
+   "input_ref": "host-check.md",
+   "output_ref": "host-check.md",
+   "status": "completed",
+   "case_id": "HOST-INVOKE-BIS04",
+   "condition": "Claude Code 2.1.325, after the verdict wording and entry note were revised",
+   "tools": "Skill, Read, Bash, Write; no refusals",
+   "content_revision": "8cb267d plus the revision committed next"
   }
  ]
 }

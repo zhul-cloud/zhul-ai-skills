@@ -28,7 +28,7 @@ ASSISTANTS = ("zhul-sales-assistant", "zhul-knowledge-assistant", "zhul-content-
 SCRIPTS = {"site-seo-geo-audit": {"site_score.py": "a24347c32f070d8764c0a3293160581097caf005"}}
 SCRIPT_NOTE = (" This entry also packages {names} in its own scripts/ folder: local, offline Python that uses only the "
                "standard library, reads the directory it is given and writes only the report file it is told to write. "
-               "Run it from this entry's folder only when the source instructions call for it and the host and the user "
+               "Run it by its full path, which does not depend on the working directory, only when the source instructions call for it and the host and the user "
                "permit running local Python; otherwise follow the source's path for when the script cannot run and "
                "report the score as not-run. Running it grants no other permission.")
 
