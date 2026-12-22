@@ -18,7 +18,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-RUBRIC_VERSION = "0.6.0"
+RUBRIC_VERSION = "0.7.0"
 BLOCKER, MAJOR, MINOR = "blocker", "major", "minor"
 PAGE_DEDUCTION = {MAJOR: 8, MINOR: 2}
 SITE_DEDUCTION = {BLOCKER: 15, MAJOR: 5, MINOR: 1}
@@ -43,10 +43,17 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 CJK = re.compile(r"[぀-ヿ㐀-鿿가-힯]")
 WORD = re.compile(r"[A-Za-z0-9À-ɏЀ-ӿ]+(?:[.,'\-][A-Za-z0-9À-ɏЀ-ӿ]+)*")
 TOKEN = re.compile(WORD.pattern + "|" + CJK.pattern)
-SENTENCE = re.compile(r"[^.!?\u3002\uff01\uff1f]+[.!?\u3002\uff01\uff1f]")
+# A run of text up to and including its closing punctuation, or the unpunctuated remainder: table cells and
+# list items seldom end in a full stop and are content all the same.
+SENTENCE = re.compile(r"[^.!?\u3002\uff01\uff1f]+[.!?\u3002\uff01\uff1f]*")
 PLACEHOLDER = re.compile(r"\[\[?\s*TODO\b[^\]]*\]\]?", re.I)
 RESERVED_TLDS = (".test", ".example", ".invalid", ".localhost")
 FACT = re.compile(r"\d+(?:[.,]\d+)?\s?(?:%|[A-Za-z°µΩ]{1,6}\b)")
+
+
+def half_up(value):
+    """Round halves upward. Python's round() sends 92.5 to 92 and 87.5 to 88, which a reader checking by hand cannot follow."""
+    return int(value + 0.5)
 
 
 def word_count(text):
@@ -426,7 +433,7 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
     site_findings = findings[marker:] + [f for f in findings[:marker] if f["where"] not in page_scores]
     penalty = sum(SITE_DEDUCTION[f["severity"]] for f in site_findings)
     average = sum(page_scores.values()) / len(page_scores) if page_scores else 0
-    seo = max(0, round(average - penalty))
+    seo = max(0, half_up(average - penalty))
     # A blocked homepage is not averaged away by the other pages: it is the
     # entry point every crawler and buyer reaches first.
     home_blocked = any(f["severity"] == BLOCKER and f["where"] == "/" for f in findings)
@@ -439,7 +446,7 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
     home = pages.get("/")
 
     def row(name, maximum, points, basis):
-        geo_rows.append({"category": name, "max": maximum, "points": round(points), "basis": basis})
+        geo_rows.append({"category": name, "max": maximum, "points": half_up(points), "basis": basis})
 
     search = [b for b in AI_SEARCH_BOTS if robots and b in robots]
     training = [b for b in AI_TRAINING_BOTS if robots and b in robots]
@@ -514,6 +521,7 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
             "Page speed and Core Web Vitals",
             "Links from other sites and brand mentions",
             "Whether any search engine or AI system actually indexes or cites the site",
+            "Whether an inquiry form's endpoint exists, accepts these fields or delivers anything",
         ],
     }
 
@@ -538,7 +546,7 @@ def render(report):
     if report["geo"]["capped"]:
         lines.append(f"  capped at {BLOCKER_CAP}: the homepage has no real content in its raw HTML")
     if report["inquiry_readiness"]:
-        lines += ["", "Inquiry readiness (not part of either score):"]
+        lines += ["", "Inquiry readiness (not part of either score; checks the markup only, not whether an inquiry arrives):"]
         lines += [f"  {'pass' if c['pass'] else 'FAIL'}  {c['check']} ({c['detail']})" for c in report["inquiry_readiness"]]
     lines += ["", f"Findings ({len(report['findings'])}):"]
     lines += [f"  [{f['severity']}] {f['where']} · {f['category']}: {f['message']}" for f in report["findings"]]

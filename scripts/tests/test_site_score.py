@@ -308,7 +308,7 @@ class SiteScoreTest(unittest.TestCase):
         self.assertEqual({report["seo"]["pages"][r] for r in twins}, {50})
         self.assertFalse(report["seo"]["capped"], "neither copy is the homepage")
         rows = {r["category"]: r["points"] for r in report["geo"]["rows"]}
-        self.assertEqual(rows["Content present in raw HTML"], 12, "only the two pages with content of their own count")
+        self.assertEqual(rows["Content present in raw HTML"], 13, "25 x 2/4 = 12.5, rounded half up; only the two pages with content of their own count")
         self.assertLessEqual(report["seo"]["score"], 75)
 
     def test_page_that_mostly_repeats_another_but_adds_a_section_is_a_major_not_a_blocker(self):
@@ -374,6 +374,31 @@ class SiteScoreTest(unittest.TestCase):
         self.assertEqual(rows(self.run_audit(routes=False))["Entity clarity"], 20, "ContactPage markup is enough")
         path.write_text(path.read_text(encoding="utf-8").replace('"ContactPage"', '"WebPage"'), encoding="utf-8")
         self.assertEqual(rows(self.run_audit(routes=False))["Entity clarity"], 16)
+
+    def test_tables_and_lists_without_full_stops_count_as_content(self):
+        rows = "".join(f"<tr><th>Size {i} mm with NPT thread</th><td>Rated {900 + i} PSI at {100 + i} degrees with a PTFE seat</td></tr>" for i in range(1, 17))
+        body = ("<p>The AX-200 range covers sixteen threaded sizes for water and air lines on packaged equipment</p>"
+                f"<h2>Ratings</h2><table>{rows}</table><h2>Ordering</h2><ul><li>Send the size and the quantity</li></ul>"
+                '<p><a href="/contact/">Ask for a quote on the AX-200</a></p>')
+        (self.root / "products/ax-100/index.html").write_text(page(
+            "/products/ax-100/", "AX-100 Stainless Ball Valve 1000 PSI",
+            [CRUMB, {"@type": "Product", "name": "AX-100", "description": "Two-piece stainless ball valve"}], body=body, h1="AX-200 ratings"), encoding="utf-8")
+        report = self.run_audit()
+        self.assertFalse([m for m in self.messages(report) if m[1] == "/products/ax-100/" and "words" in m[2]],
+                         "a specification table is content even though no cell ends in a full stop")
+        self.assertEqual(report["seo"]["pages"]["/products/ax-100/"], 100)
+
+    def test_scores_round_halves_up_so_they_can_be_checked_by_hand(self):
+        self.assertEqual([site_score.half_up(v) for v in (92.5, 87.5, 92.4, 0.5)], [93, 88, 92, 1])
+        about = self.root / "about/index.html"
+        about.write_text(about.read_text(encoding="utf-8").replace(
+            "<h2>The workshop</h2>", '<img src="/img.png" width="1" height="1"><h2>The workshop</h2>'), encoding="utf-8")
+        contact = self.root / "contact/index.html"
+        contact.write_text(contact.read_text(encoding="utf-8").replace(
+            "<title>Contact Acme Flow Controls Sales</title>", "<title>About Acme Flow Controls Factory</title>"), encoding="utf-8")
+        report = self.run_audit()
+        self.assertEqual((report["seo"]["page_average"], report["seo"]["site_penalty"]), (98.0, 5))
+        self.assertEqual(report["seo"]["score"], 93)
 
     def test_script_imports_no_network_or_process_module(self):
         tree = ast.parse(SCRIPT.read_text(encoding="utf-8"))
