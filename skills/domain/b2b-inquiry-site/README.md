@@ -13,6 +13,6 @@ b2b-inquiry-site，Domain v0.2.0 Draft。把企业的真实资料生成为以获
 - 只使用用户确认的业务事实，资料缺失处保留显式占位。
 - 不部署、不注册域名、不提交搜索引擎、不发送真实询盘。
 - 产物须满足 [静态输出约定](references/static-output-contract.md)。
-- 模型行为做过一轮同模型的探索性测试，见 [SGA/BIS 首轮记录](../../../evals/standalone-site-001/README.md)；修订后的版本未复测。对客文字的自然度、询盘转化和各宿主中的实际表现尚未验证。
+- 模型行为做过两轮同模型的探索性测试，见 [首轮记录](../../../evals/standalone-site-001/README.md) 与含对照组的 [第二轮记录](../../../evals/standalone-site-002/README.md)；不构成行为验收。对客文字的自然度、询盘转化和各宿主中的实际表现尚未验证。
 
 [执行规则](SKILL.md) · [静态输出约定](references/static-output-contract.md) · [测试计划](tests/cases.md) · [研究记录](../../../research/analyses/standalone-site-001.md)

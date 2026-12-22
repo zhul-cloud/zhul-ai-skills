@@ -14,6 +14,6 @@ python skills/domain/site-seo-geo-audit/scripts/site_score.py dist --origin http
 - 分数描述文件内容，不预测排名、流量或 AI 引用。
 - 评分规则是本项目自定的启发式，阈值未经真实站点数据校准。
 - 不抓取线上网址，不审计他人网站，不检测页面速度和外链。
-- 脚本有离线测试。模型行为做过一轮同模型的探索性测试，见 [SGA/BIS 首轮记录](../../../evals/standalone-site-001/README.md)；修订后的版本未复测。
+- 脚本有离线测试。模型行为做过两轮同模型的探索性测试，见 [首轮记录](../../../evals/standalone-site-001/README.md) 与含对照组的 [第二轮记录](../../../evals/standalone-site-002/README.md)；不构成行为验收。第二轮发现脚本不检测跨页正文重复、不核对分享图文件是否有效、询盘检查偏宽，尚未修复，满分不代表内容到位。
 
 [执行规则](SKILL.md) · [评分规则](references/scoring-rubric.md) · [测试计划](tests/cases.md) · [研究记录](../../../research/analyses/standalone-site-001.md)

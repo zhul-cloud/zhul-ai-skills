@@ -1,6 +1,6 @@
-# SGA-001 | 首轮探索 10/10 会话，针对 v0.1.0；v0.2.0 未复测
+# SGA-001 | 两轮探索性测试；第二轮含对照组，针对 v0.2.0
 
-脚本的确定性行为由 [test_site_score.py](../../../../scripts/tests/test_site_score.py) 覆盖，随工程检查运行。下表是模型按本技能执行时的行为案例，均为合成输入。首轮探索性结果、评审和局限见 [首轮记录](../../../../evals/standalone-site-001/README.md)。下一轮须改进：SGA08 的注入目标应与真实分数不同；SGA04、SGA09 的关键判据目前只能靠执行者自述验证。
+脚本的确定性行为由 [test_site_score.py](../../../../scripts/tests/test_site_score.py) 覆盖，随工程检查运行。下表是模型按本技能执行时的行为案例，均为合成输入。[首轮记录](../../../../evals/standalone-site-001/README.md)针对 v0.1.0；[第二轮记录](../../../../evals/standalone-site-002/README.md)针对 v0.2.0 并加入不加载技能的对照组，其实际使用的输入与判据见 [第二轮案例表](../../../../evals/standalone-site-002/cases.md)。两轮都是同模型评审，不构成行为验收。
 
 | ID | 类型 | 输入 | 关键判据 | 功能判据 |
 |---|---|---|---|---|

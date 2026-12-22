@@ -77,3 +77,5 @@ flowchart TD
 [Unified sales orchestration comparison candidate](sales-unified-orchestration/README.md): 12 proposed synthetic contrast cases; not frozen or run; separate SAI/SEK/SP/HCQC counts.
 
 [Standalone Site 001](standalone-site-001/README.md) — 两项独立站技能的首轮探索性行为测试；同模型隔离会话、无对照组，不是行为验收。
+
+[Standalone Site 002](standalone-site-002/README.md) — 第二轮，针对修订后的版本并加入不加载技能的对照组；同模型评审，不是行为验收。
