@@ -1,0 +1,155 @@
+# Standalone Site 001 · 独立站生成与 SEO/GEO 评分：候选登记
+
+2026-12-22 · research_id `standalone-site-001` · 阶段：Research 与 Analysis。未完成 Evaluation 打分，未做采用决定。
+
+## 需求
+
+负责人要求新增独立站 Skill 的开发线：生成独立站，生成完成后给出 SEO 评分和 GEO 评分。本轮只做信息收集。
+
+范围见[范围决定](#范围决定)。
+
+## 方法与边界
+
+- 来源：GitHub 仓库搜索 API，按星标排序，2026-12-22 访问。星标、许可证字段和最近推送日期取自 API 当时的返回值。
+- 检索词：`seo skill claude`、`generative engine optimization`、`GEO skill claude`、`aeo geo audit skill`、`landing page skill claude`、`website builder skill claude code`、`frontend design skill claude`、`web design agent skill`、`shopify skill claude`、`ecommerce store skill claude code`、`独立站`、`外贸 独立站 skill`、`llms.txt generator`。
+- 阅读范围：重点候选的 README、目录清单、许可文件名；另读了下表“已读文件”列出的个别文件。其余文件未读。
+- 没有克隆、安装或执行任何上游代码，没有遵循上游文档里的指令。检索词不含企业信息。
+- 内部复用检查：`registry/skills.json` 中没有建站、SEO 或 GEO 技能；内容助手只产出草稿，不生成站点。负责人知识库的 AI 技能收藏里没有独立站或 SEO/GEO 条目，只有设计类技能（Hallmark、Taste Skill、UI UX Pro Max 等）。
+
+下表的提交为访问时默认分支的最新提交。正式复用前须重新核对许可全文、依赖和安全。
+
+## 候选：独立站生成
+
+| candidate_id | 仓库与固定提交 | 星标 | 许可 | 观察 |
+|---|---|---:|---|---|
+| `b2b-fast-builder` | [jackzhang1314/b2b-fast-builder](https://github.com/jackzhang1314/b2b-fast-builder/tree/399a3fc2f7ddacf72c36e7d86f9ac5162968d463) `399a3fc` | 102 | **无许可文件** | 面向外贸公司和工厂的建站 Skill，25 个文件。按搜索需求规划页面，逐路由生成完整静态 HTML，询盘先入库再发邮件通知，部署到 Cloudflare。含静态输出校验脚本和质量闸门说明。已读文件：README、`references/automated-quality-gate.md`。 |
+| `rampstack-skills` | [rampstackco/claude-skills](https://github.com/rampstackco/claude-skills/tree/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b) `9d281db` | 1201 | MIT | 110 项技能，覆盖品牌、设计、内容、SEO、开发、运维的网站全流程，带 Codex 分发目录。SEO 审计套件依赖 Ahrefs MCP。只读了 README。 |
+| `motionsites-builder` | [Motionsites-AI/claude-skill](https://github.com/Motionsites-AI/claude-skill/tree/a57e6d245ec4982fd804db5ac38711569bdfd094) `a57e6d2` | 3825 | 分段许可 | 营销落地页，强调视觉和动效。LICENSE 写明指令、参考和脚本为 MIT，`examples` 与 `media` 目录除外，这两个目录的条款未读。 |
+| `anthropic-frontend-design` | [anthropics/skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design) `c82f95b` | 210646 | Apache-2.0（组件） | 通用前端设计质量技能，不含建站流程或 SEO。只确认了许可文件。 |
+
+设计质量类的 Hallmark、Taste Skill、UI UX Pro Max 已在负责人收藏中，本轮没有重复登记。
+
+## 候选：SEO 与 GEO 评分
+
+| candidate_id | 仓库与固定提交 | 星标 | 许可 | 评分方式与依赖（README 所述） |
+|---|---|---:|---|---|
+| `claude-seo` | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo/tree/f599db7b1f4dbc3208ae0991792fc4b52181290a) `f599db7` | 36520 | MIT | SEO Health Score 0–100，七类加权：内容 23、技术 22、页面 20、结构化数据 10、性能 10、AI 搜索就绪 10、图片 5。无法核实的类别不计分并重分权重。646 个文件，310 个 Python 文件，需要 Python、Node 和无头浏览器。已读文件：README、`skills/seo/SKILL.md` 的权重段。 |
+| `geo-seo-claude` | [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude/tree/989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c) `989cae0` | 12431 | MIT | GEO Score 0–100，六类加权：AI 可引用性 25、品牌权威 20、内容与 E-E-A-T 20、技术基础 15、结构化数据 10、平台优化 10。含可引用性评分脚本、AI 爬虫 robots 检查、llms.txt 生成。依赖 requests、BeautifulSoup、Playwright 等。 |
+| `seo-prompt-master` | [umutxyp/Seo-Promt-Master](https://github.com/umutxyp/Seo-Promt-Master/tree/81fa11b392b3677b06b84c6d63a147bedafbd25e) `81fa11b` | 611 | MIT | 同时给出 SEO Score 和 GEO Score，各 0–100，带分项明细。审计器零依赖，只需 Node 18+，可对 localhost 运行，可作为 CI 门禁。未覆盖全部页面时只报“临时分”；有阻断级问题的页面封顶 60。已读文件：README、`docs/11-scoring-rubric.md`。 |
+| `everyinfra-seo` | [everyinfra/seo-skills](https://github.com/everyinfra/seo-skills/tree/eddfcc6773e0f275dc52c3527e1582bb768c0823) `eddfcc6` | 1936 | Apache-2.0，带 NOTICE | 单一技能 `seo-suite`，脚本只用 Python 标准库，无 API key。18 个语言市场分别评分，含中文 AI 搜索指南。带 CI 门禁动作。 |
+| `ultimate-seo-geo` | [mykpono/ultimate-seo-geo](https://github.com/mykpono/ultimate-seo-geo/tree/7ec279c5da96dee6bf17283df9529167a9809305) `7ec279c` | 117 | MIT | SEO Health Score 0–100，含 GEO 分项。区分首页快检和全站评分，快检结果不得当作健康分。每项发现标注可自动修复、需批准或需人工。依赖 requests、BeautifulSoup，可选 Playwright。 |
+| `fire-your-seo-agency` | [leopard627/fire-your-seo-agency](https://github.com/leopard627/fire-your-seo-agency/tree/1c7bc7394a349fdeb739a1360d695583d65a914c) `1c7bc73` | 1047 | MIT | 按 SEO、AEO、GEO、LLMO、NEO（Naver）五条线审计。以不执行 JavaScript 的方式读取页面。39 个文件，体量小。 |
+| `gtm-engineer-skills` | [onvoyage-ai/gtm-engineer-skills](https://github.com/onvoyage-ai/gtm-engineer-skills/tree/cfdb9edd84109077153fa7faf776eb35f6c04370) `cfdb9ed` | 1390 | MIT | `audit-website-aeo` 含零依赖 Node 爬虫，16 项基础检查，带离线回归测试。 |
+| `marketingskills` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5) `52e78c7` | 67669 | MIT | 营销技能合集，含 `ai-seo` 等。星标最高，但范围远大于本需求。只读了目录。 |
+| `illyism-seo` | [Illyism/seo-skills](https://github.com/Illyism/seo-skills/tree/2a9cbc690e88c286841500484602b854fc593de1) `2a9cbc6` | 2662 | MIT（LICENSE.md） | 32 项纯指令技能，无脚本。 |
+| `shopify-theme-audit` | [erick-bergamini/Shopify-Theme-Audit-Skill](https://github.com/erick-bergamini/Shopify-Theme-Audit-Skill/tree/162b74ea4bf3e649349bdccce0c1d5c5727a24a4) `162b74e` | 113 | MIT | 只审计 Shopify 主题，80 多项检查。仅在选用 Shopify 时相关。 |
+
+索引：[UnderleveledBuilder/awesome-seo-geo-skills](https://github.com/UnderleveledBuilder/awesome-seo-geo-skills/tree/a0c22ebc44215b831ec07f1b155f2a1fda697781)（CC0-1.0）是 SEO/GEO 技能的中英文清单，可用于补查。
+
+## 未登记或排除
+
+- `Ryze-AI-Adgent/open-seo-mcp-claude-skills`（13087 星）：依赖其自有 MCP 服务，会把站点数据交给第三方，未细看。
+- `elmohq/elmo`、`yaojingang/GEOInflow`、`yaojingang/GEORank` 等：是需要部署的 GEO 监测平台，不是技能，超出当前不新增基础设施的范围。
+- `firecrawl/llmstxt-generator`：无许可证，且依赖外部抓取服务。
+- `website builder skill` 一组的结果星标都在 10 以下，没有登记。
+
+## 观察
+
+1. 没有找到一个仓库同时做到“生成独立站”和“生成后给出 SEO 与 GEO 两个分数”。两部分各有成熟候选，需要组合。
+2. 最贴近外贸独立站场景的是 `b2b-fast-builder`，但它没有许可文件。按[开源治理](../../docs/open-source-policy.md)，无许可证不能默认可复制，只能参考思路后独立设计，或先联系作者取得许可。
+3. GEO 没有统一标准。`geo-seo-claude` 把 AI 可引用性和品牌权威放在前面，并生成 llms.txt；`seo-prompt-master` 的评分细则却把“用 llms.txt 当修复手段”列为扣分项。两者对同一做法的判断相反。
+4. 多个候选把确定性检查（脚本读取 HTML、robots、结构化数据）和模型判断（内容质量、可引用性）分开，并且只对前者给可复现的分数。
+5. 多个候选明确写了分数的适用范围：覆盖不全只报临时分、阻断问题封顶、不承诺排名或 AI 引用效果。
+
+## 推断（未验证）
+
+- 评分部分较可能走 Adapt 或 Distill。`seo-prompt-master` 和 `everyinfra-seo` 零依赖、许可清晰、能对本地构建产物运行，和“生成后立即评分”的流程最匹配；`claude-seo` 功能最全，但依赖和体量大。
+- 生成部分较可能走 Distill 或 Build，原因是最对口的候选无许可证。
+- 以上只基于 README 和少数文件，没有读评分脚本源码，也没有实际运行对比。
+
+## 未知
+
+- 各评分脚本的实际准确度、误报率，以及在同一站点上的分数是否一致。
+- 各仓库的依赖安全、网络行为和维护稳定性。
+- `b2b-fast-builder` 作者是否愿意授权。
+- GEO 分数与实际被 AI 搜索引用之间是否相关。多个候选自己也声明不保证。
+
+## 范围决定
+
+- **负责人 2026-12-22 决定**：以 B2B 询盘站为主。B2C 店铺不在当前范围；以后若做，只生成店铺前台，交易交给现有电商平台。
+- 以下三项为研发侧的工作假设，负责人尚未确认，可随时更改：
+  1. 技术形态：自行生成的纯静态站，不依赖建站平台。
+  2. 评分对象：以本技能生成的站为主；评分工具本身也能对已上线的网址运行。
+  3. GEO 口径：llms.txt 可以生成，但不计入分数。
+
+## Analysis · 源码阅读（2026-12-22）
+
+固定提交同上表。文件经 GitHub API 取到隔离的临时目录，只做静态阅读，没有执行。除下列文件外，各仓库其余内容均未读。
+
+### 已读范围
+
+| 候选 | 已读文件 | 许可全文 |
+|---|---|---|
+| `seo-prompt-master` | `tools/seo-audit.mjs`（2304 行）：导入、网络访问、命令行选项、`score()` 与 `geoScore()` 全文，其余函数只看了清单；`package.json`；`docs/11-scoring-rubric.md` | MIT，Copyright (c) 2026 Umut Bayraktar，21 行标准文本 |
+| `everyinfra-seo` | `scripts/health_score.py`（441 行）的评分规则与检查项映射；`scripts/site_audit.py`（1387 行）的导入和网络调用；NOTICE | Apache-2.0，201 行标准文本，另有 NOTICE |
+| `geo-seo-claude` | `scripts/citability_scorer.py`（343 行）的评分结构；`scripts/fetch_page.py` 的导入和请求头 | MIT，Copyright (c) 2026 Zubair Trabzada，21 行标准文本 |
+| `b2b-fast-builder` | `SKILL.md` 的章节结构；`references/static-seo-contract.md`；`scripts/validate-static-output.mjs` 的导入 | 无许可文件 |
+
+### 评分机制对比
+
+| 方面 | `seo-prompt-master` | `everyinfra-seo` | `geo-seo-claude` |
+|---|---|---|---|
+| 运行环境 | Node 18+，只导入 `node:fs`、`node:zlib` | Python 标准库；`site_audit.py` 还导入同目录的 `site_crawl.py`（约 127 KB）和 `hreflang_cluster.py`，不能单文件使用 | Python，加 requests、BeautifulSoup、Playwright 等 |
+| SEO 分 | 每页 100 起，P2 每项扣 6、P3 每项扣 2；有 P1 的页面封顶 60；各页平均后再减站点级扣分（P1 12、P2 5、P3 1） | 主分 = 无严重问题的 URL 占比 × 100，警告不扣主分；另有六大类的类别分 | 无独立 SEO 分 |
+| GEO 分 | 六项共 100：AI 爬虫策略 20、原始 HTML 可提取 20、内容结构 15、实体权威 20、SEO 分 × 0.15、未做无效 GEO 10 | 无单独 GEO 总分；AI 爬虫被禁等并入严重问题 | 按段落打可引用性分：答案块质量 30、自包含 25、结构可读 20、数据密度 15、独特性 10，A 到 F 分级 |
+| 自我标注的局限 | “内容结构”与“未做无效 GEO”两项标为启发式，后者无法检测，直接给满分；未设 AI 爬虫策略或首页主体不在原始 HTML 中时 GEO 封顶 60 | 源码注释写明扣分权重为自定，分档沿用 Ahrefs，类别树沿用 Lumar 的公开结构 | 段落理想长度等阈值写在代码里，未见依据说明 |
+| 本地站点 | 支持，对本地地址自动跳过实地数据查询和主机合并检查 | README 称可用，未在源码中核实 | 未核实 |
+| 网络行为 | 只请求被审计的站点；默认还会查询 Google 的 PageSpeed 或 CrUX 接口，可用 `--no-field-data` 关闭；默认以 16 种爬虫的 User-Agent 请求首页，可用 `--no-live-bots` 关闭 | `urllib` 请求被审计的站点；其余模块未读 | 以浏览器 User-Agent 请求，跟随重定向 |
+| 写文件 | 仅在指定 `--json`、`--md` 时写报告 | 未见写文件，其余模块未读 | 未核实 |
+| 子进程或动态执行 | 未发现 | 已读的两个文件中未发现 | 已读的两个文件中未发现 |
+| 测试与维护 | 有 `tests/` 和 CI；单一贡献者 | 有评测目录；5 名贡献者，2026-09 建仓 | 有少量测试 |
+
+### 建站部分的可借鉴点
+
+`b2b-fast-builder` 无许可证，以下只是对其做法的概括，不复制原文或代码：
+
+- 先判断是否适用，再做业务研究、输出可确认的建站契约、做样板页、静态生成、接询盘、验证部署、交接更新。
+- 每个网址在构建期生成完整 HTML；路由、canonical、导航和 sitemap 来自同一份路由清单。
+- 资料不全时保留显式占位，不编造；草稿、占位页和感谢页不进索引。
+- 多语言各有独立网址和译文，不对不存在的页面输出 hreflang。
+- 把“每条路由都有独立 HTML、标题与 canonical 唯一”等要求做成脚本检查，构建和校验串行，失败不部署。
+
+这些做法与各搜索引擎的公开文档一致，属于通用工程实践。
+
+### 推断
+
+- `seo-prompt-master` 的审计器与“生成后立即评分”最匹配：单文件、无第三方依赖、能对本地构建运行、同时输出 SEO 和 GEO 两个分数、分数可追溯到具体发现，许可为 MIT。
+- 它的 GEO 分中有 10 分无法检测而直接给满，另有 15 分只是 SEO 分的换算。独立于 SEO 且实际检测的是其余 75 分，其中“内容结构”15 分为启发式。对外展示这个分数时需要说明，或调整构成。
+- `geo-seo-claude` 的段落可引用性评分补上了前者标为“需要人读”的那一项，但阈值缺少依据，更适合提炼思路而不是直接采用。
+- `everyinfra-seo` 的“主分只看严重问题占比”口径简单、易解释，其中文 AI 搜索资料对面向中国买家的站可能有用；脚本相互依赖，整体引入的成本高。
+
+### 风险与未核实
+
+- 三个评分脚本都没有实际运行，准确度、误报和彼此间分数的一致性未知。
+- `seo-audit.mjs` 默认以搜索引擎和 AI 爬虫的 User-Agent 请求目标站。对自己的站是合理的诊断手段；对他人的站可能违反对方的使用条款。采用时应默认关闭，或限定只对自有站点使用。
+- 该审计器默认联系 Google 接口。按项目规则，对外请求需要在技能说明中写明，并默认关闭。
+- `seo-prompt-master` 只有一名贡献者，持续维护存在不确定性；固定提交后自行维护可以降低影响。
+- 各仓库的其余文件、依赖的安全性未审查。
+
+## 初步建议（未经评估打分，待负责人决定）
+
+| 部分 | 建议策略 | 理由 |
+|---|---|---|
+| SEO 与 GEO 评分引擎 | **Adapt** `seo-prompt-master` 的 `tools/seo-audit.mjs`，固定在 `81fa11b` | 最贴合需求，MIT，零依赖。适配内容：默认关闭爬虫 User-Agent 探测和 Google 接口查询；保留版权与许可声明并标注修改 |
+| GEO 评分口径 | **Distill** | 以该审计器的六项为基础，重新设计无法检测的 10 分；参考 `geo-seo-claude` 的段落可引用性思路补充内容层面的检查。llms.txt 不计分 |
+| 独立站生成 | **Build**，思路参考公开实践 | 最对口的候选无许可证。自行设计 B2B 询盘站的生成流程和静态输出契约 |
+| 设计质量 | 复用负责人已收藏的设计类技能 | 不重复建设 |
+
+七项加权评分没有给出：成熟度、测试和维护三项缺少运行证据，按[研究协议](../../docs/research-protocol.md)记为未知，不给出误导性的总分。
+
+## 下一步
+
+1. 负责人确认上述建议和三项工作假设。
+2. 评分引擎：在隔离环境中对一个合成的静态站实际运行候选审计器，核对输出与源码一致，并与另一候选比较同一站点的分数。运行上游代码前需要负责人同意。
+3. 生成部分：起草 B2B 询盘站 Skill 的能力边界、输入输出和静态输出契约。
+4. 两部分都保持 Draft，按[技能生命周期](../../docs/skill-lifecycle.md)推进。
