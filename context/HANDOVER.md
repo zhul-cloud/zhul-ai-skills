@@ -4,7 +4,7 @@ Codex 发行入口见[三助手 v0.1.0](../hosts/codex/assistants.md)。沿用�
 
 ## 独立站 Skill · 2026-12-22
 
-分支 `feat/standalone-site-skill`，未合入 develop 或 main。新增两项 Domain Draft：[B2B 询盘站](../skills/domain/b2b-inquiry-site/README.md) 与 [站点 SEO/GEO 检查](../skills/domain/site-seo-geo-audit/README.md)，评分脚本有离线测试，模型行为未验证。范围、选型依据、运行对比和下一步见 [研究记录](../research/analyses/standalone-site-001.md)。
+分支 `feat/standalone-site-skill`，未合入 develop 或 main。新增两项 Domain Draft：[B2B 询盘站](../skills/domain/b2b-inquiry-site/README.md) 与 [站点 SEO/GEO 检查](../skills/domain/site-seo-geo-audit/README.md)，评分脚本有离线测试；v0.1.0 做过一轮同模型的探索性行为测试，修订后的 v0.2.0 未复测，不构成行为验收。范围、选型依据、运行对比和下一步见 [研究记录](../research/analyses/standalone-site-001.md)。
 
 **本轮技能文本修订：未经全量复测。** 本轮按负责人要求不运行模型行为测试；[修订范围与工程检查](#技能文本修订--2026-11-16)见下方，所有技能仍为 Draft。
 

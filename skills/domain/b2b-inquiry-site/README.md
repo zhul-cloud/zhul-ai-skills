@@ -1,5 +1,5 @@
 # 烛龙 B2B 询盘站 | ZHUL B2B Inquiry Site
-b2b-inquiry-site，Domain v0.1.0 Draft。把企业的真实资料生成为以获取询盘为目标的静态独立站，并在生成后给出 SEO 与 GEO 就绪评分。
+b2b-inquiry-site，Domain v0.2.0 Draft。把企业的真实资料生成为以获取询盘为目标的静态独立站，并在生成后给出 SEO 与 GEO 就绪评分。
 
 ## 定位
 面向外贸工厂和 B2B 企业的产品展示与询盘网站。不做购物车、支付、订单和库存；B2C 店铺不在当前范围。
@@ -13,6 +13,6 @@ b2b-inquiry-site，Domain v0.1.0 Draft。把企业的真实资料生成为以获
 - 只使用用户确认的业务事实，资料缺失处保留显式占位。
 - 不部署、不注册域名、不提交搜索引擎、不发送真实询盘。
 - 产物须满足 [静态输出约定](references/static-output-contract.md)。
-- 生成效果、询盘转化和各宿主中的实际表现尚未验证。
+- 模型行为做过一轮同模型的探索性测试，见 [SGA/BIS 首轮记录](../../../evals/standalone-site-001/README.md)；修订后的版本未复测。对客文字的自然度、询盘转化和各宿主中的实际表现尚未验证。
 
 [执行规则](SKILL.md) · [静态输出约定](references/static-output-contract.md) · [测试计划](tests/cases.md) · [研究记录](../../../research/analyses/standalone-site-001.md)

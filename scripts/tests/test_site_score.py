@@ -19,8 +19,15 @@ BODY = (
     "<h2>Specifications</h2><table><tr><th>Pressure</th><td>1000 PSI</td></tr>"
     "<tr><th>Size</th><td>50 mm</td></tr><tr><th>Lead time</th><td>7 days</td></tr></table>"
     "<h2>How to order</h2><ul><li>Send size and quantity</li><li>Receive a written quote</li></ul>"
-    + "<p>" + " ".join(["The valve body is machined from bar stock and pressure tested before packing."] * 12) + "</p>"
+    "<p>The body and end cap are machined from stainless bar stock on the same lathe so the threads stay "
+    "concentric. Each seat is pressed in by hand and checked with a gauge. After assembly the valve is filled with "
+    "water and held at one and a half times its working pressure while an inspector looks for weeping at the stem "
+    "and the body joint. A valve that passes is drained, dried with air and bagged on its own. The lot number is "
+    "laser marked on the handle, which lets a buyer trace a shipment back to the bar it was cut from. Spare seats "
+    "and stem seals for every size are kept on the shelf, and a repair kit ships the next working day. Buyers who "
+    "need a different handle colour or a locking plate can ask for it when they send their quantity.</p>"
 )
+FILLER = "<p>" + " ".join(["The valve body is machined from bar stock and pressure tested before packing."] * 12) + "</p>"
 
 
 def page(route, title, graph, body=BODY, extra="", h1="Stainless ball valves"):
@@ -40,8 +47,8 @@ def page(route, title, graph, body=BODY, extra="", h1="Stainless ball valves"):
     )
 
 
-CRUMB = {"@type": "BreadcrumbList", "itemListElement": []}
-ORG = {"@type": "Organization", "name": "Acme Flow Controls", "url": ORIGIN + "/", "sameAs": ["https://example.test/profile"]}
+CRUMB = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": ORIGIN + "/"}]}
+ORG = {"@type": "Organization", "name": "Acme Flow Controls", "url": ORIGIN + "/", "sameAs": ["https://directory.example/acme-flow"]}
 ROUTES = [
     {"path": "/", "kind": "home"}, {"path": "/products/ax-100/", "kind": "product"},
     {"path": "/about/", "kind": "about"}, {"path": "/contact/", "kind": "contact"},
@@ -61,10 +68,10 @@ def build_good(root):
             body=BODY + '<form action="/api/inquiry" method="post"><input name="email"></form>'),
         "thank-you/index.html": page(
             "/thank-you/", "Thank You For Your Inquiry", [CRUMB], extra='<meta name="robots" content="noindex, follow">'),
-        "404.html": "<!doctype html><title>Not found</title>",
+        "404.html": '<!doctype html><title>Not found</title><a href="/">Home</a>',
         "robots.txt": "User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\n"
                       f"Sitemap: {ORIGIN}/sitemap.xml\n",
-        "sitemap.xml": "<urlset>" + "".join(
+        "sitemap.xml": '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
             f"<url><loc>{ORIGIN}{r['path']}</loc></url>" for r in ROUTES if r.get("indexable", True)) + "</urlset>",
         "img.png": "",
     }
@@ -159,10 +166,68 @@ class SiteScoreTest(unittest.TestCase):
         self.assertEqual(rows["AI crawler policy"], 0)
         self.assertEqual(rows["Entity clarity"], 8)
 
-    def test_without_manifest_every_file_is_treated_as_indexable(self):
+    def test_without_manifest_a_page_own_noindex_is_respected(self):
         report = self.run_audit(routes=False)
         self.assertFalse(report["route_manifest"])
-        self.assertIn(("blocker", "/thank-you/"), [m[:2] for m in self.messages(report)])
+        self.assertEqual(report["pages_scored"], 4)
+        self.assertEqual([m for m in self.messages(report) if m[0] != "minor"], [])
+
+    def test_repeated_sentence_is_not_counted_as_content(self):
+        (self.root / "about/index.html").write_text(
+            page("/about/", "About Acme Flow Controls Factory", [CRUMB, {"@type": "AboutPage"}],
+                 body="<p>Acme Flow Controls is a fictional maker of valves.</p>" + FILLER), encoding="utf-8")
+        report = self.run_audit()
+        about = [m for m in self.messages(report) if m[1] == "/about/"]
+        self.assertTrue(any(m[0] == "major" and "repeated 12 times" in m[2] for m in about), about)
+        self.assertTrue(any("words" in m[2] for m in about), about)
+        self.assertLess({r["category"]: r["points"] for r in report["geo"]["rows"]}["Content present in raw HTML"], 25)
+
+    def test_hollow_signals_do_not_earn_points(self):
+        (self.root / "index.html").write_text(page(
+            "/", "Industrial Ball Valves for OEM Buyers",
+            [{"@type": "Organization", "name": "Acme", "url": ORIGIN + "/", "sameAs": [ORIGIN + "/profile"]}]), encoding="utf-8")
+        (self.root / "about/index.html").write_text(page(
+            "/about/", "About Acme Flow Controls Factory", [{"@type": "BreadcrumbList", "itemListElement": []}]), encoding="utf-8")
+        (self.root / "404.html").write_text("<!doctype html><title>Not found</title>", encoding="utf-8")
+        (self.root / "sitemap.xml").write_text((self.root / "sitemap.xml").read_text(encoding="utf-8").replace(
+            ' xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"', ""), encoding="utf-8")
+        report = self.run_audit()
+        text = " ".join(m[2] for m in self.messages(report))
+        for expected in ("BreadcrumbList has no items", "no link back", "sitemap namespace"):
+            self.assertIn(expected, text)
+        self.assertEqual({r["category"]: r["points"] for r in report["geo"]["rows"]}["Entity clarity"], 16)
+
+    def test_blocking_ai_search_crawlers_is_reported_but_still_a_stated_policy(self):
+        (self.root / "robots.txt").write_text(
+            "User-agent: OAI-SearchBot\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nAllow: /\n"
+            f"Sitemap: {ORIGIN}/sitemap.xml\n", encoding="utf-8")
+        report = self.run_audit()
+        self.assertTrue(any("blocks AI search crawler(s) oai-searchbot" in m[2] for m in self.messages(report)))
+        self.assertEqual({r["category"]: r["points"] for r in report["geo"]["rows"]}["AI crawler policy"], 15)
+
+    def test_placeholders_are_reported_and_not_counted_as_content(self):
+        (self.root / "about/index.html").write_text(
+            page("/about/", "About Acme Flow Controls Factory", [CRUMB, {"@type": "AboutPage"}],
+                 body=BODY + "<p>[[TODO: company address and year founded]]</p><p>[TODO-ACME: phone]</p>"), encoding="utf-8")
+        report = self.run_audit()
+        self.assertTrue(any(m[0] == "major" and "2 visible TODO placeholder(s)" in m[2] for m in self.messages(report)))
+
+    def test_inner_page_blocker_and_test_domain_are_called_out(self):
+        path = self.root / "products/ax-100/index.html"
+        path.write_text(path.read_text(encoding="utf-8").replace(
+            "<title>", '<meta name="robots" content="noindex"><title>'), encoding="utf-8")
+        report = self.run_audit()
+        self.assertEqual(report["blockers"], 1)
+        text = site_score.render(report)
+        self.assertIn("1 blocker(s): not ready to launch", text)
+        self.assertIn("reserved test domain", text)
+
+    def test_no_scored_page_is_stated_instead_of_implying_a_bad_page(self):
+        routes = [{"path": r["path"], "kind": r.get("kind", ""), "indexable": False} for r in ROUTES]
+        self.routes.write_text(json.dumps(routes), encoding="utf-8")
+        report = self.run_audit()
+        self.assertEqual(report["pages_scored"], 0)
+        self.assertIn("No indexable page was scored", site_score.render(report))
 
     def test_cli_writes_json_and_applies_fail_under(self):
         out = Path(self._tmp.name) / "report.json"

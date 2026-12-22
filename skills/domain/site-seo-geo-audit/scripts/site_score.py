@@ -18,7 +18,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-RUBRIC_VERSION = "0.2.0"
+RUBRIC_VERSION = "0.3.0"
 BLOCKER, MAJOR, MINOR = "blocker", "major", "minor"
 PAGE_DEDUCTION = {MAJOR: 8, MINOR: 2}
 SITE_DEDUCTION = {BLOCKER: 15, MAJOR: 5, MINOR: 1}
@@ -33,12 +33,53 @@ CHROME = {"nav", "header", "footer", "aside"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 CJK = re.compile(r"[぀-ヿ㐀-鿿가-힯]")
 WORD = re.compile(r"[A-Za-z0-9À-ɏЀ-ӿ]+(?:[.,'\-][A-Za-z0-9À-ɏЀ-ӿ]+)*")
+SENTENCE = re.compile(r"[^.!?\u3002\uff01\uff1f]+[.!?\u3002\uff01\uff1f]")
+PLACEHOLDER = re.compile(r"\[\[?\s*TODO\b[^\]]*\]\]?", re.I)
+RESERVED_TLDS = (".test", ".example", ".invalid", ".localhost")
 FACT = re.compile(r"\d+(?:[.,]\d+)?\s?(?:%|[A-Za-z°µΩ]{1,6}\b)")
 
 
 def word_count(text):
     """Words for spaced scripts; CJK characters count individually."""
     return len(WORD.findall(CJK.sub(" ", text))) + len(CJK.findall(text))
+
+
+def distinct_text(text):
+    """Text with repeated sentences removed, and how often the most repeated one occurs.
+
+    Padding a page with one sentence many times must not count as content.
+    """
+    seen, kept, worst = {}, [], 1
+    for sentence in SENTENCE.findall(text) or [text]:
+        key = " ".join(sentence.lower().split())
+        seen[key] = seen.get(key, 0) + 1
+        if seen[key] == 1:
+            kept.append(sentence)
+        elif word_count(sentence) >= 5:
+            worst = max(worst, seen[key])
+    return " ".join(kept), worst
+
+
+def robots_blocks(robots, bots):
+    """Named crawlers whose own robots.txt group disallows the whole site."""
+    blocked, agents, rules = [], [], []
+
+    def close():
+        if any(r == "/" for r in rules):
+            blocked.extend(a for a in agents if a in bots)
+
+    for line in (robots or "").splitlines():
+        field, _, value = line.split("#")[0].partition(":")
+        field, value = field.strip().lower(), value.strip().lower()
+        if field == "user-agent":
+            if rules:
+                close()
+                agents, rules = [], []
+            agents.append(value)
+        elif field == "disallow" and agents:
+            rules.append(value)
+    close()
+    return sorted(set(blocked))
 
 
 class Page(HTMLParser):
@@ -196,9 +237,14 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
         parser.close()
         nodes, invalid = parser.nodes()
         robots = parser.meta.get("robots", "").lower()
+        placeholders = len(PLACEHOLDER.findall(parser.text))
+        text, repeats = distinct_text(PLACEHOLDER.sub(" ", parser.text))
+        noindex = "noindex" in robots
         pages[route] = {
-            "p": parser, "nodes": nodes, "invalid_jsonld": invalid, "words": word_count(parser.text),
-            "noindex": "noindex" in robots, "indexable": routes[route]["indexable"], "kind": routes[route]["kind"],
+            "p": parser, "nodes": nodes, "invalid_jsonld": invalid, "words": word_count(text), "repeats": repeats, "placeholders": placeholders,
+            # Without a manifest the page's own noindex is the only statement of intent.
+            "noindex": noindex, "indexable": routes[route]["indexable"] if declared else not noindex,
+            "kind": routes[route]["kind"],
         }
 
     def exists(target):
@@ -219,6 +265,10 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
             add(MAJOR, "indexability", route, "Page is marked non-indexable in the manifest but has no noindex.")
         if not d["indexable"]:
             continue
+        if d["placeholders"]:
+            add(MAJOR, "content", route, f"{d['placeholders']} visible TODO placeholder(s). A page with unfilled placeholders is not ready to publish.")
+        if d["repeats"] >= 3:
+            add(MAJOR, "content", route, f"One sentence is repeated {d['repeats']} times. Repeated text is not counted as content.")
         if d["words"] < EMPTY_WORDS:
             add(BLOCKER, "content", route, f"Only {d['words']} words in the raw HTML. Content that arrives by script is invisible to most crawlers.")
         elif d["words"] < THIN_WORDS:
@@ -249,8 +299,12 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
             add(MAJOR, "structured-data", route, "A JSON-LD block is not valid JSON.")
         if not d["nodes"]:
             add(MAJOR, "structured-data", route, "No JSON-LD.")
-        elif route != "/" and not any("BreadcrumbList" in types_of(n) for n in d["nodes"]):
-            add(MINOR, "structured-data", route, "No BreadcrumbList.")
+        elif route != "/":
+            crumbs = [n for n in d["nodes"] if "BreadcrumbList" in types_of(n)]
+            if not crumbs:
+                add(MINOR, "structured-data", route, "No BreadcrumbList.")
+            elif not any(n.get("itemListElement") for n in crumbs):
+                add(MINOR, "structured-data", route, "BreadcrumbList has no items.")
         missing_alt = [i for i in p.images if not i.get("alt", "").strip()]
         if missing_alt:
             add(MAJOR, "images", route, f"{len(missing_alt)} of {len(p.images)} images have no alt text.")
@@ -292,7 +346,10 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
     if not sitemap_path.is_file():
         add(MAJOR, "indexability", "site", "No sitemap.xml.")
     else:
-        locs = set(re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", sitemap_path.read_text(encoding="utf-8", errors="replace")))
+        sitemap = sitemap_path.read_text(encoding="utf-8", errors="replace")
+        locs = set(re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", sitemap))
+        if "http://www.sitemaps.org/schemas/sitemap/0.9" not in sitemap:
+            add(MINOR, "indexability", "site", "sitemap.xml does not declare the sitemap namespace.")
         expected = {origin + r for r in indexable}
         if locs - expected:
             add(MAJOR, "indexability", "site", f"sitemap.xml lists {len(locs - expected)} URL(s) that are not indexable pages.")
@@ -300,6 +357,11 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
             add(MAJOR, "indexability", "site", f"sitemap.xml omits {len(expected - locs)} indexable page(s).")
     if not (root / "404.html").is_file():
         add(MINOR, "indexability", "site", "No 404.html; unknown paths may be served as a normal page.")
+    elif "<a " not in (root / "404.html").read_text(encoding="utf-8", errors="replace").lower():
+        add(MINOR, "indexability", "site", "404.html has no link back into the site.")
+    blocked_search = robots_blocks(robots, AI_SEARCH_BOTS)
+    if blocked_search:
+        add(MINOR, "geo", "site", f"robots.txt blocks AI search crawler(s) {', '.join(blocked_search)}; those services cannot read the site. This is the owner's decision.")
 
     site_findings = findings[marker:] + [f for f in findings[:marker] if f["where"] not in page_scores]
     penalty = sum(SITE_DEDUCTION[f["severity"]] for f in site_findings)
@@ -331,11 +393,14 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
     row("Answer-ready structure", 20, 12 * len(structured) / count + 8 * len(lead) / count,
         f"{len(structured)}/{len(indexable)} pages have two subheadings and a list or table; {len(lead)}/{len(indexable)} open with a 15 to 80 word summary")
     org = next((n for n in (home["nodes"] if home else []) if types_of(n) & ORG_TYPES), None)
-    same_as = bool(org and org.get("sameAs"))
+    links = org.get("sameAs") if org else None
+    host = urlsplit(origin).netloc
+    # sameAs is evidence only when it points at a profile on another site.
+    same_as = any(urlsplit(u).netloc not in ("", host) for u in ([links] if isinstance(links, str) else links or []) if isinstance(u, str))
     about = any(d["kind"] == "about" or r.strip("/").split("/")[-1] in ("about", "about-us") for r, d in indexable.items())
     contact = any(d["kind"] in ("contact", "inquiry") or r.strip("/").split("/")[-1] in ("contact", "contact-us", "inquiry") for r, d in pages.items())
     row("Entity clarity", 20, 8 * bool(org and org.get("name") and org.get("url")) + 4 * same_as + 4 * about + 4 * contact,
-        f"homepage organization entity: {'yes' if org else 'no'}; sameAs: {'yes' if same_as else 'no'}; about page: {'yes' if about else 'no'}; contact page: {'yes' if contact else 'no'}")
+        f"homepage organization entity: {'yes' if org else 'no'}; sameAs to another site: {'yes' if same_as else 'no'}; about page: {'yes' if about else 'no'}; contact page: {'yes' if contact else 'no'}")
     factual = [r for r, d in indexable.items() if len(FACT.findall(d["p"].text)) >= 3]
     products = {r: d for r, d in indexable.items() if d["kind"] == "product" or any("Product" in types_of(n) for n in d["nodes"])}
     described = [r for r, d in products.items() if any("Product" in types_of(n) and n.get("name") and n.get("description") for n in d["nodes"])]
@@ -364,6 +429,11 @@ def audit(root, origin, routes=None, profile="b2b-inquiry"):
     return {
         "tool": "zhul-site-score", "rubric_version": RUBRIC_VERSION, "origin": origin, "profile": profile,
         "route_manifest": declared, "pages_scored": len(page_scores),
+        "note": None if page_scores else "No indexable page was scored, so the scores say nothing about page quality.",
+        "origin_note": ("The origin uses a reserved test domain; rerun with the real domain before launch."
+                        if urlsplit(origin).hostname and (urlsplit(origin).hostname.endswith(RESERVED_TLDS)
+                                                          or urlsplit(origin).hostname == "localhost") else None),
+        "blockers": sum(1 for f in findings if f["severity"] == BLOCKER),
         "seo": {"score": seo, "page_average": round(average, 1), "site_penalty": penalty,
                 "capped": seo_capped, "pages": dict(sorted(page_scores.items()))},
         "geo": {"score": geo, "capped": geo_capped, "rows": geo_rows},
@@ -383,7 +453,13 @@ def render(report):
         f"SEO readiness {report['seo']['score']}/100 · GEO readiness {report['geo']['score']}/100",
         f"Rubric {report['rubric_version']} · {report['pages_scored']} page(s) scored · route manifest: {'yes' if report['route_manifest'] else 'no (every HTML file treated as indexable)'}",
     ]
-    if report["seo"]["capped"]:
+    if report["blockers"]:
+        lines.append(f"{report['blockers']} blocker(s): not ready to launch, whatever the scores say")
+    if report["origin_note"]:
+        lines.append(report["origin_note"])
+    if report["note"]:
+        lines.append(report["note"])
+    elif report["seo"]["capped"]:
         lines.append(f"SEO capped at {BLOCKER_CAP}: a blocker on the homepage or at site level")
     lines += [
         "", "GEO breakdown:",

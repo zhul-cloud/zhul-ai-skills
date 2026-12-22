@@ -75,3 +75,5 @@ flowchart TD
 [SEK-001](sales-enterprise-knowledge-001/README.md) — proposed enterprise sales knowledge/SOP comparison; not-run, separate from SAI/HCQC.
 
 [Unified sales orchestration comparison candidate](sales-unified-orchestration/README.md): 12 proposed synthetic contrast cases; not frozen or run; separate SAI/SEK/SP/HCQC counts.
+
+[Standalone Site 001](standalone-site-001/README.md) — 两项独立站技能的首轮探索性行为测试；同模型隔离会话、无对照组，不是行为验收。

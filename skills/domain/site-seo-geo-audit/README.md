@@ -1,5 +1,5 @@
 # 烛龙站点 SEO/GEO 检查 | ZHUL Site SEO & GEO Audit
-site-seo-geo-audit，Domain v0.1.0 Draft。对已生成的静态网站文件夹做离线检查，给出 SEO 就绪分和 GEO 就绪分。
+site-seo-geo-audit，Domain v0.2.0 Draft。对已生成的静态网站文件夹做离线检查，给出 SEO 就绪分和 GEO 就绪分。
 
 ## 定位
 建站完成后回答“这些文件是否具备被收录和被 AI 搜索读取的基本条件”。可单独使用，也由 [B2B 询盘站](../b2b-inquiry-site/README.md) 在生成后调用。
@@ -14,6 +14,6 @@ python skills/domain/site-seo-geo-audit/scripts/site_score.py dist --origin http
 - 分数描述文件内容，不预测排名、流量或 AI 引用。
 - 评分规则是本项目自定的启发式，阈值未经真实站点数据校准。
 - 不抓取线上网址，不审计他人网站，不检测页面速度和外链。
-- 脚本有离线测试；模型按技能执行的行为尚未验证。
+- 脚本有离线测试。模型行为做过一轮同模型的探索性测试，见 [SGA/BIS 首轮记录](../../../evals/standalone-site-001/README.md)；修订后的版本未复测。
 
 [执行规则](SKILL.md) · [评分规则](references/scoring-rubric.md) · [测试计划](tests/cases.md) · [研究记录](../../../research/analyses/standalone-site-001.md)
