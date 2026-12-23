@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 CONTRACT_ID = "b2b-inquiry-site-delivery"
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 KINDS = ("home", "listing", "product", "about", "contact", "thank-you", "article", "legal", "other")
 PATH = re.compile(r"^/([a-z0-9][a-z0-9-]*/)*$")
 LANG = re.compile(r"^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$")

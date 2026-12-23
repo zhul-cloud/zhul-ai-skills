@@ -1,8 +1,8 @@
-# 静态输出约定 v0.4.0
+# 静态输出约定 v0.4.1
 
 [B2B 询盘站](../SKILL.md) 的产物须满足以下约定。约定只规定结果，不规定用什么工具生成。[站点 SEO/GEO 检查](../../site-seo-geo-audit/references/scoring-rubric.md) 按同一口径评分。
 
-本文件是页面层面的规则，随技能分发。交付物的组成、`routes.json` 的 schema、交付说明的章节顺序、示例和结构检查器在仓库的 [输出契约](../../../../outputs/b2b-inquiry-site/README.md) 里，两处共用这个版本号。
+本文件是页面层面的规则，随技能分发。仓库的 [输出契约](../../../../outputs/b2b-inquiry-site/README.md) 另有 schema、模板、示例和结构检查器，两处共用这个版本号。装到宿主里的入口不带输出契约；手边没有时以本文件和 [回复与交付说明](reply-format.md) 为准，并按文末的“结构自查”核对交付物。
 
 ## 目录与路由
 
@@ -26,7 +26,7 @@
 ]
 ```
 
-`kind` 只用这些取值：`home`、`listing`、`product`、`about`、`contact`、`thank-you`、`article`、`legal`、`other`。恰好一个 `home`，路径为 `/`。`indexable` 省略时为 true；`thank-you` 和未经审校的机器翻译页必须写明 `false`。可以带 `lang` 和其他说明性的键。`404.html` 不写进清单。导航、canonical 和 sitemap 都由这份清单生成。
+`path` 全小写，只用字母、数字和连字符，以 `/` 开头和结尾，不重复。`kind` 只用这些取值：`home`、`listing`、`product`、`about`、`contact`、`thank-you`、`article`、`legal`、`other`。恰好一个 `home`，路径为 `/`。`indexable` 省略时为 true；`thank-you` 和未经审校的机器翻译页必须写明 `false`。可以带 `lang` 和其他说明性的键。`404.html` 不写进清单。导航、canonical 和 sitemap 都由这份清单生成。
 
 ## 每个应收录的页面
 
@@ -63,3 +63,13 @@
 - 表单写明提交地址和方法。字段名和提交成功后的行为以用户的接口为准；未经用户确认的列为未验证事项。
 - `sitemap.xml` 声明标准命名空间；`404.html` 有返回站内的链接。
 - 页面源码中不出现密钥、令牌或内部地址。
+
+## 结构自查
+
+结构检查器在仓库的输出契约里，入口不带。手边没有它时，交付前按下面五条手工核对；这五条就是检查器查的全部内容。手工核对过不等于检查器通过，交付说明的“未验证事项”里要写明。
+
+1. 交付目录里有三样：`dist/`、`routes.json`、`delivery-notes.md`。后两样在 `dist` 旁边，不在 `dist` 里面。
+2. `dist` 里有 `404.html`、`robots.txt`、`sitemap.xml`。
+3. `routes.json` 是非空数组，每项是一个对象，有 `path` 和 `kind`：`path` 符合上面“路由清单”的写法并且不重复；`kind` 在允许的取值里；恰好一个 `home`，路径是 `/`；`thank-you` 写明 `"indexable": false`；`indexable` 只能是 `true` 或 `false`；有 `lang` 时是语言标签（如 `en`、`es`、`pt-BR`）。
+4. 清单与文件一一对应：清单里每条路径都有 `dist<path>index.html`；`dist` 里每个 `index.html` 所在的路径都在清单里。
+5. `delivery-notes.md` 的八个二级标题齐全，字样和顺序与 [回复与交付说明](reply-format.md) 里写的一致。

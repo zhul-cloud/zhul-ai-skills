@@ -349,10 +349,11 @@ html[data-layout="editorial"] .prose .lead::first-letter { float: left; font: va
   html[data-layout="catalog"] .sec-specs .stack h2 { font-size: var(--step-2); grid-column: 1; }
   html[data-layout="catalog"] .sec-specs .stack > :not(h2) { grid-column: 2; }
   html[data-layout="catalog"] .faq h2 { grid-row: 1 / span 3; }
-  html[data-layout="catalog"] .article-grid { grid-template-columns: 250px minmax(0, 720px); }
-  html[data-layout="catalog"] .aside { order: -1; }
-  html[data-layout="catalog"] .inq { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
-  html[data-layout="catalog"] .inq > .stack:last-child { order: -1; }
+  /* The side column stays second, as in the source: placing it first with `order` would send keyboard focus right-to-left. */
+  html[data-layout="catalog"] .article-grid { grid-template-columns: minmax(0, 720px) minmax(220px, 260px); justify-content: space-between; }
+  html[data-layout="catalog"] .aside { background: none; border: 0; border-left: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 0 0 0 var(--space-4); }
+  html[data-layout="catalog"] .inq { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  html[data-layout="catalog"] .inq > .stack:last-child { border-left: 1px solid var(--line); padding-left: var(--space-5); }
 
   /* editorial: centred headings, products as large alternating rows, oversized numerals */
   html[data-layout="editorial"] .sec-products > .wrap > header { text-align: center; justify-items: center; margin-bottom: var(--space-6); }

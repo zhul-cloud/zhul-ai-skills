@@ -333,7 +333,7 @@
     },
     {
       "name": "b2b-inquiry-site",
-      "version": "0.7.2",
+      "version": "0.8.0",
       "layer": "domain",
       "path": "skills/domain/b2b-inquiry-site/SKILL.md",
       "status": "draft",

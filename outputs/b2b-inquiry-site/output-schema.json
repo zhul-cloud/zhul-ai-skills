@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://zhul.invalid/outputs/b2b-inquiry-site/output-schema.json",
   "title": "B2B inquiry site delivery: machine-readable parts",
-  "description": "Contract b2b-inquiry-site-delivery v0.4.0. Validates routes.json. The HTML pages are checked by the site scorer, not by this schema.",
+  "description": "Contract b2b-inquiry-site-delivery v0.4.1. Validates routes.json. The HTML pages are checked by the site scorer, not by this schema.",
   "type": "object",
   "properties": {
     "routes": {

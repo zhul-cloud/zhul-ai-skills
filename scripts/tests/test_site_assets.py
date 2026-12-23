@@ -120,6 +120,19 @@ class SiteAssets(unittest.TestCase):
                 with self.subTest(file=path.name):
                     self.assertNotRegex(body, r"https?://|@import|url\((?!\"\.\./fonts/[\w.-]+\.woff2\"\))")
 
+    def test_stylesheets_do_not_reorder_blocks_that_take_focus(self):
+        # `order` moves a block on screen but not in the tab sequence. Only blocks with nothing
+        # focusable in them may be moved: the hero figure and the product gallery.
+        allowed = {'html[data-hero="center"] .hero figure', 'html[data-layout="rail"] .gallery'}
+        moved = set()
+        for name in ("base", "styles", "layouts", "effects"):
+            css = re.sub(r"/\*.*?\*/", "", text("css/%s.css" % name), flags=re.S)
+            for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+                if re.search(r"(?<![\w-])order\s*:", body):
+                    moved.add(selector.strip())
+        self.assertEqual(moved, allowed)
+        self.assertNotRegex(text("css/layouts.css"), r"row-reverse|column-reverse|direction\s*:\s*rtl")
+
 
 if __name__ == "__main__":
     unittest.main()
