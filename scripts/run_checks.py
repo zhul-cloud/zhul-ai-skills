@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
     "evals/tests", "runtime/tests", "scripts/tests",
     "outputs/customer-due-diligence/tests", "inputs/customer-due-diligence/tests",
+    "outputs/b2b-inquiry-site/tests", "inputs/b2b-inquiry-site/tests",
     "workflows/customer-due-diligence/tests", "applications/tests",
     "hosts/chatgpt/tests", "hosts/tests", "distribution/tests", "workflows/tests",
 )

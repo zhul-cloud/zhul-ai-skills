@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# The output contract example is a generated static site kept on purpose.
+!outputs/b2b-inquiry-site/examples/*/dist/

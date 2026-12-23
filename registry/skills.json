@@ -322,6 +322,22 @@
       "path": "skills/domain/knowledge-publisher/SKILL.md",
       "status": "draft",
       "dependencies": []
+    },
+    {
+      "name": "site-seo-geo-audit",
+      "version": "0.6.2",
+      "layer": "domain",
+      "path": "skills/domain/site-seo-geo-audit/SKILL.md",
+      "status": "draft",
+      "dependencies": []
+    },
+    {
+      "name": "b2b-inquiry-site",
+      "version": "0.8.0",
+      "layer": "domain",
+      "path": "skills/domain/b2b-inquiry-site/SKILL.md",
+      "status": "draft",
+      "dependencies": []
     }
   ]
 }

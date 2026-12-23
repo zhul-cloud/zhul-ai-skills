@@ -1,0 +1,409 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zhul.invalid/inputs/b2b-inquiry-site/input-schema.json",
+  "title": "B2B inquiry site input: fact sheet",
+  "description": "Contract b2b-inquiry-site-input v0.1.0. Structure only: a valid fact sheet is not a verified one.",
+  "type": "object",
+  "required": [
+    "contract_id",
+    "version",
+    "sources",
+    "site",
+    "company",
+    "products",
+    "contact"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "b2b-inquiry-site-input"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "site": {
+      "type": "object",
+      "required": [
+        "markets",
+        "languages",
+        "origin",
+        "inquiry"
+      ],
+      "properties": {
+        "markets": {
+          "$ref": "#/$defs/fact"
+        },
+        "languages": {
+          "$ref": "#/$defs/fact"
+        },
+        "origin": {
+          "$ref": "#/$defs/fact"
+        },
+        "inquiry": {
+          "type": "object",
+          "required": [
+            "method",
+            "target"
+          ],
+          "properties": {
+            "method": {
+              "enum": [
+                "form",
+                "mailto"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/fact"
+            },
+            "fields": {
+              "$ref": "#/$defs/fact"
+            }
+          }
+        }
+      }
+    },
+    "company": {
+      "type": "object",
+      "required": [
+        "name",
+        "business",
+        "facts"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/fact"
+        },
+        "business": {
+          "$ref": "#/$defs/fact"
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/keyed_fact"
+          }
+        }
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "facts"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "name": {
+            "$ref": "#/$defs/fact"
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/keyed_fact"
+            }
+          }
+        }
+      }
+    },
+    "contact": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/keyed_fact"
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "state",
+          "valid_until",
+          "sources"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "valid",
+              "expired",
+              "pending",
+              "claimed",
+              "never-held"
+            ]
+          },
+          "valid_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "customers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "consent",
+          "sources"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "consent": {
+            "enum": [
+              "written",
+              "none",
+              "confidential",
+              "unknown"
+            ]
+          },
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "owner"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "enum": [
+              "own",
+              "third-party",
+              "unknown"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "date"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^S[0-9]+$"
+        },
+        "kind": {
+          "enum": [
+            "user-statement",
+            "document",
+            "third-party"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "required": [
+        "value",
+        "status",
+        "sources"
+      ],
+      "properties": {
+        "value": {},
+        "status": {
+          "enum": [
+            "confirmed",
+            "provided",
+            "extracted",
+            "conflict",
+            "unknown"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "unit": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "critical": {
+          "type": "boolean",
+          "default": false
+        },
+        "candidates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "sources"
+            ],
+            "properties": {
+              "value": {},
+              "sources": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "conflict"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "candidates"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "confirmed",
+                  "provided",
+                  "extracted"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "sources": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "keyed_fact": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        },
+        {
+          "type": "object",
+          "required": [
+            "key",
+            "label"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}

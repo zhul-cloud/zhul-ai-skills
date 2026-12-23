@@ -1,5 +1,5 @@
 # Domain Skills | 通用业务能力
-销售方向十一项与知识工程六项已注册 Draft；行为验证未完成。
+销售方向十一项、知识工程六项与独立站两项已注册 Draft；行为验证未完成。
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
@@ -7,6 +7,10 @@ flowchart TD
  D --> K["知识工程：Draft"]
  D --> P["采购：规划"]
  D --> M["营销：规划"]
+ D --> W["独立站：Draft"]
+ W --> W1["B2B 询盘站"]
+ W --> W2["站点 SEO/GEO 检查"]
+ W1 -.-> W2
  D --> O["经营管理：规划"]
  S --> R["客户背调"]
  S --> Q["客户价值判断"]
@@ -90,3 +94,11 @@ flowchart TD
 [KE-001](../../evals/knowledge-engineering-001/README.md) · 真实独立测试未执行，登记不等于采用/发布。
 
 [SR-001 审查修订候选](../../evals/skill-review-repair-001/README.md)：隔离 Draft 对照；既有注册版本、知识资产、冻结和运行规则不变，行为验收未执行。
+
+## 独立站（概念、手工交接）
+| Skill | 职责 |
+|---|---|
+| [b2b-inquiry-site](b2b-inquiry-site/README.md) | 用企业确认的真实资料规划并生成询盘型静态独立站 |
+| [site-seo-geo-audit](site-seo-geo-audit/README.md) | 对静态站文件离线检查，给出 SEO 与 GEO 就绪分 |
+
+两项独立 Domain Skill，没有注册的硬依赖；图中虚线为建站后的手工交接，不表示自动调用。评分脚本只读本地文件、不联网。B2C 店铺不在当前范围。[研究记录](../../research/analyses/standalone-site-001.md)。

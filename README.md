@@ -40,7 +40,7 @@ ZHUL 管理的是智能能力工程资产，而不是客户、订单、库存或
 
 ### 整库安装
 
-当前库包括 38 个注册原子 Skills（12 Core / 17 Domain / 9 Meta）与 4 个应用入口：客户背调、销售助手、知识助手、内容助手。Codex 三助手可直接安装，其他入口仍为 Draft；三个手工应用候选未注册为正式应用，原销售助手冻结 v0.1.0，另有独立 Practice Draft 入口（共 43 个分发入口，非 43 个注册 Skill）。统一安装不等于自动激活或同时加载全部能力，不代表实际宿主或行为验收已通过。
+当前库包括 40 个注册原子 Skills（12 Core / 19 Domain / 9 Meta）与 4 个应用入口：客户背调、销售助手、知识助手、内容助手。Codex 三助手可直接安装，其他入口仍为 Draft；三个手工应用候选未注册为正式应用，原销售助手冻结 v0.1.0，另有独立 Practice Draft 入口（共 45 个分发入口，非 45 个注册 Skill）。统一安装不等于自动激活或同时加载全部能力，不代表实际宿主或行为验收已通过。
 
 ### 1. 选择系统与准备环境
 
@@ -295,7 +295,7 @@ flowchart TD
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","background":"#F6F8FF","primaryColor":"#EAF0FF","primaryTextColor":"#17233E","primaryBorderColor":"#2455D6","lineColor":"#6376C9","secondaryColor":"#F1ECFF","tertiaryColor":"#E8F8F5","clusterBkg":"#F6F8FF","clusterBorder":"#D5DDF5","edgeLabelBackground":"#FFFFFF"}}}%%
 flowchart TD
     E["Enterprise · 企业技能<br/>企业专属能力（规划）"]:::planned
-    D["Domain · 领域技能<br/>销售 / 知识工程 / 未来其他领域"]:::skill
+    D["Domain · 领域技能<br/>销售 / 知识工程 / 独立站 / 未来其他领域"]:::skill
     C["Core · 核心技能<br/>思考 / 分析 / 决策 / 实践"]:::skill
     M["Meta · 技能研发工厂<br/>研究 / 创建 / 测试 / 评审 / 进化"]:::gov
     K["Knowledge · 可复用知识"]:::infra
@@ -357,12 +357,12 @@ flowchart TD
 
 ### Skill Library · 技能库
 
-截至 2026-11-15，注册表包含 **38 个 Draft Skills**，不表示已通过行为验收。
+截至 2026-12-22，注册表包含 **40 个 Draft Skills**，不表示已通过行为验收。
 
 | 层级 | 数量 | 代表能力与入口 |
 |---|---:|---|
 | [Core](skills/core/README.md) | 12 | 第一性原理、苏格拉底式提问、批判性思维、系统思维、战略思维等 |
-| [Domain](skills/domain/README.md) | 17 | 11 项销售领域技能 + 6 项知识工程技能（均为 Draft） |
+| [Domain](skills/domain/README.md) | 19 | 11 项销售领域技能 + 6 项知识工程技能 + 2 项独立站技能（均为 Draft） |
 | [Meta](skills/meta/README.md) | 9 | 开源研究、分析、评估、蒸馏、技能创建、测试、评审、发布和进化 |
 | [Enterprise](skills/enterprise/README.md) | 0 | 企业专属能力扩展位置；配置另行管理 |
 

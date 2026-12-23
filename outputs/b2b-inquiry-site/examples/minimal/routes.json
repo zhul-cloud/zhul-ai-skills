@@ -1,0 +1,23 @@
+[
+  {
+    "path": "/",
+    "kind": "home"
+  },
+  {
+    "path": "/products/ax-100/",
+    "kind": "product"
+  },
+  {
+    "path": "/about/",
+    "kind": "about"
+  },
+  {
+    "path": "/contact/",
+    "kind": "contact"
+  },
+  {
+    "path": "/thank-you/",
+    "kind": "thank-you",
+    "indexable": false
+  }
+]

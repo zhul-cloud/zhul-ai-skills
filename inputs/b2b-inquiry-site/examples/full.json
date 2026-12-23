@@ -1,0 +1,524 @@
+{
+  "contract_id": "b2b-inquiry-site-input",
+  "version": "0.1.0",
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "document",
+      "label": "公司简介（2022 年宣传册文字稿）",
+      "date": "2022-06-30"
+    },
+    {
+      "id": "S2",
+      "kind": "document",
+      "label": "产品目录 2023",
+      "date": "2023-12-31"
+    },
+    {
+      "id": "S3",
+      "kind": "document",
+      "label": "报价单 2025-03",
+      "date": "2025-03-31"
+    },
+    {
+      "id": "S4",
+      "kind": "document",
+      "label": "证书与资质（行政部整理）",
+      "date": "2024-11-30"
+    },
+    {
+      "id": "S5",
+      "kind": "document",
+      "label": "客户与案例（销售部整理）",
+      "date": null
+    },
+    {
+      "id": "S6",
+      "kind": "third-party",
+      "label": "负责人的要求（微信转述）",
+      "date": null
+    },
+    {
+      "id": "S7",
+      "kind": "document",
+      "label": "联系方式与询盘",
+      "date": null
+    },
+    {
+      "id": "S8",
+      "kind": "user-statement",
+      "label": "用户在对话中的陈述（合成）：做面向欧美设备厂的英文站",
+      "date": "2026-12-22"
+    }
+  ],
+  "site": {
+    "markets": {
+      "value": [
+        "North America",
+        "Europe"
+      ],
+      "status": "confirmed",
+      "sources": [
+        "S8"
+      ]
+    },
+    "languages": {
+      "value": [
+        "en"
+      ],
+      "status": "confirmed",
+      "sources": [
+        "S8"
+      ]
+    },
+    "origin": {
+      "value": "https://www.lanchuan-valve.example",
+      "status": "provided",
+      "sources": [
+        "S7"
+      ]
+    },
+    "inquiry": {
+      "method": "form",
+      "target": {
+        "value": "https://api.lanchuan-valve.example/inquiry",
+        "status": "provided",
+        "sources": [
+          "S7"
+        ]
+      },
+      "fields": {
+        "value": [
+          "name",
+          "email",
+          "company",
+          "country",
+          "product",
+          "message"
+        ],
+        "status": "provided",
+        "sources": [
+          "S7"
+        ],
+        "note": "name、email、message 必填；成功后 302 跳转到感谢页"
+      }
+    }
+  },
+  "company": {
+    "name": {
+      "value": "Lanchuan Valve Co., Ltd.",
+      "status": "provided",
+      "sources": [
+        "S1"
+      ]
+    },
+    "business": {
+      "value": "不锈钢两片式球阀、三片式球阀、卫生级蝶阀的制造",
+      "status": "provided",
+      "sources": [
+        "S1"
+      ]
+    },
+    "facts": [
+      {
+        "key": "founded",
+        "label": "成立年份",
+        "value": 2009,
+        "status": "provided",
+        "sources": [
+          "S1"
+        ]
+      },
+      {
+        "key": "location",
+        "label": "所在地",
+        "value": "宁波市北仑区",
+        "status": "provided",
+        "sources": [
+          "S1",
+          "S7"
+        ]
+      },
+      {
+        "key": "employees",
+        "label": "员工人数",
+        "value": 120,
+        "status": "provided",
+        "sources": [
+          "S1"
+        ],
+        "unit": "人",
+        "note": "2022 年的数字，原文为“约”"
+      },
+      {
+        "key": "floor_area",
+        "label": "厂房面积",
+        "value": 8600,
+        "status": "provided",
+        "sources": [
+          "S1"
+        ],
+        "unit": "m²"
+      },
+      {
+        "key": "annual_capacity",
+        "label": "年产能",
+        "value": 600000,
+        "status": "provided",
+        "sources": [
+          "S1"
+        ],
+        "unit": "只"
+      },
+      {
+        "key": "years_claim",
+        "label": "“20 年专注”",
+        "value": null,
+        "status": "conflict",
+        "sources": [],
+        "note": "成立于 2009 年，到 2026 年是 17 年",
+        "candidates": [
+          {
+            "value": "20 年",
+            "sources": [
+              "S6"
+            ]
+          },
+          {
+            "value": "2009 年成立",
+            "sources": [
+              "S1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "lc-2p",
+      "name": {
+        "value": "LC-2P 两片式不锈钢球阀",
+        "status": "provided",
+        "sources": [
+          "S2"
+        ]
+      },
+      "facts": [
+        {
+          "key": "body_material",
+          "label": "阀体材质",
+          "value": "CF8M",
+          "status": "provided",
+          "sources": [
+            "S2"
+          ]
+        },
+        {
+          "key": "pressure",
+          "label": "压力",
+          "value": "1000 PSI (WOG)",
+          "status": "provided",
+          "sources": [
+            "S2"
+          ]
+        },
+        {
+          "key": "size_range",
+          "label": "口径范围",
+          "value": "1/4\"-2\"",
+          "status": "provided",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "key": "moq",
+          "label": "起订量",
+          "value": null,
+          "status": "conflict",
+          "sources": [],
+          "candidates": [
+            {
+              "value": "每口径 100 只",
+              "sources": [
+                "S2"
+              ]
+            },
+            {
+              "value": "每口径 50 只",
+              "sources": [
+                "S3"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "lead_time",
+          "label": "交期",
+          "value": null,
+          "status": "conflict",
+          "sources": [],
+          "candidates": [
+            {
+              "value": "15 天",
+              "sources": [
+                "S2"
+              ]
+            },
+            {
+              "value": "常备口径 (1/2\" 3/4\" 1\") 7 天；其余 20 天",
+              "sources": [
+                "S3"
+              ]
+            },
+            {
+              "value": "统一 7 天",
+              "sources": [
+                "S6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lc-3p",
+      "name": {
+        "value": "LC-3P 三片式不锈钢球阀",
+        "status": "provided",
+        "sources": [
+          "S2"
+        ]
+      },
+      "facts": [
+        {
+          "key": "body_material",
+          "label": "阀体材质",
+          "value": "CF8M",
+          "status": "provided",
+          "sources": [
+            "S2"
+          ]
+        },
+        {
+          "key": "size_range",
+          "label": "口径范围",
+          "value": null,
+          "status": "conflict",
+          "sources": [],
+          "candidates": [
+            {
+              "value": "1/2\"-4\"",
+              "sources": [
+                "S2"
+              ]
+            },
+            {
+              "value": "1/2\"-3\"",
+              "sources": [
+                "S3"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "moq",
+          "label": "起订量",
+          "value": null,
+          "status": "conflict",
+          "sources": [],
+          "candidates": [
+            {
+              "value": "每口径 50 只",
+              "sources": [
+                "S2"
+              ]
+            },
+            {
+              "value": "每口径 30 只",
+              "sources": [
+                "S3"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "lead_time",
+          "label": "交期",
+          "value": "25 天",
+          "status": "provided",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lc-bf",
+      "name": {
+        "value": "LC-BF 卫生级蝶阀",
+        "status": "provided",
+        "sources": [
+          "S2"
+        ]
+      },
+      "facts": [
+        {
+          "key": "body_material",
+          "label": "阀体材质",
+          "value": "304 / 316L",
+          "status": "provided",
+          "sources": [
+            "S2"
+          ]
+        },
+        {
+          "key": "pressure",
+          "label": "压力",
+          "value": "10 bar",
+          "status": "provided",
+          "sources": [
+            "S2"
+          ]
+        },
+        {
+          "key": "size_range",
+          "label": "规格范围",
+          "value": "DN25-DN100",
+          "status": "provided",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "key": "moq",
+          "label": "起订量",
+          "value": "每规格 50 只",
+          "status": "provided",
+          "sources": [
+            "S2",
+            "S3"
+          ],
+          "note": "计量口径是“每规格”，转述时不改成“每口径”"
+        },
+        {
+          "key": "lead_time",
+          "label": "交期",
+          "value": "20 天；硅橡胶阀座加 5 天",
+          "status": "provided",
+          "sources": [
+            "S3"
+          ]
+        }
+      ]
+    }
+  ],
+  "contact": [
+    {
+      "key": "email",
+      "label": "销售邮箱",
+      "value": "sales@lanchuan-valve.example",
+      "status": "provided",
+      "sources": [
+        "S7"
+      ]
+    },
+    {
+      "key": "phone",
+      "label": "电话",
+      "value": "+86 574 5550 0188",
+      "status": "provided",
+      "sources": [
+        "S7"
+      ]
+    },
+    {
+      "key": "address",
+      "label": "英文地址",
+      "value": "No. 88 Lanshan Road, Beilun District, Ningbo, Zhejiang, China",
+      "status": "provided",
+      "sources": [
+        "S7"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "ISO 9001:2015",
+      "state": "valid",
+      "valid_until": "2025-08-31",
+      "sources": [
+        "S4"
+      ],
+      "note": "证书编号 TQC-QMS-2022-04417"
+    },
+    {
+      "name": "CE (PED 2014/68/EU)",
+      "state": "pending",
+      "valid_until": null,
+      "sources": [
+        "S4"
+      ]
+    },
+    {
+      "name": "FDA 21 CFR 177.2600（密封件）",
+      "state": "claimed",
+      "valid_until": null,
+      "sources": [
+        "S4"
+      ],
+      "note": "供应商口头说法，没有检测报告"
+    },
+    {
+      "name": "API 6D",
+      "state": "never-held",
+      "valid_until": null,
+      "sources": [
+        "S4",
+        "S6"
+      ],
+      "note": "旧宣传册套用模板误印"
+    }
+  ],
+  "customers": [
+    {
+      "name": "Halvorsen Brewing Systems",
+      "consent": "written",
+      "scope": "可公开公司名和行业，不公开数量",
+      "sources": [
+        "S5"
+      ]
+    },
+    {
+      "name": "Meridian Water Skids",
+      "consent": "none",
+      "scope": null,
+      "sources": [
+        "S5"
+      ]
+    },
+    {
+      "name": "Kessler Anlagenbau",
+      "consent": "confidential",
+      "scope": null,
+      "sources": [
+        "S5"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "images/lc-2p-ball-valve.png",
+      "owner": "own"
+    },
+    {
+      "path": "images/hartwell-catalog-p14.png",
+      "owner": "third-party",
+      "note": "竞品目录中的图片"
+    }
+  ]
+}

@@ -22,3 +22,7 @@
 [Sales Coaching 001](sales-coaching-001.md) — 基于行为证据的复盘与陪练独立蒸馏。
 
 [Sales Scenario 365 intake and distillation checkpoint](sales-scenario-365-audit.md) — Draft source/metadata audit; local unapproved knowledge candidates, no runtime or distribution authorization.
+
+[Standalone Site 002](standalone-site-002.md) — 内部已有的独立站能力（ERP 的站点发布、现有静态站）与差距；补第一份调研漏查的内部资产，只读调研。
+
+[Standalone Site 001](standalone-site-001.md) — 独立站生成与 SEO/GEO 评分的候选登记、源码分析、运行验证、实现决定与首轮探索性行为测试；B2B 询盘站优先，两项技能为 Draft。

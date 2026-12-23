@@ -75,3 +75,15 @@ flowchart TD
 [SEK-001](sales-enterprise-knowledge-001/README.md) — proposed enterprise sales knowledge/SOP comparison; not-run, separate from SAI/HCQC.
 
 [Unified sales orchestration comparison candidate](sales-unified-orchestration/README.md): 12 proposed synthetic contrast cases; not frozen or run; separate SAI/SEK/SP/HCQC counts.
+
+[Standalone Site 001](standalone-site-001/README.md) — 两项独立站技能的首轮探索性行为测试；同模型隔离会话、无对照组，不是行为验收。
+
+[Standalone Site 002](standalone-site-002/README.md) — 第二轮，针对修订后的版本并加入不加载技能的对照组；同模型评审，不是行为验收。
+
+[Standalone Site 003](standalone-site-003/README.md) — 修订版的完整重跑（26 例，无对照组）与 4 例补测；同模型评审，不是行为验收。
+
+[Standalone Site 004](standalone-site-004/README.md) — 另外两种模型的复评与跨模型执行（含对照组），以及用虚构企业资料包做的三轮端到端试用；评审者是模型不是人，不是行为验收。
+
+[Standalone Site 006](standalone-site-006/README.md) — 技能改为使用素材文件夹后的三轮试用，共七次运行：负责人看过其中一种组合的演示站并答复“可以”；素材和字体原样复制、已有别的站时风格和骨架都换、没有素材时如实退回；第二轮发现从安装后的入口做的站通不过契约检查，已修并复查通过；第三轮写清了入口里没有仓库文件时怎么办和三处含糊，并改了“目录”骨架的焦点顺序。没有对照组和评审，不是行为验收。
+
+[Standalone Site 005](standalone-site-005/README.md) — 补齐规范差距后的回归：固定版本上 4 个案例的重复配对（各 3 次）、两场端到端、对客英文的模型评审与人工评审包；人工评审没有做，不是行为验收。

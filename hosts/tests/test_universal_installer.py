@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import sys
 import subprocess
 import tempfile
@@ -26,9 +27,13 @@ class UniversalInstallerTest(unittest.TestCase):
             files = self.entries[row["name"]]
             self.assertEqual(files["references/source.md"], (ROOT / row["path"]).read_bytes())
             self.assertIn(b"Draft consent", files["SKILL.md"])
-        for files in self.entries.values():
+        for name, files in self.entries.items():
             self.assertIn("SKILL.md", files)
-            self.assertTrue(all(k == "SKILL.md" or k.startswith("references/") for k in files))
+            # Upload packages hold instructions and references only. The one exception is the
+            # pinned site assets of an entry listed in ASSETS; every other entry stays text-only.
+            extra = {"assets/" + rel for rel in lib.ASSETS.get(name, {})}
+            self.assertTrue(all(k == "SKILL.md" or k.startswith("references/") or k in extra for k in files), name)
+        self.assertEqual(sorted(lib.ASSETS), ["b2b-inquiry-site"])
 
     def test_codex_vnext_uses_one_canonical_name_and_preserves_backup(self):
         entries = lib.catalog(ROOT, include_codex_vnext=True)
@@ -323,6 +328,142 @@ class UniversalInstallerTest(unittest.TestCase):
                     lib.replace_or_remove(dest, entries, remove=remove)
             self.assertEqual(path.read_bytes(), b"locally edited")
 
+    def test_scripts_ship_to_native_hosts_by_name_and_pin_only(self):
+        name, rel = "site-seo-geo-audit", "scripts/site_score.py"
+        source = ROOT / "skills/domain" / name / rel
+        native = lib.catalog(ROOT, include_scripts=True)
+        self.assertEqual(native[name][rel], source.read_bytes())
+        self.assertIn(b"scripts/site_score.py in its own scripts/ folder", native[name]["SKILL.md"])
+        self.assertIn(b"Running it grants no other permission.", native[name]["SKILL.md"])
+        # Upload packages and every other entry are untouched.
+        self.assertNotIn(rel, self.entries[name])
+        carriers = set(lib.SCRIPTS) | set(lib.ASSETS)
+        self.assertEqual({k: v for k, v in native.items() if k not in carriers},
+                         {k: v for k, v in self.entries.items() if k not in carriers})
+        self.assertEqual([k for files in native.values() for k in files if k.startswith("scripts/")], [rel])
+        self.assertEqual(lib.native_sales.blob(source.read_bytes()), lib.SCRIPTS[name]["site_score.py"])
+
+    def test_unreviewed_or_changed_scripts_fail_closed(self):
+        with patch.object(lib, "SCRIPTS", {}):
+            with self.assertRaisesRegex(ValueError, "review new packaged script: site-seo-geo-audit"):
+                lib.catalog(ROOT)
+        with patch.object(lib, "SCRIPTS", {"site-seo-geo-audit": {"site_score.py": "0" * 40}}):
+            with self.assertRaisesRegex(ValueError, "script pin mismatch"):
+                lib.catalog(ROOT, include_scripts=True)
+            with self.assertRaisesRegex(ValueError, "script pin mismatch"):
+                lib.catalog(ROOT)
+        with patch.object(lib, "SCRIPTS", {**lib.SCRIPTS, "first-principles": {"helper.py": "0" * 40}}):
+            with self.assertRaisesRegex(ValueError, "review new packaged script: first-principles"):
+                lib.catalog(ROOT)
+
+    def test_site_assets_ship_to_every_host_by_path_and_pin_only(self):
+        name = "b2b-inquiry-site"
+        source = ROOT / "skills/domain" / name / "assets"
+        on_disk = {p.relative_to(source).as_posix(): p.read_bytes() for p in source.rglob("*") if p.is_file()}
+        self.assertEqual(set(on_disk), set(lib.ASSETS[name]))
+        self.assertTrue({"README.md", "css/base.css", "css/styles.css", "css/layouts.css", "css/effects.css", "js/effects.js"} <= set(on_disk))
+        native = lib.catalog(ROOT, include_scripts=True)
+        self.assertEqual({k: v for k, v in native[name].items() if k.startswith("assets/")},
+                         {"assets/" + k: v for k, v in on_disk.items()})
+        self.assertIn(b"an assets/ folder of static files", native[name]["SKILL.md"])
+        self.assertIn(b"nothing in them runs on this machine", native[name]["SKILL.md"])
+        self.assertIn(b"leave fonts.css out", native[name]["SKILL.md"])
+        # Upload packages carry the same assets and the same note, but never a script; no other entry gains assets.
+        self.assertEqual({k: v for k, v in self.entries[name].items() if k.startswith("assets/")},
+                         {"assets/" + k: v for k, v in on_disk.items()})
+        self.assertEqual(self.entries[name], native[name])
+        self.assertFalse([k for files in self.entries.values() for k in files if k.startswith("scripts/")])
+        self.assertEqual([n for n, files in native.items() if any(k.startswith("assets/") for k in files)], [name])
+        self.assertEqual([n for n, files in self.entries.items() if any(k.startswith("assets/") for k in files)], [name])
+        for rel, raw in on_disk.items():
+            self.assertEqual(lib.native_sales.blob(raw), lib.ASSETS[name][rel], rel)
+
+    def test_unreviewed_or_changed_site_assets_fail_closed(self):
+        name = "b2b-inquiry-site"
+        with patch.object(lib, "ASSETS", {}):
+            with self.assertRaisesRegex(ValueError, "review new packaged asset: " + name):
+                lib.catalog(ROOT)
+        missing = {k: v for k, v in lib.ASSETS[name].items() if k != "js/effects.js"}
+        with patch.object(lib, "ASSETS", {name: missing}):
+            with self.assertRaisesRegex(ValueError, "review new packaged asset: " + name):
+                lib.catalog(ROOT, include_scripts=True)
+        with patch.object(lib, "ASSETS", {name: {**lib.ASSETS[name], "js/effects.js": "0" * 40}}):
+            with self.assertRaisesRegex(ValueError, "asset pin mismatch: " + name + "/js/effects.js"):
+                lib.catalog(ROOT)
+
+    def test_installed_site_assets_can_be_copied_into_a_site(self):
+        name = "b2b-inquiry-site"
+        entries = lib.selected(lib.catalog(ROOT, include_scripts=True), [name])
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = lib.location("codex", "project", Path(tmp))
+            lib.install(dest, entries)
+            lib.verify(dest, entries)
+            receipt = json.loads((dest / name / lib.RECEIPT).read_text(encoding="utf-8"))
+            self.assertIn("assets/css/layouts.css", receipt["files"])
+            site = Path(tmp) / "dist" / "assets"
+            shutil.copytree(dest / name / "assets" / "css", site / "css")
+            shutil.copytree(dest / name / "assets" / "js", site / "js")
+            for rel in ("css/base.css", "css/styles.css", "css/layouts.css", "css/effects.css", "js/effects.js"):
+                self.assertEqual((site / rel).read_bytes(), (ROOT / "skills/domain" / name / "assets" / rel).read_bytes())
+            lib.verify(dest, entries)
+
+    def test_installed_script_runs_outside_the_repository(self):
+        name = "site-seo-geo-audit"
+        entries = lib.selected(lib.catalog(ROOT, include_scripts=True), [name, "b2b-inquiry-site"])
+        example = ROOT / "outputs/b2b-inquiry-site/examples/minimal"
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = lib.location("claude-code", "project", Path(tmp))
+            lib.install(dest, entries)
+            lib.verify(dest, entries)
+            receipt = json.loads((dest / name / lib.RECEIPT).read_text(encoding="utf-8"))
+            self.assertIn("scripts/site_score.py", receipt["files"])
+            report = Path(tmp) / "report.json"
+            done = subprocess.run(
+                [sys.executable, "-I", "-B", "scripts/site_score.py", str(example / "dist"), "--origin", "https://example.test",
+                 "--routes", str(example / "routes.json"), "--json", str(report)],
+                cwd=dest / name, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertTrue(done.stdout.startswith("Gate: no blocker found in the files"))
+            self.assertTrue(json.loads(report.read_text(encoding="utf-8"))["ready"])
+            # Running it leaves the installed entry exactly as the receipt recorded it.
+            lib.verify(dest, entries)
+            (dest / name / "scripts/site_score.py").write_bytes(b"print('edited')")
+            with self.assertRaises(ValueError):
+                lib.verify(dest, entries)
+
+    def test_installed_entries_are_readable_like_the_folder_they_sit_in(self):
+        # A host may run its commands under a separate sandbox account. An entry that only its
+        # owner can open is listed by the host and then cannot be read.
+        base = Path(tempfile.gettempdir()) / ("zhul-access-" + os.urandom(6).hex())
+        base.mkdir()
+        self.addCleanup(shutil.rmtree, base, True)
+        name = "first-principles"
+        entries = lib.selected(self.entries, [name])
+        dest = lib.location("codex", "project", base)
+        lib.install(dest, entries)
+        changed = {name: {**entries[name], "references/source.md": entries[name]["references/source.md"] + b"\n"}}
+        probe = dest / "plain-folder"
+        probe.mkdir()
+        (probe / "SKILL.md").write_bytes(b"x")
+
+        def access(path):
+            if os.name != "nt":
+                return oct(path.stat().st_mode & 0o777)
+            done = subprocess.run(["icacls", str(path)], capture_output=True, text=True, errors="replace")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            rows = done.stdout.replace(str(path), "", 1).splitlines()
+            return sorted(row.strip() for row in rows if ":" in row and not row.lower().startswith("successfully"))
+
+        def check(step):
+            self.assertEqual(access(dest / name), access(probe), step + ": entry folder")
+            self.assertEqual(access(dest / name / "SKILL.md"), access(probe / "SKILL.md"), step + ": entry file")
+
+        check("install")
+        lib.replace_or_remove(dest, changed)
+        check("update")
+        lib.replace_conflicts(dest, entries)
+        check("replace")
+
     def test_upload_all_entries(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "packages"
@@ -334,6 +475,16 @@ class UniversalInstallerTest(unittest.TestCase):
                 self.assertEqual(lib.sha(path.read_bytes()), manifest[name])
                 with ZipFile(path) as z:
                     self.assertEqual(set(z.namelist()), {name + "/" + p for p in files})
+            # The site assets travel in the upload package byte for byte, fonts included.
+            name = "b2b-inquiry-site"
+            source = ROOT / "skills/domain" / name / "assets"
+            with ZipFile(out / (name + ".zip")) as z:
+                packed = {n.removeprefix(name + "/assets/") for n in z.namelist() if n.startswith(name + "/assets/")}
+                self.assertEqual(packed, set(lib.ASSETS[name]))
+                self.assertEqual(len([n for n in packed if n.endswith(".woff2")]), 11)
+                for rel in packed:
+                    self.assertEqual(z.read(name + "/assets/" + rel), (source / rel).read_bytes(), rel)
+            self.assertLess((out / (name + ".zip")).stat().st_size, 1_000_000)
 
 if __name__ == "__main__":
     unittest.main()

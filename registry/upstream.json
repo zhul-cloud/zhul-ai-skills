@@ -72,6 +72,38 @@
       "license": "MIT (LICENSE read; distribution audit pending)",
       "strategy": "Distill",
       "status": "preliminary"
+    },
+    {
+      "id": "seo-prompt-master",
+      "url": "https://github.com/umutxyp/Seo-Promt-Master/tree/81fa11b392b3677b06b84c6d63a147bedafbd25e",
+      "revision": "81fa11b392b3677b06b84c6d63a147bedafbd25e",
+      "license": "MIT (reported by the repository API; full text not audited)",
+      "strategy": "Distill (practices only; no code or text reused)",
+      "status": "preliminary"
+    },
+    {
+      "id": "geo-seo-claude",
+      "url": "https://github.com/zubair-trabzada/geo-seo-claude/tree/989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "revision": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "license": "MIT (reported by the repository API; full text not audited)",
+      "strategy": "Distill (practices only; no code or text reused)",
+      "status": "preliminary"
+    },
+    {
+      "id": "b2b-fast-builder",
+      "url": "https://github.com/jackzhang1314/b2b-fast-builder/tree/399a3fc2f7ddacf72c36e7d86f9ac5162968d463",
+      "revision": "399a3fc2f7ddacf72c36e7d86f9ac5162968d463",
+      "license": "no license file",
+      "strategy": "Not adopted (read for scope only; nothing reused)",
+      "status": "preliminary"
+    },
+    {
+      "id": "fontsource-open-fonts",
+      "url": "https://www.npmjs.com/org/fontsource (nine packages; exact names, versions and SHA-256 values in skills/domain/b2b-inquiry-site/assets/fonts/README.md)",
+      "revision": "@fontsource-variable/inter 5.3.2, jetbrains-mono 5.3.1, source-serif-4 5.3.2, nunito 5.3.1, space-grotesk 5.3.1, jost 5.3.1; @fontsource/barlow-condensed 5.3.1, alegreya-sans 5.3.1, archivo-black 5.3.1",
+      "license": "SIL Open Font License 1.1 (licence text of each family shipped beside the files; no Reserved Font Name declared)",
+      "strategy": "Adopt (11 Latin-subset woff2 files copied unchanged; fetched once via jsDelivr and checked against the published SHA-256 and size)",
+      "status": "adopted-draft"
     }
   ]
 }

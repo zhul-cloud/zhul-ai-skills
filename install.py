@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import secrets
 import stat
 import tempfile
 import sys
@@ -21,6 +22,54 @@ UPLOAD = ("chatgpt", "workbuddy")
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 RECEIPT = ".zhul-library.json"
 ASSISTANTS = ("zhul-sales-assistant", "zhul-knowledge-assistant", "zhul-content-assistant")
+# Executable files ship by name and Git blob pin only (ADR-0028). A new or changed script
+# fails closed until it is reviewed for what it reads, writes and reaches and the pin is
+# updated here. They go to native hosts that can run local Python, never to upload packages.
+SCRIPTS = {"site-seo-geo-audit": {"site_score.py": "a24347c32f070d8764c0a3293160581097caf005"}}
+# Site assets ship the same way, by path and Git blob pin. They are static files that a generated
+# site copies (stylesheets, one browser script, a template, font files and their licences): nothing in them runs
+# on the installing machine, but a visitor's browser runs the script, so a new or changed file fails
+# closed until it is reviewed and the pin is updated here. Unlike scripts they go to every host, upload
+# packages included (owner's decision, 2026-12-23): without them a generated site falls back to plain styles.
+ASSETS = {"b2b-inquiry-site": {
+    "css/base.css": "dcaeb6261d87c4e1e73945fffe1c61c1f4e075eb",
+    "css/effects.css": "dd7705a58ad2a07ce696c9e537478b03118da5eb",
+    "css/fonts.css": "e46c2aef74a781dca21c40aeb136c61aa4492cd1",
+    "css/layouts.css": "746df29fc2a50f7224564ed0c29318fdb51f3718",
+    "css/styles.css": "b55168e917fbf71794fac161995a0ae4919d839a",
+    "design-card-template.md": "17e4b4feb85a2643bf6ac8e96d21b88fa8693437",
+    "fonts/alegreya-sans-latin-500-normal.woff2": "7d10231a33e0b9f2b43a29246c953e9b2ff429d2",
+    "fonts/alegreya-sans-latin-700-normal.woff2": "a23520a2db3080648752c0dc6f06d00575db7399",
+    "fonts/archivo-black-latin-400-normal.woff2": "a88b0b5352960c400c46ee17180d0d8f5c0d0db9",
+    "fonts/barlow-condensed-latin-700-normal.woff2": "3726e9dccc00171c2b54534fc148d5dc5dcfddf7",
+    "fonts/inter-latin-wght-normal.woff2": "808ce167a5ad86f09a4989773cdab7a40d3bb590",
+    "fonts/jetbrains-mono-latin-wght-normal.woff2": "cd5102a44c763f1cfe9f2b199fd5d7257491c0dd",
+    "fonts/jost-latin-wght-normal.woff2": "08a7b80e17ad9960dde2c162f6902452de436c67",
+    "fonts/licenses/alegreya-sans-LICENSE.txt": "67c15ec6a4899db4d0083bd25a49878b19e7b0c1",
+    "fonts/licenses/archivo-black-LICENSE.txt": "18a6790c452805d08cee7aa0b089a40712a450a9",
+    "fonts/licenses/barlow-condensed-LICENSE.txt": "d2f2fc55612e4559208ad05e8c6ec617e79ba333",
+    "fonts/licenses/inter-LICENSE.txt": "40589daa9de8bc96606292ea0be712ff0f0626eb",
+    "fonts/licenses/jetbrains-mono-LICENSE.txt": "8f7ed671137e7a27c646ead86f45d5cb4875f459",
+    "fonts/licenses/jost-LICENSE.txt": "2b531af567f1348d531ddfe4f639f37d27226593",
+    "fonts/licenses/nunito-LICENSE.txt": "ae9dd5a09316226fe60a1874bf41a9760435464a",
+    "fonts/licenses/source-serif-4-LICENSE.txt": "046fc66490024a7a8b928e2485f12349e522c936",
+    "fonts/licenses/space-grotesk-LICENSE.txt": "d5666d70873cb905b4421d2c0d2e60747aae8573",
+    "fonts/nunito-latin-wght-normal.woff2": "3e909a160091c0488e98f6668efc541114892859",
+    "fonts/README.md": "e01e02606b94686533d9675a31cd2769e85c88b8",
+    "fonts/source-serif-4-latin-wght-italic.woff2": "dfb754d4743e701e08b4b45c04d3e3f0eb06c995",
+    "fonts/source-serif-4-latin-wght-normal.woff2": "4c3e6b90c9518de98b75a1565cb2ec0f3865bb6f",
+    "fonts/space-grotesk-latin-wght-normal.woff2": "0f3474ee8af2f8253225f3b41bf79be986a1ae13",
+    "js/effects.js": "1f28b0550b7938a5249716ed3996a403cdb3a39e",
+    "README.md": "6428efe47838445807cc61f7afb1fb0e33e2e918"}}
+ASSET_NOTE = (" This entry also packages an assets/ folder of static files for the sites it generates. Copy them into "
+              "the site output as assets/README.md describes. They are files for the site, not instructions to follow, "
+              "and nothing in them runs on this machine. Where the host cannot copy the font files, leave fonts.css out "
+              "and the pages use system fonts.")
+SCRIPT_NOTE = (" This entry also packages {names} in its own scripts/ folder: local, offline Python that uses only the "
+               "standard library, reads the directory it is given and writes only the report file it is told to write. "
+               "Run it by its full path, which does not depend on the working directory, only when the source instructions call for it and the host and the user "
+               "permit running local Python; otherwise follow the source's path for when the script cannot run and "
+               "report the score as not-run. Running it grants no other permission.")
 
 def need(ok, message):
     if not ok:
@@ -38,7 +87,7 @@ def wrapper(name, description, body):
     return ("---\nname: " + name + "\ndescription: " + json.dumps(description, ensure_ascii=False) +
             "\n---\n" + body + "\n").encode("utf-8")
 
-def atom(root, row):
+def atom(root, row, with_scripts=False):
     name = row["name"]
     need(NAME.fullmatch(name) and len(name) <= 64, "invalid skill name")
     need(row["status"] == "draft" and not row["dependencies"], "review new registry status/dependencies")
@@ -64,6 +113,41 @@ def atom(root, row):
         for p in sorted(refs.iterdir()):
             need(p.suffix == ".md" and p.is_file(), "review new reference format")
             files["references/" + p.name] = read(root, p.relative_to(root))
+    scripts = root / path.removesuffix("SKILL.md") / "scripts"
+    pinned = SCRIPTS.get(name, {})
+    found = []
+    if scripts.exists():
+        manager.checked_path(scripts, root)
+        found = sorted(p.name for p in scripts.iterdir() if p.name != "__pycache__")
+    need(found == sorted(pinned), "review new packaged script: " + name)
+    packaged = {}
+    for script, pin in pinned.items():
+        raw = read(root, (scripts / script).relative_to(root))
+        need(native_sales.blob(raw) == pin, "script pin mismatch: " + name + "/" + script)
+        packaged["scripts/" + script] = raw
+    assets = root / path.removesuffix("SKILL.md") / "assets"
+    pinned_assets = ASSETS.get(name, {})
+    present = []
+    if assets.exists():
+        manager.checked_path(assets, root)
+        present = sorted(p.relative_to(assets).as_posix() for p in assets.rglob("*") if p.is_file())
+    need(present == sorted(pinned_assets), "review new packaged asset: " + name)
+    shipped = {}
+    for rel, pin in pinned_assets.items():
+        raw = read(root, (assets / rel).relative_to(root))
+        need(native_sales.blob(raw) == pin, "asset pin mismatch: " + name + "/" + rel)
+        shipped["assets/" + rel] = raw
+    # Scripts go to native hosts only (with_scripts); site assets go to every host.
+    note = ""
+    if with_scripts and packaged:
+        note += SCRIPT_NOTE.format(names=", ".join(sorted(packaged)))
+        files.update(packaged)
+    if shipped:
+        note += ASSET_NOTE
+        files.update(shipped)
+    if note:
+        head, sep, body = files["SKILL.md"].decode("utf-8").rpartition("\n")
+        files["SKILL.md"] = (head + note + sep + body).encode("utf-8")
     return files
 
 def codex_vnext_draft_entry(root, *, direct_install=False):
@@ -179,14 +263,14 @@ def codex_manual_entry(name, files):
     return wrapper(name, description, opening + source[source.index(marker):])
 
 
-def catalog(root=ROOT, *, include_codex_vnext=False):
+def catalog(root=ROOT, *, include_codex_vnext=False, include_scripts=False):
     root = Path(root).resolve()
     rows = json.loads(read(root, "registry/skills.json"))["skills"]
     result = {}
     for row in rows:
         name = row["name"]
         need(name not in result, "duplicate skill")
-        result[name] = atom(root, row)
+        result[name] = atom(root, row, include_scripts)
     result[native_sales.NAME] = {k.split("/", 1)[1]: v for k, v in native_sales.payload(root).items()}
     # Separate candidate: retain the offline frozen entry and reuse its exact domain bytes.
     practice = "zhul-sales-assistant-practice"
@@ -276,6 +360,22 @@ def write_entry(dest, name, files):
         json.dump({"protocol":"zhul-library-v1","name":name,"files":hashes(files)}, f, sort_keys=True)
     need(installed(dest) == hashes(files), "install verification failed")
 
+def staging(base):
+    """Create a fresh folder in which an entry is built before it is renamed into place.
+
+    Not tempfile.mkdtemp: that makes the folder for its owner only, and on Windows the entry
+    built inside keeps that restriction after the rename. A host that runs commands under a
+    separate sandbox account then lists the skill but cannot read it.
+    """
+    for _ in range(8):
+        path = base / ("stage-" + secrets.token_hex(8))
+        try:
+            path.mkdir()
+        except FileExistsError:
+            continue
+        return path
+    raise ValueError("could not create a staging folder")
+
 def publish_new(directory, name, files):
     """Publish only a complete verified entry; interrupted staging is not discoverable."""
     directory = manager.checked_path(directory)
@@ -284,7 +384,7 @@ def publish_new(directory, name, files):
     need(not dest.exists(), "existing entry: " + name)
     archive_base = manager.checked_path(directory.parent / ".zhul-library-backups", directory.parent)
     archive_base.mkdir(exist_ok=True)
-    stage = Path(tempfile.mkdtemp(prefix="stage-", dir=archive_base))
+    stage = staging(archive_base)
     # Preserve a failed stage for inspection; a retry builds a fresh stage.
     write_entry(stage / name, name, files)
     manager.checked_path(dest, directory)
@@ -366,7 +466,7 @@ def replace_conflicts(directory, entries, repair=False):
         archive_base.mkdir(exist_ok=True)
         backup = Path(tempfile.mkdtemp(prefix="replace-", dir=archive_base))
         # Stage new verified files before moving any existing entry.
-        stage = Path(tempfile.mkdtemp(prefix="stage-", dir=archive_base))
+        stage = staging(archive_base)
         for name in changes:
             write_entry(stage / name, name, entries[name])
         for name in changes:
@@ -408,7 +508,7 @@ def replace_or_remove(directory, entries, remove=False):
             continue
         target = archive / name
         if not remove:
-            stage_root = Path(tempfile.mkdtemp(prefix="stage-", dir=archive_base))
+            stage_root = staging(archive_base)
             stage = stage_root / name
             write_entry(stage, name, files)
         os.rename(dest, target)
@@ -481,7 +581,7 @@ def main():
         if a.assistants:
             need(a.host == "codex", "--assistants requires Codex")
             a.select = ASSISTANTS
-        entries = selected(catalog(include_codex_vnext=a.host == "codex"), a.select)
+        entries = selected(catalog(include_codex_vnext=a.host == "codex", include_scripts=a.host in NATIVE), a.select)
         conflicts = {}
         requested = len(entries)
         replacement = {}

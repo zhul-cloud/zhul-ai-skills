@@ -61,6 +61,23 @@
           "purpose": "revise judgment only when actual results exist"
         }
       ]
+    },
+    {
+      "name": "inquiry-site-build",
+      "version": "0.1.0",
+      "status": "draft",
+      "steps": [
+        {
+          "skill": "b2b-inquiry-site",
+          "version": "0.8.0",
+          "purpose": "turn confirmed company facts into a static inquiry site and its route manifest"
+        },
+        {
+          "skill": "site-seo-geo-audit",
+          "version": "0.6.2",
+          "purpose": "score the generated files offline and report blockers before any launch decision"
+        }
+      ]
     }
   ]
 }
